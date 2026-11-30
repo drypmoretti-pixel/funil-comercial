@@ -2860,7 +2860,6 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
         <button data-tab="whatsapp" title="WhatsApp" style="position:relative;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 11.9a8.6 8.6 0 0 1-12.8 7.5l-4.4 1.2 1.2-4.3A8.6 8.6 0 1 1 20.6 11.9Z"/><g transform="translate(7.1 6.8) scale(.425)" stroke-width="4.24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg><span id="whats-badge" style="display:none; position:absolute; top:6px; right:10px; width:8px; height:8px; border-radius:50%; background:var(--critical);"></span></button>
         <button data-tab="instagram" title="Instagram" id="nav-instagram" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></button>
         <button data-tab="youtube" title="YouTube" id="nav-youtube" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><polygon points="10,9 15,12 10,15" fill="currentColor"/></svg></button>
-        <button data-tab="waof" title="API oficial do WhatsApp" id="nav-waof" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.700A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5l2.3 2.3 4.4-4.4"/></svg><span>API oficial</span></button>
         <button data-tab="ia" title="IA SDR" id="nav-ia" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></button>
         <button data-tab="email" title="E-mails" id="nav-email" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
         <button data-tab="eventos" title="Eventos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg></button>
@@ -2985,6 +2984,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
           <select id="crm-funil-select" onchange="crmMudaFunil()" style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--field-bg); color:var(--text-primary); font-weight:600;"></select>
           <button class="btn" style="width:auto; padding:8px 14px;" onclick="crmAbrirNovoCard(null)">+ Novo card</button>
+          <button type="button" class="btn btn-secondary" id="waof-crm-btn" style="width:auto; padding:8px 14px;" onclick="waofSelEntrar()">📣 Disparo pela API oficial</button>
           <button class="btn btn-secondary ad-botao" onclick="abrirAtividadesDoDia()" title="Tudo o que está marcado pra hoje e o que ficou atrasado, em todos os funis">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.3 2.3 4.7-4.8"/></svg>
             Atividades do dia <span class="ad-badge" id="ad-badge" style="display:none;"></span>
@@ -3594,6 +3594,12 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
     </div>
 
     <div class="tab-panel" id="tab-whatsapp">
+      <div class="waof-seg"><button type="button" class="on" onclick="waofModo(false)">Conversas</button><button type="button" onclick="waofModo(true)">✓ API oficial</button></div>
+      <div id="waof-area">
+        <div class="waof-box" id="waof-conexao"></div>
+        <div class="waof-cols"><div class="waof-box waof-nav" id="waof-nav"></div><div class="waof-box" id="waof-lista"></div></div>
+        <div class="waof-box"><h3 style="margin:0 0 6px">Disparos</h3><div id="waof-disparos"></div></div>
+      </div>
       <section class="card" style="padding:0; overflow:hidden;">
         <div class="whats-chat-shell" id="whats-shell">
 
@@ -4326,15 +4332,6 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
           <div id="yt-plano-corpo"></div>
         </div>
       </div>
-    </div>
-
-    <div class="tab-panel" id="tab-waof">
-      <div class="tl-cab"><div><h2>API oficial do WhatsApp</h2><p class="muted">Conexão do número e modelos de mensagem aprovados pela Meta</p></div>
-        <button type="button" class="btn btn-secondary" onclick="waofCarregar()">Atualizar status</button></div>
-      <div class="card waof-card" id="waof-conexao">Carregando...</div>
-      <div class="card waof-card"><div class="waof-linha"><h3>Modelos de mensagem</h3><button type="button" class="btn" id="waof-lote" style="display:none" onclick="waofEnviarRascunhos(this)"></button></div>
-        <p class="muted">Usados fora da janela de 24h. Dentro dela a IA conversa normalmente. Campos: {nome} {material} {closer} {quando} {hora} {link} (nunca no começo ou no fim). Mudar um modelo enviado exige nova análise (a Meta limita a frequência de edições).</p>
-        <div id="waof-modelos"></div></div>
     </div>
 
     <div class="tab-panel" id="tab-ia">
@@ -5070,8 +5067,8 @@ async function carregarDadosBase(userId) {
   if (navYt) navYt.style.display = (currentPerfil && currentPerfil.papel === 'admin') ? '' : 'none';
   const navEmail = document.getElementById('nav-email');
   if (navEmail) navEmail.style.display = (currentPerfil && currentPerfil.papel === 'admin') ? '' : 'none';
-  const navWaof = document.getElementById('nav-waof');
-  if (navWaof) navWaof.style.display = (currentPerfil && ['admin', 'vendedor'].includes(currentPerfil.papel)) ? '' : 'none';
+  const waofCrmBtn = document.getElementById('waof-crm-btn');
+  if (waofCrmBtn) waofCrmBtn.style.display = currentPerfil?.papel === 'admin' ? '' : 'none';
   const navIa = document.getElementById('nav-ia');
   if (navIa) navIa.style.display = (currentPerfil && ['admin', 'vendedor'].includes(currentPerfil.papel)) ? '' : 'none';
 
@@ -7028,7 +7025,7 @@ function crmCartao(c) {
     c.valor ? fmtBRL(c.valor) : null,
   ].filter(Boolean).join(' · ');
   return `
-    <div class="kanban-card" draggable="true" ondragstart="crmDragStart(event, ${c.id})" ondragend="event.target.classList.remove('arrastando')" onclick="crmAbrirCard(${c.id})">
+    <div class="kanban-card" data-card="${c.id}" draggable="true" ondragstart="crmDragStart(event, ${c.id})" ondragend="event.target.classList.remove('arrastando')" onclick="crmAbrirCard(${c.id})">
       ${tagsHtml}
       <div class="cliente">${crmBolinha(c.id)}${c.titulo} ${pill}</div>
       ${linha2 ? `<div class="info">${linha2}</div>` : ''}
@@ -15140,7 +15137,6 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
     if (btn.dataset.tab === 'instagram') carregarInstagram();
     if (btn.dataset.tab === 'youtube') carregarYoutube();
     if (btn.dataset.tab === 'ia') carregarIa();
-    if (btn.dataset.tab === 'waof') waofCarregar();
     if (btn.dataset.tab === 'email') carregarEmail();
     if (btn.dataset.tab === 'eventos') { const f = document.getElementById('ev-frame'); if (!f.getAttribute('src')) f.src = '/evento-semanal/'; }
     recarregarLadoEspelhado(btn.dataset.tab);
@@ -16028,61 +16024,144 @@ async function arqExcluir(id) {
     <div class="rv-bt"><button class="ok" onclick="ytRevDecidir('aprovado')">✅ Aprovar</button><button class="aj" onclick="ytRevDecidir('ajustar')">✏️ Ajustar</button><button class="no" onclick="ytRevDecidir('recusado')">❌ Recusar</button><button class="fe" onclick="ytRevFechar()">Fechar</button></div>
     <div id="yr-msg" style="margin-top:10px;font-size:.82rem;color:#aaa"></div></div>
 </div></div>
+<!-- WAOF:inicio -->
 <style>
-.waof-card{margin-bottom:14px;padding:16px}.waof-linha{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.waof-dados{display:flex;gap:28px;flex-wrap:wrap}.waof-dados small{display:block;color:var(--muted)}
-.waof-etapa{border-top:1px solid var(--border);padding:8px 0}.waof-etapa summary{cursor:pointer;font-weight:600}
-.waof-m{margin:10px 0 14px}.waof-m textarea{width:100%;min-height:72px;margin:6px 0;padding:9px;border:1px solid var(--border);border-radius:10px;background:transparent;color:inherit;font:inherit}
-.waof-st{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid currentColor}.waof-st.ok{color:#10A060}.waof-st.an{color:#b7791f}.waof-st.no{color:#c0392b}.waof-st.ra{color:var(--muted)}
-.waof-aviso{color:#b7791f;font-size:13px;margin:2px 0 6px}
+.waof-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px}
+.waof-seg button,.waof-filtro button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:8px 18px;border-radius:9px;cursor:pointer}
+.waof-seg button.on,.waof-filtro button.on{background:#0A6B40;color:#fff}
+#tab-whatsapp.modo-of>section.card{display:none}#waof-area{display:none}#tab-whatsapp.modo-of #waof-area{display:block}
+.waof-box{background:var(--surface-1,var(--field-bg));border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}
+.waof-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.waof-topo h3{margin:0}
+.waof-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.waof-kpi{border:1px solid var(--border);border-radius:12px;padding:12px 14px}.waof-kpi small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.waof-kpi b{font-size:15px}
+.waof-cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;align-items:start}@media(max-width:860px){.waof-cols{grid-template-columns:1fr}}
+.waof-nav h4{margin:14px 8px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.waof-nav h4:first-child{margin-top:0}
+.waof-nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:13.5px;padding:9px 10px;border-radius:10px;cursor:pointer}
+.waof-nav button.on{border-color:#10A060;background:rgba(16,160,96,.10);font-weight:700}
+.waof-nav .waof-filtro{display:grid;gap:4px}.waof-nav .waof-filtro button{display:block;text-align:center;border:1px solid var(--border);color:var(--muted);background:transparent}.waof-nav .waof-filtro button.on{background:#0A6B40;border-color:#0A6B40;color:#fff}
+.waof-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.waof-tag.ok{background:rgba(16,160,96,.15);color:#0d8a52}.waof-tag.an{background:rgba(214,158,46,.18);color:#a96f0d}.waof-tag.no{background:rgba(192,57,43,.15);color:#c0392b}.waof-tag.ra{background:rgba(127,127,127,.16);color:var(--muted)}.waof-tag.voce{background:#0A6B40;color:#fff}
+.waof-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:14px}
+.waof-m{border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.waof-mc{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}.waof-mc b{font-size:13px}
+.waof-chat{background:#efe7dd;padding:16px 14px;flex:1}
+.waof-bolha{background:#fff;color:#111b21;border-radius:2px 12px 12px 12px;padding:9px 11px;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.14);white-space:pre-wrap;word-break:break-word}
+.waof-bolha img{width:100%;border-radius:8px;margin-bottom:7px;display:block}.waof-bolha mark{background:#d9f3e6;color:#0A6B40;border-radius:3px;padding:0;font-weight:600}
+.waof-obs{font-size:12.5px;padding:9px 12px;background:rgba(214,158,46,.14);color:var(--text-primary)}
+.waof-pe{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap}.waof-pe .btn{width:auto;padding:8px 13px;font-size:13px}
+.waof-m textarea,.waof-in{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--field-bg);color:var(--text-primary);font:inherit}
+.waof-m textarea{min-height:120px}.waof-campos{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.waof-campos button{border:1px solid var(--border);background:transparent;color:inherit;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}
+.waof-ed{padding:10px 12px}
+.waof-disp{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;border-top:1px solid var(--border);padding:12px 0}
+.waof-barra{height:6px;border-radius:9px;background:rgba(127,127,127,.2);margin-top:7px;overflow:hidden}.waof-barra i{display:block;height:100%;background:#10A060}
+.kanban-card.waof-sel{outline:2px solid #10A060;outline-offset:-1px;background:rgba(16,160,96,.12)}
+body.waof-escolhendo .kanban-card{cursor:copy}body.waof-escolhendo .kanban-card .cliente::before{content:'☐ ';color:#10A060}body.waof-escolhendo .kanban-card.waof-sel .cliente::before{content:'☑ '}
+#waof-flutua{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:900;display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:#0b2a1c;color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);width:max-content;max-width:calc(100vw - 30px)}
+body.waof-escolhendo #waof-flutua{display:flex}#waof-flutua button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:10px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}#waof-flutua button.p{background:#10A060;border-color:#10A060;font-weight:700}#waof-flutua button:disabled{opacity:.45;cursor:default}
+#waof-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#waof-modal .cx{background:var(--surface-1,#fff);color:var(--text-primary);border-radius:18px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px}
+#waof-modal label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 5px}#waof-modal .btn{width:auto;padding:10px 16px}
+.waof-res{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13.5px}.waof-res strong{font-size:22px;color:#10A060}
 </style>
+<div id="waof-flutua"><b id="waof-n">0 selecionados</b><button onclick="waofSelVisiveis()">Selecionar todos da tela</button><button onclick="waofSelLimpar()">Limpar</button><button class="p" id="waof-ir" onclick="waofAbrirModal()">Continuar →</button><button onclick="waofSelSair()">Sair</button></div>
+<div id="waof-modal"><div class="cx" id="waof-modal-c"></div></div>
 <script>
-const WAOF_ETAPAS={abertura_2:'1ª mensagem · lead do dia',abertura_2_recente:'1ª mensagem · lead de 1 a 7 dias',abertura_2_antigo:'1ª mensagem · lead antigo',abertura_2_evento:'1ª mensagem · evento',fu_d1:'Follow-up 1',fu_d3:'Follow-up 2 · prova com imagem',fu_d7:'Follow-up 4',fu_d10:'Follow-up 5 · encerramento',confirmacao_vespera:'Lembrete · véspera',confirmacao_hoje:'Lembrete · no dia',confirmacao_1h:'Lembrete · 1h antes',no_show:'No-show'};
+const WAOF_GRUPOS=[['Primeira mensagem',[['abertura_2','Lead do dia'],['abertura_2_recente','Lead de 1 a 7 dias'],['abertura_2_antigo','Lead antigo'],['abertura_2_evento','Lead de evento']]],['Follow-up',[['fu_d1','1º · “esquece de mim não”'],['fu_d3','2º · prova com imagem'],['fu_d7','4º · relacionamento tóxico'],['fu_d10','5º · encerramento']]],['Reunião',[['confirmacao_vespera','Véspera'],['confirmacao_hoje','No dia'],['confirmacao_1h','1 hora antes'],['no_show','Não compareceu']]]];
+const WAOF_ROTULO=Object.fromEntries(WAOF_GRUPOS.flatMap(g=>g[1].map(([k,v])=>[k,g[0]+' · '+v])));
 const WAOF_ST={APPROVED:['Aprovado','ok'],PENDING:['Em análise','an'],REJECTED:['Recusado','no'],PAUSED:['Pausado pela Meta','no'],DISABLED:['Desativado','no'],rascunho:['Rascunho','ra'],alterado:['Editado, falta enviar','an']};
-let waofDados=null;
-const waofEsc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WAOF_EX={nome:'Carlos',material:'Skill de Prospecção',closer:'Bruno',quando:'amanhã às 10h',hora:'10h',link:'meet.google.com/abc-defg'};
+let waofDados=null,waofEtapa='abertura_2',waofSoOk=false,waofEditando=null;
+const waofEsc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const waofBolha=(texto,img,v=WAOF_EX)=>`<div class="waof-bolha">${img?`<img src="/ia-sdr-midia-7f3a9c/${waofEsc(img)}" alt="">`:''}${waofEsc(texto).replace(/\{(\w+)\}/g,(m,k)=>`<mark>${waofEsc(v[k]||m)}</mark>`)}</div>`;
 async function waofChamar(body){
   const {data,error}=await sb.functions.invoke('wa-admin',{body});
-  if(error||data?.erro) throw new Error(data?.erro||error.message);
-  return data;
+  if(error){let m=error.message;try{m=(await error.context.json()).erro||m}catch(e){}throw new Error(m);}
+  if(data?.erro)throw new Error(data.erro);return data;
 }
-async function waofCarregar(body={acao:'estado'}){
-  try{waofDados=await waofChamar(body);waofRender();return waofDados;}
-  catch(e){document.getElementById('waof-conexao').textContent='Não consegui carregar: '+e.message;}
+async function waofAcao(btn,fn){if(btn)btn.disabled=true;try{await fn();}catch(e){alert(e.message);}finally{if(btn)btn.disabled=false;}}
+function waofModo(of){
+  document.getElementById('tab-whatsapp').classList.toggle('modo-of',of);
+  document.querySelectorAll('.waof-seg button').forEach((b,i)=>b.classList.toggle('on',(i===1)===of));
+  if(of)waofCarregar();
+}
+async function waofCarregar(){
+  const el=document.getElementById('waof-conexao'); if(!waofDados)el.innerHTML='<span class="muted">Carregando a conexão com a Meta...</span>';
+  try{waofDados=await waofChamar({acao:'estado'});waofRender();}catch(e){el.textContent='Não consegui carregar: '+e.message;}
 }
 function waofRender(){
   const d=waofDados,n=d.numero||{};
-  const item=(r,v)=>`<div><small>${r}</small><b>${waofEsc(v||'—')}</b></div>`;
-  const q={GREEN:'Alta',YELLOW:'Média',RED:'Baixa',UNKNOWN:'Ainda sem nota'};
-  document.getElementById('waof-conexao').innerHTML=n.erro?`<b>Erro na conexão:</b> ${waofEsc(n.erro)}`:`<div class="waof-dados">${item('Número',n.display_phone_number)}${item('Nome',n.verified_name)}${item('Conexão',n.status==='CONNECTED'?'🟢 Conectado':n.status)}${item('Qualidade',q[n.quality_rating]||n.quality_rating)}${item('WhatsApp Business no celular',n.is_on_biz_app?'Em uso junto':'Não')}${item('Última mensagem recebida',d.ultima_recebida?new Date(d.ultima_recebida).toLocaleString('pt-BR'):'')}${item('IA SDR envia por',d.provedor==='oficial'?'API oficial':'Número antigo (em preparação)')}</div>`;
-  const abertas=new Set([...document.querySelectorAll('.waof-etapa[open]')].map(x=>x.dataset.e));
-  document.getElementById('waof-modelos').innerHTML=Object.entries(WAOF_ETAPAS).map(([e,rot])=>{
-    const ms=d.templates.filter(t=>t.etapa===e); if(!ms.length)return '';
-    const ok=ms.filter(t=>t.status==='APPROVED').length;
-    return `<details class="waof-etapa" data-e="${e}" ${abertas.has(e)?'open':''}><summary>${rot} <span class="muted">· ${ok} de ${ms.length} aprovados${ms.some(t=>t.observacao)?' · ⚠️ aguarda seu OK':''}</span></summary>${ms.map(t=>{
-      const [r,c]=WAOF_ST[t.status]||[t.status,'ra'];
-      return `<div class="waof-m"><span class="waof-st ${c}">${r}</span> <span class="muted">${waofEsc(t.nome)} · ${t.categoria==='UTILITY'?'utilidade':'marketing'}${t.cabecalho_arquivo?' · com imagem':''}</span>
-        <textarea id="waof-t${t.id}" ${d.admin?'':'readonly'}>${waofEsc(t.texto)}</textarea>
-        ${t.observacao?`<div class="waof-aviso">${waofEsc(t.observacao)}</div>`:''}${t.status_motivo&&!t.observacao?`<div class="waof-aviso">Meta: ${waofEsc(t.status_motivo)}</div>`:''}
-        ${d.admin?`<button type="button" class="btn btn-secondary" onclick="waofSalvar(${t.id},this)">Salvar texto</button> ${['rascunho','alterado','REJECTED'].includes(t.status)?`<button type="button" class="btn" onclick="waofEnviar(${t.id},this)">Enviar para aprovação</button>`:''}`:''}</div>`;}).join('')}</details>`;}).join('');
-  const prontos=d.templates.filter(t=>t.status==='rascunho'&&!t.observacao),b=document.getElementById('waof-lote');
-  b.style.display=d.admin&&prontos.length?'':'none'; b.textContent=`Enviar ${prontos.length} rascunhos`;
+  const kpi=(r,v)=>`<div class="waof-kpi"><small>${r}</small><b>${waofEsc(v||'—')}</b></div>`;
+  const q={GREEN:'🟢 Alta',YELLOW:'🟡 Média',RED:'🔴 Baixa',UNKNOWN:'Ainda sem nota'};
+  const apr=d.templates.filter(t=>t.status==='APPROVED').length,ana=d.templates.filter(t=>t.status==='PENDING').length,meus=d.templates.filter(t=>t.observacao).length;
+  document.getElementById('waof-conexao').innerHTML=`<div class="waof-topo"><div><h3>${waofEsc(n.display_phone_number||'Número')}</h3><span class="muted">${waofEsc(n.verified_name||'')}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="waof-tag ${n.status==='CONNECTED'?'ok':'no'}">${n.status==='CONNECTED'?'● Conectado':waofEsc(n.erro||n.status)}</span><button class="btn btn-secondary" style="width:auto" onclick="waofAcao(this,waofCarregar)">Atualizar</button></div></div>
+  <div class="waof-kpis">${kpi('Qualidade do número',q[n.quality_rating]||n.quality_rating)}${kpi('Modelos aprovados',`${apr} de ${d.templates.length}`)}${kpi('Em análise na Meta',String(ana))}${kpi('IA SDR envia por',d.provedor==='oficial'?'API oficial':'Número antigo (preparando)')}${kpi('Última mensagem recebida',d.ultima_recebida?new Date(d.ultima_recebida).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')}</div>`;
+  document.getElementById('waof-nav').innerHTML=`<div class="waof-filtro" style="margin-bottom:10px"><button class="${waofSoOk?'':'on'}" onclick="waofFiltrar(false)">Todos</button><button class="${waofSoOk?'on':''}" onclick="waofFiltrar(true)">Aguardam seu OK (${meus})</button></div>`+(waofSoOk?'':WAOF_GRUPOS.map(([g,es])=>`<h4>${g}</h4>`+es.map(([e,r])=>{const ms=d.templates.filter(t=>t.etapa===e),ok=ms.filter(t=>t.status==='APPROVED').length,p=ms.some(t=>t.observacao);
+    return `<button class="${e===waofEtapa?'on':''}" onclick="waofAbrir('${e}')"><span>${r}</span><span class="waof-tag ${p?'voce':ok&&ok===ms.length?'ok':'ra'}">${p?'seu OK':ok+'/'+ms.length}</span></button>`}).join('')).join(''));
+  const lista=d.templates.filter(t=>waofSoOk?t.observacao:t.etapa===waofEtapa);
+  document.getElementById('waof-lista').innerHTML=`<div class="waof-topo"><div><h3>${waofSoOk?'Textos que aguardam seu OK':waofEsc(WAOF_ROTULO[waofEtapa])}</h3><span class="muted">${waofSoOk?'Leia, ajuste se quiser e aprove um por um.':'As variações aprovadas se alternam. Em verde, o que é preenchido para cada lead.'}</span></div></div><div class="waof-grade">${lista.map(t=>{
+    const [r,c]=WAOF_ST[t.status]||[t.status,'ra'],ed=waofEditando===t.id,envia=['rascunho','alterado','REJECTED'].includes(t.status);
+    return `<div class="waof-m"><div class="waof-mc"><b>${waofSoOk?waofEsc(WAOF_ROTULO[t.etapa]):'Variação '+waofEsc(t.nome.split('_').pop())}</b><span class="waof-tag ${c}">${r}</span></div>
+    ${ed?`<div class="waof-ed"><textarea id="waof-t${t.id}" oninput="document.getElementById('waof-p${t.id}').innerHTML=waofBolha(this.value,'${t.cabecalho_arquivo||''}')">${waofEsc(t.texto)}</textarea><div class="waof-campos">${Object.keys(WAOF_EX).map(k=>`<button type="button" onclick="waofCampo(${t.id},'{${k}}')">+ ${k}</button>`).join('')}</div></div>`:''}
+    <div class="waof-chat" id="waof-p${t.id}">${waofBolha(t.texto,t.cabecalho_arquivo)}</div>
+    ${t.observacao||t.status_motivo?`<div class="waof-obs">${waofEsc(t.observacao||'Meta: '+t.status_motivo)}</div>`:''}
+    ${d.admin?`<div class="waof-pe">${ed?`<button class="btn" onclick="waofSalvar(${t.id},this)">Salvar</button><button class="btn btn-secondary" onclick="waofEditar(null)">Cancelar</button>`:`${envia?`<button class="btn" onclick="waofEnviar(${t.id},this)">Aprovar e enviar à Meta</button>`:''}<button class="btn btn-secondary" onclick="waofEditar(${t.id})">Editar texto</button>`}</div>`:''}</div>`}).join('')||'<span class="muted">Nada aguardando você. 👌</span>'}</div>`;
+  document.getElementById('waof-disparos').innerHTML=(d.disparos||[]).map(x=>{const c=x.contagem||{},feito=x.total-(c.fila||0);
+    return `<div class="waof-disp"><div><b>${waofEsc(x.nome)}</b> <span class="muted">· ${c.enviado||0} enviados de ${x.total}${c.pulado?` · ${c.pulado} pulados`:''}${c.erro?` · ${c.erro} com erro`:''}${x.motivo?' · '+waofEsc(x.motivo):''}</span><div class="waof-barra"><i style="width:${x.total?100*feito/x.total:0}%"></i></div></div><span class="waof-tag ${x.status==='ativo'?'ok':x.status==='pausado'?'an':'ra'}">${waofEsc(x.status)}</span><span>${d.admin&&['ativo','pausado'].includes(x.status)?`<button class="btn btn-secondary" style="width:auto" onclick="waofDispStatus(${x.id},'${x.status==='ativo'?'pausado':'ativo'}',this)">${x.status==='ativo'?'Pausar':'Retomar'}</button> <button class="btn btn-secondary" style="width:auto" onclick="if(confirm('Cancelar esta ação?'))waofDispStatus(${x.id},'cancelado',this)">Cancelar</button>`:''}</span></div>`}).join('')||'<p class="muted">Nenhum disparo ainda. No CRM, clique em “Disparo pela API oficial” e selecione os leads.</p>';
 }
-async function waofAcao(btn,fn){btn.disabled=true;try{await fn();}catch(e){alert(e.message);}finally{btn.disabled=false;}}
-const waofTexto=id=>document.getElementById('waof-t'+id).value;
-function waofSalvar(id,btn){waofAcao(btn,async()=>{waofDados=await waofChamar({acao:'salvar',id,texto:waofTexto(id)});waofRender();});}
-function waofEnviar(id,btn){
-  if(!confirm('Enviar este texto para análise da Meta?'))return;
-  waofAcao(btn,async()=>{const t=waofDados.templates.find(x=>x.id===id),novo=waofTexto(id);
-    if(novo!==t.texto||t.observacao)await waofChamar({acao:'salvar',id,texto:novo});
-    waofDados=await waofChamar({acao:'enviar',ids:[id]});waofRender();
-    if(waofDados.erros?.length)alert('A Meta não aceitou: '+waofDados.erros[0].erro);});
+function waofFiltrar(v){waofSoOk=v;waofEditando=null;waofRender();}
+function waofAbrir(e){waofEtapa=e;waofEditando=null;waofRender();}
+function waofEditar(id){waofEditando=id;waofRender();}
+function waofCampo(id,c){const a=document.getElementById('waof-t'+id);a.setRangeText(c,a.selectionStart,a.selectionEnd,'end');a.dispatchEvent(new Event('input'));a.focus();}
+function waofSalvar(id,btn){waofAcao(btn,async()=>{waofDados=await waofChamar({acao:'salvar',id,texto:document.getElementById('waof-t'+id).value});waofEditando=null;waofRender();});}
+function waofEnviar(id,btn){if(!confirm('Aprovar este texto e enviar para análise da Meta?'))return;waofAcao(btn,async()=>{waofDados=await waofChamar({acao:'enviar',ids:[id]});waofRender();if(waofDados.erros?.length)alert('A Meta não aceitou: '+waofDados.erros[0].erro);});}
+function waofDispStatus(id,status,btn){waofAcao(btn,async()=>{waofDados.disparos=(await waofChamar({acao:'disparo_status',id,status})).disparos;waofRender();});}
+
+/* ---------- seleção no CRM ---------- */
+const waofSel=new Set();
+function waofSelEntrar(){if(currentPerfil?.papel!=='admin')return;document.body.classList.add('waof-escolhendo');waofSelPintar();}
+function waofSelSair(){document.body.classList.remove('waof-escolhendo');waofSel.clear();waofSelPintar();}
+function waofSelPintar(){document.querySelectorAll('#crm-board .kanban-card[data-card]').forEach(c=>c.classList.toggle('waof-sel',waofSel.has(+c.dataset.card)));document.getElementById('waof-n').textContent=waofSel.size+(waofSel.size===1?' selecionado':' selecionados');document.getElementById('waof-ir').disabled=!waofSel.size;}
+function waofSelVisiveis(){document.querySelectorAll('#crm-board .kanban-card[data-card]').forEach(c=>{if(c.offsetParent)waofSel.add(+c.dataset.card)});waofSelPintar();}
+function waofSelLimpar(){waofSel.clear();waofSelPintar();}
+document.addEventListener('click',ev=>{
+  if(!document.body.classList.contains('waof-escolhendo'))return;
+  const c=ev.target.closest('#crm-board .kanban-card[data-card]');if(!c)return;
+  ev.preventDefault();ev.stopPropagation();const id=+c.dataset.card;waofSel.has(id)?waofSel.delete(id):waofSel.add(id);waofSelPintar();
+},true);
+new MutationObserver(()=>{if(document.body.classList.contains('waof-escolhendo'))waofSelPintar();}).observe(document.getElementById('crm-board'),{childList:true,subtree:true});
+document.querySelectorAll('.sidebar nav button[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab!=='crm')waofSelSair();}));
+
+let waofPrev=null;
+const waofModalFechar=()=>{document.getElementById('waof-modal').style.display='none';};
+async function waofAbrirModal(){
+  const m=document.getElementById('waof-modal'),c=document.getElementById('waof-modal-c');m.style.display='flex';c.innerHTML='Carregando modelos...';waofPrev=null;
+  try{
+    waofDados=await waofChamar({acao:'estado'});
+    const ts=waofDados.templates.filter(t=>['APPROVED','alterado'].includes(t.status)&&t.vars_meta&&t.vars_meta.every(v=>v==='nome'||v==='material'));
+    if(!ts.length){c.innerHTML='<h3>Ainda não há modelo aprovado</h3><p class="muted">A Meta está analisando os textos. Assim que o primeiro for aprovado, ele aparece aqui.</p><button class="btn btn-secondary" onclick="waofModalFechar()">Fechar</button>';return;}
+    c.innerHTML=`<h3 style="margin:0">Disparo pela API oficial</h3><span class="muted">${waofSel.size} leads selecionados no CRM</span>
+    <label>Nome da ação (só para você)</label><input class="waof-in" id="waof-d-nome" placeholder="Ex.: Reativação MQL frio" maxlength="80">
+    <label>Mensagem aprovada</label><select class="waof-in" id="waof-d-tpl" onchange="waofPrevia()">${ts.map(t=>`<option value="${t.id}">${waofEsc(WAOF_ROTULO[t.etapa]+' · variação '+t.nome.split('_').pop())}</option>`).join('')}</select>
+    <div id="waof-d-res"></div>
+    <label>Antes de disparar, teste no seu número</label><div style="display:flex;gap:8px"><input class="waof-in" id="waof-d-tel" value="19 98602-8148"><button class="btn btn-secondary" onclick="waofTestar(this)">Enviar teste</button></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:inherit"><input type="checkbox" id="waof-d-ok" onchange="waofLiberar()"> Revisei a mensagem e quem vai receber. Sei que não há autorização registrada no formulário e que bloqueios podem limitar o número.</label>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn btn-secondary" onclick="waofModalFechar()">Voltar</button><button class="btn" id="waof-d-go" disabled onclick="waofDisparar(this)">Disparar</button></div>`;
+    waofPrevia();
+  }catch(e){c.innerHTML=waofEsc(e.message)+'<br><button class="btn btn-secondary" onclick="waofModalFechar()">Fechar</button>';}
 }
-function waofEnviarRascunhos(btn){
-  const ids=waofDados.templates.filter(t=>t.status==='rascunho'&&!t.observacao).map(t=>t.id).slice(0,6);
-  if(!confirm(`Enviar ${ids.length} modelos para a Meta?`))return;
-  waofAcao(btn,async()=>{waofDados=await waofChamar({acao:'enviar',ids});waofRender();});
+const waofCorpo=()=>({template_id:+document.getElementById('waof-d-tpl').value,cards:[...waofSel]});
+async function waofPrevia(){
+  const el=document.getElementById('waof-d-res'),corpo=waofCorpo();waofPrev=null;waofLiberar();el.innerHTML='<div class="waof-res">Conferindo quem pode receber...</div>';
+  try{
+    const p=await waofChamar({acao:'previa',...corpo});if(corpo.template_id!==waofCorpo().template_id)return;waofPrev=p;
+    const t=waofDados.templates.find(x=>x.id===corpo.template_id),ex=p.exemplo||WAOF_EX;
+    el.innerHTML=`<div class="waof-chat" style="border-radius:12px;margin-top:12px">${waofBolha(t.texto_meta,t.cabecalho_arquivo,{nome:ex.nome,material:ex.material})}</div><div class="waof-res"><strong>${p.aptos}</strong> vão receber · até ${p.limite_dia} por dia, 1 por minuto, seg. a sex., das 9h às 18h${Object.keys(p.fora).length?'<br><span class="muted">Ficam de fora: '+Object.entries(p.fora).map(([k,v])=>v+' '+waofEsc(k)).join(' · ')+'</span>':''}</div>`;waofLiberar();
+  }catch(e){el.innerHTML=`<div class="waof-res">${waofEsc(e.message)}</div>`;}
 }
+function waofLiberar(){const b=document.getElementById('waof-d-go');if(!b)return;b.disabled=!(waofPrev?.aptos&&document.getElementById('waof-d-ok').checked);b.textContent=waofPrev?.aptos?`Disparar para ${waofPrev.aptos}`:'Disparar';}
+function waofTestar(btn){waofAcao(btn,async()=>{const r=await waofChamar({acao:'testar',...waofCorpo(),telefone:document.getElementById('waof-d-tel').value});alert('Teste enviado para '+r.testado);});}
+function waofDisparar(btn){if(!confirm(`Confirmar o disparo para ${waofPrev.aptos} leads?`))return;waofAcao(btn,async()=>{const r=await waofChamar({acao:'disparar',...waofCorpo(),nome:document.getElementById('waof-d-nome').value});waofModalFechar();waofSelSair();alert(`Ação criada para ${r.aptos} leads. Acompanhe em WhatsApp → API oficial.`);});}
 </script>
+<!-- WAOF:fim -->
 </body>
 </html>
