@@ -8179,9 +8179,23 @@ async function chamarTally(path, tentativas = 3) {
   }
 }
 async function chamarEvolution(method, path, payload) {
+  if (path.endsWith('/oficial-teste')) return chamarOficial(path, payload || {});
   return fetch(`${N8N_PROXY_URL}/evolution-proxy`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ method, path, payload: payload || {} }),
   });
+}
+
+// Aba "API oficial" das Conversas: mesma tela, mas quem envia é a edge function wa-admin (Meta Cloud API)
+async function chamarOficial(path, payload) {
+  const ok = d => new Response(JSON.stringify(d), { status: 200 });
+  if (path.startsWith('/instance/connectionState')) return ok({ instance: { state: 'open' } });
+  if (path.startsWith('/message/sendText')) {
+    const { data, error } = await sb.functions.invoke('wa-admin', { body: { acao: 'responder', telefone: payload.number, texto: payload.text } });
+    return ok(error ? { error: error.message } : data);
+  }
+  if (path.startsWith('/chat/findContacts')) return ok([]);
+  if (path.startsWith('/chat/fetchProfilePictureUrl')) return ok({});
+  return ok({ error: 'Na API oficial, por enquanto, o painel envia só texto.' });
 }
 
 let tallyFormsAll = [];
