@@ -2860,6 +2860,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
         <button data-tab="whatsapp" title="WhatsApp" style="position:relative;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 11.9a8.6 8.6 0 0 1-12.8 7.5l-4.4 1.2 1.2-4.3A8.6 8.6 0 1 1 20.6 11.9Z"/><g transform="translate(7.1 6.8) scale(.425)" stroke-width="4.24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg><span id="whats-badge" style="display:none; position:absolute; top:6px; right:10px; width:8px; height:8px; border-radius:50%; background:var(--critical);"></span></button>
         <button data-tab="instagram" title="Instagram" id="nav-instagram" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></button>
         <button data-tab="youtube" title="YouTube" id="nav-youtube" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><polygon points="10,9 15,12 10,15" fill="currentColor"/></svg></button>
+        <button data-tab="waof" title="API oficial do WhatsApp" id="nav-waof" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.700A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5l2.3 2.3 4.4-4.4"/></svg><span>API oficial</span></button>
         <button data-tab="ia" title="IA SDR" id="nav-ia" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></button>
         <button data-tab="email" title="E-mails" id="nav-email" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
         <button data-tab="eventos" title="Eventos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg></button>
@@ -4327,6 +4328,15 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
       </div>
     </div>
 
+    <div class="tab-panel" id="tab-waof">
+      <div class="tl-cab"><div><h2>API oficial do WhatsApp</h2><p class="muted">Conexão do número e modelos de mensagem aprovados pela Meta</p></div>
+        <button type="button" class="btn btn-secondary" onclick="waofCarregar()">Atualizar status</button></div>
+      <div class="card waof-card" id="waof-conexao">Carregando...</div>
+      <div class="card waof-card"><div class="waof-linha"><h3>Modelos de mensagem</h3><button type="button" class="btn" id="waof-lote" style="display:none" onclick="waofEnviarRascunhos(this)"></button></div>
+        <p class="muted">Usados fora da janela de 24h. Dentro dela a IA conversa normalmente. Campos: {nome} {material} {closer} {quando} {hora} {link} (nunca no começo ou no fim). Mudar um modelo enviado exige nova análise (a Meta limita a frequência de edições).</p>
+        <div id="waof-modelos"></div></div>
+    </div>
+
     <div class="tab-panel" id="tab-ia">
       <div class="tl-cab">
         <div>
@@ -5060,6 +5070,8 @@ async function carregarDadosBase(userId) {
   if (navYt) navYt.style.display = (currentPerfil && currentPerfil.papel === 'admin') ? '' : 'none';
   const navEmail = document.getElementById('nav-email');
   if (navEmail) navEmail.style.display = (currentPerfil && currentPerfil.papel === 'admin') ? '' : 'none';
+  const navWaof = document.getElementById('nav-waof');
+  if (navWaof) navWaof.style.display = (currentPerfil && ['admin', 'vendedor'].includes(currentPerfil.papel)) ? '' : 'none';
   const navIa = document.getElementById('nav-ia');
   if (navIa) navIa.style.display = (currentPerfil && ['admin', 'vendedor'].includes(currentPerfil.papel)) ? '' : 'none';
 
@@ -15128,6 +15140,7 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
     if (btn.dataset.tab === 'instagram') carregarInstagram();
     if (btn.dataset.tab === 'youtube') carregarYoutube();
     if (btn.dataset.tab === 'ia') carregarIa();
+    if (btn.dataset.tab === 'waof') waofCarregar();
     if (btn.dataset.tab === 'email') carregarEmail();
     if (btn.dataset.tab === 'eventos') { const f = document.getElementById('ev-frame'); if (!f.getAttribute('src')) f.src = '/evento-semanal/'; }
     recarregarLadoEspelhado(btn.dataset.tab);
@@ -16015,5 +16028,61 @@ async function arqExcluir(id) {
     <div class="rv-bt"><button class="ok" onclick="ytRevDecidir('aprovado')">✅ Aprovar</button><button class="aj" onclick="ytRevDecidir('ajustar')">✏️ Ajustar</button><button class="no" onclick="ytRevDecidir('recusado')">❌ Recusar</button><button class="fe" onclick="ytRevFechar()">Fechar</button></div>
     <div id="yr-msg" style="margin-top:10px;font-size:.82rem;color:#aaa"></div></div>
 </div></div>
+<style>
+.waof-card{margin-bottom:14px;padding:16px}.waof-linha{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.waof-dados{display:flex;gap:28px;flex-wrap:wrap}.waof-dados small{display:block;color:var(--muted)}
+.waof-etapa{border-top:1px solid var(--border);padding:8px 0}.waof-etapa summary{cursor:pointer;font-weight:600}
+.waof-m{margin:10px 0 14px}.waof-m textarea{width:100%;min-height:72px;margin:6px 0;padding:9px;border:1px solid var(--border);border-radius:10px;background:transparent;color:inherit;font:inherit}
+.waof-st{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid currentColor}.waof-st.ok{color:#10A060}.waof-st.an{color:#b7791f}.waof-st.no{color:#c0392b}.waof-st.ra{color:var(--muted)}
+.waof-aviso{color:#b7791f;font-size:13px;margin:2px 0 6px}
+</style>
+<script>
+const WAOF_ETAPAS={abertura_2:'1ª mensagem · lead do dia',abertura_2_recente:'1ª mensagem · lead de 1 a 7 dias',abertura_2_antigo:'1ª mensagem · lead antigo',abertura_2_evento:'1ª mensagem · evento',fu_d1:'Follow-up 1',fu_d3:'Follow-up 2 · prova com imagem',fu_d7:'Follow-up 4',fu_d10:'Follow-up 5 · encerramento',confirmacao_vespera:'Lembrete · véspera',confirmacao_hoje:'Lembrete · no dia',confirmacao_1h:'Lembrete · 1h antes',no_show:'No-show'};
+const WAOF_ST={APPROVED:['Aprovado','ok'],PENDING:['Em análise','an'],REJECTED:['Recusado','no'],PAUSED:['Pausado pela Meta','no'],DISABLED:['Desativado','no'],rascunho:['Rascunho','ra'],alterado:['Editado, falta enviar','an']};
+let waofDados=null;
+const waofEsc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function waofChamar(body){
+  const {data,error}=await sb.functions.invoke('wa-admin',{body});
+  if(error||data?.erro) throw new Error(data?.erro||error.message);
+  return data;
+}
+async function waofCarregar(body={acao:'estado'}){
+  try{waofDados=await waofChamar(body);waofRender();return waofDados;}
+  catch(e){document.getElementById('waof-conexao').textContent='Não consegui carregar: '+e.message;}
+}
+function waofRender(){
+  const d=waofDados,n=d.numero||{};
+  const item=(r,v)=>`<div><small>${r}</small><b>${waofEsc(v||'—')}</b></div>`;
+  const q={GREEN:'Alta',YELLOW:'Média',RED:'Baixa',UNKNOWN:'Ainda sem nota'};
+  document.getElementById('waof-conexao').innerHTML=n.erro?`<b>Erro na conexão:</b> ${waofEsc(n.erro)}`:`<div class="waof-dados">${item('Número',n.display_phone_number)}${item('Nome',n.verified_name)}${item('Conexão',n.status==='CONNECTED'?'🟢 Conectado':n.status)}${item('Qualidade',q[n.quality_rating]||n.quality_rating)}${item('WhatsApp Business no celular',n.is_on_biz_app?'Em uso junto':'Não')}${item('Última mensagem recebida',d.ultima_recebida?new Date(d.ultima_recebida).toLocaleString('pt-BR'):'')}${item('IA SDR envia por',d.provedor==='oficial'?'API oficial':'Número antigo (em preparação)')}</div>`;
+  const abertas=new Set([...document.querySelectorAll('.waof-etapa[open]')].map(x=>x.dataset.e));
+  document.getElementById('waof-modelos').innerHTML=Object.entries(WAOF_ETAPAS).map(([e,rot])=>{
+    const ms=d.templates.filter(t=>t.etapa===e); if(!ms.length)return '';
+    const ok=ms.filter(t=>t.status==='APPROVED').length;
+    return `<details class="waof-etapa" data-e="${e}" ${abertas.has(e)?'open':''}><summary>${rot} <span class="muted">· ${ok} de ${ms.length} aprovados${ms.some(t=>t.observacao)?' · ⚠️ aguarda seu OK':''}</span></summary>${ms.map(t=>{
+      const [r,c]=WAOF_ST[t.status]||[t.status,'ra'];
+      return `<div class="waof-m"><span class="waof-st ${c}">${r}</span> <span class="muted">${waofEsc(t.nome)} · ${t.categoria==='UTILITY'?'utilidade':'marketing'}${t.cabecalho_arquivo?' · com imagem':''}</span>
+        <textarea id="waof-t${t.id}" ${d.admin?'':'readonly'}>${waofEsc(t.texto)}</textarea>
+        ${t.observacao?`<div class="waof-aviso">${waofEsc(t.observacao)}</div>`:''}${t.status_motivo&&!t.observacao?`<div class="waof-aviso">Meta: ${waofEsc(t.status_motivo)}</div>`:''}
+        ${d.admin?`<button type="button" class="btn btn-secondary" onclick="waofSalvar(${t.id},this)">Salvar texto</button> ${['rascunho','alterado','REJECTED'].includes(t.status)?`<button type="button" class="btn" onclick="waofEnviar(${t.id},this)">Enviar para aprovação</button>`:''}`:''}</div>`;}).join('')}</details>`;}).join('');
+  const prontos=d.templates.filter(t=>t.status==='rascunho'&&!t.observacao),b=document.getElementById('waof-lote');
+  b.style.display=d.admin&&prontos.length?'':'none'; b.textContent=`Enviar ${prontos.length} rascunhos`;
+}
+async function waofAcao(btn,fn){btn.disabled=true;try{await fn();}catch(e){alert(e.message);}finally{btn.disabled=false;}}
+const waofTexto=id=>document.getElementById('waof-t'+id).value;
+function waofSalvar(id,btn){waofAcao(btn,async()=>{waofDados=await waofChamar({acao:'salvar',id,texto:waofTexto(id)});waofRender();});}
+function waofEnviar(id,btn){
+  if(!confirm('Enviar este texto para análise da Meta?'))return;
+  waofAcao(btn,async()=>{const t=waofDados.templates.find(x=>x.id===id),novo=waofTexto(id);
+    if(novo!==t.texto||t.observacao)await waofChamar({acao:'salvar',id,texto:novo});
+    waofDados=await waofChamar({acao:'enviar',ids:[id]});waofRender();
+    if(waofDados.erros?.length)alert('A Meta não aceitou: '+waofDados.erros[0].erro);});
+}
+function waofEnviarRascunhos(btn){
+  const ids=waofDados.templates.filter(t=>t.status==='rascunho'&&!t.observacao).map(t=>t.id).slice(0,6);
+  if(!confirm(`Enviar ${ids.length} modelos para a Meta?`))return;
+  waofAcao(btn,async()=>{waofDados=await waofChamar({acao:'enviar',ids});waofRender();});
+}
+</script>
 </body>
 </html>
