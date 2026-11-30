@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O botão de esforço do Claude: quando usar cada nível</title>
+<meta name="description" content="A tabela de qual esforço usar em cada tarefa + 5 pedidos prontos pra decisão difícil. Fonte: central de ajuda do Claude (support.claude.com, artigo &quot;Change the model, effort, and thinking settings&quot;), lida em 29/11/2026.">
+<style>
+:root{--g:#10A060;--gd:#0A6B40;--bg:#F8F7F4;--card:#fff;--t:#111;--gray:#6B6B6B;--line:#D8D5CE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:18px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--gd);text-transform:uppercase;margin-top:18px}
+h1{font-size:38px;line-height:1.12;margin:8px 0 12px}h2{font-size:26px;margin:6px 0 4px}h3{font-size:19px;margin:18px 0 8px}.lead{color:var(--gray)}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+.k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:1.4px;color:var(--g);text-transform:uppercase}.s{color:var(--gray);margin:0 0 12px}
+pre{white-space:pre-wrap;background:#161616;color:#f2f2f2;border-radius:12px;padding:16px;font:15px/1.55 ui-monospace,Menlo,monospace;margin:0 0 12px}
+button{background:var(--g);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}button:active{background:var(--gd)}
+.aviso{border-left:4px solid var(--g);background:#fff;padding:16px 18px;margin-top:28px;border-radius:0 12px 12px 0}
+.rod{margin-top:36px;color:var(--gray);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--gd)}
+</style></head><body><div class="w">
+<div class="kicker">Dicas do Claude · Esforço</div>
+<h1>O botão de esforço do Claude: quando usar cada nível</h1>
+<p class="lead">A tabela de qual esforço usar em cada tarefa + 5 pedidos prontos pra decisão difícil. Fonte: central de ajuda do Claude (support.claude.com, artigo &quot;Change the model, effort, and thinking settings&quot;), lida em 29/11/2026.</p>
+<section class="p"><div class="k">Seção 1</div><h2>Onde fica (3 cliques)</h2><p class="s">1. Abra uma conversa no Claude. Ao lado do botão de enviar aparece o nome do modelo.<br>2. Clique no nome do modelo e depois em "Effort" (esforço).<br>3. Escolha o nível: Low, Medium, High, Extra high ou Max. Vale a partir da próxima resposta, e dá pra mudar no meio da conversa.<br>Observação: os níveis mudam conforme o modelo. Se a opção não aparecer, o modelo escolhido não tem o ajuste.</p></section>
+<section class="p"><div class="k">Seção 2</div><h2>O que é o "Thinking"</h2><p class="s">O "Thinking" (pensamento) é o Claude organizar o raciocínio antes de responder. Quando ele está ligado, aparece uma caixinha "Thinking" acima da resposta. Clique nela pra ver como ele chegou na conclusão. Em alguns modelos ele fica sempre ligado; nesses, pra ele pensar menos, você baixa o esforço. Nos modelos em que dá pra desligar, a chave fica no mesmo menu, ao passar o mouse em "Effort".</p></section>
+<section class="p"><div class="k">Seção 3</div><h2>Tabela: qual esforço usar em cada tarefa</h2><p class="s">(exemplos; ajuste ao seu uso)</p><table><tr><th>Tarefa</th><th>Esforço</th></tr><tr><td>Resumir um e-mail, corrigir um texto, traduzir</td><td>Low</td></tr><tr><td>Responder cliente, escrever post, organizar uma lista</td><td>Medium</td></tr><tr><td>Montar proposta, comparar orçamentos, planejar a semana</td><td>High</td></tr><tr><td>Rever preço, decidir contratação, analisar planilha grande</td><td>Max</td></tr><tr><td>Tarefa longa de programação ou de agente</td><td>Extra high</td></tr></table><p class="s" style="margin-top:12px">Regra simples: tarefa que você faria em 2 minutos fica no baixo; decisão que mexe com dinheiro ou com gente vai pro alto.<br>Por que não deixar tudo no máximo: esforço alto demora mais e consome o seu limite de uso mais rápido (central de ajuda do Claude).</p></section>
+<section class="p"><div class="k">Seção 4</div><h2>5 pedidos prontos pra decisão difícil</h2><p class="s">(use High ou Max; troque os colchetes)</p></section>
+<section class="p"><div class="k">01</div><h2>1. PREÇO</h2><pre id="p1">Vou subir o preço de [serviço] de R$ [x] pra R$ [y]. Tenho [n] clientes. Quanto eu ganho se 2 saírem? E se 5 saírem? Me mostre a conta e escreva a mensagem pra avisar os clientes.</pre><button onclick="copiar('p1',this)">Copiar</button></section>
+<section class="p"><div class="k">02</div><h2>2. CONTRATAÇÃO</h2><pre id="p2">Estou pensando em contratar um [cargo] por R$ [salário]. Hoje eu faço [tarefas] e gasto [horas] por semana nisso. Me ajude a decidir: o que precisa acontecer pra essa contratação se pagar em 6 meses? Liste os riscos.</pre><button onclick="copiar('p2',this)">Copiar</button></section>
+<section class="p"><div class="k">03</div><h2>3. DUAS PROPOSTAS</h2><pre id="p3">Recebi duas propostas de [fornecedor/serviço]. Proposta A: [cole]. Proposta B: [cole]. Compare preço, prazo, garantia e o que ficou de fora de cada uma. Qual você escolheria e o que eu deveria perguntar antes de fechar?</pre><button onclick="copiar('p3',this)">Copiar</button></section>
+<section class="p"><div class="k">04</div><h2>4. CLIENTE QUE PEDE DESCONTO</h2><pre id="p4">Um cliente que compra R$ [valor] por mês pediu [x]% de desconto. Minha margem é [y]%. Me mostre 3 caminhos (dar, não dar, dar em troca de algo) com a conta de cada um e o texto da resposta.</pre><button onclick="copiar('p4',this)">Copiar</button></section>
+<section class="p"><div class="k">05</div><h2>5. DECISÃO DO MÊS</h2><pre id="p5">Minha empresa: [1 linha]. Preciso decidir: [o quê]. Opções: [A] ou [B]. Qual você escolheria, por quê e o que pode dar errado? Antes de responder, me faça as perguntas que faltarem.</pre><button onclick="copiar('p5',this)">Copiar</button></section>
+<section class="p"><div class="k">Seção 5</div><h2>Como conferir</h2><p class="s">Abra a caixinha "Thinking" acima da resposta. Se ele partiu de uma informação errada, corrija ("Você considerou X, mas o certo é Y. Refaça.") e peça de novo. O Claude pensa melhor no esforço alto, mas a decisão final continua sendo sua.</p><pre id="p6">Você considerou X, mas o certo é Y. Refaça.</pre><button onclick="copiar('p6',this)">Copiar</button></section>
+<div class="aviso"><strong>Aviso</strong><br>Não cole senha, dado de cartão nem dado pessoal de cliente. Use números redondos ou iniciais quando o assunto for sensível.</div>
+<p class="rod">Demanda Infinita · @igorr_miguel · Pense sempre em gerar demanda infinita.</p>
+</div>
+<script>function copiar(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){var o=b.textContent;b.textContent='Copiado!';setTimeout(function(){b.textContent=o},1500)})}</script>
+</body></html>
