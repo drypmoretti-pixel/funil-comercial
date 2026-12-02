@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canva dentro do Claude: passo a passo e 10 pedidos | Demanda Infinita</title>
+<meta name="description" content="Passo a passo pra conectar o Canva ao Claude e 10 pedidos prontos pra copiar.">
+<style>
+:root{--g:#10A060;--gd:#0A6B40;--bg:#F8F7F4;--card:#fff;--t:#111;--gray:#6B6B6B;--line:#D8D5CE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:18px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:40px 20px 80px}.logo{width:64px;height:64px}
+h1{font-size:38px;line-height:1.12;margin:18px 0 12px}h2{font-size:26px;margin:34px 0 8px}h3{font-size:20px;margin:6px 0 10px}.lead{color:var(--gray)}
+.gr{color:var(--gd)}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:1.4px;color:var(--g);text-transform:uppercase}
+pre{white-space:pre-wrap;background:#161616;color:#f2f2f2;border-radius:12px;padding:16px;font:15px/1.55 ui-monospace,Menlo,monospace;margin:0 0 12px}
+button{background:var(--g);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}button:active{background:var(--gd)}
+.aviso{border-left:4px solid var(--g);background:#fff;padding:12px 18px;margin-top:16px;border-radius:0 12px 12px 0}
+a{color:var(--gd)}li{margin-bottom:6px}
+.rod{margin-top:36px;color:var(--gray);font-size:14px}
+</style></head><body><div class="w">
+<img class="logo" src="logo-demanda-infinita.png" alt="Demanda Infinita">
+<h1>Canva dentro do Claude</h1>
+<p class="lead">Você pede na conversa. O design sai no Canva, pronto pra editar. Aqui está o passo a passo pra conectar e 10 pedidos prontos pra copiar.</p>
+<h2>O que é</h2>
+<p>O Canva virou um conector do Claude. Depois de conectar uma vez, você descreve o que precisa (um post, uma apresentação, um convite) e o Claude cria o design no Canva. Ele também acha designs que você já tem e exporta em PDF ou imagem.</p>
+<p>Vale em todos os planos do Claude e até no Canva gratuito. Só o preenchimento de um modelo da marca (pedido 10) pede plano pago do Canva.</p>
+<h2>Conectar em 4 passos (uma vez só)</h2>
+<ol><li>No Claude (no computador ou no navegador), abra Configurações → Conectores.</li><li>Ache o Canva na lista e clique em Conectar.</li><li>Entre na sua conta do Canva e autorize.</li><li>Numa conversa nova, clique no ícone de ajustes da conversa e deixe o Canva ligado. Pronto: é só pedir.</li></ol>
+<p>Pra desligar depois: Configurações → Conectores → Canva → Desconectar.</p>
+<h2>10 pedidos prontos</h2>
+<h2 class="gr">Posts</h2>
+<section class="p"><div class="k">Pedido 01</div><h3>Post de promoção</h3><pre id="p0">Crie no Canva um post de Instagram pra anunciar [promoção], nas cores [cores da marca], com a frase: [frase]. Me mostre 3 opções.</pre><button onclick="copiar('p0',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 02</div><h3>Carrossel de dicas</h3><pre id="p1">Crie no Canva um carrossel de Instagram de 5 slides com estas dicas: [cole as dicas]. Uma dica por slide, letra grande.</pre><button onclick="copiar('p1',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 03</div><h3>Story de aviso</h3><pre id="p2">Crie no Canva um story avisando que [a loja fecha mais cedo no dia 24], com fundo [cor] e o horário em destaque.</pre><button onclick="copiar('p2',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 04</div><h3>Post de depoimento</h3><pre id="p3">Crie no Canva um post com este depoimento de cliente: [texto e primeiro nome]. Deixe a frase em destaque.</pre><button onclick="copiar('p3',this)">Copiar</button></section>
+<h2 class="gr">Apresentações e documentos</h2>
+<section class="p"><div class="k">Pedido 05</div><h3>Texto vira apresentação</h3><pre id="p4">Transforme esse texto numa apresentação de 6 slides no Canva, uma ideia por slide: [cole o texto].</pre><button onclick="copiar('p4',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 06</div><h3>Proposta comercial</h3><pre id="p5">Monte no Canva uma proposta comercial de 5 páginas pra [cliente], com: o problema, a solução, o prazo, o investimento de [valor] e o próximo passo.</pre><button onclick="copiar('p5',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 07</div><h3>Convite</h3><pre id="p6">Crie no Canva um convite pra [evento], no dia [data], às [hora], em [local], com espaço pra confirmar presença pelo WhatsApp.</pre><button onclick="copiar('p6',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 08</div><h3>Lista de preços</h3><pre id="p7">Crie no Canva uma lista de preços de uma página com estes itens: [item e preço].</pre><button onclick="copiar('p7',this)">Copiar</button></section>
+<h2 class="gr">Achar e repetir</h2>
+<section class="p"><div class="k">Pedido 09</div><h3>Achar e exportar</h3><pre id="p8">Ache no meu Canva o [cardápio de dezembro] e me mande em PDF.</pre><button onclick="copiar('p8',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 10</div><h3>Um post pra cada produto (Canva pago)</h3><pre id="p9">Use o meu modelo [nome do modelo] e crie um post pra cada produto desta lista: [produto e preço].</pre><button onclick="copiar('p9',this)">Copiar</button></section>
+
+<h2>Antes de postar</h2>
+<div class="aviso"><ul><li>Leia texto, preço e data no design antes de publicar. O Claude ajuda, quem confere é você.</li><li>Depoimento só com autorização do cliente, e só com o primeiro nome.</li><li>O Claude só mexe no que você autorizou ao conectar. Você desconecta quando quiser.</li><li>Se o Canva não aparecer na conversa: abra uma conversa nova e confira se ele está ligado no ícone de ajustes.</li></ul></div>
+<h2>Fontes</h2>
+<ul><li><a href="https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude" target="_blank" rel="noopener">Central de ajuda do Claude: Use interactive connectors in Claude</a></li><li><a href="https://claude.com/blog/interactive-connectors-full-tool" target="_blank" rel="noopener">Blog do Claude (10/11/2026): Your apps can now open in Claude</a></li><li><a href="https://www.canva.com/en/help/connect-claude-to-canva/" target="_blank" rel="noopener">Central de ajuda do Canva: Connect your Canva account to Claude</a></li><li><a href="https://www.canva.com/en/help/mcp-agent-setup/" target="_blank" rel="noopener">Central de ajuda do Canva: Connect Canva to an AI assistant</a></li></ul>
+<p class="rod">Demanda Infinita · @igorr_miguel</p>
+</div>
+<script>function copiar(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){var o=b.textContent;b.textContent='Copiado!';setTimeout(function(){b.textContent=o},1500)})}</script>
+</body></html>
