@@ -3600,90 +3600,79 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
         <div class="waof-cols"><div class="waof-box waof-nav" id="waof-nav"></div><div class="waof-box" id="waof-lista"></div></div>
         <div class="waof-box"><h3 style="margin:0 0 6px">Disparos</h3><div id="waof-disparos"></div></div>
       </div>
-      <section class="card wa-card" style="padding:0; overflow:hidden;">
-        <div class="whats-chat-shell sem-painel" id="whats-shell">
+      <section class="card" style="padding:0; overflow:hidden;">
+        <div class="whats-chat-shell" id="whats-shell">
 
-          <!-- ================= coluna 1: conversas (estilo WhatsApp Web) ================= -->
+          <!-- ================= coluna 1: conversas ================= -->
           <div class="whats-conversas">
-            <div class="wa-lhead">
+            <div class="wz-col-head">
               <h2>Conversas</h2>
-              <div class="wa-lhead-acoes">
-                <div id="whats-status" class="pill wa-status" title="Status da conexão">...</div>
-                <button class="wa-ico" type="button" title="API oficial: conexão, modelos e disparos" onclick="waofModo(true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.3 1.7 2.9-.1.9 2.7 2.3 1.7-.9 2.7.9 2.7-2.3 1.7-.9 2.7-2.9-.1L12 21.2l-2.3-1.7-2.9.1-.9-2.7-2.3-1.7.9-2.7-.9-2.7 2.3-1.7.9-2.7 2.9.1Z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></button>
-                <button class="wa-ico" type="button" title="Nova conversa" onclick="toggleForm('whats-novo-contato-form')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M12 8v6M9 11h6"/></svg></button>
-                <button class="wa-ico" type="button" title="Mais opções" onclick="wzMenuLista(event)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+              <div class="wz-head-acoes">
+                <button class="wz-ico-btn" type="button" title="Nova conversa" onclick="toggleForm('whats-novo-contato-form')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M12 8v6M9 11h6"/></svg></button>
+                <button class="wz-ico-btn" type="button" title="Marcar todas como lidas" onclick="wzMarcarTodasLidas()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+                <button class="wz-ico-btn on" type="button" title="Só as que esperam resposta" onclick="wzSetFiltro('sem-resposta')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/><path d="M2 2l20 20"/></svg></button>
+                <div id="whats-status" class="pill">verificando...</div>
               </div>
             </div>
 
             <div class="wz-inst-seletor" id="whats-inst-seletor" style="display:none;"></div>
 
-            <div class="wa-busca">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
-              <input type="text" id="whats-nova-conversa" placeholder="Pesquisar ou começar uma nova conversa"
+            <div class="wz-busca">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+              <input type="text" id="whats-nova-conversa" placeholder="Buscar por nome, telefone ou negócio..."
                 autocomplete="off" oninput="renderListaConversas()"
                 onkeydown="if(event.key==='Enter'){event.preventDefault(); abrirNovaConversaWhats();}">
             </div>
 
-            <div class="wz-chips wa-chips" id="wz-chips"></div>
+            <div class="wz-chips" id="wz-chips"></div>
 
-            <form class="form-collapse wa-novo" id="whats-novo-contato-form" onsubmit="return criarContatoWhats(event)">
-              <input type="text" id="whats-novo-nome" placeholder="Nome do contato" required>
-              <input type="text" id="whats-novo-telefone" placeholder="Telefone (com DDD)" required>
-              <button class="btn" type="submit">Iniciar conversa</button>
+            <form class="form-collapse" id="whats-novo-contato-form" style="padding:0 12px 10px; display:flex; flex-direction:column; gap:6px;" onsubmit="return criarContatoWhats(event)">
+              <input type="text" id="whats-novo-nome" placeholder="Nome do contato" required
+                style="padding:8px 10px; border-radius:9px; border:1px solid var(--border); background:var(--field-bg); color:var(--text-primary);">
+              <input type="text" id="whats-novo-telefone" placeholder="Telefone (com DDD)" required
+                style="padding:8px 10px; border-radius:9px; border:1px solid var(--border); background:var(--field-bg); color:var(--text-primary);">
+              <button class="btn" type="submit" style="padding:8px;">Iniciar conversa</button>
             </form>
 
-            <div id="whats-lista-conversas" class="whats-lista-conversas wa-lista"></div>
+            <div id="whats-lista-conversas" class="whats-lista-conversas"></div>
           </div>
 
           <!-- ================= coluna 2: a conversa ================= -->
-          <div class="whats-thread vazia" id="wa-thread" ondragover="wzArrastando(event)" ondragleave="wzArrastouFora(event)" ondrop="wzSoltou(event)">
-            <div id="whats-thread-header" class="whats-thread-header wa-thead"></div>
+          <div class="whats-thread">
+            <div id="whats-thread-header" class="whats-thread-header"><span class="muted">Selecione uma conversa</span></div>
+            <div class="wz-toolbar" id="wz-toolbar" style="display:none;"></div>
 
-            <div class="wz-busca-conversa wa-busca-msg" id="wz-busca-conversa" style="display:none;">
-              <input type="text" id="wz-busca-msg" placeholder="Pesquisar mensagens..." autocomplete="off" oninput="renderThreadWhats()">
-              <button type="button" class="wa-ico" title="Fechar pesquisa" onclick="wzToggleBuscaMsg()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <div id="whats-thread-tags" class="whats-thread-tags" style="display:none;">
+              <div id="whats-tags-atuais" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"></div>
+              <div style="position:relative;">
+                <button type="button" class="add-toggle" style="padding:2px 9px; font-size:.7rem;" onclick="toggleTagsPopoverWhats(event)">+ tag</button>
+                <div id="whats-tags-popover" class="whats-tags-popover" style="display:none;"></div>
+              </div>
+              <div class="wz-busca-conversa" id="wz-busca-conversa" style="display:none;">
+                <input type="text" id="wz-busca-msg" placeholder="Buscar nesta conversa..." autocomplete="off" oninput="renderThreadWhats()">
+              </div>
             </div>
 
-            <div id="whats-thread-mensagens" class="whats-thread-mensagens wa-msgs"></div>
+            <div id="whats-thread-mensagens" class="whats-thread-mensagens"></div>
 
-            <div class="wz-compositor wa-compositor" id="wz-compositor">
-              <div class="wa-emoji" id="wa-emoji" style="display:none;"></div>
-              <div class="wz-anexos wa-menu-anexos" id="wz-anexos" style="display:none;"></div>
-              <div class="wa-resp" id="wa-resp" style="display:none;"></div>
-              <div class="wa-comp" id="wa-comp">
-                <button class="wa-ico" type="button" title="Emojis" onclick="wzToggleEmoji(event)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M8.2 14.2a4.6 4.6 0 0 0 7.6 0"/><circle cx="9" cy="9.8" r=".9" fill="currentColor"/><circle cx="15" cy="9.8" r=".9" fill="currentColor"/></svg></button>
-                <button class="wa-ico" type="button" title="Anexar" onclick="wzToggleAnexos(event)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-                <form class="whats-thread-input wa-input" onsubmit="return enviarMensagemThread(event)">
-                  <textarea id="whats-thread-texto" rows="1" placeholder="Digite uma mensagem" title="Enter envia · Shift+Enter pula linha" autocomplete="off"
-                    oninput="wzAutoAltura(this); wzBotaoEnviar()" onkeydown="wzTeclaCompositor(event)" onpaste="wzColar(event)"></textarea>
-                </form>
-                <button class="wa-ico wa-principal" id="wa-btn-principal" type="button" title="Gravar áudio" onclick="wzAcaoPrincipal()"></button>
-              </div>
-              <div class="wa-gravando" id="wa-gravando" style="display:none;">
-                <button class="wa-ico" type="button" title="Descartar áudio" onclick="wzCancelarGravacao()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
-                <span class="wa-rec-ponto"></span><span id="wa-rec-tempo">0:00</span>
-                <span class="wa-rec-onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                <button class="wa-ico wa-principal on" type="button" title="Enviar áudio" onclick="alternarGravacaoAudio()"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
-              </div>
-              <input type="file" id="wz-arquivo" multiple style="display:none;" onchange="wzArquivosEscolhidos(event)">
-              <input type="file" id="wz-midia" accept="image/*,video/*" multiple style="display:none;" onchange="wzArquivosEscolhidos(event)">
+            <div class="wz-compositor">
+              <div class="wz-anexos" id="wz-anexos" style="display:none;"></div>
+              <input type="file" id="wz-arquivo" style="display:none;" onchange="wzEnviarArquivo(event)">
+
+              <form class="whats-thread-input" onsubmit="return enviarMensagemThread(event)">
+                <textarea id="whats-thread-texto" rows="1" placeholder="Digite uma mensagem..." title="Enter envia · Shift+Enter pula linha" autocomplete="off" oninput="wzAutoAltura(this)" onkeydown="wzTeclaCompositor(event)"></textarea>
+                <button class="btn" type="submit" style="width:auto; padding:9px 18px;">Enviar</button>
+              </form>
             </div>
-
-            <!-- prévia de anexo antes de enviar (como o WhatsApp Web) -->
-            <div class="wa-prev" id="wa-prev" style="display:none;"></div>
-            <div class="wa-soltar" id="wa-soltar">Solte aqui para enviar</div>
+            <div id="whats-gravando-aviso" class="muted" style="display:none; padding:0 14px 8px; font-size:.78rem; color:var(--critical);"><span class="ico-rec"></span>Gravando... clique em Áudio de novo pra parar e enviar.</div>
           </div>
 
-          <!-- ================= coluna 3: dados do contato (abre ao clicar no topo da conversa) ================= -->
-          <aside class="wz-painel wa-painel" id="wz-painel" style="display:none;">
-            <div class="wa-phead">
-              <button type="button" class="wa-ico" title="Fechar" onclick="wzTogglePainel()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-              <span>Dados do contato</span>
-            </div>
+          <!-- ================= coluna 3: painel do contato ================= -->
+          <aside class="wz-painel" id="wz-painel">
             <div class="wz-painel-tabs">
-              <button type="button" class="wz-painel-tab ativa" data-aba="conversa" onclick="wzSetAba('conversa')">Contato</button>
-              <button type="button" class="wz-painel-tab" data-aba="inteligencia" onclick="wzSetAba('inteligencia')">Inteligência</button>
-              <button type="button" class="wz-painel-tab" data-aba="config" onclick="wzSetAba('config')">Config</button>
+              <button type="button" class="wz-painel-tab ativa" data-aba="conversa" onclick="wzSetAba('conversa')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>Conversa</button>
+              <button type="button" class="wz-painel-tab" data-aba="inteligencia" onclick="wzSetAba('inteligencia')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Inteligência</button>
+              <button type="button" class="wz-painel-tab" data-aba="config" onclick="wzSetAba('config')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Config</button>
             </div>
             <div id="wz-painel-corpo"><div class="wz-vazio">Selecione uma conversa para ver a ficha do contato.</div></div>
           </aside>
@@ -7393,7 +7382,7 @@ function crmEnviarWhatsApp() {
   fecharModal('modal-card-crm');
   document.querySelector('.sidebar nav button[data-tab="whatsapp"]').click();
   abrirConversaWhats(numero);
-  setTimeout(() => document.getElementById('whats-thread-texto').focus({ preventScroll: true }), 100);
+  setTimeout(() => document.getElementById('whats-thread-texto').focus(), 100);
 }
 
 // funil dos perdidos é achado pelo nome, não por id fixo: se for renomeado/recriado o app só
@@ -7873,8 +7862,8 @@ async function carregarNotificacoes() {
   }
 
   const desde3d = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
-  const { data: msgs } = await sb.from('com_whatsapp_mensagens').select('id,telefone,mensagem,midia_tipo,nome_contato,created_at')
-    .eq('direcao', 'recebida').not('telefone', 'like', '%@g.us').gte('created_at', desde3d).order('created_at', { ascending: false }).limit(50);
+  const { data: msgs } = await sb.from('com_whatsapp_mensagens').select('*')
+    .eq('direcao', 'recebida').gte('created_at', desde3d).order('created_at', { ascending: false }).limit(50);
   (msgs || []).forEach(m => {
     notifs.push({
       chave: `whatsapp-${m.id}`, tipo: 'whatsapp', pessoaId: null, createdAt: m.created_at,
@@ -8188,6 +8177,16 @@ async function chamarTally(path, tentativas = 3) {
     }
     return resp;
   }
+}
+async function chamarEvolution(method, path, payload) {
+  if (path.endsWith('/oficial-teste')) return chamarOficial(path, payload || {});
+  // o proxy exige o login do painel
+  let token = SUPA_KEY;
+  try { const { data } = await sb.auth.getSession(); if (data && data.session) token = data.session.access_token; } catch (e) { /* segue com a chave pública */ }
+  return fetch(`${N8N_PROXY_URL}/evolution-proxy`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPA_KEY, Authorization: 'Bearer ' + token },
+    body: JSON.stringify({ method, path, payload: payload || {} }),
+  });
 }
 
 // Aba "API oficial" das Conversas: mesma tela, mas quem envia é a edge function wa-admin (Meta Cloud API)
@@ -8785,6 +8784,22 @@ let EVOLUTION_INSTANCE = '';
 let whatsInstancias = [];
 const WHATS_INST_CHAVE = 'whats_instancia';
 
+async function carregarInstanciasWhats() {
+  try {
+    const { data } = await sb.from('com_whatsapp_instancias').select('instancia, rotulo, numero, cor, ordem, ativo, criado_em, perfil_id, somente_admin').eq('ativo', true).order('ordem');
+    // número marcado somente_admin (WhatsApp pessoal do Igor) só aparece pro admin
+    const eAdmin = currentPerfil && currentPerfil.papel === 'admin';
+    const visiveis = (data || []).filter(i => !i.somente_admin || eAdmin);
+    if (visiveis.length) whatsInstancias = visiveis;
+    else if (!eAdmin) whatsInstancias = [];
+  } catch (e) { /* fica com o padrão */ }
+  if (!whatsInstancias.length) { EVOLUTION_INSTANCE = ''; renderSeletorInstancia(); return; }
+  let salva = null;
+  try { salva = localStorage.getItem(WHATS_INST_CHAVE); } catch (e) { /* sem storage */ }
+  const existe = whatsInstancias.find(i => i.instancia === salva);
+  EVOLUTION_INSTANCE = existe ? existe.instancia : whatsInstancias[0].instancia;
+  renderSeletorInstancia();
+}
 
 function renderSeletorInstancia() {
   const el = document.getElementById('whats-inst-seletor');
@@ -8799,7 +8814,27 @@ function renderSeletorInstancia() {
     </button>`).join('');
 }
 
+async function trocarInstanciaWhats(nome) {
+  if (nome === EVOLUTION_INSTANCE) return;
+  EVOLUTION_INSTANCE = nome;
+  try { localStorage.setItem(WHATS_INST_CHAVE, nome); } catch (e) { /* segue sem lembrar */ }
+  whatsConversaAtual = null;          // a conversa aberta é de outro número
+  whatsMensagens = [];
+  renderSeletorInstancia();
+  renderThreadWhats(); wzRenderPainel();
+  await Promise.all([carregarMensagensWhats(), wzCarregarMeta()]);
+  renderListaConversas();
+  verificarStatusWhats();
+}
 
+function normalizarTelefoneWhats(tel) {
+  let digitos = (tel || '').replace(/\D/g, '');
+  if (!digitos) return null;
+  if (!digitos.startsWith('55') && (digitos.length === 10 || digitos.length === 11)) {
+    digitos = '55' + digitos;
+  }
+  return digitos;
+}
 
 async function verificarStatusWhats() {
   const el = document.getElementById('whats-status');
@@ -8808,11 +8843,11 @@ async function verificarStatusWhats() {
     const data = await resp.json();
     const estado = data && data.instance && data.instance.state;
     if (estado === 'open') {
-      el.textContent = '● Conectado';
+      el.textContent = '✓ Conectado';
       el.style.background = 'var(--accent-wash)'; el.style.color = 'var(--good)';
       el.style.cursor = 'default'; el.onclick = null;
     } else {
-      el.textContent = '● Desconectado · reconectar';
+      el.textContent = '⚠️ Desconectado — clique pra reconectar';
       el.style.background = '#fdeaea'; el.style.color = 'var(--critical)';
       el.style.cursor = 'pointer'; el.onclick = abrirReconexaoWhats;
     }
@@ -8899,6 +8934,43 @@ function respostaFalhou(item) {
     (!item.key && item.message));
 }
 
+async function enviarWhatsApp(telefone, mensagem, origem, origemId, origemNome) {
+  const numero = normalizarTelefoneWhats(telefone);
+  if (!numero) return { ok: false, erro: 'telefone inválido' };
+  let ok = true, erro = null, mensagemId = null;
+  try {
+    const resp = await chamarEvolution('POST', `/message/sendText/${EVOLUTION_INSTANCE}`, { number: numero, text: mensagem });
+    // ⚠️ resp.ok é o HTTP do PROXY, não da Evolution: o webhook do n8n devolve 200 mesmo quando a
+    // Evolution recusa. Checar só isso gravava "enviado" em mensagem que nunca saiu. A prova real
+    // é a Evolution devolver a chave da mensagem.
+    if (!resp.ok) { ok = false; erro = `proxy respondeu ${resp.status}`; }
+    else {
+      const data = await resp.json().catch(() => null);
+      const item = Array.isArray(data) ? data[0] : data;
+      mensagemId = (item && item.key && item.key.id) || null;
+      if (respostaFalhou(item)) {
+        ok = false;
+        erro = erroDaEvolution(item) || 'a Evolution recusou o envio';
+      }
+      // sem chave e sem erro explícito: não dá pra afirmar que saiu, mas também não dá pra
+      // afirmar que falhou — fica gravado como enviado, com a ressalva no campo erro
+      else if (!mensagemId) erro = 'enviado sem confirmação da Evolution (sem id de mensagem)';
+    }
+  } catch (e) {
+    ok = false; erro = e.message;
+  }
+  // .select() devolve a linha gravada: é ela que vai direto pra tela, sem esperar o realtime
+  // nem a varredura de 25s. Sem isso a mensagem enviada só aparecia segundos depois e dava a
+  // impressão de que o envio não tinha funcionado.
+  const { data: gravada } = await sb.from('com_whatsapp_mensagens').insert([{
+    instancia: EVOLUTION_INSTANCE,
+    telefone: numero, mensagem, direcao: 'enviada', origem: origem || 'manual', origem_id: origemId || null, origem_nome: origemNome || null,
+    enviado_por: currentPerfil ? currentPerfil.id : null, status: ok ? 'enviado' : 'erro', erro, mensagem_id: mensagemId,
+  }]).select();
+  const linha = gravada && gravada[0];
+  if (linha && !whatsMensagens.some(m => m.id === linha.id)) whatsMensagens.push(linha);
+  return { ok, erro, linha };
+}
 
 // ---------- CHAT ----------
 let whatsMensagens = [];
@@ -8940,20 +9012,15 @@ function aplicarFotosNaTela(telefones) {
 // Quantas mensagens a carga inicial traz. O PostgREST deste projeto corta em 1000 linhas por
 // resposta (db-max-rows), então não adianta pedir mais que isso numa tacada.
 const WHATS_CARGA_INICIAL = 1000;
-// Sem o raw_payload inteiro (era ~85% do que o painel baixava): da carga bruta só interessa a mensagem citada.
-const WZ_COLS = 'id,telefone,mensagem,origem,origem_id,origem_nome,enviado_por,status,erro,created_at,direcao,mensagem_id,nome_contato,midia_tipo,midia_mimetype,midia_nome,instancia,participante,participante_nome,'
-  + 'cq1:raw_payload->data->contextInfo->quotedMessage,cq2:raw_payload->data->message->extendedTextMessage->contextInfo->quotedMessage';
 
 async function carregarMensagensWhats() {
   // 🐛 Era `.order('created_at', {ascending:true}).limit(500)`: com 825 mensagens na base, isso
   // trazia as 500 MAIS ANTIGAS e jogava fora as 325 mais recentes. O painel mostrava conversa
   // velha e parecia que o tempo real tinha parado. Ordenar DESC e inverter faz o corte cair no
   // fim antigo, que é o certo — o topo da lista é sempre a mensagem mais nova.
-  const inst = EVOLUTION_INSTANCE;
-  const { data } = await sb.from('com_whatsapp_mensagens').select(WZ_COLS)
-    .eq('instancia', inst)
+  const { data } = await sb.from('com_whatsapp_mensagens').select('*')
+    .eq('instancia', EVOLUTION_INSTANCE)
     .order('created_at', { ascending: false }).limit(WHATS_CARGA_INICIAL);
-  if (inst !== EVOLUTION_INSTANCE) return;   // trocou de número no meio da carga
   whatsMensagens = (data || []).slice().reverse();
   const { data: tags } = await sb.from('com_whatsapp_conversa_tags').select('*');
   whatsConversaTagsMap = {};
@@ -8974,7 +9041,7 @@ async function buscarMensagensNovasWhats() {
     ? whatsMensagens[whatsMensagens.length - 1].created_at
     : new Date(Date.now() - 86400000).toISOString();
   try {
-    const { data } = await sb.from('com_whatsapp_mensagens').select(WZ_COLS)
+    const { data } = await sb.from('com_whatsapp_mensagens').select('*')
       .eq('instancia', EVOLUTION_INSTANCE)
       .gt('created_at', ultima).order('created_at').limit(200);
     if (!data || !data.length) return;
@@ -8985,7 +9052,7 @@ async function buscarMensagensNovasWhats() {
     await wzCarregarMeta();
     renderListaConversas();
     if (novas.some(m => m.telefone === whatsConversaAtual)) renderThreadWhats();
-    const recebidas = novas.filter(m => m.direcao === 'recebida' && !wzEhGrupo(m.telefone));
+    const recebidas = novas.filter(m => m.direcao === 'recebida');
     if (recebidas.length) {
       tocarSino();
       const painelAtivo = document.getElementById('tab-whatsapp').classList.contains('active');
@@ -9016,7 +9083,7 @@ function assinarRealtimeWhats() {
         wzCarregarMeta().then(() => { renderListaConversas(); wzRenderPainel(); });
         renderListaConversas();
         if (payload.new.telefone === whatsConversaAtual) renderThreadWhats();
-        if (payload.new.direcao === 'recebida' && !wzEhGrupo(payload.new.telefone)) {
+        if (payload.new.direcao === 'recebida') {
           tocarSino();
           const painelAtivo = document.getElementById('tab-whatsapp').classList.contains('active');
           if (!painelAtivo) document.getElementById('whats-badge').style.display = 'block';
@@ -9033,6 +9100,34 @@ function assinarRealtimeWhats() {
   } catch (e) { /* realtime é um extra — se o navegador/ambiente não suportar, o chat ainda funciona por reload manual */ }
 }
 
+function conversasAgrupadasWhats() {
+  const porTelefone = {};
+  whatsMensagens.forEach(m => { (porTelefone[m.telefone] = porTelefone[m.telefone] || []).push(m); });
+  const comMensagens = Object.entries(porTelefone).map(([telefone, msgs]) => {
+    const ordenadas = [...msgs].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    const ultima = ordenadas[ordenadas.length - 1];
+    // ⚠️ só mensagem RECEBIDA serve pra nomear a conversa: em mensagem enviada o `nome_contato`
+    // é o pushName de quem mandou — "Igor Miguel" — e 598 das 633 enviadas tinham esse valor.
+    // Pegando a mais recente sem olhar a direção, toda conversa virava "Igor Miguel".
+    const comNome = [...ordenadas].reverse().find(m => m.nome_contato && m.direcao === 'recebida');
+    const contato = whatsContatos.find(c => c.telefone === telefone);
+    const nome = whatsNomesManual[telefone] || (contato && contato.nome) || (comNome && comNome.nome_contato) || null;
+    return { telefone, instancia: EVOLUTION_INSTANCE, nome, ultima, mensagens: ordenadas, temMensagem: true };
+  }).sort((a, b) => new Date(b.ultima.created_at) - new Date(a.ultima.created_at));
+
+  const telefonesComMsg = new Set(comMensagens.map(c => c.telefone));
+  const soContatos = whatsContatos
+    .filter(c => !telefonesComMsg.has(c.telefone))
+    .map(c => ({ telefone: c.telefone, nome: whatsNomesManual[c.telefone] || c.nome, ultima: null, mensagens: [], temMensagem: false }));
+
+  const cobertos = new Set([...telefonesComMsg, ...whatsContatos.map(c => c.telefone)]);
+  const soManual = Object.keys(whatsNomesManual)
+    .filter(t => !cobertos.has(t))
+    .map(t => ({ telefone: t, nome: whatsNomesManual[t], ultima: null, mensagens: [], temMensagem: false }));
+
+  const semMensagem = [...soContatos, ...soManual].sort((a, b) => (a.nome || a.telefone).localeCompare(b.nome || b.telefone));
+  return [...comMensagens, ...semMensagem];
+}
 
 function tagsDaConversaHtml(telefone, classe) {
   const tags = (whatsConversaTagsMap[telefone] || []).map(tid => crmTags.find(t => t.id === tid)).filter(Boolean);
@@ -9083,9 +9178,88 @@ function criarContatoWhats(ev) {
 }
 
 
+function corpoBolhaWhats(m) {
+  if (m.midia_tipo === 'audio') {
+    if (m.status === 'erro') {
+      return `<div id="midia-wrap-${m.id}" class="midia-falhou">Áudio não enviado${m.erro ? ' — ' + String(m.erro).slice(0, 80) : ''}</div>`;
+    }
+    return `<div id="midia-wrap-${m.id}"><audio controls id="midia-${m.id}" style="max-width:230px; height:36px;"></audio></div>`;
+  }
+  if (m.midia_tipo === 'image') {
+    const legenda = m.mensagem && m.mensagem !== '📷 Imagem' ? `<div style="margin-top:4px;">${m.mensagem}</div>` : '';
+    return `<div id="midia-wrap-${m.id}"><button type="button" class="add-toggle ico-btn" onclick="carregarMidiaBolhaWhats(${m.id}, 'image')">${ico('imagem')}Ver imagem</button>${legenda}</div>`;
+  }
+  if (m.midia_tipo === 'video') {
+    const legenda = m.mensagem && m.mensagem !== '🎥 Vídeo' ? `<div style="margin-top:4px;">${m.mensagem}</div>` : '';
+    return `<div id="midia-wrap-${m.id}"><button type="button" class="add-toggle ico-btn" onclick="carregarMidiaBolhaWhats(${m.id}, 'video')">${ico('video')}Ver vídeo</button>${legenda}</div>`;
+  }
+  if (m.midia_tipo === 'document') {
+    return `<div id="midia-wrap-${m.id}"><button type="button" class="add-toggle ico-btn" onclick="carregarMidiaBolhaWhats(${m.id}, 'document')">${ico('documento')}${m.midia_nome || 'Documento'} — baixar</button></div>`;
+  }
+  return wzEsc(m.mensagem);
+}
 
+async function buscarMidiaWhats(mensagem) {
+  if (midiaLocal[mensagem.id]) return midiaLocal[mensagem.id];
+  if (mensagem.mensagem_id && midiaCache[mensagem.mensagem_id]) return midiaCache[mensagem.mensagem_id];
+  if (!mensagem.mensagem_id) return null;   // sem id não há o que pedir à Evolution
+  try {
+    const resp = await chamarEvolution('POST', `/chat/getBase64FromMediaMessage/${EVOLUTION_INSTANCE}`, {
+      message: { key: { remoteJid: `${mensagem.telefone}@s.whatsapp.net`, id: mensagem.mensagem_id, fromMe: mensagem.direcao === 'enviada' } },
+    });
+    if (!resp.ok) return null;
+    const data = await resp.json().catch(() => null);
+    const base64 = data && (data.base64 || data.data || (typeof data === 'string' ? data : null));
+    if (!base64) return null;
+    const dataUri = `data:${mensagem.midia_mimetype || 'application/octet-stream'};base64,${base64}`;
+    midiaCache[mensagem.mensagem_id] = dataUri;
+    return dataUri;
+  } catch (e) { return null; }
+}
 
+async function carregarMidiaBolhaWhats(msgId, tipo) {
+  const m = whatsMensagens.find(x => x.id === msgId);
+  if (!m) return;
+  const uri = await buscarMidiaWhats(m);
+  if (!uri) {
+    // antes o áudio saía calado daqui e ficava um player vazio que não tocava e não explicava
+    const wrap = document.getElementById(`midia-wrap-${msgId}`);
+    if (wrap) {
+      wrap.innerHTML = tipo === 'audio'
+        ? `<div class="midia-falhou">${m.mensagem_id ? 'Não consegui baixar este áudio do WhatsApp.' : 'Este áudio não chegou a ser enviado, por isso não há o que tocar.'}</div>`
+        : '<span class="muted" style="font-size:.76rem;">Não consegui carregar essa mídia.</span>';
+    }
+    return;
+  }
+  if (tipo === 'audio') {
+    const audioEl = document.getElementById(`midia-${msgId}`);
+    if (audioEl) audioEl.src = uri;
+  } else if (tipo === 'image') {
+    const wrap = document.getElementById(`midia-wrap-${msgId}`);
+    const legenda = m.mensagem && m.mensagem !== '📷 Imagem' ? `<div style="margin-top:4px;">${m.mensagem}</div>` : '';
+    if (wrap) wrap.innerHTML = `<img src="${uri}" style="max-width:230px; border-radius:8px; display:block;">${legenda}`;
+  } else if (tipo === 'video') {
+    const wrap = document.getElementById(`midia-wrap-${msgId}`);
+    const legenda = m.mensagem && m.mensagem !== '🎥 Vídeo' ? `<div style="margin-top:4px;">${m.mensagem}</div>` : '';
+    if (wrap) wrap.innerHTML = `<video src="${uri}" controls style="max-width:230px; border-radius:8px; display:block;"></video>${legenda}`;
+  } else if (tipo === 'document') {
+    const a = document.createElement('a');
+    a.href = uri; a.download = m.midia_nome || 'documento';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+}
 
+function renderThreadTagsWhats() {
+  const el = document.getElementById('whats-thread-tags');
+  if (!whatsConversaAtual) { el.style.display = 'none'; return; }
+  el.style.display = 'flex';
+  const selecionadas = whatsConversaTagsMap[whatsConversaAtual] || [];
+  const tagsAtuais = selecionadas.map(tid => crmTags.find(t => t.id === tid)).filter(Boolean);
+  document.getElementById('whats-tags-atuais').innerHTML = tagsAtuais.length
+    ? tagsAtuais.map(t => `<span class="whats-tag-atual" style="background:${t.cor}" onclick="toggleTagConversaWhats(${t.id})" title="Clique pra remover">${t.nome} ✕</span>`).join('')
+    : '<span class="muted" style="font-size:.74rem;">Sem tags</span>';
+  renderTagsPopoverWhats();
+}
 
 function renderTagsPopoverWhats() {
   const pop = document.getElementById('whats-tags-popover');
@@ -9136,6 +9310,27 @@ function wzTeclaCompositor(ev) {
   if (f) f.requestSubmit();
 }
 
+function enviarMensagemThread(ev) {
+  ev.preventDefault();
+  const input = document.getElementById('whats-thread-texto');
+  const texto = input.value.replace(/\r\n?/g, '\n').trim();   // tira só as pontas; as quebras do meio ficam
+  if (!texto || !whatsConversaAtual) return false;
+  input.value = ''; wzAutoAltura(input);
+  (async () => {
+    const alvo = whatsConversaAtual;
+    const c = conversasAgrupadasWhats().find(x => x.telefone === alvo);
+    const r = await enviarWhatsApp(alvo, texto, 'chat', null, c && c.nome);
+    if (whatsConversaAtual === alvo) renderThreadWhats();
+    renderListaConversas();
+    wzCarregarMeta().then(renderListaConversas);
+    if (!r.ok) {
+      input.value = texto; wzAutoAltura(input);   // devolve o texto pra pessoa não perder o que escreveu
+      alert('A mensagem NÃO saiu: ' + (r.erro || 'motivo desconhecido') +
+            '\n\nO texto voltou pra caixa. Confira a conexão da instância no topo da lista.');
+    }
+  })();
+  return false;
+}
 
 // ---------- ÁUDIO ----------
 let whatsMediaRecorder = null;
@@ -9148,6 +9343,50 @@ const midiaCache = {}; // mensagem_id -> data URI ou object URL, cache de sessã
 // que mandou, que foi exatamente a queixa de 02/09.
 const midiaLocal = {};
 
+async function alternarGravacaoAudio() {
+  // O botão de áudio virou um item da linha de anexos na reconstrução de 01/09 e perdeu o id
+  // `whats-btn-audio`. `btn.innerHTML` num elemento nulo estourava e a gravação nem começava.
+  // Agora quem mostra o estado é a própria linha de anexos, que já sabe se está gravando.
+  const aviso = document.getElementById('whats-gravando-aviso');
+  const pintarAnexos = () => {
+    const el = document.getElementById('wz-anexos');
+    if (el && typeof wzAnexosHtml === 'function') el.innerHTML = wzAnexosHtml();
+  };
+  if (whatsMediaRecorder && whatsMediaRecorder.state === 'recording') {
+    whatsMediaRecorder.stop();
+    return;
+  }
+  if (!whatsConversaAtual) { alert('Abra uma conversa primeiro.'); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) {
+    alert('Seu navegador não suporta gravação de áudio.');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mimeCandidatos = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+    const mime = mimeCandidatos.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+    whatsMediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    whatsAudioChunks = [];
+    whatsMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) whatsAudioChunks.push(e.data); };
+    whatsMediaRecorder.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (aviso) aviso.style.display = 'none';
+      pintarAnexos();
+      const blob = new Blob(whatsAudioChunks, { type: whatsMediaRecorder.mimeType || 'audio/webm' });
+      const base64 = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
+        reader.readAsDataURL(blob);
+      });
+      await enviarAudioWhatsApp(whatsConversaAtual, base64, blob);
+    };
+    whatsMediaRecorder.start();
+    if (aviso) aviso.style.display = 'block';
+    pintarAnexos();
+  } catch (e) {
+    alert('Não consegui acessar o microfone: ' + e.message);
+  }
+}
 
 // Áudios de 02/09 saíram como "enviado" sem NUNCA terem chegado: esta função só olhava
 // `resp.ok` (o HTTP do proxy, que é 200 quase sempre), igual o envio de texto fazia antes.
@@ -9228,6 +9467,15 @@ async function carregarContatosWhats() {
   } catch (e) { whatsContatos = []; }
 }
 
+async function initWhatsApp() {
+  await carregarInstanciasWhats();   // antes de tudo: define de qual número estamos falando
+  await Promise.all([wzCarregarMeta(), wzCarregarRespostas()]);
+  await verificarStatusWhats();
+  await carregarNomesManualWhats();
+  await carregarContatosWhats();
+  await carregarMensagensWhats();
+  assinarRealtimeWhats();
+}
 
 // ---------- CHECKLIST DE ANÁLISE COMERCIAL ----------
 let checklistMetricas = [];
@@ -12265,1351 +12513,18 @@ async function ssSupEscolher(id) {
 let wzMeta = {};                 // telefone -> linha da view
 let wzFiltro = 'todas';
 let wzAba = 'conversa';
-let wzPainelAberto = false;
+let wzPainelAberto = true;
 let wzIaCache = {};              // telefone -> { resumo, triagem, sugestoes }
 let wzOcupado = {};              // trava de clique duplo por ação
 
 const WZ_FILTROS = [
-  { id: 'todas',        rot: 'Tudo' },
-  { id: 'nao-lidas',    rot: 'Não lidas' },
-  { id: 'grupos',       rot: 'Grupos' },
+  { id: 'todas',        rot: 'Todas' },
   { id: 'minhas',       rot: 'Minhas' },
+  { id: 'alta',         rot: 'Alta' },
+  { id: 'nao-lidas',    rot: 'Não lidas' },
   { id: 'sem-dono',     rot: 'Sem dono' },
   { id: 'sem-resposta', rot: '≥24h sem resposta' },
-  { id: 'alta',         rot: 'Alta' },
 ];
-
-// ===================================================================================================
-// WhatsApp com cara e uso de WhatsApp Web (03/12/2026).
-// Duas fontes juntas: o banco (com_whatsapp_mensagens, que o webhook alimenta e onde ficam CRM, tags,
-// IA) e a própria Evolution (findChats/findMessages), que guarda TODAS as conversas do número, inclusive
-// grupos e o que é anterior ao painel. A lista e a conversa mostram as duas, sem duplicar (mensagem_id).
-// ===================================================================================================
-let wzChatsEvo = [];          // conversas que a Evolution guarda
-let wzJidsDe = {};            // chave da conversa -> Set de jids reais na Evolution (número e @lid)
-let wzEvoMsgs = {};           // chave -> mensagens lidas direto da Evolution
-let wzGruposEvo = [];
-const wzGrupoInfo = {};         // jid do grupo -> { participantes, desc } (null = não deu pra buscar)
-async function wzCarregarGrupoInfo(jid) {
-  if (wzEhOficial()) { wzGrupoInfo[jid] = null; return; }
-  wzGrupoInfo[jid] = 'carregando';   // não pede duas vezes
-  try {
-    const resp = await chamarEvolution('GET', `/group/findGroupInfos/${EVOLUTION_INSTANCE}?groupJid=${encodeURIComponent(jid)}`);
-    const d = await resp.json().catch(() => null);
-    wzGrupoInfo[jid] = d && Array.isArray(d.participants) ? { participantes: d.participants, desc: d.desc || '' } : null;
-    if (d && d.pictureUrl) fotosPerfilCache[jid] = d.pictureUrl;
-  } catch (e) { wzGrupoInfo[jid] = null; /* fica só com quem já falou */ }
-  if (whatsConversaAtual === jid) wzRenderPainel();
-}        // todos os grupos em que o número está (mesmo os que ninguém falou ainda)
-let wzNaoLidasEvo = {};       // chave -> não lidas no celular (para conversas que não estão no banco)
-let wzListaLimite = 200;
-let wzLimiteMsgs = 150;
-let wzBuscaMsgAberta = false;
-let wzObs = null;
-let wzThreadTelRender = null;
-let wzCarregandoAnteriores = false;
-let wzRespondendo = null;
-let wzArquivosPendentes = [];
-let wzEvoTimer = null;
-let wzRecTimer = null;
-let wzRecCancelado = false;
-
-const wzEhGrupo = (t) => /@g\.us$/.test(String(t || ''));
-const wzEhOficial = () => EVOLUTION_INSTANCE === 'oficial-teste';
-function wzJid(t) { t = String(t || ''); return t.includes('@') ? t : t + '@s.whatsapp.net'; }
-function wzFmtTel(t) {
-  t = String(t || '');
-  if (!t || t.includes('@')) return '';
-  const d = t.replace(/\D/g, '');
-  const m = d.match(/^55(\d{2})(\d{4,5})(\d{4})$/);
-  return m ? `+55 ${m[1]} ${m[2]}-${m[3]}` : (d ? '+' + d : '');
-}
-function wzCorNome(s) {
-  const cores = ['#e542a3', '#1f7aec', '#c88d00', '#02a698', '#7f66ff', '#fa6533', '#25a868', '#a62c71', '#ff2e74', '#029d00', '#3b9ad9', '#c4532d'];
-  let h = 0; for (const ch of String(s || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return cores[h % cores.length];
-}
-const WZ_SVG = {
-  grupo: '<svg viewBox="0 0 24 24" width="60%" height="60%" fill="currentColor"><circle cx="9" cy="8" r="3.4"/><circle cx="16.5" cy="9" r="2.6"/><path d="M2.5 19.5c0-3.6 3-5.8 6.5-5.8s6.5 2.2 6.5 5.8z"/><path d="M15.8 13.4c3 .1 5.7 2 5.7 5.2v.9h-4.6c0-2.4-.4-4.4-1.1-6.1z"/></svg>',
-  pessoa: '<svg viewBox="0 0 24 24" width="60%" height="60%" fill="currentColor"><circle cx="12" cy="8.5" r="4.3"/><path d="M3.5 21c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg>',
-  check: '<svg viewBox="0 0 16 11" width="16" height="11"><path fill="currentColor" d="M11.07.65 4.8 7.2 1.9 4.3.8 5.4l4 4L12.2 1.8z"/></svg>',
-  relogio: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.4"/></svg>',
-  alerta: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2 1 21h22zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>',
-  chevron: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
-  lupa: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>',
-  pontos: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
-  mic: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a3 3 0 0 0-3 3v6.2a3 3 0 0 0 6 0V5.5a3 3 0 0 0-3-3z"/><path d="M18.6 11.2v.5a6.6 6.6 0 0 1-13.2 0v-.5"/><path d="M12 18.4v3.1"/></svg>',
-  enviar: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>',
-  baixar: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-  x: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  proibido: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
-};
-const WZ_EMOJIS = '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 😉 😍 🥰 😘 😋 😜 🤪 🤗 🤩 🤔 🤨 😐 😑 😶 🙄 😏 😬 😌 😴 😷 🤒 🤯 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😲 😳 🥺 😢 😭 😱 😤 😡 🤬 👍 👎 👏 🙌 🙏 🤝 💪 👊 ✌️ 🤞 👌 👋 🫶 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💔 💯 🔥 ✨ ⭐ 🎉 🎯 🚀 ✅ ❌ ⚠️ 📌 📎 📅 ⏰ 💰 💸 📈 📉 💡 🧠 🤖 📞 💬 👀 🙈 😅'.split(' ');
-
-function wzAvatarHtml(tel, nome, tam) {
-  const foto = fotosPerfilCache[tel];
-  const grupo = wzEhGrupo(tel);
-  const letra = String(nome || '').replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase();
-  const dentro = foto ? '' : (grupo ? WZ_SVG.grupo : (letra ? wzEsc(letra) : WZ_SVG.pessoa));
-  const estilo = foto ? `background-image:url('${String(foto).replace(/'/g, '%27')}');` : (grupo ? '' : `background-color:${corAvatar(String(tel))};`);
-  return `<div class="wa-av ${tam || ''} ${grupo && !foto ? 'grupo' : ''}" data-foto-telefone="${wzEsc(tel)}" style="${estilo}">${dentro}</div>`;
-}
-
-// ----------------------------------------------------------------- conteúdo das mensagens da Evolution
-function wzConteudoEvo(msg) {
-  if (!msg) return null;
-  const vazio = (mensagem) => ({ mensagem, midia_tipo: null, midia_mimetype: null, midia_nome: null });
-  if (typeof msg.conversation === 'string' && msg.conversation) return vazio(msg.conversation);
-  if (msg.extendedTextMessage && msg.extendedTextMessage.text) return vazio(msg.extendedTextMessage.text);
-  if (msg.reactionMessage) return msg.reactionMessage.text ? vazio(`Reagiu com ${msg.reactionMessage.text}`) : null;
-  if (msg.documentWithCaptionMessage && msg.documentWithCaptionMessage.message && msg.documentWithCaptionMessage.message.documentMessage) msg = { documentMessage: msg.documentWithCaptionMessage.message.documentMessage };
-  const vo = msg.viewOnceMessageV2 || msg.viewOnceMessage;
-  if (vo && vo.message) msg = vo.message;
-  if (msg.locationMessage) { const l = msg.locationMessage; return vazio(`📍 ${l.name || l.address || 'Localização'}\nhttps://maps.google.com/?q=${l.degreesLatitude},${l.degreesLongitude}`); }
-  if (msg.contactMessage) return vazio(`👤 ${msg.contactMessage.displayName || 'Contato'}`);
-  const poll = msg.pollCreationMessage || msg.pollCreationMessageV3;
-  if (poll) return vazio(`📊 Enquete: ${poll.name || ''}`);
-  const mapa = { imageMessage: 'image', videoMessage: 'video', ptvMessage: 'video', audioMessage: 'audio', documentMessage: 'document', stickerMessage: 'sticker' };
-  for (const k in mapa) {
-    const b = msg[k]; if (!b) continue;
-    const t = mapa[k];
-    const rot = { image: '📷 Imagem', video: '🎥 Vídeo', audio: 'Mensagem de voz', document: b.fileName || 'Documento', sticker: 'Figurinha' }[t];
-    return { mensagem: b.caption || rot, midia_tipo: t, midia_mimetype: b.mimetype || null, midia_nome: b.fileName || null };
-  }
-  return null;
-}
-function wzCitacaoEvo(r) {
-  const ctx = (r && (r.contextInfo || (r.message && r.message.extendedTextMessage && r.message.extendedTextMessage.contextInfo))) || null;
-  return ctx && ctx.quotedMessage ? ctx.quotedMessage : null;
-}
-
-function wzChaveDoChat(c) {
-  const jid = c.remoteJid || '';
-  if (jid.endsWith('@g.us')) return jid;
-  if (jid.endsWith('@s.whatsapp.net')) return jid.split('@')[0];
-  const alt = (c.lastMessage && c.lastMessage.key && c.lastMessage.key.remoteJidAlt) || '';
-  if (alt.endsWith('@s.whatsapp.net')) return alt.split('@')[0];
-  return jid;   // @lid sem número conhecido: a própria Evolution envia pra ele
-}
-
-async function carregarChatsEvoWhats() {
-  if (!EVOLUTION_INSTANCE || wzEhOficial()) { wzChatsEvo = []; return; }
-  const inst = EVOLUTION_INSTANCE;
-  try {
-    const resp = await chamarEvolution('POST', `/chat/findChats/${inst}`, {});
-    const data = await resp.json().catch(() => null);
-    if (!Array.isArray(data) || inst !== EVOLUTION_INSTANCE) return;
-    const lista = [], jids = {}, naoLidas = {};
-    data.forEach(c => {
-      const jid = c.remoteJid || '';
-      if (!/@(s\.whatsapp\.net|g\.us|lid)$/.test(jid)) return;
-      const chave = wzChaveDoChat(c);
-      (jids[chave] = jids[chave] || new Set()).add(jid);
-      if (!chave.includes('@')) jids[chave].add(chave + '@s.whatsapp.net');
-      if (c.profilePicUrl) fotosPerfilCache[chave] = c.profilePicUrl;
-      if (Number(c.unreadCount) > 0) naoLidas[chave] = Number(c.unreadCount);
-      const lm = c.lastMessage || {};
-      const k = lm.key || {};
-      const cont = wzConteudoEvo(lm.message);
-      const quando = lm.messageTimestamp ? new Date(Number(lm.messageTimestamp) * 1000).toISOString() : c.updatedAt;
-      lista.push({
-        chave, jid, quando,
-        nome: (c.pushName && !(k.fromMe && !jid.endsWith('@g.us')) ? String(c.pushName).trim() : '') || null,
-        ultima: cont ? Object.assign({ direcao: k.fromMe ? 'enviada' : 'recebida', created_at: quando,
-          participante_nome: wzEhGrupo(chave) && !k.fromMe ? (lm.pushName || null) : null }, cont) : null,
-      });
-    });
-    wzChatsEvo = lista; wzJidsDe = jids; wzNaoLidasEvo = naoLidas;
-    // guarda a lista no navegador: na próxima abertura ela aparece na hora, antes da Evolution responder
-    try {
-      const j = {}; Object.keys(jids).forEach(k => { j[k] = [...jids[k]]; });
-      localStorage.setItem('wa_chats_' + inst, JSON.stringify({ lista, jids: j, naoLidas }));
-    } catch (e) { /* sem espaço no navegador: só não fica guardado */ }
-  } catch (e) { /* sem a lista da Evolution, o painel mostra só o que está no banco */ }
-}
-
-// Grupo em que te adicionaram e ninguém falou ainda não aparece no findChats: busca a lista de grupos à parte
-// (é lenta, ~6 s, porque vem do próprio WhatsApp) e guarda no navegador.
-async function carregarGruposEvoWhats() {
-  if (!EVOLUTION_INSTANCE || wzEhOficial()) { wzGruposEvo = []; return; }
-  const inst = EVOLUTION_INSTANCE;
-  try {
-    const resp = await chamarEvolution('GET', `/group/fetchAllGroups/${inst}?getParticipants=false`);
-    const data = await resp.json().catch(() => null);
-    if (!Array.isArray(data) || inst !== EVOLUTION_INSTANCE) return;
-    wzGruposEvo = data.filter(g => g && g.id && !g.isCommunity)
-      .map(g => ({ id: g.id, nome: g.subject || null, criado: g.creation ? Number(g.creation) * 1000 : 0, foto: g.pictureUrl || null }));
-    wzGruposEvo.forEach(g => { if (g.foto && !fotosPerfilCache[g.id]) fotosPerfilCache[g.id] = g.foto; });
-    try { localStorage.setItem('wa_grupos_' + inst, JSON.stringify(wzGruposEvo)); } catch (e) { /* sem espaço */ }
-    renderListaConversas();
-  } catch (e) { /* número desconectado: fica com o que já estava guardado */ }
-}
-
-function wzRestaurarChatsCache() {
-  try { wzGruposEvo = JSON.parse(localStorage.getItem('wa_grupos_' + EVOLUTION_INSTANCE) || '[]') || []; } catch (e) { wzGruposEvo = []; }
-  if (!EVOLUTION_INSTANCE || wzEhOficial() || wzChatsEvo.length) return;
-  try {
-    const c = JSON.parse(localStorage.getItem('wa_chats_' + EVOLUTION_INSTANCE) || 'null');
-    if (!c || !Array.isArray(c.lista)) return;
-    wzChatsEvo = c.lista; wzNaoLidasEvo = c.naoLidas || {}; wzJidsDe = {};
-    Object.keys(c.jids || {}).forEach(k => { wzJidsDe[k] = new Set(c.jids[k]); });
-  } catch (e) { /* cache estragado: espera a Evolution */ }
-}
-
-async function carregarMsgsEvoWhats(chave) {
-  if (!EVOLUTION_INSTANCE || wzEhOficial()) return;
-  const jids = [...(wzJidsDe[chave] || [wzJid(chave)])];
-  const lista = [];
-  await Promise.all(jids.map(async (jid) => {
-    try {
-      const resp = await chamarEvolution('POST', `/chat/findMessages/${EVOLUTION_INSTANCE}`, { where: { key: { remoteJid: jid } }, page: 1, offset: 200 });
-      const d = await resp.json().catch(() => null);
-      const recs = (d && d.messages && d.messages.records) || [];
-      recs.forEach(r => {
-        const k = r.key || {};
-        const c = wzConteudoEvo(r.message);
-        if (!k.id || !c) return;
-        const fromMe = !!k.fromMe;
-        let part = null;
-        if (wzEhGrupo(chave) && !fromMe) {
-          const pj = String(k.participantAlt || '').endsWith('@s.whatsapp.net') ? k.participantAlt : (k.participant || '');
-          part = String(pj).split('@')[0].replace(/\D/g, '') || null;
-        }
-        lista.push(Object.assign({
-          id: 'e' + String(k.id).replace(/[^A-Za-z0-9]/g, ''), evo: true, jid, telefone: chave,
-          direcao: fromMe ? 'enviada' : 'recebida', status: fromMe ? 'enviado' : 'recebido', mensagem_id: k.id,
-          participante: part, participante_nome: wzEhGrupo(chave) && !fromMe ? (r.pushName || null) : null,
-          nome_contato: fromMe ? null : (r.pushName || null), citado: wzCitacaoEvo(r),
-          created_at: new Date((Number(r.messageTimestamp) || 0) * 1000).toISOString(),
-        }, c));
-      });
-    } catch (e) { /* segue com o que o banco tem */ }
-  }));
-  wzEvoMsgs[chave] = lista;
-}
-
-function wzAcharMsg(id) {
-  const s = String(id);
-  const m = whatsMensagens.find(x => String(x.id) === s);
-  if (m) return m;
-  for (const k in wzEvoMsgs) { const e = wzEvoMsgs[k].find(x => String(x.id) === s); if (e) return e; }
-  return null;
-}
-
-function wzMsgsDaConversa(tel, c) {
-  const doBanco = c && c.mensagens && c.mensagens.length ? c.mensagens : whatsMensagens.filter(m => m.telefone === tel);
-  const evo = wzEvoMsgs[tel] || [];
-  if (!evo.length) return doBanco;
-  const ids = new Set(doBanco.map(m => m.mensagem_id).filter(Boolean));
-  // linha do painel gravada sem id (anexo, localização): casa por texto + direção + minuto
-  const semId = new Set(doBanco.filter(m => !m.mensagem_id).map(m => `${m.direcao}|${(m.mensagem || '').trim()}|${String(m.created_at).slice(0, 16)}`));
-  const extras = evo.filter(m => !ids.has(m.mensagem_id) && !semId.has(`${m.direcao}|${(m.mensagem || '').trim()}|${String(m.created_at).slice(0, 16)}`));
-  return extras.length ? doBanco.concat(extras).sort((a, b) => new Date(a.created_at) - new Date(b.created_at)) : doBanco;
-}
-
-// ---------------------------------------------------------------------- proxy da Evolution
-async function chamarEvolution(method, path, payload) {
-  if (path.endsWith('/oficial-teste')) return chamarOficial(path, payload || {});
-  // o proxy exige login do painel (e o número pessoal do Igor só responde pro admin)
-  let token = SUPA_KEY;
-  try { const { data } = await sb.auth.getSession(); if (data && data.session) token = data.session.access_token; } catch (e) { /* segue com a chave pública */ }
-  return fetch(`${N8N_PROXY_URL}/evolution-proxy`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPA_KEY, Authorization: 'Bearer ' + token },
-    body: JSON.stringify({ method, path, payload: payload || {} }),
-  });
-}
-
-async function carregarInstanciasWhats() {
-  try {
-    const { data } = await sb.from('com_whatsapp_instancias')
-      .select('instancia, rotulo, numero, cor, ordem, ativo, somente_admin').eq('ativo', true).order('ordem');
-    // número marcado somente_admin (WhatsApp pessoal do Igor) só aparece pro admin
-    const eAdmin = currentPerfil && currentPerfil.papel === 'admin';
-    const visiveis = (data || []).filter(i => !i.somente_admin || eAdmin);
-    if (visiveis.length) whatsInstancias = visiveis;
-    else if (!eAdmin) whatsInstancias = [];
-  } catch (e) { /* fica com o padrão */ }
-  if (!whatsInstancias.length) { EVOLUTION_INSTANCE = ''; renderSeletorInstancia(); return; }
-  let salva = null;
-  try { salva = localStorage.getItem(WHATS_INST_CHAVE); } catch (e) { /* sem storage */ }
-  const existe = whatsInstancias.find(i => i.instancia === salva);
-  EVOLUTION_INSTANCE = existe ? existe.instancia : whatsInstancias[0].instancia;
-  renderSeletorInstancia();
-}
-
-const wzMemoriaInst = {};   // o que já foi carregado de cada número: voltar pra ele é instantâneo
-async function trocarInstanciaWhats(nome) {
-  if (nome === EVOLUTION_INSTANCE) return;
-  if (EVOLUTION_INSTANCE) wzMemoriaInst[EVOLUTION_INSTANCE] = { whatsMensagens, wzChatsEvo, wzEvoMsgs, wzJidsDe, wzNaoLidasEvo, wzMeta, wzGruposEvo };
-  EVOLUTION_INSTANCE = nome;
-  try { localStorage.setItem(WHATS_INST_CHAVE, nome); } catch (e) { /* segue sem lembrar */ }
-  whatsConversaAtual = null;          // a conversa aberta é de outro número
-  const mem = wzMemoriaInst[nome];
-  if (mem) ({ whatsMensagens, wzChatsEvo, wzEvoMsgs, wzJidsDe, wzNaoLidasEvo, wzMeta, wzGruposEvo } = mem);
-  else { whatsMensagens = []; wzChatsEvo = []; wzEvoMsgs = {}; wzJidsDe = {}; wzNaoLidasEvo = {}; wzMeta = {}; wzGruposEvo = []; wzRestaurarChatsCache(); }
-  wzListaLimite = 200;
-  renderSeletorInstancia();
-  renderThreadWhats(); wzRenderPainel(); renderListaConversas();
-  verificarStatusWhats();
-  carregarContatosWhats(); carregarGruposEvoWhats();
-  await Promise.all([carregarMensagensWhats(), wzCarregarMeta(), carregarChatsEvoWhats()]);
-  if (EVOLUTION_INSTANCE === nome) renderListaConversas();
-}
-
-function normalizarTelefoneWhats(tel) {
-  const bruto = String(tel || '').trim();
-  if (/@(g\.us|lid|s\.whatsapp\.net)$/.test(bruto)) return bruto.endsWith('@s.whatsapp.net') ? bruto.split('@')[0] : bruto;
-  let digitos = bruto.replace(/\D/g, '');
-  if (!digitos) return null;
-  if (!digitos.startsWith('55') && (digitos.length === 10 || digitos.length === 11)) {
-    digitos = '55' + digitos;
-  }
-  return digitos;
-}
-
-async function enviarWhatsApp(telefone, mensagem, origem, origemId, origemNome, extra) {
-  const numero = normalizarTelefoneWhats(telefone);
-  if (!numero) return { ok: false, erro: 'telefone inválido' };
-  let ok = true, erro = null, mensagemId = null;
-  try {
-    const resp = await chamarEvolution('POST', `/message/sendText/${EVOLUTION_INSTANCE}`, Object.assign({ number: numero, text: mensagem }, extra || {}));
-    // ⚠️ resp.ok é o HTTP do PROXY, não da Evolution. A prova real é a Evolution devolver a chave da mensagem.
-    if (!resp.ok) { ok = false; erro = `proxy respondeu ${resp.status}`; }
-    else {
-      const data = await resp.json().catch(() => null);
-      const item = Array.isArray(data) ? data[0] : data;
-      mensagemId = (item && item.key && item.key.id) || null;
-      if (respostaFalhou(item)) {
-        ok = false;
-        erro = erroDaEvolution(item) || 'a Evolution recusou o envio';
-      }
-      else if (!mensagemId) erro = 'enviado sem confirmação da Evolution (sem id de mensagem)';
-    }
-  } catch (e) {
-    ok = false; erro = e.message;
-  }
-  const citado = extra && extra.quoted ? { data: { contextInfo: { quotedMessage: extra.quoted.message } } } : null;
-  const { data: gravada } = await sb.from('com_whatsapp_mensagens').insert([{
-    instancia: EVOLUTION_INSTANCE,
-    telefone: numero, mensagem, direcao: 'enviada', origem: origem || 'manual', origem_id: origemId || null, origem_nome: origemNome || null,
-    enviado_por: currentPerfil ? currentPerfil.id : null, status: ok ? 'enviado' : 'erro', erro, mensagem_id: mensagemId,
-    raw_payload: citado,
-  }]).select();
-  const linha = gravada && gravada[0];
-  if (linha && !whatsMensagens.some(m => m.id === linha.id)) whatsMensagens.push(linha);
-  return { ok, erro, linha };
-}
-
-// ---------------------------------------------------------------------- lista de conversas
-function conversasAgrupadasWhats() {
-  const porTelefone = {};
-  whatsMensagens.forEach(m => { (porTelefone[m.telefone] = porTelefone[m.telefone] || []).push(m); });
-  const evoPorChave = {};
-  wzChatsEvo.forEach(c => { evoPorChave[c.chave] = c; });
-
-  const comMensagens = Object.entries(porTelefone).map(([telefone, msgs]) => {
-    const ordenadas = [...msgs].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
-    let ultima = ordenadas[ordenadas.length - 1];
-    const grupo = wzEhGrupo(telefone);
-    // ⚠️ só mensagem RECEBIDA de conversa 1:1 serve pra nomear: na enviada o nome é "Igor Miguel",
-    // e no grupo é o nome de quem falou, não do grupo.
-    const comNome = grupo ? null : [...ordenadas].reverse().find(m => m.nome_contato && m.direcao === 'recebida');
-    const contato = whatsContatos.find(c => c.telefone === telefone);
-    const evo = evoPorChave[telefone];
-    if (evo && evo.ultima && new Date(evo.ultima.created_at) > new Date(ultima.created_at)) ultima = evo.ultima;
-    const nome = whatsNomesManual[telefone] || (grupo && evo && evo.nome) || (contato && contato.nome) || (comNome && comNome.nome_contato) || (evo && evo.nome) || null;
-    return { telefone, instancia: EVOLUTION_INSTANCE, nome, ultima, mensagens: ordenadas, temMensagem: true, grupo };
-  });
-  const tem = new Set(comMensagens.map(c => c.telefone));
-  const soEvo = wzChatsEvo.filter(c => c.ultima && !tem.has(c.chave)).map(c => ({
-    telefone: c.chave, instancia: EVOLUTION_INSTANCE, nome: whatsNomesManual[c.chave] || c.nome || (whatsContatos.find(x => x.telefone === c.chave) || {}).nome || null,
-    ultima: c.ultima, mensagens: [], temMensagem: true, grupo: wzEhGrupo(c.chave), soEvo: true,
-  }));
-  const temEvo = new Set(soEvo.map(c => c.telefone));
-  const soGrupos = wzGruposEvo.filter(g => !tem.has(g.id) && !temEvo.has(g.id)).map(g => ({
-    telefone: g.id, instancia: EVOLUTION_INSTANCE, nome: whatsNomesManual[g.id] || g.nome, grupo: true, soEvo: true, temMensagem: true, mensagens: [],
-    ultima: { direcao: 'recebida', mensagem: 'Nenhuma mensagem ainda', created_at: new Date(g.criado || 0).toISOString(), sistema: true },
-  }));
-  const todas = comMensagens.concat(soEvo, soGrupos).sort((a, b) => new Date(b.ultima.created_at) - new Date(a.ultima.created_at));
-
-  const cobertos = new Set(todas.map(c => c.telefone));
-  const soContatos = whatsContatos
-    .filter(c => !cobertos.has(c.telefone))
-    .map(c => ({ telefone: c.telefone, nome: whatsNomesManual[c.telefone] || c.nome, ultima: null, mensagens: [], temMensagem: false }));
-  soContatos.forEach(c => cobertos.add(c.telefone));
-  const soManual = Object.keys(whatsNomesManual)
-    .filter(t => !cobertos.has(t) && !wzEhGrupo(t))   // nome de grupo é de um número só; não vaza pros outros
-    .map(t => ({ telefone: t, nome: whatsNomesManual[t], ultima: null, mensagens: [], temMensagem: false }));
-  const semMensagem = [...soContatos, ...soManual].sort((a, b) => (a.nome || a.telefone).localeCompare(b.nome || b.telefone));
-  return [...todas, ...semMensagem];
-}
-
-function wzPassaFiltro(tel) {
-  const m = wzM(tel);
-  switch (wzFiltro) {
-    case 'minhas':       return !!(currentPerfil && m.responsavel_id === currentPerfil.id);
-    case 'alta':         return m.prioridade === 'alta' || Number(m.lead_score) >= 70;
-    case 'nao-lidas':    return !!m.nao_lida || (!wzMeta[tel] && wzNaoLidasEvo[tel] > 0);
-    case 'grupos':       return wzEhGrupo(tel);
-    case 'sem-dono':     return !wzEhGrupo(tel) && !m.responsavel_id;
-    case 'sem-resposta': return !!m.aguardando && Number(m.horas_esperando) >= 24;
-    default:             return true;
-  }
-}
-
-function wzPreviaTexto(u) {
-  if (!u) return '';
-  if (u.status === 'apagada') return '🚫 Mensagem apagada';
-  const ico = { image: '📷', video: '🎥', audio: '🎤', document: '📄', sticker: '🏷️' }[u.midia_tipo];
-  if (!ico) return String(u.mensagem || '').replace(/\s+/g, ' ');
-  const leg = wzLegenda(u);
-  const rot = { image: 'Foto', video: 'Vídeo', audio: 'Mensagem de voz', document: u.midia_nome || 'Documento', sticker: 'Figurinha' }[u.midia_tipo];
-  return `${ico} ${leg || rot}`;
-}
-
-function wzItemHtml(c) {
-  const tel = c.telefone;
-  const m = wzM(tel);
-  const grupo = wzEhGrupo(tel);
-  const nome = c.nome || m.nome || wzFmtTel(tel) || (grupo ? 'Grupo' : 'Contato sem nome');
-  const u = c.ultima;
-  const naoLidas = wzMeta[tel] ? Number(m.nao_lidas_qtd || (m.nao_lida ? 1 : 0)) : (wzNaoLidasEvo[tel] || 0);
-  const telq = String(tel).replace(/'/g, '');
-  let prev = '<span class="wa-prev-txt">Sem mensagens ainda</span>';
-  if (u) {
-    const ticks = u.direcao === 'enviada' ? (u.status === 'erro' ? `<span style="color:#ea0038">${WZ_SVG.alerta}</span>` : WZ_SVG.check) : '';
-    const quem = grupo && u.direcao === 'recebida' && u.participante_nome ? `${wzEsc(String(u.participante_nome).split(' ')[0])}: ` : (grupo && u.direcao === 'enviada' ? 'Você: ' : '');
-    prev = `${ticks}<span class="wa-prev-txt">${quem}${wzEsc(wzPreviaTexto(u)).slice(0, 120)}</span>`;
-  }
-  const extras = [];
-  if (m.aguardando && Number(m.horas_esperando) >= 24) extras.push(`<span class="wa-mini alerta">${Math.floor(Number(m.horas_esperando) / 24)}d sem resposta</span>`);
-  if (m.card_titulo) extras.push(`<span class="wa-mini">💼 ${wzEsc(m.card_titulo)}</span>`);
-  const tags = tagsDaConversaHtml(tel, 'tags-row');
-  return `
-    <div class="wa-item ${tel === whatsConversaAtual ? 'ativa' : ''}" onclick="abrirConversaWhats('${wzEsc(telq)}')">
-      ${wzAvatarHtml(tel, nome)}
-      <div class="wa-item-corpo">
-        <div class="wa-item-l1"><span class="wa-item-nome">${wzEsc(nome)}</span><span class="wa-item-hora ${naoLidas ? 'nova' : ''}">${u ? wzHoraCurta(u.created_at) : ''}</span></div>
-        <div class="wa-item-l2"><span class="wa-item-prev">${prev}</span>${naoLidas ? `<span class="wa-badge">${naoLidas > 99 ? '99+' : naoLidas}</span>` : ''}</div>
-        ${extras.length || tags ? `<div class="wa-item-extra">${extras.join('')}${tags}</div>` : ''}
-      </div>
-    </div>`;
-}
-
-function renderListaConversas() {
-  const campo = document.getElementById('whats-nova-conversa');
-  const filtro = ((campo && campo.value) || '').toLowerCase().trim();
-  const digitos = filtro.replace(/\D/g, '');
-  let conversas = conversasAgrupadasWhats().filter(c => wzPassaFiltro(c.telefone));
-  if (filtro) {
-    conversas = conversas.filter(c => {
-      const m = wzM(c.telefone);
-      return (c.nome || '').toLowerCase().includes(filtro)
-          || (m.card_titulo || '').toLowerCase().includes(filtro)
-          || (digitos.length >= 3 && String(c.telefone).includes(digitos));
-    });
-  }
-  const el = document.getElementById('whats-lista-conversas');
-  if (!el) return;
-  const vis = conversas.slice(0, filtro ? 300 : wzListaLimite);
-  const mais = conversas.length > vis.length
-    ? `<button type="button" class="wa-mais" onclick="wzListaLimite += 200; renderListaConversas()">Mostrar mais conversas (${conversas.length - vis.length})</button>` : '';
-  el.innerHTML = vis.length
-    ? vis.map(wzItemHtml).join('') + mais
-    : `<div class="wa-vazio-lista">${filtro && digitos.length >= 10 ? 'Nenhuma conversa com esse número. Aperte Enter para começar uma.' : 'Nenhuma conversa neste filtro.'}</div>`;
-  // foto: as que a Evolution já mandou vêm no HTML; as que faltam, busca só das primeiras
-  aplicarFotosNaTela(vis.slice(0, 40).filter(c => fotosPerfilCache[c.telefone] === undefined).map(c => c.telefone));
-  wzRenderChips();
-}
-
-// ---------------------------------------------------------------------- abrir conversa
-const wzRascunhos = {};   // texto digitado e não enviado, por conversa (igual ao WhatsApp)
-async function abrirConversaWhats(telefone) {
-  telefone = String(telefone);
-  const trocou = whatsConversaAtual !== telefone;
-  const campoTxt = document.getElementById('whats-thread-texto');
-  if (trocou && campoTxt) {
-    if (whatsConversaAtual) wzRascunhos[whatsConversaAtual] = campoTxt.value;
-    campoTxt.value = wzRascunhos[telefone] || '';
-    wzAutoAltura(campoTxt); wzBotaoEnviar();
-  }
-  whatsConversaAtual = telefone;
-  if (trocou) { wzLimiteMsgs = 150; wzBuscaMsgAberta = false; wzCancelarResposta(); wzFecharPrevia(); }
-  const badge = document.getElementById('whats-badge');
-  if (badge) badge.style.display = 'none';
-  renderListaConversas();
-  renderThreadWhats(true);
-  wzRenderPainel();
-  wzMarcarLida(telefone);
-  const campo = document.getElementById('whats-thread-texto');
-  if (campo && trocou) campo.focus();
-  await Promise.all([carregarHistoricoDaConversa(telefone), carregarMsgsEvoWhats(telefone)]);
-  if (whatsConversaAtual === telefone) renderThreadWhats(trocou);
-}
-
-// ---------------------------------------------------------------------- a conversa
-function wzDiaRotulo(d) {
-  const hoje = new Date(), ontem = new Date(Date.now() - 864e5);
-  if (d.toDateString() === hoje.toDateString()) return 'Hoje';
-  if (d.toDateString() === ontem.toDateString()) return 'Ontem';
-  if (hoje - d < 6 * 864e5) return d.toLocaleDateString('pt-BR', { weekday: 'long' });
-  return d.toLocaleDateString('pt-BR');
-}
-
-function wzFormatarTexto(t) {
-  let s = wzEsc(t);
-  s = s.replace(/```([\s\S]+?)```/g, '<code>$1</code>');
-  s = s.replace(/(^|[\s(>])\*([^*\n]+)\*(?=[\s).,!?:;<]|$)/g, '$1<b>$2</b>');
-  s = s.replace(/(^|[\s(>])_([^_\n]+)_(?=[\s).,!?:;<]|$)/g, '$1<i>$2</i>');
-  s = s.replace(/(^|[\s(>])~([^~\n]+)~(?=[\s).,!?:;<]|$)/g, '$1<s>$2</s>');
-  s = s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-  return s;
-}
-
-function wzLegenda(m) {
-  const t = String(m.mensagem || '').trim();
-  const genericos = ['📷 Imagem', '🎥 Vídeo', 'Mensagem de voz', 'Figurinha', 'Imagem', 'Vídeo', 'Documento', '📷 Foto'];
-  if (!t || genericos.includes(t) || t === m.midia_nome) return '';
-  return t;
-}
-
-function wzCitacaoHtml(m) {
-  let q = m.citado || m.cq1 || m.cq2 || null;
-  const rp = m.raw_payload;
-  if (!q && rp && rp.data) {
-    const d = rp.data;
-    const ctx = d.contextInfo || (d.message && d.message.extendedTextMessage && d.message.extendedTextMessage.contextInfo) || null;
-    q = ctx && ctx.quotedMessage;
-  }
-  if (!q) return '';
-  const c = wzConteudoEvo(q);
-  if (!c) return '';
-  return `<div class="wa-cit">${wzEsc(wzPreviaTexto(c)).slice(0, 220)}</div>`;
-}
-
-function corpoBolhaWhats(m) {
-  const id = String(m.id);
-  const pronto = midiaLocal[m.id] || (m.mensagem_id && midiaCache[m.mensagem_id]) || null;
-  const leg = wzLegenda(m);
-  const legHtml = leg ? `<span class="wa-texto">${wzFormatarTexto(leg)}</span>` : '';
-  const lazy = (tipo) => pronto ? '' : `data-lazy="${tipo}" data-id="${id}"`;
-  switch (m.midia_tipo) {
-    case 'audio':
-      if (m.status === 'erro') return `<div class="wa-falhou">Áudio não enviado${m.erro ? ' — ' + wzEsc(String(m.erro).slice(0, 80)) : ''}</div>`;
-      return `<div class="wa-audio" id="midia-wrap-${id}" ${lazy('audio')}><audio controls preload="none" id="midia-${id}" ${pronto ? `src="${pronto}"` : ''}></audio></div>`;
-    case 'image':
-      return `<div class="wa-img ${pronto ? 'carregado' : ''}" id="midia-wrap-${id}" ${lazy('image')} onclick="wzVerImagem('${id}')">${pronto ? `<img src="${pronto}" alt="">` : '<div class="wa-ph">Carregando foto…</div>'}</div>${legHtml}`;
-    case 'sticker':
-      return `<div class="wa-fig" id="midia-wrap-${id}" ${lazy('sticker')}>${pronto ? `<img src="${pronto}" alt="figurinha">` : ''}</div>`;
-    case 'video':
-      return `<div class="wa-img ${pronto ? 'carregado' : ''}" id="midia-wrap-${id}" onclick="carregarMidiaBolhaWhats('${id}','video')">${pronto ? `<video src="${pronto}" controls></video>` : '<div class="wa-ph">Vídeo · clique para carregar</div><span class="wa-play">▶</span>'}</div>${legHtml}`;
-    case 'document': {
-      const nome = m.midia_nome || leg || 'Documento';
-      const ext = (nome.includes('.') ? nome.split('.').pop() : '').toLowerCase().slice(0, 4);
-      const cls = /pdf/.test(ext) ? '' : /xls|csv/.test(ext) ? 'x' : /doc/.test(ext) ? 'w' : 'o';
-      return `<div class="wa-doc" id="midia-wrap-${id}" onclick="carregarMidiaBolhaWhats('${id}','document')" title="Baixar"><div class="wa-doc-ico ${cls}">${wzEsc((ext || 'doc').toUpperCase())}</div><div class="wa-doc-nome">${wzEsc(nome)}</div>${WZ_SVG.baixar}</div>${leg && leg !== nome ? legHtml : ''}`;
-    }
-  }
-  return `<span class="wa-texto">${wzFormatarTexto(m.mensagem)}</span>`;
-}
-
-function wzTicks(x) {
-  if (x.status === 'erro') return `<span class="erro" title="${wzEsc(x.erro || 'não enviada')}">${WZ_SVG.alerta}</span>`;
-  if (!x.mensagem_id && !x.evo) return `<span title="Enviada pelo painel">${WZ_SVG.check}</span>`;
-  return WZ_SVG.check;
-}
-
-function wzBolhaHtml(x, grupo, cauda, termo) {
-  const apagada = x.status === 'apagada';
-  const id = String(x.id);
-  const fig = x.midia_tipo === 'sticker' && !apagada;
-  let corpo = apagada
-    ? `<span class="wa-apagada">${WZ_SVG.proibido}${x.direcao === 'enviada' ? 'Você apagou esta mensagem' : 'Esta mensagem foi apagada'}</span>`
-    : wzCitacaoHtml(x) + corpoBolhaWhats(x);
-  if (termo && x.mensagem && !apagada) {
-    const re = new RegExp('(' + termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
-    corpo = corpo.replace(/>([^<]+)</g, (t, txt) => '>' + txt.replace(re, '<mark class="wz-marca">$1</mark>') + '<');
-  }
-  let autor = '';
-  if (grupo && x.direcao === 'recebida' && cauda) {
-    const n = x.participante_nome || x.nome_contato || wzFmtTel(x.participante) || 'Participante';
-    const tel = x.participante && (x.participante_nome || x.nome_contato) ? `<small>${wzEsc(wzFmtTel(x.participante))}</small>` : '';
-    autor = `<div class="wa-autor" style="color:${wzCorNome(x.participante || n)}">${wzEsc(n)}${tel}</div>`;
-  }
-  const hora = new Date(x.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  const sobre = !apagada && ['image', 'video', 'sticker'].includes(x.midia_tipo) && !wzLegenda(x);
-  const meta = `<span class="wa-meta ${sobre ? 'sobre' : ''}">${hora}${x.direcao === 'enviada' ? wzTicks(x) : ''}</span>`;
-  const erro = x.status === 'erro' && x.midia_tipo !== 'audio' ? `<div class="wa-falhou">Não enviada${x.erro ? ': ' + wzEsc(String(x.erro).slice(0, 120)) : ''}</div>` : '';
-  return `<div class="wa-linha ${x.direcao} ${cauda ? 'cauda' : ''}"><div class="wa-bolha ${fig ? 'figurinha' : ''}" data-msg-id="${wzEsc(id)}">`
-    + `<button type="button" class="wz-bolha-menu" onclick="wzAbrirMenuMsg(event,'${wzEsc(id)}')" aria-label="Opções da mensagem">${WZ_SVG.chevron}</button>`
-    + `${autor}${corpo}${erro}${sobre ? '' : '<span class="wa-esp"></span>'}${meta}</div></div>`;
-}
-
-function wzBoasVindasHtml() {
-  const inst = (whatsInstancias || []).find(i => i.instancia === EVOLUTION_INSTANCE);
-  return `<div class="wa-boas">
-    <svg viewBox="0 0 120 90" width="200" height="150" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--wa-verde)"><rect x="18" y="10" width="84" height="56" rx="5"/><path d="M8 74h104l-6 8H14z"/><path d="M48 32a12 12 0 1 1 5 9.7l-6 1.6 1.6-5.8A12 12 0 0 1 48 32z"/></svg>
-    <h3>WhatsApp no painel</h3>
-    <p>Envie e receba mensagens, áudios, fotos e documentos sem sair do painel. As conversas e os grupos deste número aparecem como no celular.</p>
-    <small>${WZ_SVG.relogio} ${inst ? wzEsc(inst.rotulo || inst.instancia) + (inst.numero ? ' · ' + wzEsc(inst.numero) : '') : 'Escolha um número na lista'}</small>
-  </div>`;
-}
-
-function renderThreadWhats(forcarFim) {
-  const tel = whatsConversaAtual;
-  const thread = document.getElementById('wa-thread');
-  const head = document.getElementById('whats-thread-header');
-  const el = document.getElementById('whats-thread-mensagens');
-  const buscaBox = document.getElementById('wz-busca-conversa');
-  if (!head || !el) return;
-
-  if (!tel) {
-    if (thread) thread.classList.add('vazia');
-    head.innerHTML = '';
-    if (buscaBox) buscaBox.style.display = 'none';
-    el.innerHTML = wzBoasVindasHtml();
-    wzThreadTelRender = null;
-    return;
-  }
-  if (thread) thread.classList.remove('vazia');
-
-  const c = conversasAgrupadasWhats().find(x => x.telefone === tel);
-  const m = wzM(tel);
-  const grupo = wzEhGrupo(tel);
-  const nome = (c && c.nome) || m.nome || wzFmtTel(tel) || (grupo ? 'Grupo' : tel);
-  const todas = wzMsgsDaConversa(tel, c);
-
-  let sub;
-  if (grupo) {
-    const nomes = [...new Set(todas.filter(x => x.direcao === 'recebida').map(x => x.participante_nome || x.nome_contato).filter(Boolean))].slice(-8);
-    sub = nomes.length ? nomes.join(', ') + ', Você' : 'clique para ver os dados do grupo';
-  } else {
-    sub = [wzFmtTel(tel), m.card_titulo ? 'Negócio: ' + m.card_titulo : '', m.responsavel_nome ? 'Resp.: ' + m.responsavel_nome : ''].filter(Boolean).join(' · ') || 'clique para ver os dados do contato';
-  }
-  head.innerHTML = `
-    <div class="wa-th" onclick="wzTogglePainel(true)" title="Dados do contato">
-      ${wzAvatarHtml(tel, nome, 'p')}
-      <div class="wa-th-txt"><div class="wa-th-nome">${wzEsc(nome)}</div><div class="wa-th-sub">${wzEsc(sub)}</div></div>
-    </div>
-    <div class="wa-th-acoes">
-      ${m.piloto ? '<span class="wa-mini" title="A IA prepara sugestões de resposta">Piloto ON</span>' : ''}
-      <button type="button" class="wa-ico" title="Pesquisar mensagens" onclick="wzToggleBuscaMsg()">${WZ_SVG.lupa}</button>
-      <button type="button" class="wa-ico" title="Mais opções" onclick="wzMenuConversa(event)">${WZ_SVG.pontos}</button>
-    </div>`;
-  if (fotosPerfilCache[tel] === undefined) aplicarFotosNaTela([tel]);
-  if (buscaBox) buscaBox.style.display = wzBuscaMsgAberta ? 'flex' : 'none';
-
-  const campoBusca = document.getElementById('wz-busca-msg');
-  const termo = wzBuscaMsgAberta ? ((campoBusca && campoBusca.value) || '').trim().toLowerCase() : '';
-  let msgs = todas;
-  if (termo) msgs = msgs.filter(x => x.status !== 'apagada' && String(x.mensagem || '').toLowerCase().includes(termo));
-  const cortadas = !termo && msgs.length > wzLimiteMsgs;
-  if (cortadas) msgs = msgs.slice(-wzLimiteMsgs);
-
-  const mesma = wzThreadTelRender === tel;
-  const distFim = el.scrollHeight - el.scrollTop - el.clientHeight;
-  const alturaAntes = el.scrollHeight, topoAntes = el.scrollTop;
-
-  const partes = [];
-  if (cortadas) partes.push(`<div class="wa-carregar-ant"><button type="button" onclick="wzCarregandoAnteriores = true; wzLimiteMsgs += 150; renderThreadWhats()">Carregar mensagens anteriores</button></div>`);
-  let diaAnt = '', ant = null;
-  msgs.forEach(x => {
-    const d = new Date(x.created_at);
-    const dia = d.toDateString();
-    if (dia !== diaAnt) { partes.push(`<div class="wa-dia"><span>${wzDiaRotulo(d)}</span></div>`); diaAnt = dia; ant = null; }
-    const autor = x.direcao === 'recebida' ? String(x.participante || x.participante_nome || x.nome_contato || '') : 'eu';
-    const cauda = !ant || ant.direcao !== x.direcao || (grupo && ant.autor !== autor) || (d - ant.quando) > 10 * 60 * 1000;
-    partes.push(wzBolhaHtml(x, grupo, cauda, termo));
-    ant = { direcao: x.direcao, autor, quando: d };
-  });
-  el.innerHTML = partes.join('') || `<div class="wa-dia"><span>${termo ? 'Nenhuma mensagem encontrada' : 'Nenhuma mensagem ainda'}</span></div>`;
-  wzThreadTelRender = tel;
-
-  if (wzCarregandoAnteriores) { el.scrollTop = el.scrollHeight - alturaAntes + topoAntes; wzCarregandoAnteriores = false; }
-  else if (forcarFim || !mesma || (!termo && distFim < 160)) el.scrollTop = el.scrollHeight;
-  else el.scrollTop = topoAntes;
-  wzObservarMidia();
-  wzBotaoEnviar();
-}
-
-function wzObservarMidia() {
-  const root = document.getElementById('whats-thread-mensagens');
-  if (!root) return;
-  const alvos = root.querySelectorAll('[data-lazy]');
-  if (!('IntersectionObserver' in window)) { alvos.forEach(e => carregarMidiaBolhaWhats(e.dataset.id, e.dataset.lazy)); return; }
-  if (wzObs) wzObs.disconnect();
-  wzObs = new IntersectionObserver((ents) => ents.forEach(en => {
-    if (!en.isIntersecting) return;
-    const e = en.target; wzObs.unobserve(e);
-    carregarMidiaBolhaWhats(e.dataset.id, e.dataset.lazy);
-  }), { root, rootMargin: '400px 0px' });
-  alvos.forEach(e => wzObs.observe(e));
-}
-
-async function buscarMidiaWhats(mensagem) {
-  if (midiaLocal[mensagem.id]) return midiaLocal[mensagem.id];
-  if (mensagem.mensagem_id && midiaCache[mensagem.mensagem_id]) return midiaCache[mensagem.mensagem_id];
-  if (!mensagem.mensagem_id) return null;   // sem id não há o que pedir à Evolution
-  try {
-    const resp = await chamarEvolution('POST', `/chat/getBase64FromMediaMessage/${EVOLUTION_INSTANCE}`, {
-      message: { key: { remoteJid: mensagem.jid || wzJid(mensagem.telefone), id: mensagem.mensagem_id, fromMe: mensagem.direcao === 'enviada' } },
-    });
-    if (!resp.ok) return null;
-    const data = await resp.json().catch(() => null);
-    const base64 = data && (data.base64 || data.data || (typeof data === 'string' ? data : null));
-    if (!base64) return null;
-    const mime = mensagem.midia_mimetype || (data && data.mimetype) || (mensagem.midia_tipo === 'sticker' ? 'image/webp' : 'application/octet-stream');
-    const dataUri = `data:${String(mime).split(';')[0]};base64,${base64}`;
-    midiaCache[mensagem.mensagem_id] = dataUri;
-    return dataUri;
-  } catch (e) { return null; }
-}
-
-async function carregarMidiaBolhaWhats(msgId, tipo) {
-  const m = wzAcharMsg(msgId);
-  if (!m) return;
-  const wrap0 = document.getElementById(`midia-wrap-${msgId}`);
-  if (wrap0 && (wrap0.dataset.carregando === '1' || (tipo !== 'document' && wrap0.classList.contains('carregado')))) return;
-  if (wrap0) wrap0.dataset.carregando = '1';
-  const uri = await buscarMidiaWhats(m);
-  const wrap = document.getElementById(`midia-wrap-${msgId}`);   // a tela pode ter sido redesenhada
-  if (wrap) delete wrap.dataset.carregando;
-  if (!uri) {
-    if (wrap) wrap.innerHTML = tipo === 'audio'
-      ? `<div class="wa-falhou">${m.mensagem_id ? 'Não consegui baixar este áudio do WhatsApp.' : 'Este áudio não chegou a ser enviado.'}</div>`
-      : '<div class="wa-ph">Não consegui carregar esta mídia</div>';
-    return;
-  }
-  if (tipo === 'audio') {
-    const a = document.getElementById(`midia-${msgId}`);
-    if (a) a.src = uri;
-  } else if (tipo === 'image' || tipo === 'sticker') {
-    if (wrap) {
-      wrap.classList.add('carregado');
-      wrap.innerHTML = `<img src="${uri}" alt="">`;
-      const img = wrap.querySelector('img');
-      if (img) img.onerror = () => { wrap.classList.remove('carregado'); wrap.innerHTML = '<div class="wa-ph">Não consegui mostrar esta imagem</div>'; };
-    }
-  } else if (tipo === 'video') {
-    if (wrap) { wrap.classList.add('carregado'); wrap.onclick = null; wrap.innerHTML = `<video src="${uri}" controls autoplay></video>`; }
-  } else if (tipo === 'document') {
-    const a = document.createElement('a');
-    a.href = uri; a.download = m.midia_nome || 'documento';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  }
-}
-
-async function wzVerImagem(id) {
-  const m = wzAcharMsg(id);
-  if (!m) return;
-  const uri = await buscarMidiaWhats(m);
-  if (!uri) return;
-  const v = document.createElement('div');
-  v.className = 'wa-visor'; v.id = 'wa-visor';
-  v.innerHTML = `<div class="wa-visor-top"><a href="${uri}" download="${wzEsc(m.midia_nome || 'imagem')}" title="Baixar">${WZ_SVG.baixar}</a>`
-    + `<button type="button" title="Fechar" onclick="document.getElementById('wa-visor').remove()">${WZ_SVG.x}</button></div>`
-    + `<div class="wa-visor-meio" onclick="if(event.target===this)document.getElementById('wa-visor').remove()"><img src="${uri}" alt=""></div>`;
-  document.body.appendChild(v);
-}
-
-// ---------------------------------------------------------------------- menus
-function wzMenuFlutuante(ev, itens) {
-  ev.stopPropagation();
-  const aberto = document.getElementById('wz-menu-msg');
-  const dono = ev.currentTarget;
-  if (aberto && aberto._dono === dono) { wzFecharMenuMsg(); return; }
-  wzFecharMenuMsg();
-  if (!itens.length) return;
-  const menu = document.createElement('div');
-  menu.id = 'wz-menu-msg'; menu.className = 'wa-menu-flut';
-  menu._dono = dono;
-  menu.innerHTML = itens.map(i => i.sep ? '<hr>' : `<button type="button" class="${i.perigo ? 'perigo' : ''}" onclick="wzFecharMenuMsg(); ${i.fn}">${wzEsc(i.rot)}</button>`).join('');
-  document.body.appendChild(menu);
-  const b = dono.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
-  let left = b.right - w; if (left < 8) left = b.left;
-  left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
-  let top = b.bottom + 4;
-  if (top + h > window.innerHeight - 8) top = Math.max(8, b.top - h - 4);
-  menu.style.left = left + 'px'; menu.style.top = top + 'px';
-}
-
-function wzMenuLista(ev) {
-  wzMenuFlutuante(ev, [
-    { rot: 'Nova conversa', fn: "toggleForm('whats-novo-contato-form')" },
-    { rot: 'Marcar todas como lidas', fn: 'wzMarcarTodasLidas()' },
-    { rot: 'Atualizar conversas', fn: 'wzAtualizarTudo()' },
-  ]);
-}
-
-async function wzAtualizarTudo() {
-  await Promise.all([carregarMensagensWhats(), wzCarregarMeta(), carregarChatsEvoWhats()]);
-  renderListaConversas();
-  if (whatsConversaAtual) { await carregarMsgsEvoWhats(whatsConversaAtual); renderThreadWhats(); }
-}
-
-function wzMenuConversa(ev) {
-  const tel = whatsConversaAtual;
-  if (!tel) return;
-  const t = String(tel).replace(/'/g, '');
-  const m = wzM(tel);
-  const grupo = wzEhGrupo(tel);
-  const itens = [
-    { rot: grupo ? 'Dados do grupo' : 'Dados do contato', fn: 'wzTogglePainel(true)' },
-    { rot: 'Pesquisar mensagens', fn: 'wzToggleBuscaMsg()' },
-    { sep: true },
-    { rot: 'Sugerir resposta (IA)', fn: `wzIA('${t}','sugerir'); wzTogglePainel(true)` },
-    { rot: 'Resumir conversa (IA)', fn: `wzIA('${t}','resumir'); wzTogglePainel(true)` },
-  ];
-  if (!grupo) {
-    itens.push({ rot: 'Triagem do lead (IA)', fn: `wzIA('${t}','triagem'); wzTogglePainel(true)` });
-    itens.push({ rot: `Piloto da IA: ${m.piloto ? 'desligar' : 'ligar'}`, fn: `wzTogglePiloto('${t}')` });
-    itens.push({ sep: true });
-    itens.push(m.card_id ? { rot: 'Abrir negócio no CRM', fn: `wzAbrirCard(${Number(m.card_id)})` } : { rot: 'Criar negócio no CRM', fn: `wzCriarNegocio('${t}')` });
-    itens.push({ rot: 'Gravar nota no lead', fn: `wzNota('${t}')` });
-    itens.push({ rot: 'Agendar reunião', fn: 'wzAgendar()' });
-  }
-  itens.push({ sep: true });
-  itens.push({ rot: 'Fechar conversa', fn: 'wzFecharConversa()' });
-  itens.push({ rot: 'Arquivar conversa', fn: `wzArquivar('${t}')`, perigo: true });
-  wzMenuFlutuante(ev, itens);
-}
-
-function wzFecharConversa() {
-  whatsConversaAtual = null;
-  wzTogglePainel(false);
-  renderListaConversas(); renderThreadWhats();
-}
-
-function wzAbrirMenuMsg(ev, id) {
-  const m = wzAcharMsg(id);
-  if (!m) return;
-  const podeTodos = m.direcao === 'enviada' && !!m.mensagem_id && m.status !== 'erro' && m.status !== 'apagada' && !wzEhOficial();
-  const itens = [];
-  if (m.mensagem_id && m.status !== 'apagada' && !wzEhOficial()) itens.push({ rot: 'Responder', fn: `wzResponder('${id}')` });
-  if (m.mensagem && !m.midia_tipo) itens.push({ rot: 'Copiar', fn: `wzCopiar('${id}')` });
-  if (m.midia_tipo && m.status !== 'apagada') itens.push({ rot: 'Baixar', fn: `wzBaixar('${id}')` });
-  if (!m.evo) itens.push({ rot: 'Apagar para mim', fn: `wzApagarParaMim('${id}')` });
-  if (podeTodos) itens.push({ rot: 'Apagar para todos', fn: `wzApagarParaTodos('${id}')`, perigo: true });
-  wzMenuFlutuante(ev, itens);
-}
-
-function wzCopiar(id) {
-  const m = wzAcharMsg(id);
-  if (m && navigator.clipboard) navigator.clipboard.writeText(m.mensagem || '');
-}
-
-async function wzBaixar(id) {
-  const m = wzAcharMsg(id);
-  if (!m) return;
-  const uri = await buscarMidiaWhats(m);
-  if (!uri) { alert('Não consegui baixar essa mídia.'); return; }
-  const ext = { image: 'jpg', video: 'mp4', audio: 'ogg', sticker: 'webp' }[m.midia_tipo] || 'bin';
-  const a = document.createElement('a');
-  a.href = uri; a.download = m.midia_nome || `whatsapp-${m.mensagem_id || m.id}.${ext}`;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-}
-
-async function wzApagarParaMim(id) {
-  const m = wzAcharMsg(id);
-  if (!m || m.evo || wzOcupado['apagar' + id]) return;
-  if (!confirm('Apagar só para mim?\n\nA mensagem some deste painel (para todo o time), mas continua no WhatsApp.')) return;
-  wzOcupado['apagar' + id] = true;
-  try {
-    // .select() devolve as linhas apagadas: com RLS, um delete bloqueado volta "sem erro" e sem linhas
-    const { data, error } = await sb.from('com_whatsapp_mensagens').delete().eq('id', m.id).select();
-    if (error || !data || !data.length) { alert('Não consegui apagar a mensagem' + (error ? ': ' + error.message : '.')); return; }
-    whatsMensagens = whatsMensagens.filter(x => x.id !== m.id);
-    renderThreadWhats(); renderListaConversas();
-  } catch (e) { alert('Não consegui apagar a mensagem: ' + e.message); }
-  finally { delete wzOcupado['apagar' + id]; }
-}
-
-async function wzApagarParaTodos(id) {
-  const m = wzAcharMsg(id);
-  if (!m || !m.mensagem_id || wzOcupado['apagar' + id]) return;
-  const c = conversasAgrupadasWhats().find(x => x.telefone === m.telefone);
-  const nome = (c && c.nome) || m.telefone;
-  if (!confirm(`Apagar para todos?\n\nA mensagem some também do WhatsApp de ${nome}. Não dá pra desfazer.`)) return;
-  wzOcupado['apagar' + id] = true;
-  try {
-    const resp = await chamarEvolution('DELETE', `/chat/deleteMessageForEveryone/${EVOLUTION_INSTANCE}`,
-      { id: m.mensagem_id, remoteJid: m.jid || wzJid(m.telefone), fromMe: true });
-    const dados = await resp.json().catch(() => null);
-    const item = Array.isArray(dados) ? dados[0] : dados;
-    if (!resp.ok || respostaFalhou(item)) {
-      alert('O WhatsApp não deixou apagar para todos' + (erroDaEvolution(item) ? ': ' + erroDaEvolution(item) : ' (o prazo do WhatsApp pode ter passado).'));
-      return;
-    }
-    m.status = 'apagada';   // no WhatsApp já foi: a tela reflete isso mesmo se o registro no painel falhar
-    if (!m.evo) {
-      const { error } = await sb.from('com_whatsapp_mensagens').update({ status: 'apagada' }).eq('id', m.id);
-      if (error) alert('Apaguei no WhatsApp, mas não consegui atualizar o painel: ' + error.message);
-    }
-    renderThreadWhats(); renderListaConversas();
-  } catch (e) { alert('Não consegui apagar para todos: ' + e.message); }
-  finally { delete wzOcupado['apagar' + id]; }
-}
-
-// ---------------------------------------------------------------------- responder (citar)
-function wzResponder(id) {
-  const m = wzAcharMsg(id);
-  if (!m) return;
-  wzRespondendo = m;
-  const bar = document.getElementById('wa-resp');
-  if (bar) {
-    const quem = m.direcao === 'enviada' ? 'Você' : (m.participante_nome || m.nome_contato || 'Contato');
-    bar.innerHTML = `<div style="flex:1;min-width:0"><b>${wzEsc(quem)}</b><span>${wzEsc(wzPreviaTexto(m)).slice(0, 160)}</span></div>`
-      + `<button type="button" class="wa-ico" title="Cancelar resposta" onclick="wzCancelarResposta()">${WZ_SVG.x}</button>`;
-    bar.style.display = 'flex';
-  }
-  const campo = document.getElementById('whats-thread-texto');
-  if (campo) campo.focus({ preventScroll: true });
-}
-function wzCancelarResposta() {
-  wzRespondendo = null;
-  const bar = document.getElementById('wa-resp');
-  if (bar) { bar.style.display = 'none'; bar.innerHTML = ''; }
-}
-
-// ---------------------------------------------------------------------- compositor
-function wzBotaoEnviar() {
-  const btn = document.getElementById('wa-btn-principal');
-  const campo = document.getElementById('whats-thread-texto');
-  if (!btn || !campo) return;
-  const tem = !!campo.value.trim();
-  const icone = tem || wzEhOficial() ? 'enviar' : 'mic';
-  if (btn.dataset.icone !== icone) { btn.innerHTML = WZ_SVG[icone]; btn.dataset.icone = icone; }
-  btn.title = icone === 'mic' ? 'Gravar áudio' : 'Enviar';
-}
-
-function wzAcaoPrincipal() {
-  const campo = document.getElementById('whats-thread-texto');
-  if (campo && campo.value.trim()) { const f = campo.closest('form'); if (f) f.requestSubmit(); return; }
-  if (wzEhOficial()) return;
-  alternarGravacaoAudio();
-}
-
-function enviarMensagemThread(ev) {
-  ev.preventDefault();
-  const input = document.getElementById('whats-thread-texto');
-  const texto = input.value.replace(/\r\n?/g, '\n').trim();   // tira só as pontas; as quebras do meio ficam
-  if (!texto || !whatsConversaAtual) return false;
-  const cit = wzRespondendo;
-  wzCancelarResposta();
-  input.value = ''; wzAutoAltura(input); wzBotaoEnviar();
-  (async () => {
-    const alvo = whatsConversaAtual;
-    const c = conversasAgrupadasWhats().find(x => x.telefone === alvo);
-    const extra = cit && cit.mensagem_id ? { quoted: {
-      key: { id: cit.mensagem_id, remoteJid: cit.jid || wzJid(cit.telefone), fromMe: cit.direcao === 'enviada' },
-      message: { conversation: cit.mensagem || '' } } } : null;
-    const r = await enviarWhatsApp(alvo, texto, 'chat', null, c && c.nome, extra);
-    if (whatsConversaAtual === alvo) renderThreadWhats(true);
-    renderListaConversas();
-    wzCarregarMeta().then(renderListaConversas);
-    if (!r.ok) {
-      input.value = texto; wzAutoAltura(input); wzBotaoEnviar();   // devolve o texto pra pessoa não perder o que escreveu
-      alert('A mensagem NÃO saiu: ' + (r.erro || 'motivo desconhecido') +
-            '\n\nO texto voltou pra caixa. Confira a conexão do número no topo da lista.');
-    }
-  })();
-  return false;
-}
-
-function wzToggleBuscaMsg() {
-  wzBuscaMsgAberta = !wzBuscaMsgAberta;
-  const campo = document.getElementById('wz-busca-msg');
-  if (!wzBuscaMsgAberta && campo) campo.value = '';
-  renderThreadWhats();
-  if (wzBuscaMsgAberta && campo) campo.focus({ preventScroll: true });
-}
-
-function wzMostrarPopups(qual) {
-  const anexos = document.getElementById('wz-anexos');
-  const emoji = document.getElementById('wa-emoji');
-  if (anexos) anexos.style.display = qual === 'anexos' ? 'flex' : 'none';
-  if (emoji) emoji.style.display = qual === 'emoji' ? 'grid' : 'none';
-}
-function wzToggleAnexos(ev) {
-  if (ev) ev.stopPropagation();
-  const el = document.getElementById('wz-anexos');
-  const abrir = el && el.style.display === 'none';
-  if (abrir) el.innerHTML = wzAnexosHtml();
-  wzMostrarPopups(abrir ? 'anexos' : null);
-}
-function wzToggleEmoji(ev) {
-  if (ev) ev.stopPropagation();
-  const el = document.getElementById('wa-emoji');
-  const abrir = el && el.style.display === 'none';
-  if (abrir && !el.innerHTML) el.innerHTML = WZ_EMOJIS.map(e => `<button type="button" onclick="wzInserirEmoji('${e}')">${e}</button>`).join('');
-  wzMostrarPopups(abrir ? 'emoji' : null);
-}
-function wzInserirEmoji(e) {
-  const t = document.getElementById('whats-thread-texto');
-  if (!t) return;
-  const i = t.selectionStart != null ? t.selectionStart : t.value.length;
-  const f = t.selectionEnd != null ? t.selectionEnd : i;
-  t.value = t.value.slice(0, i) + e + t.value.slice(f);
-  t.focus({ preventScroll: true }); t.selectionStart = t.selectionEnd = i + e.length;
-  wzAutoAltura(t); wzBotaoEnviar();
-}
-document.addEventListener('click', (ev) => {
-  if (!ev.target.closest || ev.target.closest('#wz-anexos, #wa-emoji')) return;
-  wzMostrarPopups(null);
-});
-document.addEventListener('keydown', (ev) => {
-  if (ev.key !== 'Escape') return;
-  const visor = document.getElementById('wa-visor');
-  if (visor) { visor.remove(); return; }
-  const prev = document.getElementById('wa-prev');
-  if (prev && prev.style.display !== 'none') { wzFecharPrevia(); return; }
-  wzMostrarPopups(null);
-});
-
-function wzAnexosHtml() {
-  const it = (cor, rot, fn, d) => `<button type="button" onclick="wzMostrarPopups(null); ${fn}"><span class="ic" style="color:${cor}"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>${rot}</button>`;
-  return [
-    it('#7f66ff', 'Documento', "document.getElementById('wz-arquivo').click()", '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
-    it('#007bfc', 'Fotos e vídeos', "document.getElementById('wz-midia').click()", '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'),
-    it('#009de2', 'Contato', 'wzEnviarContato()', '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
-    it('#f0a12c', 'Localização', 'wzEnviarLocalizacao()', '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
-    it('#02a698', 'Respostas rápidas', 'wzRespostasRapidas()', '<path d="M4 5h16M4 10h16M4 15h10"/>'),
-    it('#ff2e74', 'Sugerir resposta (IA)', "wzIA(whatsConversaAtual,'sugerir'); wzTogglePainel(true)", '<path d="M12 3l1.9 4.7L19 9.2l-3.7 3.3.9 5-4.2-2.5L7.8 17.5l.9-5L5 9.2l5.1-1.5z"/>'),
-    it('#54656f', 'Agendar reunião', 'wzAgendar()', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>'),
-  ].join('');
-}
-
-// ---------------------------------------------------------------------- áudio
-function wzMostrarGravando(on) {
-  const comp = document.getElementById('wa-comp');
-  const rec = document.getElementById('wa-gravando');
-  if (comp) comp.style.display = on ? 'none' : 'flex';
-  if (rec) rec.style.display = on ? 'flex' : 'none';
-}
-
-async function alternarGravacaoAudio() {
-  if (whatsMediaRecorder && whatsMediaRecorder.state === 'recording') {
-    wzRecCancelado = false;
-    whatsMediaRecorder.stop();
-    return;
-  }
-  if (!whatsConversaAtual) { alert('Abra uma conversa primeiro.'); return; }
-  if (wzEhOficial()) { alert('Na API oficial, por enquanto, o painel envia só texto.'); return; }
-  if (!navigator.mediaDevices || !window.MediaRecorder) { alert('Seu navegador não suporta gravação de áudio.'); return; }
-  const alvo = whatsConversaAtual;
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const mimeCandidatos = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
-    const mime = mimeCandidatos.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
-    whatsMediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-    whatsAudioChunks = [];
-    wzRecCancelado = false;
-    whatsMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) whatsAudioChunks.push(e.data); };
-    whatsMediaRecorder.onstop = async () => {
-      stream.getTracks().forEach(t => t.stop());
-      clearInterval(wzRecTimer);
-      wzMostrarGravando(false);
-      if (wzRecCancelado) { whatsAudioChunks = []; return; }
-      const blob = new Blob(whatsAudioChunks, { type: whatsMediaRecorder.mimeType || 'audio/webm' });
-      if (blob.size < 1500) return;   // clique sem querer: nada pra mandar
-      const base64 = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
-        reader.readAsDataURL(blob);
-      });
-      await enviarAudioWhatsApp(alvo, base64, blob);
-    };
-    whatsMediaRecorder.start(250);
-    const ini = Date.now();
-    wzMostrarGravando(true);
-    const t = document.getElementById('wa-rec-tempo');
-    if (t) t.textContent = '0:00';
-    clearInterval(wzRecTimer);
-    wzRecTimer = setInterval(() => {
-      const s = Math.floor((Date.now() - ini) / 1000);
-      if (t) t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    }, 250);
-  } catch (e) {
-    alert('Não consegui acessar o microfone: ' + e.message);
-  }
-}
-
-function wzCancelarGravacao() {
-  if (whatsMediaRecorder && whatsMediaRecorder.state === 'recording') {
-    wzRecCancelado = true;
-    whatsMediaRecorder.stop();
-  } else wzMostrarGravando(false);
-}
-
-// ---------------------------------------------------------------------- anexos (fotos, vídeos, documentos)
-function wzArquivosEscolhidos(ev) {
-  const fs = [...((ev.target && ev.target.files) || [])];
-  ev.target.value = '';
-  if (fs.length) wzAbrirPrevia(fs);
-}
-const wzEnviarArquivo = wzArquivosEscolhidos;   // nome antigo, caso algum botão ainda chame
-
-function wzColar(ev) {
-  const fs = [...((ev.clipboardData && ev.clipboardData.files) || [])];
-  if (!fs.length) return;
-  ev.preventDefault();
-  wzAbrirPrevia(fs);
-}
-function wzArrastando(ev) {
-  if (!whatsConversaAtual || !ev.dataTransfer || ![...ev.dataTransfer.types].includes('Files')) return;
-  ev.preventDefault();
-  document.getElementById('wa-thread').classList.add('arrastando');
-}
-function wzArrastouFora(ev) {
-  if (ev.relatedTarget && ev.currentTarget.contains(ev.relatedTarget)) return;
-  document.getElementById('wa-thread').classList.remove('arrastando');
-}
-function wzSoltou(ev) {
-  const th = document.getElementById('wa-thread');
-  th.classList.remove('arrastando');
-  const fs = [...((ev.dataTransfer && ev.dataTransfer.files) || [])];
-  if (!fs.length || !whatsConversaAtual) return;
-  ev.preventDefault();
-  wzAbrirPrevia(fs);
-}
-
-function wzAbrirPrevia(files) {
-  if (!whatsConversaAtual) { alert('Abra uma conversa primeiro.'); return; }
-  if (wzEhOficial()) { alert('Na API oficial, por enquanto, o painel envia só texto.'); return; }
-  wzArquivosPendentes = files.slice(0, 10);
-  const f = wzArquivosPendentes[0];
-  const ehImg = f.type.startsWith('image/'), ehVid = f.type.startsWith('video/');
-  const url = ehImg || ehVid ? URL.createObjectURL(f) : null;
-  const ext = (f.name.includes('.') ? f.name.split('.').pop() : 'arq').toUpperCase().slice(0, 4);
-  const tam = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' kB';
-  const meio = ehImg ? `<img src="${url}" alt="">` : ehVid ? `<video src="${url}" controls></video>`
-    : `<div class="wa-prev-doc"><div class="wa-doc-ico o" style="width:76px;height:96px;font-size:15px;">${wzEsc(ext)}</div><div>${wzEsc(f.name)}</div><div>${tam}</div></div>`;
-  const prev = document.getElementById('wa-prev');
-  prev.innerHTML = `
-    <div class="wa-prev-top"><button type="button" class="wa-ico" title="Cancelar" onclick="wzFecharPrevia()">${WZ_SVG.x}</button>
-      <span>${files.length > 1 ? wzArquivosPendentes.length + ' arquivos' : wzEsc(f.name)}</span></div>
-    <div class="wa-prev-meio">${meio}</div>
-    ${wzArquivosPendentes.length > 1 ? `<div class="wa-prev-lista">${wzArquivosPendentes.map(x => `<span>${wzEsc(x.name)}</span>`).join('')}</div>` : ''}
-    <div class="wa-prev-baixo">
-      <input type="text" id="wa-prev-legenda" placeholder="Adicione uma legenda" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault(); wzEnviarPrevia();}">
-      <button type="button" class="wa-ico wa-principal on" title="Enviar" onclick="wzEnviarPrevia()">${WZ_SVG.enviar}</button>
-    </div>`;
-  prev.style.display = 'flex';
-  setTimeout(() => { const i = document.getElementById('wa-prev-legenda'); if (i) i.focus({ preventScroll: true }); }, 50);
-}
-
-function wzFecharPrevia() {
-  const prev = document.getElementById('wa-prev');
-  if (prev) { prev.style.display = 'none'; prev.innerHTML = ''; }
-  wzArquivosPendentes = [];
-}
-
-async function wzEnviarPrevia() {
-  const campo = document.getElementById('wa-prev-legenda');
-  const leg = ((campo && campo.value) || '').trim();
-  const fs = wzArquivosPendentes.slice();
-  wzFecharPrevia();
-  for (let i = 0; i < fs.length; i++) await wzEnviarMidia(fs[i], i === 0 ? leg : '');
-}
-
-async function wzEnviarMidia(arq, legenda) {
-  const alvo = whatsConversaAtual;
-  if (!alvo) return;
-  if (arq.size > 15 * 1024 * 1024) { alert(`"${arq.name}" é grande demais (máx. 15 MB).`); return; }
-  const tipo = arq.type.startsWith('image/') && arq.type !== 'image/gif' ? 'image'
-             : arq.type.startsWith('video/') ? 'video'
-             : arq.type.startsWith('audio/') ? 'audio' : 'document';
-  const base64 = await new Promise((ok, err) => {
-    const fr = new FileReader();
-    fr.onload = () => ok(String(fr.result).split(',')[1]);
-    fr.onerror = err; fr.readAsDataURL(arq);
-  });
-  let ok = true, erro = null, mensagemId = null;
-  try {
-    const resp = await chamarEvolution('POST', `/message/sendMedia/${EVOLUTION_INSTANCE}`, {
-      number: normalizarTelefoneWhats(alvo), mediatype: tipo, mimetype: arq.type || 'application/octet-stream',
-      media: base64, fileName: arq.name, caption: legenda || '' });
-    const data = await resp.json().catch(() => null);
-    const item = Array.isArray(data) ? data[0] : data;
-    mensagemId = (item && item.key && item.key.id) || null;
-    if (!resp.ok || respostaFalhou(item)) { ok = false; erro = erroDaEvolution(item) || `falha no envio (${resp.status})`; }
-  } catch (e) { ok = false; erro = e.message; }
-  const rotulo = legenda || { image: '📷 Imagem', video: '🎥 Vídeo', audio: 'Mensagem de voz' }[tipo] || arq.name;
-  const { data: gravada } = await sb.from('com_whatsapp_mensagens').insert([{
-    instancia: EVOLUTION_INSTANCE, telefone: alvo, direcao: 'enviada', mensagem: rotulo,
-    midia_tipo: tipo, midia_nome: arq.name, midia_mimetype: arq.type || null, mensagem_id: mensagemId,
-    enviado_por: (currentPerfil && currentPerfil.id) || null, origem: 'chat', status: ok ? 'enviado' : 'erro', erro,
-  }]).select();
-  const linha = gravada && gravada[0];
-  let url = null;
-  try { url = URL.createObjectURL(arq); } catch (e) { /* sem prévia local */ }
-  if (linha && url) midiaLocal[linha.id] = url;
-  if (url && mensagemId) midiaCache[mensagemId] = url;
-  if (linha && !whatsMensagens.some(m => m.id === linha.id)) whatsMensagens.push(linha);
-  if (whatsConversaAtual === alvo) renderThreadWhats(true);
-  renderListaConversas();
-  if (!ok) alert(`"${arq.name}" NÃO foi enviado: ${erro}`);
-}
-
-// ---------------------------------------------------------------------- dados do contato (direita)
-function wzTogglePainel(forcar) {
-  wzPainelAberto = typeof forcar === 'boolean' ? forcar : !wzPainelAberto;
-  try { localStorage.setItem('wa_painel_aberto', wzPainelAberto ? '1' : '0'); } catch (e) { /* segue */ }
-  const shell = document.getElementById('whats-shell');
-  if (shell) shell.classList.toggle('sem-painel', !wzPainelAberto);
-  const p = document.getElementById('wz-painel');
-  if (p) p.style.display = wzPainelAberto ? 'flex' : 'none';
-  if (wzPainelAberto) wzRenderPainel();
-}
-
-function renderThreadTagsWhats() {
-  const el = document.getElementById('whats-tags-atuais');
-  if (!el || !whatsConversaAtual) return;
-  const selecionadas = whatsConversaTagsMap[whatsConversaAtual] || [];
-  const tagsAtuais = selecionadas.map(tid => crmTags.find(t => t.id === tid)).filter(Boolean);
-  el.innerHTML = tagsAtuais.length
-    ? tagsAtuais.map(t => `<span class="whats-tag-atual" style="background:${t.cor}" onclick="toggleTagConversaWhats(${t.id})" title="Clique pra remover">${wzEsc(t.nome)} ✕</span>`).join('')
-    : '<span class="muted" style="font-size:.78rem;">Sem etiquetas</span>';
-  renderTagsPopoverWhats();
-}
-
-function wzRenderPainel() {
-  const el = document.getElementById('wz-painel-corpo');
-  if (!el) return;
-  const tel = whatsConversaAtual;
-  if (!tel) { el.innerHTML = '<div class="wz-vazio" style="padding:18px;">Selecione uma conversa para ver os dados do contato.</div>'; return; }
-  const m = wzM(tel);
-  const card = m.card_id ? (crmCards || []).find(c => c.id === m.card_id) : null;
-  const ia = wzIaCache[tel] || {};
-  const grupo = wzEhGrupo(tel);
-  const c = conversasAgrupadasWhats().find(x => x.telefone === tel);
-  const nome = (c && c.nome) || m.nome || wzFmtTel(tel) || (grupo ? 'Grupo' : tel);
-  const t = String(tel).replace(/'/g, '');
-
-  if (wzAba === 'config') { el.innerHTML = wzPainelConfig(t, m); return; }
-  if (wzAba === 'inteligencia') { el.innerHTML = wzPainelInteligencia(t, m, card, ia); return; }
-
-  const msgs = wzMsgsDaConversa(tel, c);
-  const perfil = `<div class="wz-bloco wa-perfil">${wzAvatarHtml(tel, nome, 'g')}
-      <div class="wa-perfil-nome">${wzEsc(nome)}</div>
-      <div class="wa-perfil-sub">${grupo ? 'Grupo' : wzEsc(wzFmtTel(tel) || 'Contato')}</div></div>`;
-
-  if (grupo) {
-    // nomes: de quem já falou no grupo, dos contatos do número e dos nomes salvos à mão
-    const nomes = {};
-    msgs.filter(x => x.direcao === 'recebida' && x.participante).forEach(x => { nomes[x.participante] = x.participante_nome || x.nome_contato || nomes[x.participante]; });
-    const info = wzGrupoInfo[tel];
-    if (info === undefined) wzCarregarGrupoInfo(tel);
-    const meu = String((whatsInstancias.find(i => i.instancia === EVOLUTION_INSTANCE) || {}).numero || '').replace(/\D/g, '');
-    let lista;
-    if (info && info.participantes) {
-      lista = info.participantes.map(p => {
-        const num = String(p.phoneNumber || p.id || '').split('@')[0].replace(/\D/g, '');
-        const eu = meu && num === meu;
-        const contato = whatsContatos.find(c => c.telefone === num);
-        return { tel: num, eu, admin: !!p.admin, nome: eu ? 'Você' : (whatsNomesManual[num] || nomes[num] || (contato && contato.nome) || null) };
-      }).sort((a, b) => (b.eu - a.eu) || (b.admin - a.admin) || (!!b.nome - !!a.nome) || String(a.nome || a.tel).localeCompare(String(b.nome || b.tel)));
-    } else {
-      lista = Object.keys(nomes).map(n => ({ tel: n, nome: nomes[n] }));
-    }
-    const tit = info && info.participantes ? `${info.participantes.length} membros` : (info === undefined || info === 'carregando' ? 'Carregando membros...' : 'Quem já falou aqui');
-    el.innerHTML = perfil + (info && info.desc ? `<div class="wz-bloco"><div class="wz-bloco-tit">Descrição do grupo</div><div style="white-space:pre-wrap; font-size:14px">${wzFormatarTexto(info.desc)}</div></div>` : '') + `
-      <div class="wz-bloco">
-        <div class="wz-bloco-tit">${tit}</div>
-        ${lista.length ? lista.map(p => `<div class="wa-participante"><div class="wa-av" style="background-color:${wzCorNome(p.tel || p.nome)}">${wzEsc(String(p.nome || p.tel || '?').replace(/^\+/, '').charAt(0).toUpperCase())}</div><div style="min-width:0; flex:1"><div>${wzEsc(p.nome || wzFmtTel(p.tel) || 'Participante')}</div>${p.nome && p.tel && !p.eu ? `<div class="muted" style="font-size:12px">${wzEsc(wzFmtTel(p.tel))}</div>` : ''}</div>${p.admin ? '<span class="wa-mini">Admin</span>' : ''}</div>`).join('')
-          : '<div class="wz-vazio">Ninguém falou no grupo ainda.</div>'}
-      </div>
-      <div class="wz-bloco ia">
-        <div class="wz-bloco-tit">Leitura da IA</div>
-        ${ia.resumo || m.resumo_ia ? `<div class="wz-ia-texto">${wzEsc(ia.resumo || m.resumo_ia)}</div>`
-          : `<button type="button" class="wz-link-bloco" onclick="wzIA('${t}','resumir')"><span>Resumir a conversa do grupo</span></button>`}
-      </div>`;
-    return;
-  }
-
-  const neg = (negocios || []).find(n => n.id === m.negocio_id);
-  el.innerHTML = perfil + `
-    <div class="wz-bloco">
-      <div class="wz-bloco-tit">Responsável</div>
-      <select class="wa-sel" onchange="wzAtribuir('${t}', this.value)">
-        <option value="">— sem dono —</option>
-        ${perfis.filter(p => !String(p.nome).toLowerCase().includes('n8n'))
-          .map(p => `<option value="${p.id}" ${m.responsavel_id === p.id ? 'selected' : ''}>${wzEsc(p.nome)}</option>`).join('')}
-      </select>
-    </div>
-
-    <div class="wz-bloco">
-      <div class="wz-bloco-tit">Etiquetas</div>
-      <div class="wa-tags"><div id="whats-tags-atuais" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"></div>
-        <div style="position:relative;"><button type="button" class="add-toggle" style="padding:2px 9px; font-size:.72rem;" onclick="toggleTagsPopoverWhats(event)">+ etiqueta</button>
-        <div id="whats-tags-popover" class="whats-tags-popover" style="display:none;"></div></div></div>
-    </div>
-
-    <div class="wz-bloco">
-      <div class="wz-bloco-tit">Sobre</div>
-      ${m.pessoa_email ? `<div class="wz-kv"><span class="k">E-mail</span><span class="v">${wzEsc(m.pessoa_email)}</span></div>` : ''}
-      ${card && card.campos_valores && card.campos_valores.cargo ? `<div class="wz-kv"><span class="k">Cargo</span><span class="v">${wzEsc(card.campos_valores.cargo)}</span></div>` : ''}
-      ${m.lead_score != null ? `<div class="wz-kv"><span class="k">Lead score</span><span class="v">${m.lead_score}/100</span></div>` : ''}
-      ${m.aguardando ? `<div class="wz-kv"><span class="k">Esperando resposta</span><span class="v wz-espera">${m.horas_esperando}h</span></div>` : ''}
-      <div class="wz-kv"><span class="k">Mensagens</span><span class="v">${msgs.length}</span></div>
-    </div>
-
-    <div class="wz-bloco">
-      <div class="wz-bloco-tit">Negócio</div>
-      ${m.card_id
-        ? `<button type="button" class="wz-link-bloco" onclick="wzAbrirCard(${Number(m.card_id)})"><span>${wzEsc(m.card_titulo || 'Abrir card')}</span>
-             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-           ${neg ? `<div class="wz-kv" style="margin-top:8px;"><span class="k">Reunião</span><span class="v">${wzEsc(neg.status)} · ${wzEsc(neg.data_agendada || '')}</span></div>` : ''}`
-        : `<div class="wz-vazio" style="margin-bottom:9px;">Este telefone ainda não está ligado a um lead do CRM.</div>
-           <button type="button" class="wz-link-bloco" onclick="wzCriarNegocio('${t}')"><span>Criar negócio a partir desta conversa</span>
-             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>`}
-    </div>
-
-    <div class="wz-bloco ia">
-      <div class="wz-bloco-tit">Leitura da IA</div>
-      ${ia.resumo
-        ? `<div class="wz-ia-texto">${wzEsc(ia.resumo)}</div><div class="muted" style="font-size:.7rem; margin-top:9px;">Gerado agora nesta sessão</div>`
-        : m.resumo_ia
-          ? `<div class="wz-ia-texto">${wzEsc(m.resumo_ia)}</div><div class="muted" style="font-size:.7rem; margin-top:9px;">Gerado em ${new Date(m.resumo_em).toLocaleString('pt-BR')}</div>`
-          : `<div class="wz-vazio">Ainda não resumi essa conversa.</div>
-             <button type="button" class="wz-link-bloco" style="margin-top:9px;" onclick="wzIA('${t}','resumir')"><span>Resumir a conversa</span>
-               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`}
-    </div>`;
-  renderThreadTagsWhats();
-}
-
-// ---------------------------------------------------------------------- início da aba
-async function initWhatsApp() {
-  await carregarInstanciasWhats();   // antes de tudo: define de qual número estamos falando
-  try { wzPainelAberto = localStorage.getItem('wa_painel_aberto') === '1'; } catch (e) { wzPainelAberto = false; }
-  wzTogglePainel(wzPainelAberto);
-  renderThreadWhats();
-  if (!EVOLUTION_INSTANCE) {
-    const el = document.getElementById('whats-lista-conversas');
-    if (el) el.innerHTML = '<div class="wa-vazio-lista">Nenhum número de WhatsApp liberado para o seu acesso.</div>';
-    return;
-  }
-  // tudo em paralelo: a lista aparece já com o que estava guardado e vai se completando
-  wzRestaurarChatsCache();
-  renderListaConversas();
-  verificarStatusWhats();
-  carregarContatosWhats();   // só alimenta a busca de "nova conversa": não segura a tela
-  carregarGruposEvoWhats();
-  await Promise.all([wzCarregarMeta(), wzCarregarRespostas(), carregarNomesManualWhats(), carregarMensagensWhats(),
-    carregarChatsEvoWhats().then(() => renderListaConversas())]);
-  renderListaConversas();
-  assinarRealtimeWhats();
-  wzBotaoEnviar();
-  if (!wzEvoTimer) {
-    // conversas que não passam pelo banco (ex.: mensagem de sistema) chegam pela Evolution: revisita a cada 90 s
-    wzEvoTimer = setInterval(async () => {
-      const aba = document.getElementById('tab-whatsapp');
-      if (document.hidden || !aba || !aba.classList.contains('active')) return;
-      await carregarChatsEvoWhats();
-      renderListaConversas();
-    }, 90000);
-  }
-}
 
 function wzEsc(t) {
   return String(t == null ? '' : t)
@@ -13621,10 +12536,8 @@ async function wzCarregarMeta() {
     // filtra pelo número em uso: a view atende as duas caixas, e como o mapa é indexado só
     // por telefone, sem isso a ficha de um número sobrescreveria a do outro quando a mesma
     // pessoa falasse com os dois.
-    const inst = EVOLUTION_INSTANCE;
     const { data } = await sb.from('com_whatsapp_lista').select('*')
-      .eq('instancia', inst);
-    if (inst !== EVOLUTION_INSTANCE) return;
+      .eq('instancia', EVOLUTION_INSTANCE);
     wzMeta = {};
     (data || []).forEach(r => { wzMeta[r.telefone] = r; });
   } catch (e) { wzMeta = {}; }
@@ -13632,14 +12545,25 @@ async function wzCarregarMeta() {
 
 function wzM(tel) { return wzMeta[tel] || {}; }
 
+function wzPassaFiltro(tel) {
+  const m = wzM(tel);
+  switch (wzFiltro) {
+    case 'minhas':       return !!(currentPerfil && m.responsavel_id === currentPerfil.id);
+    case 'alta':         return m.prioridade === 'alta' || Number(m.lead_score) >= 70;
+    case 'nao-lidas':    return !!m.nao_lida;
+    case 'sem-dono':     return !m.responsavel_id;
+    case 'sem-resposta': return !!m.aguardando && Number(m.horas_esperando) >= 24;
+    default:             return true;
+  }
+}
 
 function wzRenderChips() {
   const el = document.getElementById('wz-chips');
   if (!el) return;
-  const tels = conversasAgrupadasWhats().filter(c => c.temMensagem).map(c => c.telefone);
+  const tels = Object.keys(wzMeta);
   const conta = (f) => { const g = wzFiltro; wzFiltro = f; const n = tels.filter(wzPassaFiltro).length; wzFiltro = g; return n; };
   el.innerHTML = WZ_FILTROS.map(f => {
-    const n = ['todas', 'grupos', 'alta'].includes(f.id) ? 0 : conta(f.id);
+    const n = conta(f.id);
     return `<button type="button" class="wz-chip ${wzFiltro === f.id ? 'ativo' : ''}" onclick="wzSetFiltro('${f.id}')">${f.rot}${n ? ` <b>${n}</b>` : ''}</button>`;
   }).join('');
 }
@@ -13661,6 +12585,48 @@ function wzHoraCurta(iso) {
 }
 
 // ---------------------------------------------------------------- lista
+function renderListaConversas() {
+  const campo = document.getElementById('whats-nova-conversa');
+  const filtro = ((campo && campo.value) || '').toLowerCase().trim();
+  const digitos = filtro.replace(/\D/g, '');
+  let conversas = conversasAgrupadasWhats();
+
+  conversas = conversas.filter(c => wzPassaFiltro(c.telefone));
+  if (filtro) {
+    conversas = conversas.filter(c => {
+      const m = wzM(c.telefone);
+      return (c.nome || '').toLowerCase().includes(filtro)
+          || (m.card_titulo || '').toLowerCase().includes(filtro)
+          || (digitos && c.telefone.includes(digitos));
+    });
+  }
+
+  const el = document.getElementById('whats-lista-conversas');
+  if (!el) return;
+  el.innerHTML = conversas.length ? conversas.map(c => {
+    const m = wzM(c.telefone);
+    const nome = c.nome || m.nome || c.telefone;
+    const espera = m.aguardando && Number(m.horas_esperando) >= 24
+      ? `<span class="wz-espera">${Math.floor(Number(m.horas_esperando) / 24)}d sem resposta</span> · ` : '';
+    return `
+    <div class="whats-conversa-item ${c.telefone === whatsConversaAtual ? 'ativa' : ''}" onclick="abrirConversaWhats('${c.telefone}')">
+      <div class="whats-avatar" data-foto-telefone="${c.telefone}" style="background-color:${corAvatar(c.telefone)}">${wzEsc(nome).charAt(0).toUpperCase()}</div>
+      <div class="whats-conversa-corpo">
+        <div class="wz-linha-topo">
+          <span class="whats-conversa-nome">${wzEsc(nome)}</span>
+          <span class="whats-conversa-hora">${c.ultima ? wzHoraCurta(c.ultima.created_at) : ''}</span>
+          ${m.nao_lida ? '<span class="wz-ponto" title="não lida"></span>' : ''}
+        </div>
+        <div class="whats-conversa-preview">${espera}${c.temMensagem ? (c.ultima.direcao === 'enviada' ? '↩ ' : '') + wzEsc(previaMensagemWhats(c.ultima)).slice(0, 90) : '<span class="muted">Sem mensagens ainda</span>'}</div>
+        ${m.card_titulo ? `<div class="wz-negocio-chip"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>${wzEsc(m.card_titulo)}</span></div>` : ''}
+        ${tagsDaConversaHtml(c.telefone, 'tags-row')}
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty" style="padding:16px;">Nenhuma conversa neste filtro.</div>';
+
+  aplicarFotosNaTela(conversas.map(c => c.telefone));
+  wzRenderChips();
+}
 
 // ------------------------------------------------------------- abrir conversa
 // A carga inicial é um teto global; uma conversa antiga e longa pode ter mensagem fora dela.
@@ -13668,7 +12634,7 @@ function wzHoraCurta(iso) {
 async function carregarHistoricoDaConversa(telefone) {
   try {
     const linhas = await buscarPaginado('com_whatsapp_mensagens',
-      q => q.select(WZ_COLS).eq('instancia', EVOLUTION_INSTANCE).eq('telefone', telefone).order('created_at'));
+      q => q.select('*').eq('instancia', EVOLUTION_INSTANCE).eq('telefone', telefone).order('created_at'));
     if (!linhas || !linhas.length) return;
     const vistos = new Set(whatsMensagens.map(m => m.id));
     const novas = linhas.filter(m => !vistos.has(m.id));
@@ -13679,6 +12645,18 @@ async function carregarHistoricoDaConversa(telefone) {
   } catch (e) { /* sem histórico extra o chat ainda funciona com o que já está carregado */ }
 }
 
+async function abrirConversaWhats(telefone) {
+  whatsConversaAtual = telefone;
+  const badge = document.getElementById('whats-badge');
+  if (badge) badge.style.display = 'none';
+  renderListaConversas();
+  renderThreadWhats();
+  renderThreadTagsWhats();
+  wzRenderPainel();
+  wzMarcarLida(telefone);
+  await carregarHistoricoDaConversa(telefone);
+  if (whatsConversaAtual === telefone) renderThreadWhats();
+}
 
 async function wzMarcarLida(telefone) {
   const m = wzM(telefone);
@@ -13712,10 +12690,139 @@ document.addEventListener('click', wzFecharMenuMsg);
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') wzFecharMenuMsg(); });
 document.addEventListener('scroll', wzFecharMenuMsg, true);
 
+function wzAbrirMenuMsg(ev, id) {
+  ev.stopPropagation();
+  const aberto = document.getElementById('wz-menu-msg');
+  const mesmo = aberto && aberto.dataset.id === String(id);
+  wzFecharMenuMsg();
+  if (mesmo) return;
+  const m = whatsMensagens.find(x => x.id === id);
+  if (!m) return;
+  const podeTodos = m.direcao === 'enviada' && !!m.mensagem_id && m.status !== 'erro' && m.status !== 'apagada';
+  const lixo = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+  const menu = document.createElement('div');
+  menu.id = 'wz-menu-msg'; menu.className = 'wz-menu-msg'; menu.dataset.id = id;
+  menu.innerHTML = `<button type="button" onclick="wzApagarParaMim(${id})">${lixo}Apagar para mim</button>`
+    + (podeTodos ? `<button type="button" class="perigo" onclick="wzApagarParaTodos(${id})">${lixo}Apagar para todos</button>` : '');
+  document.body.appendChild(menu);
+  const b = ev.currentTarget.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+  let left = m.direcao === 'enviada' ? b.right - w : b.left;
+  left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+  let top = b.bottom + 4;
+  if (top + h > window.innerHeight - 8) top = Math.max(8, b.top - h - 4);
+  menu.style.left = left + 'px'; menu.style.top = top + 'px';
+}
 
+async function wzApagarParaMim(id) {
+  const m = whatsMensagens.find(x => x.id === id);
+  if (!m || wzOcupado['apagar' + id]) return;
+  if (!confirm('Apagar só para mim?\n\nA mensagem some deste painel (para todo o time), mas continua no WhatsApp.')) return;
+  wzOcupado['apagar' + id] = true;
+  try {
+    // .select() devolve as linhas apagadas: com RLS, um delete bloqueado volta "sem erro" e sem linhas
+    const { data, error } = await sb.from('com_whatsapp_mensagens').delete().eq('id', id).select();
+    if (error || !data || !data.length) { alert('Não consegui apagar a mensagem' + (error ? ': ' + error.message : '.')); return; }
+    whatsMensagens = whatsMensagens.filter(x => x.id !== id);
+    renderThreadWhats(); renderListaConversas();
+  } catch (e) { alert('Não consegui apagar a mensagem: ' + e.message); }
+  finally { delete wzOcupado['apagar' + id]; }
+}
 
+async function wzApagarParaTodos(id) {
+  const m = whatsMensagens.find(x => x.id === id);
+  if (!m || !m.mensagem_id || wzOcupado['apagar' + id]) return;
+  const c = conversasAgrupadasWhats().find(x => x.telefone === m.telefone);
+  const nome = (c && c.nome) || m.telefone;
+  if (!confirm(`Apagar para todos?\n\nA mensagem some também do WhatsApp de ${nome}. Não dá pra desfazer.`)) return;
+  wzOcupado['apagar' + id] = true;
+  try {
+    const resp = await chamarEvolution('DELETE', `/chat/deleteMessageForEveryone/${EVOLUTION_INSTANCE}`,
+      { id: m.mensagem_id, remoteJid: `${m.telefone}@s.whatsapp.net`, fromMe: true });
+    const dados = await resp.json().catch(() => null);
+    const item = Array.isArray(dados) ? dados[0] : dados;
+    if (!resp.ok || respostaFalhou(item)) {
+      alert('O WhatsApp não deixou apagar para todos' + (erroDaEvolution(item) ? ': ' + erroDaEvolution(item) : ' (o prazo do WhatsApp pode ter passado).') + '\n\nVocê ainda pode usar "Apagar para mim".');
+      return;
+    }
+    const { error } = await sb.from('com_whatsapp_mensagens').update({ status: 'apagada' }).eq('id', id);
+    m.status = 'apagada';   // no WhatsApp já foi: a tela reflete isso mesmo se o registro no painel falhar
+    if (error) alert('Apaguei no WhatsApp, mas não consegui atualizar o painel: ' + error.message);
+    renderThreadWhats(); renderListaConversas();
+  } catch (e) { alert('Não consegui apagar para todos: ' + e.message); }
+  finally { delete wzOcupado['apagar' + id]; }
+}
 
 // ------------------------------------------------------------------ thread
+function renderThreadWhats() {
+  const tel = whatsConversaAtual;
+  const head = document.getElementById('whats-thread-header');
+  const barra = document.getElementById('wz-toolbar');
+  const buscaBox = document.getElementById('wz-busca-conversa');
+  const anexos = document.getElementById('wz-anexos');
+  if (!head) return;
+
+  if (!tel) {
+    head.innerHTML = '<span class="muted">Selecione uma conversa</span>';
+    if (barra) barra.style.display = 'none';
+    if (buscaBox) buscaBox.style.display = 'none';
+    if (anexos) anexos.style.display = 'none';
+    return;
+  }
+
+  const c = conversasAgrupadasWhats().find(x => x.telefone === tel);
+  const m = wzM(tel);
+  const nome = (c && c.nome) || m.nome || tel;
+
+  head.innerHTML = `
+    <div class="wz-th-top">
+      <div class="whats-avatar grande" data-foto-telefone="${tel}" style="background-color:${corAvatar(tel)}">${wzEsc(nome).charAt(0).toUpperCase()}</div>
+      <div class="wz-th-info">
+        <div class="wz-th-nome"><span class="wz-nome-txt">${wzEsc(nome)}</span>
+          <span class="wz-canal"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>Atendimento WhatsApp</span>
+        </div>
+        <div class="wz-th-sub">${wzEsc(tel)} · <span class="wz-th-inst">Instância ${wzEsc(EVOLUTION_INSTANCE)}${m.total_msgs ? ` · ${m.total_msgs} mensagens` : ''}</span></div>
+      </div>
+      <div class="wz-dono">
+        <span class="muted">Responsável</span>
+        <select onchange="wzAtribuir('${tel}', this.value)">
+          <option value="">— sem dono —</option>
+          ${perfis.filter(p => !String(p.nome).toLowerCase().includes('n8n'))
+            .map(p => `<option value="${p.id}" ${m.responsavel_id === p.id ? 'selected' : ''}>${wzEsc(p.nome)}</option>`).join('')}
+        </select>
+      </div>
+      <button type="button" class="wz-ico-btn ${wzPainelAberto ? 'on' : ''}" onclick="wzTogglePainel()" title="Mostrar/esconder a ficha do contato" aria-label="Mostrar ou esconder a ficha do contato"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+    </div>`;
+  aplicarFotosNaTela([tel]);
+
+  if (barra) { barra.style.display = 'flex'; barra.innerHTML = wzToolbarHtml(tel, m); }
+  if (buscaBox) buscaBox.style.display = 'block';
+  if (anexos) { anexos.style.display = 'flex'; anexos.innerHTML = wzAnexosHtml(); }
+
+  // mensagens, com destaque do termo buscado
+  const campoBusca = document.getElementById('wz-busca-msg');
+  const termo = ((campoBusca && campoBusca.value) || '').trim().toLowerCase();
+  let msgs = c ? c.mensagens : [];
+  if (termo) msgs = msgs.filter(x => x.status !== 'apagada' && String(x.mensagem || '').toLowerCase().includes(termo));
+
+  const el = document.getElementById('whats-thread-mensagens');
+  el.innerHTML = msgs.length ? msgs.map(x => {
+    const apagada = x.status === 'apagada';
+    let corpo = apagada
+      ? `<span class="wz-apagada"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>${x.direcao === 'enviada' ? 'Você apagou esta mensagem' : 'Mensagem apagada'}</span>`
+      : corpoBolhaWhats(x);
+    if (termo && x.mensagem && !apagada) {
+      const re = new RegExp('(' + termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+      corpo = corpo.replace(/>([^<]+)</g, (t, txt) => '>' + txt.replace(re, '<mark class="wz-marca">$1</mark>') + '<');
+    }
+    return `<div class="whats-bolha ${x.direcao}" data-msg-id="${x.id}">
+      <button type="button" class="wz-bolha-menu" onclick="wzAbrirMenuMsg(event, ${x.id})" title="Apagar mensagem" aria-label="Opções da mensagem"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      <div class="wz-corpo">${corpo}</div>
+      <div class="whats-bolha-hora">${new Date(x.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</div>
+    </div>`;
+  }).join('') : `<div class="empty">${termo ? 'Nenhuma mensagem com esse termo.' : 'Nenhuma mensagem ainda — manda a primeira!'}</div>`;
+  if (!termo) el.scrollTop = el.scrollHeight;
+  msgs.filter(x => x.midia_tipo === 'audio' && x.status !== 'apagada').forEach(x => carregarMidiaBolhaWhats(x.id, 'audio'));
+}
 
 function wzToolbarHtml(tel, m) {
   const ico = (d) => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -13736,8 +12843,33 @@ function wzToolbarHtml(tel, m) {
     `;
 }
 
+function wzAnexosHtml() {
+  const ico = (d) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const gravando = !!(typeof whatsMediaRecorder !== 'undefined' && whatsMediaRecorder && whatsMediaRecorder.state === 'recording');
+  // só ícones, com dica ao passar o mouse: ficam na mesma linha do campo de texto e sobra altura pro chat
+  const bt = (rot, onclick, d, extra) => `<button type="button" class="wz-anexo ${extra || ''}" onclick="${onclick}" title="${rot}" aria-label="${rot}">${ico(d)}</button>`;
+  return [
+    bt('Anexar arquivo', "document.getElementById('wz-arquivo').click()", '<path d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l9.19-9.19a3.33 3.33 0 0 1 4.71 4.71l-9.2 9.19a1.67 1.67 0 0 1-2.35-2.36l8.49-8.48"/>'),
+    gravando
+      ? `<button type="button" class="wz-anexo gravando" onclick="alternarGravacaoAudio()" title="Parar e enviar o áudio">${ico('<path d="M12 2.5a2.7 2.7 0 0 0-2.7 2.7v6a2.7 2.7 0 0 0 5.4 0v-6A2.7 2.7 0 0 0 12 2.5z"/><path d="M18.5 11v.5a6.5 6.5 0 0 1-13 0V11"/><path d="M12 18v3.5"/>')} Parar e enviar</button>`
+      : bt('Gravar áudio', 'alternarGravacaoAudio()', '<path d="M12 2.5a2.7 2.7 0 0 0-2.7 2.7v6a2.7 2.7 0 0 0 5.4 0v-6A2.7 2.7 0 0 0 12 2.5z"/><path d="M18.5 11v.5a6.5 6.5 0 0 1-13 0V11"/><path d="M12 18v3.5"/>'),
+    bt('Enviar localização', 'wzEnviarLocalizacao()', '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
+    bt('Enviar contato', 'wzEnviarContato()', '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.4"/><path d="M5.5 17a3.8 3.8 0 0 1 7 0M15 9h4M15 13h4"/>'),
+    bt('Agendar mensagem', 'wzAgendar()', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>'),
+    bt('Sugerir resposta (IA)', "wzIA(whatsConversaAtual,'sugerir')", '<path d="M12 3l1.9 4.7L19 9.2l-3.7 3.3.9 5-4.2-2.5L7.8 17.5l.9-5L5 9.2l5.1-1.5z"/>'),
+    bt('Respostas rápidas', 'wzRespostasRapidas()', '<path d="M4 5h16M4 10h16M4 15h10"/>'),
+  ].join('');
+}
 
 // ------------------------------------------------------- painel da direita
+function wzTogglePainel() {
+  wzPainelAberto = !wzPainelAberto;
+  const shell = document.getElementById('whats-shell');
+  if (shell) shell.classList.toggle('sem-painel', !wzPainelAberto);
+  const p = document.getElementById('wz-painel');
+  if (p) p.style.display = wzPainelAberto ? 'flex' : 'none';
+  renderThreadWhats();
+}
 
 function wzSetAba(aba) {
   wzAba = aba;
@@ -13746,6 +12878,65 @@ function wzSetAba(aba) {
   wzRenderPainel();
 }
 
+function wzRenderPainel() {
+  const el = document.getElementById('wz-painel-corpo');
+  if (!el) return;
+  const tel = whatsConversaAtual;
+  if (!tel) { el.innerHTML = '<div class="wz-vazio">Selecione uma conversa para ver a ficha do contato.</div>'; return; }
+  const m = wzM(tel);
+  const card = m.card_id ? (crmCards || []).find(c => c.id === m.card_id) : null;
+  const ia = wzIaCache[tel] || {};
+
+  if (wzAba === 'config') { el.innerHTML = wzPainelConfig(tel, m); return; }
+  if (wzAba === 'inteligencia') { el.innerHTML = wzPainelInteligencia(tel, m, card, ia); return; }
+
+  const nome = m.nome || tel;
+  const neg = (negocios || []).find(n => n.id === m.negocio_id);
+  el.innerHTML = `
+    <div class="wz-bloco">
+      <div class="wz-bloco-tit"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Contato</div>
+      <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+        <div class="whats-avatar" data-foto-telefone="${tel}" style="background-color:${corAvatar(tel)}">${wzEsc(nome).charAt(0).toUpperCase()}</div>
+        <div style="min-width:0;">
+          <div style="font-weight:700; font-size:.9rem;">${wzEsc(nome)}</div>
+          <div class="muted" style="font-size:.74rem;">Atendimento WhatsApp</div>
+        </div>
+      </div>
+      <div class="wz-kv"><span class="k">Telefone</span><span class="v">${wzEsc(tel)}</span></div>
+      ${m.pessoa_email ? `<div class="wz-kv"><span class="k">E-mail</span><span class="v">${wzEsc(m.pessoa_email)}</span></div>` : ''}
+      ${card && card.campos_valores && card.campos_valores.cargo ? `<div class="wz-kv"><span class="k">Cargo</span><span class="v">${wzEsc(card.campos_valores.cargo)}</span></div>` : ''}
+      ${m.lead_score != null ? `<div class="wz-kv"><span class="k">Lead score</span><span class="v">${m.lead_score}/100</span></div>` : ''}
+      <div class="wz-kv"><span class="k">Responsável</span><span class="v">${wzEsc(m.responsavel_nome || '— sem dono —')}</span></div>
+      ${m.aguardando ? `<div class="wz-kv"><span class="k">Esperando resposta</span><span class="v wz-espera">${m.horas_esperando}h</span></div>` : ''}
+    </div>
+
+    <div class="wz-bloco">
+      <div class="wz-bloco-tit"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Negócio</div>
+      ${m.card_id
+        ? `<button type="button" class="wz-link-bloco" onclick="wzAbrirCard(${m.card_id})">
+             <span>${wzEsc(m.card_titulo || 'Abrir card')}</span>
+             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+           </button>
+           ${neg ? `<div class="wz-kv" style="margin-top:8px;"><span class="k">Reunião</span><span class="v">${wzEsc(neg.status)} · ${wzEsc(neg.data_agendada || '')}</span></div>` : ''}`
+        : `<div class="wz-vazio" style="margin-bottom:9px;">Esse telefone ainda não está ligado a nenhum lead do CRM.</div>
+           <button type="button" class="wz-link-bloco" onclick="wzCriarNegocio('${tel}')"><span>Criar negócio a partir desta conversa</span>
+             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>`}
+    </div>
+
+    <div class="wz-bloco ia">
+      <div class="wz-bloco-tit"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.7L19 9.2l-3.7 3.3.9 5-4.2-2.5L7.8 17.5l.9-5L5 9.2l5.1-1.5z"/></svg>Leitura da IA</div>
+      ${ia.resumo
+        ? `<div class="wz-ia-texto">${wzEsc(ia.resumo)}</div>
+           <div class="muted" style="font-size:.7rem; margin-top:9px;">Gerado agora nesta sessão</div>`
+        : m.resumo_ia
+          ? `<div class="wz-ia-texto">${wzEsc(m.resumo_ia)}</div>
+             <div class="muted" style="font-size:.7rem; margin-top:9px;">Gerado em ${new Date(m.resumo_em).toLocaleString('pt-BR')}</div>`
+          : `<div class="wz-vazio">Ainda não resumi essa conversa.</div>
+             <button type="button" class="wz-link-bloco" style="margin-top:9px;" onclick="wzIA('${tel}','resumir')"><span>Resumir a conversa</span>
+               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`}
+    </div>`;
+  aplicarFotosNaTela([tel]);
+}
 
 function wzPainelInteligencia(tel, m, card, ia) {
   const t = ia.triagem;
@@ -13969,6 +13160,31 @@ async function wzAgendar() {
 }
 
 // ---- anexos (Evolution aceita base64 em sendMedia)
+async function wzEnviarArquivo(ev) {
+  const arq = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!arq || !whatsConversaAtual) return;
+  if (arq.size > 12 * 1024 * 1024) { alert('Arquivo muito grande (máx. 12 MB).'); return; }
+  const tipo = arq.type.startsWith('image/') ? 'image'
+             : arq.type.startsWith('video/') ? 'video'
+             : arq.type.startsWith('audio/') ? 'audio' : 'document';
+  const base64 = await new Promise((ok, err) => {
+    const fr = new FileReader();
+    fr.onload = () => ok(String(fr.result).split(',')[1]);
+    fr.onerror = err; fr.readAsDataURL(arq);
+  });
+  try {
+    const r = await chamarEvolution('POST', `/message/sendMedia/${EVOLUTION_INSTANCE}`, {
+      number: whatsConversaAtual, mediatype: tipo, mimetype: arq.type,
+      media: base64, fileName: arq.name, caption: '' });
+    if (r && r.error) throw new Error(r.error.message || 'erro na Evolution');
+    await sb.from('com_whatsapp_mensagens').insert({
+      telefone: whatsConversaAtual, direcao: 'enviada', mensagem: '',
+      midia_tipo: tipo, midia_nome: arq.name, midia_mimetype: arq.type,
+      enviado_por: (currentPerfil && currentPerfil.id) || null, origem: 'painel' });
+    await carregarMensagensWhats(); renderThreadWhats();
+  } catch (e) { alert('Não consegui enviar o arquivo: ' + e.message); }
+}
 
 async function wzEnviarLocalizacao() {
   if (!whatsConversaAtual) return;
@@ -13982,7 +13198,7 @@ async function wzEnviarLocalizacao() {
       latitude: Number(lat), longitude: Number(lng) });
     if (r && r.error) throw new Error(r.error.message || 'erro na Evolution');
     await sb.from('com_whatsapp_mensagens').insert({
-      instancia: EVOLUTION_INSTANCE, telefone: whatsConversaAtual, direcao: 'enviada', mensagem: `📍 ${nome}`,
+      telefone: whatsConversaAtual, direcao: 'enviada', mensagem: `📍 ${nome}`,
       enviado_por: (currentPerfil && currentPerfil.id) || null, origem: 'painel' });
     await carregarMensagensWhats(); renderThreadWhats();
   } catch (e) { alert('Não consegui enviar a localização: ' + e.message); }
@@ -13998,7 +13214,7 @@ async function wzEnviarContato() {
       contact: [{ fullName: nome, wuid: fone.replace(/\D/g, ''), phoneNumber: fone }] });
     if (r && r.error) throw new Error(r.error.message || 'erro na Evolution');
     await sb.from('com_whatsapp_mensagens').insert({
-      instancia: EVOLUTION_INSTANCE, telefone: whatsConversaAtual, direcao: 'enviada', mensagem: `👤 Contato: ${nome} — ${fone}`,
+      telefone: whatsConversaAtual, direcao: 'enviada', mensagem: `👤 Contato: ${nome} — ${fone}`,
       enviado_por: (currentPerfil && currentPerfil.id) || null, origem: 'painel' });
     await carregarMensagensWhats(); renderThreadWhats();
   } catch (e) { alert('Não consegui enviar o contato: ' + e.message); }
@@ -16870,293 +16086,6 @@ body.waof-escolhendo #waof-flutua{display:flex}#waof-flutua button{border:1px so
 #waof-modal label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 5px}#waof-modal .btn{width:auto;padding:10px 16px}
 .waof-res{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13.5px}.waof-res strong{font-size:22px;color:#10A060}
 </style>
-<style id="wa-web">
-/* ===== Aba WhatsApp com cara e uso de WhatsApp Web (03/12/2026). Fica no fim do arquivo de propósito:
-   vence as regras antigas de .whats-* e .wz-*. Cores no tema claro e no escuro do painel. ===== */
-#tab-whatsapp {
-  --wa-bg: #f0f2f5; --wa-list: #ffffff; --wa-hover: #f5f6f6; --wa-ativo: #f0f2f5; --wa-borda: #e9edef;
-  --wa-txt: #111b21; --wa-sub: #667781; --wa-ico: #54656f; --wa-verde: #00a884; --wa-badge: #25d366;
-  --wa-chat: #efeae2; --wa-in: #ffffff; --wa-out: #d9fdd3; --wa-input: #ffffff; --wa-dia: #ffffff;
-  --wa-sombra: 0 1px .5px rgba(11,20,26,.13); --wa-azul: #53bdeb; --wa-link: #027eb5; --wa-menu: #ffffff;
-  --wa-doodle: rgba(17,27,33,.055);
-}
-html[data-tema="dark"] #tab-whatsapp {
-  --wa-bg: #202c33; --wa-list: #111b21; --wa-hover: #202c33; --wa-ativo: #2a3942; --wa-borda: #222d34;
-  --wa-txt: #e9edef; --wa-sub: #8696a0; --wa-ico: #aebac1; --wa-chat: #0b141a; --wa-in: #202c33; --wa-out: #005c4b;
-  --wa-input: #2a3942; --wa-dia: #182229; --wa-sombra: 0 1px .5px rgba(11,20,26,.4); --wa-link: #53bdeb; --wa-menu: #233138;
-  --wa-doodle: rgba(233,237,239,.035);
-}
-#tab-whatsapp .wa-card { border-radius: 10px; border: 1px solid var(--wa-borda); box-shadow: var(--sombra-1); overflow: clip !important; }
-#tab-whatsapp .whats-chat-shell { display: grid; grid-template-columns: clamp(300px, 30%, 420px) minmax(0,1fr) 300px; gap: 0;
-  grid-template-rows: minmax(0,1fr); height: calc(100vh - 150px); min-height: 560px; background: var(--wa-list); overflow: clip; }
-/* no computador a aba vira uma tela só: o chat ocupa exatamente o espaço que sobra (nada corta em cima) */
-@media (min-width: 781px) {
-  #tab-whatsapp .whats-chat-shell { flex: 1; height: auto; min-height: 0; }
-  /* tela cheia como o WhatsApp Web: some o topo do painel e a faixa "Conversas | API oficial" */
-  .main-content .wrap:has(#tab-whatsapp.active) { max-width: none; padding: 0; }
-  .main-content .wrap:has(#tab-whatsapp.active) > header.topbar { display: none; }
-  #tab-whatsapp:not(.modo-of) > .waof-seg { display: none; }
-  #tab-whatsapp.modo-of { padding: 14px 18px; overflow: auto; }
-  #tab-whatsapp .wa-card { border-radius: 0; border: 0; box-shadow: none; }
-}
-#tab-whatsapp .whats-chat-shell.sem-painel { grid-template-columns: clamp(300px, 30%, 420px) minmax(0,1fr); }
-#tab-whatsapp .whats-conversas, #tab-whatsapp .whats-thread, #tab-whatsapp .wz-painel {
-  border: 0; border-radius: 0; box-shadow: none; background: var(--wa-list); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-#tab-whatsapp .whats-conversas { border-right: 1px solid var(--wa-borda); }
-#tab-whatsapp .wz-painel { border-left: 1px solid var(--wa-borda); }
-#tab-whatsapp .whats-thread { position: relative; background: var(--wa-chat); }
-#tab-whatsapp button { font-family: inherit; }
-
-/* ---------- botões de ícone ---------- */
-#tab-whatsapp .wa-ico { background: none; border: 0; color: var(--wa-ico); cursor: pointer; width: 40px; height: 40px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0; transition: background .15s; }
-#tab-whatsapp .wa-ico:hover { background: rgba(var(--ink-shadow, 11,20,26), .08); }
-html[data-tema="dark"] #tab-whatsapp .wa-ico:hover { background: rgba(255,255,255,.08); }
-
-/* ---------- coluna da lista ---------- */
-#tab-whatsapp .wa-lhead { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 6px 16px; min-height: 59px; box-sizing: border-box; }
-#tab-whatsapp .wa-lhead h2 { margin: 0; font-size: 22px; font-weight: 700; color: var(--wa-txt); letter-spacing: -.01em; }
-#tab-whatsapp .wa-lhead-acoes { display: flex; align-items: center; gap: 2px; }
-#tab-whatsapp .wa-status { font-size: 11px; padding: 3px 9px; border-radius: 999px; margin-right: 4px; white-space: nowrap; }
-#tab-whatsapp .wz-inst-seletor { display: flex; gap: 6px; padding: 0 12px 8px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-#tab-whatsapp .wz-inst { border: 1px solid var(--wa-borda); background: var(--wa-list); color: var(--wa-sub); border-radius: 999px;
-  padding: 5px 11px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-#tab-whatsapp .wz-inst.ativo { background: rgba(0,168,132,.14); color: var(--wa-verde); border-color: transparent; font-weight: 600; }
-#tab-whatsapp .wz-inst-bolha { width: 8px; height: 8px; border-radius: 50%; }
-#tab-whatsapp .wa-busca { margin: 0 12px 8px; position: relative; }
-#tab-whatsapp .wa-busca svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--wa-sub); pointer-events: none; }
-#tab-whatsapp .wa-busca input { width: 100%; box-sizing: border-box; height: 36px; padding: 0 12px 0 44px; border-radius: 8px; border: 0;
-  background: var(--wa-bg); color: var(--wa-txt); font-size: 14px; outline: none; }
-#tab-whatsapp .wa-busca input::placeholder { color: var(--wa-sub); }
-#tab-whatsapp .wa-chips { display: flex; gap: 8px; padding: 0 12px 8px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-#tab-whatsapp .wz-chip { border: 0; background: var(--wa-bg); color: var(--wa-sub); border-radius: 999px; padding: 6px 12px; font-size: 14px;
-  cursor: pointer; white-space: nowrap; box-shadow: none; transform: none; }
-#tab-whatsapp .wz-chip.ativo { background: rgba(0,168,132,.16); color: var(--wa-verde); }
-html[data-tema="dark"] #tab-whatsapp .wz-chip.ativo { background: #0a332c; color: #00a884; }
-#tab-whatsapp .wz-chip b { font-weight: 600; margin-left: 2px; }
-#tab-whatsapp .wa-novo { padding: 0 12px 10px; flex-direction: column; gap: 6px; }
-#tab-whatsapp .wa-novo.open { display: flex; }
-#tab-whatsapp .wa-novo input { padding: 9px 11px; border-radius: 8px; border: 1px solid var(--wa-borda); background: var(--wa-bg); color: var(--wa-txt); }
-#tab-whatsapp .wa-lista { flex: 1; overflow-y: auto; padding: 0; }
-#tab-whatsapp .wa-item { display: flex; align-items: center; gap: 13px; padding: 0 12px 0 13px; min-height: 72px; cursor: pointer; position: relative; }
-#tab-whatsapp .wa-item:hover { background: var(--wa-hover); }
-#tab-whatsapp .wa-item.ativa { background: var(--wa-ativo); }
-#tab-whatsapp .wa-item-corpo { flex: 1; min-width: 0; min-height: 72px; padding: 9px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
-  border-bottom: 1px solid var(--wa-borda); padding-right: 2px; }
-#tab-whatsapp .wa-item:last-child .wa-item-corpo { border-bottom: 0; }
-#tab-whatsapp .wa-item-l1, #tab-whatsapp .wa-item-l2 { display: flex; align-items: center; gap: 6px; min-width: 0; }
-#tab-whatsapp .wa-item-nome { flex: 1; min-width: 0; font-size: 17px; color: var(--wa-txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#tab-whatsapp .wa-item-hora { font-size: 12px; color: var(--wa-sub); flex: 0 0 auto; }
-#tab-whatsapp .wa-item-hora.nova { color: var(--wa-badge); font-weight: 500; }
-#tab-whatsapp .wa-item-l2 { margin-top: 2px; }
-#tab-whatsapp .wa-item-prev { flex: 1; min-width: 0; font-size: 14px; color: var(--wa-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  display: flex; align-items: center; gap: 3px; }
-#tab-whatsapp .wa-item-prev .wa-prev-txt { overflow: hidden; text-overflow: ellipsis; }
-#tab-whatsapp .wa-item-prev svg { flex: 0 0 auto; }
-#tab-whatsapp .wa-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--wa-badge); color: #fff;
-  font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
-html[data-tema="dark"] #tab-whatsapp .wa-badge { color: #111b21; }
-#tab-whatsapp .wa-item-extra { display: flex; gap: 5px; align-items: center; margin-top: 3px; min-width: 0; }
-#tab-whatsapp .wa-mini { font-size: 11px; color: var(--wa-sub); background: var(--wa-bg); border-radius: 4px; padding: 1px 6px; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
-#tab-whatsapp .wa-mini.alerta { color: #d93a3a; }
-#tab-whatsapp .wa-item .tags-row { display: flex; gap: 3px; }
-#tab-whatsapp .wa-mais { display: block; margin: 10px auto 16px; border: 0; background: var(--wa-bg); color: var(--wa-sub); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
-#tab-whatsapp .wa-vazio-lista { padding: 28px 20px; text-align: center; color: var(--wa-sub); font-size: 14px; }
-
-/* avatar */
-#tab-whatsapp .wa-av { width: 49px; height: 49px; border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 19px; font-weight: 500; background-size: cover; background-position: center; box-shadow: none; }
-#tab-whatsapp .wa-av.p { width: 40px; height: 40px; font-size: 16px; }
-#tab-whatsapp .wa-av.g { width: 200px; height: 200px; font-size: 64px; margin: 0 auto; }
-#tab-whatsapp .wa-av.grupo { background-color: #dfe5e7 !important; color: #fff; }
-html[data-tema="dark"] #tab-whatsapp .wa-av.grupo { background-color: #6a7175 !important; }
-
-/* ---------- topo da conversa ---------- */
-#tab-whatsapp .wa-thead { display: flex; align-items: center; gap: 4px; padding: 0 12px 0 16px; height: 59px; flex: 0 0 auto; box-sizing: border-box;
-  background: var(--wa-bg); border-bottom: 1px solid var(--wa-borda); }
-#tab-whatsapp .whats-thread.vazia .wa-thead, #tab-whatsapp .whats-thread.vazia .wa-compositor { display: none; }
-#tab-whatsapp .wa-th { flex: 1; min-width: 0; display: flex; align-items: center; gap: 13px; cursor: pointer; height: 100%; }
-#tab-whatsapp .wa-th-txt { min-width: 0; }
-#tab-whatsapp .wa-th-nome { font-size: 16px; color: var(--wa-txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#tab-whatsapp .wa-th-sub { font-size: 13px; color: var(--wa-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-#tab-whatsapp .wa-th-acoes { display: flex; align-items: center; gap: 2px; }
-#tab-whatsapp .wa-busca-msg { display: flex; align-items: center; gap: 6px; padding: 7px 12px; background: var(--wa-bg); border-bottom: 1px solid var(--wa-borda); }
-#tab-whatsapp .wa-busca-msg input { flex: 1; height: 34px; border: 0; border-radius: 8px; padding: 0 12px; background: var(--wa-input); color: var(--wa-txt); outline: none; }
-
-/* ---------- área das mensagens ---------- */
-#tab-whatsapp .wa-msgs { flex: 1; overflow-y: auto; padding: 12px 0 8px; display: block; gap: 0; background-color: var(--wa-chat);
-  background-image:
-    radial-gradient(circle at 20px 20px, var(--wa-doodle) 2.2px, transparent 2.6px),
-    radial-gradient(circle at 70px 60px, var(--wa-doodle) 1.6px, transparent 2px),
-    radial-gradient(circle at 44px 96px, var(--wa-doodle) 2.6px, transparent 3px);
-  background-size: 110px 120px; }
-#tab-whatsapp .wa-dia { display: flex; justify-content: center; margin: 10px 0 8px; position: sticky; top: 4px; z-index: 2; }
-#tab-whatsapp .wa-dia span { background: var(--wa-dia); color: var(--wa-sub); font-size: 12.5px; padding: 5px 12px; border-radius: 7.5px; box-shadow: var(--wa-sombra); text-transform: uppercase; }
-#tab-whatsapp .wa-aviso-cripto { display: flex; justify-content: center; margin: 4px 0 10px; }
-#tab-whatsapp .wa-aviso-cripto span { background: #ffeecd; color: #54656f; font-size: 12.5px; padding: 6px 12px; border-radius: 7.5px; max-width: 70%; text-align: center; box-shadow: var(--wa-sombra); }
-html[data-tema="dark"] #tab-whatsapp .wa-aviso-cripto span { background: #182229; color: #ffd279; }
-#tab-whatsapp .wa-carregar-ant { display: flex; justify-content: center; margin: 4px 0 8px; }
-#tab-whatsapp .wa-carregar-ant button { border: 0; background: var(--wa-dia); color: var(--wa-sub); border-radius: 999px; padding: 6px 14px; cursor: pointer; box-shadow: var(--wa-sombra); font-size: 13px; }
-#tab-whatsapp .wa-linha { display: flex; padding: 0 7% 0 7%; margin-top: 2px; }
-#tab-whatsapp .wa-linha.enviada { justify-content: flex-end; }
-#tab-whatsapp .wa-linha.cauda { margin-top: 10px; }
-#tab-whatsapp .wa-bolha { position: relative; max-width: 65%; min-width: 64px; box-sizing: border-box; padding: 6px 7px 8px 9px; border-radius: 7.5px;
-  background: var(--wa-in); color: var(--wa-txt); font-size: 14.2px; line-height: 19px; box-shadow: var(--wa-sombra); word-wrap: break-word; overflow-wrap: anywhere;
-  animation: none; }
-#tab-whatsapp .wa-linha.enviada .wa-bolha { background: var(--wa-out); }
-#tab-whatsapp .wa-linha.cauda.recebida .wa-bolha { border-top-left-radius: 0; }
-#tab-whatsapp .wa-linha.cauda.enviada .wa-bolha { border-top-right-radius: 0; }
-#tab-whatsapp .wa-linha.cauda.recebida .wa-bolha::before { content: ''; position: absolute; top: 0; left: -8px; width: 8px; height: 13px; background: var(--wa-in); clip-path: polygon(0 0, 100% 0, 100% 100%); }
-#tab-whatsapp .wa-linha.cauda.enviada .wa-bolha::before { content: ''; position: absolute; top: 0; right: -8px; width: 8px; height: 13px; background: var(--wa-out); clip-path: polygon(0 0, 100% 0, 0 100%); }
-#tab-whatsapp .wa-bolha.figurinha { background: none !important; box-shadow: none; padding: 0; }
-#tab-whatsapp .wa-bolha.figurinha::before { display: none; }
-#tab-whatsapp .wa-bolha.figurinha .wa-meta { background: rgba(11,20,26,.35); color: #fff; border-radius: 10px; padding: 0 6px; }
-#tab-whatsapp .wa-autor { font-size: 12.8px; font-weight: 500; line-height: 22px; margin-top: -2px; }
-#tab-whatsapp .wa-autor small { color: var(--wa-sub); font-weight: 400; margin-left: 6px; }
-#tab-whatsapp .wa-texto { white-space: pre-wrap; }
-#tab-whatsapp .wa-texto a { color: var(--wa-link); text-decoration: none; }
-#tab-whatsapp .wa-texto a:hover { text-decoration: underline; }
-#tab-whatsapp .wa-texto code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
-#tab-whatsapp .wa-meta { position: absolute; right: 7px; bottom: 3px; font-size: 11px; line-height: 15px; color: var(--wa-sub);
-  display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
-#tab-whatsapp .wa-meta.sobre { color: #fff; bottom: 10px; right: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
-#tab-whatsapp .wa-esp { display: inline-block; width: 50px; height: 1px; vertical-align: bottom; }
-#tab-whatsapp .wa-linha.enviada .wa-esp { width: 68px; }
-#tab-whatsapp .wa-cit { background: rgba(11,20,26,.05); border-left: 4px solid #06cf9c; border-radius: 6px; padding: 6px 9px; margin: -2px -3px 5px -5px;
-  font-size: 13px; line-height: 18px; color: var(--wa-sub); max-height: 58px; overflow: hidden; }
-html[data-tema="dark"] #tab-whatsapp .wa-cit { background: rgba(255,255,255,.06); }
-#tab-whatsapp .wa-linha.enviada .wa-cit { border-left-color: #53bdeb; }
-#tab-whatsapp .wa-resp { display: flex; align-items: center; gap: 8px; margin: 6px 64px 0 98px; background: var(--wa-input); border-radius: 8px;
-  border-left: 4px solid var(--wa-verde); padding: 6px 4px 6px 10px; font-size: 13px; color: var(--wa-sub); }
-#tab-whatsapp .wa-resp b { display: block; color: var(--wa-verde); font-weight: 500; }
-#tab-whatsapp .wa-resp span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#tab-whatsapp .wa-meta .erro { color: #ea0038; }
-#tab-whatsapp .wa-meta .lido { color: var(--wa-azul); }
-#tab-whatsapp .wa-bolha .wz-bolha-menu { position: absolute; top: 3px; right: 3px; left: auto; width: 26px; height: 22px; border: 0; border-radius: 0 6px 0 12px;
-  background: linear-gradient(to left, var(--wa-in) 60%, transparent); color: var(--wa-sub); opacity: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 1; }
-#tab-whatsapp .wa-linha.enviada .wa-bolha .wz-bolha-menu { background: linear-gradient(to left, var(--wa-out) 60%, transparent); }
-#tab-whatsapp .wa-bolha:hover .wz-bolha-menu { opacity: 1; }
-#tab-whatsapp .wa-apagada { font-style: italic; color: var(--wa-sub); display: inline-flex; align-items: center; gap: 5px; }
-#tab-whatsapp .wa-falhou { color: #ea0038; font-size: 12px; margin-top: 3px; }
-html[data-tema="dark"] #tab-whatsapp .wa-falhou, html[data-tema="dark"] #tab-whatsapp .wa-meta .erro { color: #ff8fa3; }
-#tab-whatsapp mark.wz-marca { background: #fdeb8f; color: inherit; border-radius: 2px; }
-
-/* mídia dentro da bolha */
-#tab-whatsapp .wa-img { margin: -3px -4px 4px -6px; border-radius: 6px; overflow: hidden; min-width: 240px; min-height: 160px; max-width: 330px;
-  background: rgba(11,20,26,.06); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
-#tab-whatsapp .wa-img img, #tab-whatsapp .wa-img video { display: block; width: 100%; max-height: 360px; object-fit: cover; }
-#tab-whatsapp .wa-img.carregado { min-height: 0; min-width: 0; background: none; }
-#tab-whatsapp .wa-img .wa-ph { color: var(--wa-sub); font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-#tab-whatsapp .wa-img .wa-play { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: rgba(11,20,26,.5); color: #fff; display: flex; align-items: center; justify-content: center; }
-#tab-whatsapp .wa-fig img { width: 150px; height: 150px; object-fit: contain; display: block; }
-#tab-whatsapp .wa-fig { min-width: 150px; min-height: 150px; }
-#tab-whatsapp .wa-audio { display: flex; align-items: center; gap: 8px; min-width: 260px; padding: 2px 0 6px; }
-#tab-whatsapp .wa-audio audio { width: 260px; height: 36px; }
-#tab-whatsapp .wa-doc { display: flex; align-items: center; gap: 10px; background: rgba(11,20,26,.05); border-radius: 6px; padding: 10px 12px; margin: -2px -3px 4px -5px;
-  cursor: pointer; min-width: 240px; }
-html[data-tema="dark"] #tab-whatsapp .wa-doc { background: rgba(255,255,255,.06); }
-#tab-whatsapp .wa-doc-ico { width: 30px; height: 38px; border-radius: 4px; background: #e26b5b; color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box; flex: 0 0 auto; }
-#tab-whatsapp .wa-doc-ico.x { background: #2e8b57; } #tab-whatsapp .wa-doc-ico.w { background: #2b6cd4; } #tab-whatsapp .wa-doc-ico.o { background: #8696a0; }
-#tab-whatsapp .wa-doc-nome { flex: 1; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#tab-whatsapp .wa-doc svg { color: var(--wa-sub); flex: 0 0 auto; }
-
-/* ---------- compositor ---------- */
-#tab-whatsapp .wa-compositor { position: relative; display: block; padding: 0; border: 0; background: var(--wa-bg); flex: 0 0 auto; }
-#tab-whatsapp .wa-comp, #tab-whatsapp .wa-gravando { display: flex; align-items: flex-end; gap: 4px; padding: 6px 10px 7px; min-height: 62px; box-sizing: border-box; }
-#tab-whatsapp .wa-comp .wa-ico, #tab-whatsapp .wa-gravando .wa-ico { margin-bottom: 4px; }
-#tab-whatsapp .wa-input { flex: 1; min-width: 0; display: flex; padding: 0; border: 0; margin: 0 4px; }
-#tab-whatsapp .wa-input textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: none; border-radius: 8px; background: var(--wa-input); color: var(--wa-txt);
-  font-size: 15px; line-height: 20px; padding: 11px 12px; min-height: 42px; max-height: 176px; box-sizing: border-box; font-family: inherit; box-shadow: none; }
-#tab-whatsapp .wa-input textarea::placeholder { color: var(--wa-sub); }
-#tab-whatsapp .wa-principal.on, #tab-whatsapp .wa-gravando .wa-principal { background: var(--wa-verde); color: #fff; }
-#tab-whatsapp .wa-gravando { align-items: center; justify-content: flex-end; gap: 12px; }
-#tab-whatsapp .wa-gravando .wa-ico { margin-bottom: 0; }
-#tab-whatsapp .wa-rec-ponto { width: 10px; height: 10px; border-radius: 50%; background: #ea0038; animation: wa-pisca 1s infinite; }
-#tab-whatsapp #wa-rec-tempo { font-size: 17px; color: var(--wa-txt); min-width: 44px; font-variant-numeric: tabular-nums; }
-#tab-whatsapp .wa-rec-onda { display: flex; align-items: center; gap: 3px; height: 24px; }
-#tab-whatsapp .wa-rec-onda i { width: 3px; border-radius: 2px; background: var(--wa-sub); animation: wa-onda 1s infinite ease-in-out; height: 6px; }
-#tab-whatsapp .wa-rec-onda i:nth-child(2n) { animation-delay: .15s; } #tab-whatsapp .wa-rec-onda i:nth-child(3n) { animation-delay: .3s; } #tab-whatsapp .wa-rec-onda i:nth-child(5n) { animation-delay: .45s; }
-@keyframes wa-pisca { 50% { opacity: .2; } }
-@keyframes wa-onda { 0%,100% { height: 5px; } 50% { height: 20px; } }
-#tab-whatsapp .wa-menu-anexos { position: absolute; bottom: 62px; left: 52px; z-index: 20; background: var(--wa-menu); border-radius: 16px; padding: 8px;
-  box-shadow: 0 2px 5px rgba(11,20,26,.26), 0 2px 10px rgba(11,20,26,.16); display: flex; flex-direction: column; min-width: 210px; gap: 0; border: 0; }
-#tab-whatsapp .wa-menu-anexos button { display: flex; align-items: center; gap: 12px; border: 0; background: none; color: var(--wa-txt); font-size: 14.5px; padding: 9px 12px;
-  border-radius: 10px; cursor: pointer; text-align: left; box-shadow: none; transform: none; width: auto; height: auto; }
-#tab-whatsapp .wa-menu-anexos button:hover { background: var(--wa-hover); }
-#tab-whatsapp .wa-menu-anexos .ic { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
-#tab-whatsapp .wa-emoji { position: absolute; bottom: 62px; left: 10px; z-index: 20; width: 340px; max-height: 300px; overflow-y: auto; background: var(--wa-menu); border-radius: 14px;
-  box-shadow: 0 2px 5px rgba(11,20,26,.26), 0 2px 10px rgba(11,20,26,.16); padding: 10px; display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; }
-#tab-whatsapp .wa-emoji button { border: 0; background: none; font-size: 23px; line-height: 1; padding: 5px 0; border-radius: 6px; cursor: pointer; }
-#tab-whatsapp .wa-emoji button:hover { background: var(--wa-hover); }
-
-/* prévia de anexo e soltar arquivo */
-#tab-whatsapp .wa-prev { position: absolute; inset: 0; z-index: 30; background: var(--wa-bg); display: flex; flex-direction: column; }
-#tab-whatsapp .wa-prev-top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: var(--wa-txt); font-size: 15px; }
-#tab-whatsapp .wa-prev-meio { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
-#tab-whatsapp .wa-prev-meio img, #tab-whatsapp .wa-prev-meio video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
-#tab-whatsapp .wa-prev-doc { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--wa-sub); font-size: 15px; text-align: center; }
-#tab-whatsapp .wa-prev-baixo { display: flex; align-items: center; gap: 12px; padding: 12px 24px 18px; }
-#tab-whatsapp .wa-prev-baixo input { flex: 1; height: 42px; border: 0; border-radius: 8px; padding: 0 14px; background: var(--wa-input); color: var(--wa-txt); font-size: 15px; outline: none; }
-#tab-whatsapp .wa-prev-baixo .wa-principal { width: 56px; height: 56px; }
-#tab-whatsapp .wa-prev-lista { display: flex; gap: 8px; justify-content: center; padding: 0 16px 6px; }
-#tab-whatsapp .wa-prev-lista span { font-size: 12px; color: var(--wa-sub); background: var(--wa-list); border-radius: 6px; padding: 3px 8px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#tab-whatsapp .wa-soltar { position: absolute; inset: 59px 0 0 0; z-index: 25; display: none; align-items: center; justify-content: center; font-size: 20px; color: var(--wa-sub);
-  background: rgba(240,242,245,.92); border: 2px dashed var(--wa-verde); }
-html[data-tema="dark"] #tab-whatsapp .wa-soltar { background: rgba(17,27,33,.92); }
-#tab-whatsapp .whats-thread.arrastando .wa-soltar { display: flex; }
-
-/* tela de boas-vindas (nenhuma conversa aberta) */
-#tab-whatsapp .wa-boas { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px;
-  background: var(--wa-bg); color: var(--wa-sub); padding: 30px; box-sizing: border-box; border-bottom: 6px solid var(--wa-verde); }
-#tab-whatsapp .whats-thread.vazia .wa-msgs { padding: 0; background-image: none; }
-#tab-whatsapp .wa-boas h3 { margin: 6px 0 0; font-size: 30px; font-weight: 300; color: var(--wa-txt); }
-#tab-whatsapp .wa-boas p { margin: 0; font-size: 14px; line-height: 20px; max-width: 460px; }
-#tab-whatsapp .wa-boas small { margin-top: 30px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
-
-/* ---------- painel de dados do contato (mais estreito, abre ao clicar no topo) ---------- */
-#tab-whatsapp .wa-phead { display: flex; align-items: center; gap: 14px; height: 59px; padding: 0 12px; background: var(--wa-bg); color: var(--wa-txt); font-size: 16px; flex: 0 0 auto; }
-#tab-whatsapp .wz-painel-tabs { display: flex; border-bottom: 1px solid var(--wa-borda); background: var(--wa-list); }
-#tab-whatsapp .wz-painel-tab { flex: 1; font-size: 13px; padding: 10px 4px; color: var(--wa-sub); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
-#tab-whatsapp .wz-painel-tab.ativa { color: var(--wa-verde); border-bottom-color: var(--wa-verde); }
-#tab-whatsapp #wz-painel-corpo { flex: 1; overflow-y: auto; background: var(--wa-bg); }
-#tab-whatsapp .wz-bloco { background: var(--wa-list); margin: 0 0 10px; padding: 14px 18px; border: 0; border-radius: 0; box-shadow: none; }
-#tab-whatsapp .wa-perfil { text-align: center; padding: 24px 18px 18px; }
-#tab-whatsapp .wa-perfil .wa-av.g { width: 120px; height: 120px; font-size: 44px; margin-bottom: 12px; }
-#tab-whatsapp .wa-perfil-nome { font-size: 20px; color: var(--wa-txt); }
-#tab-whatsapp .wa-perfil-sub { font-size: 14px; color: var(--wa-sub); margin-top: 4px; }
-#tab-whatsapp .wz-bloco-tit { font-size: 13px; color: var(--wa-sub); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-weight: 500; }
-#tab-whatsapp .wz-kv { font-size: 13.5px; }
-#tab-whatsapp .wa-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; position: relative; }
-#tab-whatsapp .wa-sel { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--wa-borda); background: var(--wa-bg); color: var(--wa-txt); }
-#tab-whatsapp .wa-participante { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; color: var(--wa-txt); }
-#tab-whatsapp .wa-participante .wa-av { width: 34px; height: 34px; font-size: 13px; }
-
-@media (max-width: 1100px) {
-  #tab-whatsapp .whats-chat-shell, #tab-whatsapp .whats-chat-shell.sem-painel { grid-template-columns: 300px minmax(0,1fr); }
-  #tab-whatsapp .wz-painel { position: absolute; right: 0; top: 0; bottom: 0; width: 300px; z-index: 40; box-shadow: -4px 0 14px rgba(0,0,0,.15); }
-  #tab-whatsapp .whats-chat-shell { position: relative; }
-}
-</style>
-<!-- menus flutuantes e visor de imagem do WhatsApp (ficam no body pra não serem cortados) -->
-<style>
-.wa-menu-flut { position: fixed; z-index: 3000; background: #fff; border-radius: 12px; padding: 8px 0; min-width: 210px;
-  box-shadow: 0 2px 5px rgba(11,20,26,.26), 0 2px 10px rgba(11,20,26,.16); font-size: 14.5px; }
-html[data-tema="dark"] .wa-menu-flut { background: #233138; color: #e9edef; }
-.wa-menu-flut button { display: flex; width: 100%; align-items: center; gap: 10px; border: 0; background: none; color: inherit; padding: 10px 22px; cursor: pointer; text-align: left; font: inherit; }
-.wa-menu-flut button:hover { background: rgba(11,20,26,.06); }
-html[data-tema="dark"] .wa-menu-flut button:hover { background: rgba(255,255,255,.06); }
-.wa-menu-flut button.perigo { color: #ea0038; }
-.wa-menu-flut hr { border: 0; border-top: 1px solid rgba(134,150,160,.2); margin: 6px 0; }
-.wa-visor { position: fixed; inset: 0; z-index: 4000; background: rgba(233,237,239,.96); display: flex; flex-direction: column; }
-html[data-tema="dark"] .wa-visor { background: rgba(11,20,26,.96); }
-.wa-visor-top { display: flex; justify-content: flex-end; gap: 6px; padding: 12px 16px; }
-.wa-visor-top a, .wa-visor-top button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: none; color: #54656f; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-html[data-tema="dark"] .wa-visor-top a, html[data-tema="dark"] .wa-visor-top button { color: #aebac1; }
-.wa-visor-meio { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 40px 40px; }
-.wa-visor-meio img, .wa-visor-meio video { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 4px 20px rgba(0,0,0,.2); }
-</style>
-
 <div id="waof-flutua"><b id="waof-n">0 selecionados</b><button onclick="waofSelVisiveis()">Selecionar todos da tela</button><button onclick="waofSelLimpar()">Limpar</button><button class="p" id="waof-ir" onclick="waofAbrirModal()">Continuar →</button><button onclick="waofSelSair()">Sair</button></div>
 <div id="waof-modal"><div class="cx" id="waof-modal-c"></div></div>
 <script>
