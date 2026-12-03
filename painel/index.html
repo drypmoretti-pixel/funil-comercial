@@ -8418,6 +8418,23 @@ async function registrarLeadsDoMesParaContagem(brutas, jaVistas) {
   }
 }
 
+async function carregarLeadsFormDI() {
+  try {
+    const desde = new Date(Date.now() - 400 * 864e5).toISOString();
+    const linhas = await buscarPaginado('com_form_respostas', q => q
+      .select('submission_id, form_id, isca, created_at, respostas, com_cards(pessoa_nome, pessoa_email, pessoa_telefone)')
+      .gte('created_at', desde).order('created_at').order('submission_id'));
+    return linhas.map(l => {
+      const c = l.com_cards || {}, r = l.respostas || {};
+      return { formId: l.form_id || 'formulario-di', formNome: 'Formulário DI · ' + (l.isca || ''),
+        data: dataLocalStr(new Date(l.created_at)), nome: c.pessoa_nome || '', email: c.pessoa_email || '',
+        submissionId: l.submission_id, submittedAt: l.created_at, telefone: c.pessoa_telefone || '',
+        cargo: r.perfil?.texto || '', canal: r.canal?.texto || '', dor: r.jornada_compra?.texto || '',
+        nomeReal: c.pessoa_nome || '', emailReal: c.pessoa_email || '' };
+    });
+  } catch (e) { console.warn('Formulário DI fora da contagem nesta carga:', e); return []; }
+}
+
 async function contarLeadsDoMesNoBanco(mesRef) {
   const [ano, mes] = mesRef.split('-').map(Number);
   const fimMes = new Date(Date.UTC(ano, mes, 1)).toISOString();   // 1º dia do mês seguinte
@@ -8577,7 +8594,9 @@ async function carregarSubmissionsSelecionadas() {
         formsComErro.push(formInfo ? formInfo.nome : formId);
       }
     }
-    tallySubmissions = todas;
+    // leads do Formulário DI (demandainfinita.com/f/) não passam pelo Tally: entram só na
+    // contagem/lista da aba. NÃO vão pro sincronizarLeadsTally (já viram card na hora, pelo form-lead)
+    tallySubmissions = todas.concat(await carregarLeadsFormDI());
 
     if (!todas.length && formsComErro.length) {
       // nenhum formulário carregou — aí sim é falha de verdade (chave/proxy/Tally fora do ar)
