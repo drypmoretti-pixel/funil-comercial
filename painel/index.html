@@ -7392,7 +7392,7 @@ function crmEnviarWhatsApp() {
   fecharModal('modal-card-crm');
   document.querySelector('.sidebar nav button[data-tab="whatsapp"]').click();
   abrirConversaWhats(numero);
-  setTimeout(() => document.getElementById('whats-thread-texto').focus(), 100);
+  setTimeout(() => document.getElementById('whats-thread-texto').focus({ preventScroll: true }), 100);
 }
 
 // funil dos perdidos é achado pelo nome, não por id fixo: se for renomeado/recriado o app só
@@ -13092,7 +13092,7 @@ function wzResponder(id) {
     bar.style.display = 'flex';
   }
   const campo = document.getElementById('whats-thread-texto');
-  if (campo) campo.focus();
+  if (campo) campo.focus({ preventScroll: true });
 }
 function wzCancelarResposta() {
   wzRespondendo = null;
@@ -13150,7 +13150,7 @@ function wzToggleBuscaMsg() {
   const campo = document.getElementById('wz-busca-msg');
   if (!wzBuscaMsgAberta && campo) campo.value = '';
   renderThreadWhats();
-  if (wzBuscaMsgAberta && campo) campo.focus();
+  if (wzBuscaMsgAberta && campo) campo.focus({ preventScroll: true });
 }
 
 function wzMostrarPopups(qual) {
@@ -13179,7 +13179,7 @@ function wzInserirEmoji(e) {
   const i = t.selectionStart != null ? t.selectionStart : t.value.length;
   const f = t.selectionEnd != null ? t.selectionEnd : i;
   t.value = t.value.slice(0, i) + e + t.value.slice(f);
-  t.focus(); t.selectionStart = t.selectionEnd = i + e.length;
+  t.focus({ preventScroll: true }); t.selectionStart = t.selectionEnd = i + e.length;
   wzAutoAltura(t); wzBotaoEnviar();
 }
 document.addEventListener('click', (ev) => {
@@ -13324,7 +13324,7 @@ function wzAbrirPrevia(files) {
       <button type="button" class="wa-ico wa-principal on" title="Enviar" onclick="wzEnviarPrevia()">${WZ_SVG.enviar}</button>
     </div>`;
   prev.style.display = 'flex';
-  setTimeout(() => { const i = document.getElementById('wa-prev-legenda'); if (i) i.focus(); }, 50);
+  setTimeout(() => { const i = document.getElementById('wa-prev-legenda'); if (i) i.focus({ preventScroll: true }); }, 50);
 }
 
 function wzFecharPrevia() {
@@ -16797,9 +16797,13 @@ html[data-tema="dark"] #tab-whatsapp {
   --wa-input: #2a3942; --wa-dia: #182229; --wa-sombra: 0 1px .5px rgba(11,20,26,.4); --wa-link: #53bdeb; --wa-menu: #233138;
   --wa-doodle: rgba(233,237,239,.035);
 }
-#tab-whatsapp .wa-card { border-radius: 10px; border: 1px solid var(--wa-borda); box-shadow: var(--sombra-1); }
+#tab-whatsapp .wa-card { border-radius: 10px; border: 1px solid var(--wa-borda); box-shadow: var(--sombra-1); overflow: clip !important; }
 #tab-whatsapp .whats-chat-shell { display: grid; grid-template-columns: clamp(300px, 30%, 420px) minmax(0,1fr) 300px; gap: 0;
-  height: calc(100vh - 150px); min-height: 560px; background: var(--wa-list); }
+  grid-template-rows: minmax(0,1fr); height: calc(100vh - 150px); min-height: 560px; background: var(--wa-list); overflow: clip; }
+/* no computador a aba vira uma tela só: o chat ocupa exatamente o espaço que sobra (nada corta em cima) */
+@media (min-width: 781px) {
+  #tab-whatsapp .whats-chat-shell { flex: 1; height: auto; min-height: 0; }
+}
 #tab-whatsapp .whats-chat-shell.sem-painel { grid-template-columns: clamp(300px, 30%, 420px) minmax(0,1fr); }
 #tab-whatsapp .whats-conversas, #tab-whatsapp .whats-thread, #tab-whatsapp .wz-painel {
   border: 0; border-radius: 0; box-shadow: none; background: var(--wa-list); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
