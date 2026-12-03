@@ -8776,15 +8776,20 @@ function renderRankFormularios(leadsMes) {
 // ---------- WHATSAPP (Evolution API, via proxy — token não fica no código público) ----------
 // Deixou de ser constante: o painel atende mais de um número de WhatsApp. Continua com o mesmo
 // nome pra não precisar reescrever os ~8 pontos que montam path da Evolution com ela.
-let EVOLUTION_INSTANCE = 'SDR';
-let whatsInstancias = [{ instancia: 'SDR', rotulo: 'SDR', ordem: 1 }];
+let EVOLUTION_INSTANCE = '';
+let whatsInstancias = [];
 const WHATS_INST_CHAVE = 'whats_instancia';
 
 async function carregarInstanciasWhats() {
   try {
     const { data } = await sb.from('com_whatsapp_instancias').select('*').eq('ativo', true).order('ordem');
-    if (data && data.length) whatsInstancias = data;
+    // número marcado somente_admin (WhatsApp pessoal do Igor) só aparece pro admin
+    const eAdmin = currentPerfil && currentPerfil.papel === 'admin';
+    const visiveis = (data || []).filter(i => !i.somente_admin || eAdmin);
+    if (visiveis.length) whatsInstancias = visiveis;
+    else if (!eAdmin) whatsInstancias = [];
   } catch (e) { /* fica com o padrão */ }
+  if (!whatsInstancias.length) { EVOLUTION_INSTANCE = ''; renderSeletorInstancia(); return; }
   let salva = null;
   try { salva = localStorage.getItem(WHATS_INST_CHAVE); } catch (e) { /* sem storage */ }
   const existe = whatsInstancias.find(i => i.instancia === salva);
