@@ -2304,6 +2304,13 @@ form.form-grid.form-collapse:not(.open) { display: none; }
 .ct-campos .ct-opcao:has(input:checked) { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
 .ct-campos .ct-opcao[hidden] { display: none !important; }
 .ct-hist-acoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ct-st { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; width: fit-content; }
+.ct-st.espera { background: var(--surface-2); color: var(--muted); }
+.ct-st.aprovar { background: rgba(16,160,96,.14); color: var(--good); }
+.ct-st.ok { background: transparent; color: var(--muted); padding-left: 0; font-weight: 600; }
+.ct-pendente { background: rgba(16,160,96,.05); border-radius: 12px; }
+.ct-destaque { box-shadow: inset 0 0 0 2px var(--good); border-radius: 12px; }
+.ct-btn-aprovar { padding: 7px 14px; font-size: .82rem; }
 /* escolha do tipo de contrato (consultoria x serviço) */
 .ct-tipo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
 @media (max-width: 640px) { .ct-tipo { grid-template-columns: 1fr; } }
@@ -3769,6 +3776,10 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
               <label>CPF do contratante (obrigatório)</label>
               <input type="text" id="ctr-cpf" placeholder="000.000.000-00" required>
             </div>
+            <div>
+              <label>Data de nascimento (opcional)</label>
+              <input type="date" id="ctr-nasc">
+            </div>
             <div class="full">
               <label>E-mail do cliente (recebe o convite de assinatura na Autentique)</label>
               <input type="email" id="ctr-email-assinatura" placeholder="e-mail de quem vai assinar, se for diferente do e-mail da empresa acima">
@@ -4012,6 +4023,8 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
             <button class="btn" type="button" id="ctr-btn-salvar" onclick="ctrSalvarEdicao()" hidden>Salvar alterações</button>
             <button class="btn" type="submit" form="form-contrato">Gerar contrato (baixar/imprimir)</button>
             <button class="btn btn-secondary" type="button" id="ctr-btn-autentique" onclick="enviarAutentique()">Enviar pra assinar (Autentique)</button>
+            <button class="btn btn-secondary" type="button" id="ctr-btn-link" onclick="ctrGerarLink()" title="Preencha só as condições (valor, prazo, garantia). O cliente preenche os dados dele pelo link.">Gerar link pro cliente preencher</button>
+            <small class="ct-ajuda" style="margin-top:2px;">Link: preencha só as condições e, se quiser, o nome do cliente. Ele preenche o resto em demandainfinita.com/contrato. 4h depois chega o aviso no Discord pra aprovar.</small>
           </div>
         </aside>
       </div>
@@ -13453,7 +13466,7 @@ function montarContratoCorpo(d) {
 
     '<h2>I. QUALIFICAÇÃO DAS PARTES</h2>' +
     (pf
-      ? '<p><strong>' + d.razao_social + '</strong>, pessoa física, brasileiro(a), ' + (d.rg ? 'portador(a) da Carteira de Identidade RG nº ' + d.rg + ', ' : '') + 'inscrito(a) no CPF/ME sob o nº ' + d.cpf + ', residente e domiciliado(a) na ' + d.endereco + ', bairro ' + d.bairro + ', ' + d.cidade + '/' + estado + ', CEP ' + d.cep + ', telefone ' + d.telefone + ', e-mail ' + d.email + ', doravante denominado(a) simplesmente "CONTRATANTE".</p>'
+      ? '<p><strong>' + d.razao_social + '</strong>, pessoa física, brasileiro(a), ' + (d.data_nascimento ? 'nascido(a) em ' + dataBR(d.data_nascimento) + ', ' : '') + (d.rg ? 'portador(a) da Carteira de Identidade RG nº ' + d.rg + ', ' : '') + 'inscrito(a) no CPF/ME sob o nº ' + d.cpf + ', residente e domiciliado(a) na ' + d.endereco + ', bairro ' + d.bairro + ', ' + d.cidade + '/' + estado + ', CEP ' + d.cep + ', telefone ' + d.telefone + ', e-mail ' + d.email + ', doravante denominado(a) simplesmente "CONTRATANTE".</p>'
       : '<p><strong>' + d.razao_social + '</strong>, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº ' + d.cnpj + ', com sede na ' + d.endereco + ', bairro ' + d.bairro + ', ' + d.cidade + '/' + estado + ', CEP ' + d.cep + ', telefone ' + d.telefone + ', e-mail ' + d.email + ', neste ato representada por seu ' + d.cargo_responsavel + ' <strong>' + d.nome_responsavel + '</strong>, brasileiro(a), empresário(a), ' + (d.rg ? 'portador(a) da Carteira de Identidade RG nº ' + d.rg + ', ' : '') + 'inscrito(a) no CPF/ME sob o nº ' + d.cpf + ', doravante denominada simplesmente "CONTRATANTE".</p>') +
     '<p>De outro lado,</p>' +
     '<p><strong>' + CONTRATADA.nome + '</strong>, pessoa jurídica de direito privado, inscrita no CNPJ/ME sob o nº ' + CONTRATADA.cnpj + ', com sede na ' + CONTRATADA.endereco + ', neste ato representada por seu Sócio Administrador ' + CONTRATADA.responsavel + ', brasileiro, empresário, portador da Carteira de Identidade RG nº ' + CONTRATADA.rg + ', inscrito no CPF/ME sob o nº ' + CONTRATADA.cpf + ', com endereço eletrônico ' + CONTRATADA.email + ', doravante denominada simplesmente "CONTRATADA".</p>' +
@@ -13638,7 +13651,7 @@ function montarContratoServicoCorpo(d) {
   // I. Qualificação das partes
   o.push(H('I. QUALIFICAÇÃO DAS PARTES'));
   o.push(pf
-    ? P('<strong>' + e(d.razao_social) + '</strong>, pessoa física, brasileiro(a), ' + (d.rg ? 'portador(a) da Carteira de Identidade RG nº ' + e(d.rg) + ', ' : '') + 'inscrito(a) no CPF/ME sob o nº ' + e(d.cpf) + ', residente e domiciliado(a) na ' + e(d.endereco) + ', bairro ' + e(d.bairro) + ', ' + e(d.cidade) + '/' + e(estado) + ', CEP ' + e(d.cep) + ', telefone ' + e(d.telefone) + ', e-mail ' + e(d.email) + ', doravante denominado(a) simplesmente "CONTRATANTE".')
+    ? P('<strong>' + e(d.razao_social) + '</strong>, pessoa física, brasileiro(a), ' + (d.data_nascimento ? 'nascido(a) em ' + dataBR(d.data_nascimento) + ', ' : '') + (d.rg ? 'portador(a) da Carteira de Identidade RG nº ' + e(d.rg) + ', ' : '') + 'inscrito(a) no CPF/ME sob o nº ' + e(d.cpf) + ', residente e domiciliado(a) na ' + e(d.endereco) + ', bairro ' + e(d.bairro) + ', ' + e(d.cidade) + '/' + e(estado) + ', CEP ' + e(d.cep) + ', telefone ' + e(d.telefone) + ', e-mail ' + e(d.email) + ', doravante denominado(a) simplesmente "CONTRATANTE".')
     : P('<strong>' + e(d.razao_social) + '</strong>, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº ' + e(d.cnpj) + ', com sede na ' + e(d.endereco) + ', bairro ' + e(d.bairro) + ', ' + e(d.cidade) + '/' + e(estado) + ', CEP ' + e(d.cep) + ', telefone ' + e(d.telefone) + ', e-mail ' + e(d.email) + ', neste ato representada por seu ' + e(d.cargo_responsavel) + ' <strong>' + e(d.nome_responsavel) + '</strong>, brasileiro(a), empresário(a), ' + (d.rg ? 'portador(a) da Carteira de Identidade RG nº ' + e(d.rg) + ', ' : '') + 'inscrito(a) no CPF/ME sob o nº ' + e(d.cpf) + ', doravante denominada simplesmente "CONTRATANTE".'));
   o.push(P('De outro lado,'));
   o.push(P('<strong>' + CONTRATADA.nome + '</strong>, pessoa jurídica de direito privado, inscrita no CNPJ/ME sob o nº ' + CONTRATADA.cnpj + ', com sede na ' + CONTRATADA.endereco + ', neste ato representada por seu Sócio Administrador ' + CONTRATADA.responsavel + ', brasileiro, empresário, portador da Carteira de Identidade RG nº ' + CONTRATADA.rg + ', inscrito no CPF/ME sob o nº ' + CONTRATADA.cpf + ', com endereço eletrônico ' + CONTRATADA.email + ', doravante denominada simplesmente "CONTRATADA".'));
@@ -13902,6 +13915,7 @@ function lerDadosServico() {
     cargo_responsavel: pf ? '' : v('ctr-cargo'),
     rg: v('ctr-rg'),
     cpf: v('ctr-cpf'),
+    data_nascimento: g('ctr-nasc').value || null,
     valor: servicoTotal(s),                    // o histórico soma esta coluna: aqui vai o total do período inicial
     forma_pagamento: servicoResumoPagamento(s),
     data_inicio: dataInicio,
@@ -14059,6 +14073,7 @@ function lerDadosContrato() {
     cargo_responsavel: ctrEhPF() ? '' : document.getElementById('ctr-cargo').value.trim(),
     rg: document.getElementById('ctr-rg').value.trim(),
     cpf: document.getElementById('ctr-cpf').value.trim(),
+    data_nascimento: document.getElementById('ctr-nasc').value || null,
     valor: Number(document.getElementById('ctr-valor').value),
     forma_pagamento: document.getElementById('ctr-pagamento').value.trim(),
     data_inicio: ctrDataInicio(),
@@ -14141,7 +14156,7 @@ async function enviarAutentique() {
     const resultado = await resp.json();
     if (!resultado.ok) { alert('Não consegui enviar pra Autentique: ' + (resultado.erro || 'erro desconhecido')); return; }
 
-    await salvarHistoricoContrato(d, { autentique_documento_id: (resultado.documento && resultado.documento.id) || null });
+    await salvarHistoricoContrato(d, { autentique_documento_id: (resultado.documento && resultado.documento.id) || null, status: 'enviado' });
     alert('Contrato enviado! ' + d.nome_responsavel + ' vai receber um e-mail da Autentique em ' + emailSignatario + ' pra assinar. Você também recebe o convite em ' + CONTRATADA.email + ' pra assinar como CONTRATADA.');
   } catch (e) {
     alert('Não consegui enviar pra Autentique: ' + e.message);
@@ -14155,24 +14170,162 @@ async function enviarAutentique() {
 async function carregarContratos() {
   const wrap = document.getElementById('ctr-lista');
   if (!wrap) return;
-  const { data, error } = await sb.from('com_contratos').select('*').order('criado_em', { ascending: false }).limit(20);
+  const { data, error } = await sb.from('com_contratos').select('*').order('criado_em', { ascending: false }).limit(30);
   if (error) { wrap.innerHTML = '<div class="empty">Não consegui carregar o histórico.</div>'; return; }
-  contratosCache = data || [];
+  // contrato esperando aprovação sobe pro topo; depois a ordem de criação
+  const peso = c => c.status === 'aguardando_aprovacao' ? 0 : 1;
+  contratosCache = (data || []).sort((x, y) => peso(x) - peso(y));
   if (!contratosCache.length) { wrap.innerHTML = '<div class="empty">Nenhum contrato gerado ainda.</div>'; return; }
-  const total = contratosCache.reduce((t, c) => t + (Number(c.valor) || 0), 0);
+  const valendo = contratosCache.filter(c => c.status !== 'aguardando_cliente');
+  const total = valendo.reduce((t, c) => t + (Number(c.valor) || 0), 0);
   const resumo = document.getElementById('ctr-hist-resumo');
-  if (resumo) resumo.textContent = `${contratosCache.length} contrato(s) · ${formatarMoeda(total)}`;
-  wrap.innerHTML = contratosCache.map(c => `
-    <div class="ct-hist-item">
-      <div class="tl-avatar">${wzEsc(iniciaisDe(c.razao_social))}</div>
-      <div class="ct-hist-nome"><b title="${wzEsc(c.razao_social)}">${wzEsc(c.razao_social)}</b><span>${c.tipo === 'servico' ? 'Serviço' : 'Consultoria'} · Gerado em ${new Date(c.criado_em).toLocaleDateString('pt-BR')}${c.autentique_documento_id ? ' · enviado pra assinatura' : ''}</span></div>
-      <div class="ct-hist-valor">${formatarMoeda(c.valor)}</div>
-      <div class="ct-hist-acoes">
+  if (resumo) resumo.textContent = `${valendo.length} contrato(s) · ${formatarMoeda(total)}`;
+  const hora = iso => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const situacao = c => {
+    if (c.status === 'aguardando_cliente') return '<span class="ct-st espera">Link enviado · esperando o cliente</span>';
+    if (c.status === 'aguardando_aprovacao') return '<span class="ct-st aprovar">Pronto pra aprovar · cliente preencheu ' + hora(c.cliente_preencheu_em) + '</span>';
+    if (c.autentique_documento_id || c.status === 'enviado') return '<span class="ct-st ok">Enviado pra assinatura' + (c.aprovado_em ? ' · ' + hora(c.aprovado_em) : '') + '</span>';
+    return '';
+  };
+  wrap.innerHTML = contratosCache.map(c => {
+    const nome = c.razao_social || 'Cliente ainda não preencheu';
+    let acoes;
+    if (c.status === 'aguardando_cliente') acoes = `
+        <button class="add-toggle" onclick="ctrCopiarLink('${c.id}')">Copiar link</button>
+        <button class="add-toggle" title="Cria um contrato novo com as mesmas condições" onclick="duplicarContrato('${c.id}')">Duplicar</button>
+        <button class="add-toggle" title="Apaga este link (o cliente não consegue mais preencher)" onclick="ctrCancelarLink('${c.id}')">Cancelar</button>`;
+    else if (c.status === 'aguardando_aprovacao') acoes = `
+        <button class="add-toggle" onclick="reimprimirContrato('${c.id}')">Ver contrato</button>
+        <button class="add-toggle" title="Corrige algum dado antes de aprovar" onclick="editarContrato('${c.id}')">Editar</button>
+        <button class="btn ct-btn-aprovar" id="ctr-aprovar-${c.id}" onclick="ctrAprovar('${c.id}')">Aprovar e enviar</button>`;
+    else acoes = `
         <button class="add-toggle" title="Cria um contrato novo com os mesmos dados" onclick="duplicarContrato('${c.id}')">Duplicar</button>
         <button class="add-toggle" title="Corrige este contrato (atualiza o registro, não cria outro)" onclick="editarContrato('${c.id}')">Editar</button>
-        <button class="add-toggle" onclick="reimprimirContrato('${c.id}')">Reimprimir</button>
+        <button class="add-toggle" onclick="reimprimirContrato('${c.id}')">Reimprimir</button>`;
+    return `
+    <div class="ct-hist-item${c.status === 'aguardando_aprovacao' ? ' ct-pendente' : ''}" id="ctr-item-${c.id}">
+      <div class="tl-avatar">${wzEsc(iniciaisDe(nome))}</div>
+      <div class="ct-hist-nome"><b title="${wzEsc(nome)}">${wzEsc(nome)}</b><span>${c.tipo === 'servico' ? 'Serviço' : 'Consultoria'} · Gerado em ${new Date(c.criado_em).toLocaleDateString('pt-BR')}</span>${situacao(c)}</div>
+      <div class="ct-hist-valor">${formatarMoeda(c.valor)}</div>
+      <div class="ct-hist-acoes">${acoes}
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+  ctrDestacarDoLink();
+}
+
+// ---- Link pro cliente preencher (demandainfinita.com/contrato/?c=TOKEN) ----
+// O painel grava as condições comerciais com status 'aguardando_cliente'. O cliente preenche os dados
+// pela página pública (RPC ctr_link_enviar) e o registro vira 'aguardando_aprovacao'. 4h depois o
+// cron ctr_avisar_prontos() avisa no Discord com o link ?ctr=<id>, que abre esta aba no contrato.
+const CTR_LINK_BASE = 'https://demandainfinita.com/contrato/?c=';
+function ctrNovoToken() {
+  const b = new Uint8Array(16); crypto.getRandomValues(b);
+  return Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+}
+async function ctrCopiarTexto(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) { return false; }
+}
+async function ctrGerarLink() {
+  if (ctrEditandoId) { alert('Você está editando um contrato. Cancele a edição antes de gerar um link novo.'); return; }
+  // valida só as condições comerciais (grupos do tipo escolhido); os dados do cliente vêm pelo link
+  const condicoes = [...document.querySelectorAll('#form-contrato .ct-grupo[data-tipo]:not([hidden]) [required]')].filter(el => !el.disabled);
+  for (const el of condicoes) { if (!el.checkValidity()) { el.reportValidity(); return; } }
+  const erroServico = ctrServicoErro();
+  if (erroServico) { alert(erroServico); return; }
+  const d = lerDadosContrato();
+  ['cnpj', 'email', 'email_assinatura', 'telefone', 'endereco', 'bairro', 'cep', 'cidade', 'estado', 'cargo_responsavel', 'rg', 'cpf'].forEach(k => { d[k] = ''; });
+  d.data_nascimento = null;
+  d.razao_social = document.getElementById('ctr-razao').value.trim();   // nome opcional: só pra saudar o cliente na página
+  d.nome_responsavel = d.razao_social;
+  const token = ctrNovoToken();
+  const btn = document.getElementById('ctr-btn-link');
+  btn.disabled = true;
+  const { data, error } = await sb.from('com_contratos').insert([Object.assign(d, {
+    status: 'aguardando_cliente', link_token: token, gerado_por: currentPerfil ? currentPerfil.id : null,
+  })]).select('id').single();
+  btn.disabled = false;
+  if (error) { alert('Não consegui gerar o link: ' + error.message); return; }
+  const link = CTR_LINK_BASE + token;
+  const copiou = await ctrCopiarTexto(link);
+  await carregarContratos();
+  if (copiou) alert('Link copiado! Cole no WhatsApp do cliente:\n\n' + link + '\n\nQuando ele preencher, o contrato aparece aqui como "Pronto pra aprovar" e, 4h depois, chega o aviso no Discord.');
+  else prompt('Copie o link e mande pro cliente:', link);
+}
+async function ctrCopiarLink(id) {
+  const c = contratosCache.find(x => x.id === id);
+  if (!c || !c.link_token) return;
+  const link = CTR_LINK_BASE + c.link_token;
+  if (await ctrCopiarTexto(link)) alert('Link copiado:\n\n' + link);
+  else prompt('Copie o link:', link);
+}
+async function ctrCancelarLink(id) {
+  if (!confirm('Cancelar este link? O cliente não vai mais conseguir preencher por ele.')) return;
+  const { error } = await sb.from('com_contratos').delete().eq('id', id).eq('status', 'aguardando_cliente');
+  if (error) alert('Não consegui cancelar: ' + error.message);
+  carregarContratos();
+}
+
+// Aprovar = gerar o PDF com os dados que o cliente mandou e enviar pra Autentique (mesmo caminho do botão
+// "Enviar pra assinar"). O contrato passa a valer da data da aprovação, que é quando ele é elaborado de fato.
+async function ctrAprovar(id) {
+  const c = contratosCache.find(x => x.id === id);
+  if (!c || c.status !== 'aguardando_aprovacao') return;
+  const email = c.email_assinatura || c.email;
+  if (!confirm('Aprovar o contrato de ' + c.razao_social + ' e enviar pra assinatura?\n\nA Autentique manda o convite pra ' + email + ' e pra você.')) return;
+  const hoje = dataLocalStr();
+  const d = Object.assign({}, c, { data_inicio: hoje });
+  d.data_termino = d.tipo === 'servico' ? somarMeses(hoje, SERVICO_MESES) : somarDias(hoje, Math.max(1, Math.floor(Number(d.duracao_dias)) || 90));
+  const btn = document.getElementById('ctr-aprovar-' + id);
+  if (btn) { btn.disabled = true; btn.textContent = 'Gerando PDF...'; }
+  const { wrap, conteudo } = criarElementoParaPDF(d);
+  document.body.appendChild(wrap);
+  try {
+    const pdfDataUri = await html2pdf()
+      .set({ margin: 20, jsPDF: { unit: 'pt', format: 'a4' }, html2canvas: { scale: 2 }, pagebreak: { mode: ['css', 'avoid-all'] } })
+      .from(conteudo)
+      .outputPdf('datauristring');
+    if (btn) btn.textContent = 'Enviando...';
+    const resp = await fetch(`${N8N_PROXY_URL}/autentique-proxy`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        razao_social: d.razao_social,
+        nome_responsavel: d.nome_responsavel || d.razao_social,
+        email: email,
+        pdf_base64: pdfDataUri.split(',').pop(),
+        nome_documento: (d.tipo === 'servico' ? 'Contrato de Serviço - ' : 'Contrato - ') + d.razao_social,
+      }),
+    });
+    const resultado = await resp.json();
+    if (!resultado.ok) { alert('Não consegui enviar pra Autentique: ' + (resultado.erro || 'erro desconhecido')); return; }
+    const { error } = await sb.from('com_contratos').update({
+      status: 'enviado', data_inicio: d.data_inicio, data_termino: d.data_termino,
+      autentique_documento_id: (resultado.documento && resultado.documento.id) || null,
+      aprovado_em: new Date().toISOString(), aprovado_por: currentPerfil ? currentPerfil.id : null,
+    }).eq('id', id);
+    if (error) console.error('Enviou, mas não marcou como enviado:', error.message);
+    alert('Contrato enviado! ' + d.razao_social + ' recebe o e-mail da Autentique em ' + email + '. Você também recebe o convite em ' + CONTRATADA.email + ' pra assinar como CONTRATADA.');
+  } catch (e) {
+    alert('Não consegui enviar pra Autentique: ' + e.message);
+  } finally {
+    wrap.remove();
+    carregarContratos();
+  }
+}
+
+// Link do Discord: demandainfinita.com/painel/?ctr=<id> abre a aba Contrato com o contrato em destaque.
+const ctrIdDoLink = new URLSearchParams(location.search).get('ctr');
+let ctrLinkAberto = false;
+function ctrDestacarDoLink() {
+  if (!ctrIdDoLink || ctrLinkAberto) return;
+  const item = document.getElementById('ctr-item-' + ctrIdDoLink);
+  ctrLinkAberto = true;
+  irParaAba('contrato');
+  if (!item) return;
+  item.classList.add('ct-destaque');
+  setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+  history.replaceState(null, '', location.pathname + location.hash);
 }
 
 // Resumo do contrato ao lado do formulário: confere o que foi digitado antes de gerar.
@@ -14269,7 +14422,7 @@ function reimprimirContrato(id) {
 const CTR_CAMPOS = {
   razao_social: 'ctr-razao', cnpj: 'ctr-cnpj', email: 'ctr-email', email_assinatura: 'ctr-email-assinatura',
   telefone: 'ctr-telefone', endereco: 'ctr-endereco', bairro: 'ctr-bairro', cep: 'ctr-cep', cidade: 'ctr-cidade',
-  estado: 'ctr-estado', nome_responsavel: 'ctr-responsavel', cargo_responsavel: 'ctr-cargo', rg: 'ctr-rg', cpf: 'ctr-cpf',
+  estado: 'ctr-estado', nome_responsavel: 'ctr-responsavel', cargo_responsavel: 'ctr-cargo', rg: 'ctr-rg', cpf: 'ctr-cpf', data_nascimento: 'ctr-nasc',
   valor: 'ctr-valor', forma_pagamento: 'ctr-pagamento',
   meta_garantia: 'ctr-meta-garantia', modelo_garantia: 'ctr-modelo-garantia',
 };  // prazo e data de início têm tratamento próprio (ctrDefinirDuracao / ctrDataInicio)
