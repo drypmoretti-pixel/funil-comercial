@@ -7,73 +7,69 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/logo-demanda-infinita.png">
 <style>
-  :root { --verde:#10A060; --verde-esc:#0A6B40; --tinta:#14181a; --cinza:#5d6567; --linha:#e4e7e5; --fundo:#f7f7f4; }
+  :root { --verde:#10A060; --verde-esc:#0A6B40; --tinta:#14181a; --cinza:#5d6567; --linha:#e2e6e3; --fundo:#f6f6f2; --erro:#c0392b; }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--fundo); color:var(--tinta);
-         -webkit-font-smoothing:antialiased; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--fundo);
+         color:var(--tinta); -webkit-font-smoothing:antialiased; }
   .topo { position:fixed; inset:0 0 auto 0; height:4px; background:var(--linha); z-index:5; }
   .topo i { display:block; height:100%; width:0; background:var(--verde); transition:width .35s ease; }
-  main { min-height:100%; display:flex; align-items:center; justify-content:center; padding:56px 20px 40px; }
-  .tela { width:100%; max-width:560px; animation:entra .35s ease both; }
-  @keyframes entra { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-  .marca { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
-  .marca img { width:44px; height:44px; border-radius:50%; }
-  .marca .igor { border:2px solid var(--verde); }
-  .marca span { font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--verde-esc); font-weight:700; }
-  .passo { font-size:.8rem; color:var(--cinza); margin-bottom:10px; font-weight:600; }
-  h1 { font-size:clamp(1.7rem,5vw,2.3rem); line-height:1.15; margin:0 0 12px; letter-spacing:-.02em; }
-  h2 { font-size:clamp(1.3rem,4.2vw,1.7rem); line-height:1.25; margin:0 0 22px; letter-spacing:-.01em; }
-  p.sub { color:var(--cinza); font-size:1.05rem; line-height:1.5; margin:0 0 28px; }
+  main { max-width:640px; margin:0 auto; padding:40px 18px 64px; }
+
+  .marca { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .marca img { width:38px; height:38px; border-radius:50%; }
+  .marca span { font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--verde-esc); font-weight:800; }
+  h1 { font-size:clamp(1.75rem,5.4vw,2.4rem); line-height:1.12; margin:0 0 10px; letter-spacing:-.025em; }
+  .sub { color:var(--cinza); font-size:1.04rem; line-height:1.5; margin:0 0 26px; }
+
+  .bloco { background:#fff; border:1px solid var(--linha); border-radius:18px; padding:22px 20px 6px; margin-bottom:14px;
+           box-shadow:0 1px 2px rgba(10,40,25,.04); }
+  .bloco-tit { display:flex; align-items:center; gap:10px; font-size:.76rem; letter-spacing:.14em; text-transform:uppercase;
+               font-weight:800; color:var(--verde-esc); margin-bottom:16px; }
+  .bloco-tit b { width:22px; height:22px; border-radius:50%; background:var(--verde); color:#fff; display:grid; place-items:center;
+                 font-size:.72rem; letter-spacing:0; }
+  .q { margin-bottom:20px; scroll-margin-top:24px; }
+  .q > label, .q > .rot { display:block; font-weight:700; font-size:1rem; line-height:1.35; margin-bottom:9px; }
+  .q .aviso { display:none; color:var(--erro); font-size:.84rem; margin-top:6px; }
+  .q.faltando .aviso { display:block; }
+  .q.faltando > label, .q.faltando > .rot { color:var(--erro); }
   input[type=text],input[type=email],input[type=tel] {
-    width:100%; font:inherit; font-size:1.2rem; padding:14px 2px; border:0; border-bottom:2px solid var(--linha);
-    background:transparent; outline:none; color:var(--tinta); transition:border-color .2s; }
-  input:focus { border-bottom-color:var(--verde); }
-  .erro { color:#b42318; font-size:.88rem; min-height:1.3em; margin-top:8px; }
-  .opcoes { display:flex; flex-direction:column; gap:10px; }
-  .op { display:flex; align-items:center; gap:14px; width:100%; text-align:left; font:inherit; font-size:1.02rem; line-height:1.35;
-        padding:15px 16px; background:#fff; border:1.5px solid var(--linha); border-radius:12px; cursor:pointer; color:var(--tinta);
-        transition:border-color .15s, background .15s, transform .1s; }
-  .op:hover { border-color:var(--verde); }
-  .op:active { transform:scale(.99); }
-  .op.sel { border-color:var(--verde); background:#eaf6ef; }
-  .op kbd { flex:none; width:26px; height:26px; border-radius:7px; border:1.5px solid var(--linha); display:grid; place-items:center;
-            font:600 .78rem/1 inherit; color:var(--cinza); background:#fff; }
-  .op.sel kbd { background:var(--verde); border-color:var(--verde); color:#fff; }
-  .op small { display:block; color:var(--cinza); font-size:.86rem; margin-top:2px; }
-  .acoes { display:flex; align-items:center; gap:14px; margin-top:26px; }
-  .btn { font:inherit; font-weight:700; font-size:1.02rem; padding:14px 26px; border-radius:12px; border:0; cursor:pointer;
-         background:var(--verde); color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
-  .btn:hover { background:var(--verde-esc); }
-  .btn[disabled] { opacity:.6; cursor:wait; }
-  .btn.claro { background:#fff; color:var(--verde-esc); border:1.5px solid var(--verde); }
-  .btn.claro:hover { background:#eaf6ef; }
-  .dica { color:var(--cinza); font-size:.82rem; }
-  .voltar { position:fixed; top:16px; left:16px; z-index:6; font:inherit; font-size:.88rem; color:var(--cinza); background:none; border:0; cursor:pointer; padding:8px; }
-  .voltar:hover { color:var(--tinta); }
-  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .fim .ok { width:56px; height:56px; border-radius:50%; background:var(--verde); display:grid; place-items:center; margin-bottom:20px; }
-  .proximo { margin-top:36px; padding-top:26px; border-top:1px solid var(--linha); }
-  .proximo h3 { font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--verde-esc); margin:0 0 14px; }
-  .cartoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-  .cartao { background:#fff; border:1.5px solid var(--linha); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:10px; }
-  .cartao b { font-size:1.05rem; }
-  .cartao p { margin:0; color:var(--cinza); font-size:.92rem; line-height:1.45; flex:1; }
-  .cartao .btn { justify-content:center; padding:12px 16px; font-size:.95rem; }
-  .rodape { margin-top:30px; font-size:.76rem; color:#8a9193; }
+    width:100%; font:inherit; font-size:1.05rem; padding:13px 14px; border:1.5px solid var(--linha); border-radius:12px;
+    background:#fbfbf9; outline:none; color:var(--tinta); transition:border-color .15s, background .15s; }
+  input:focus { border-color:var(--verde); background:#fff; }
+  .q.faltando input { border-color:var(--erro); }
+
+  .ops { display:grid; gap:8px; grid-template-columns:1fr; }
+  .ops.curtas { grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); }
+  .op { display:flex; align-items:center; gap:11px; width:100%; text-align:left; font:inherit; font-size:.97rem; line-height:1.3;
+        padding:12px 13px; background:#fbfbf9; border:1.5px solid var(--linha); border-radius:12px; cursor:pointer; color:var(--tinta);
+        transition:border-color .15s, background .15s; }
+  .op:hover { border-color:#9fd3b8; }
+  .op .bola { flex:none; width:18px; height:18px; border-radius:50%; border:2px solid #c5ccc8; transition:all .15s; }
+  .op.sel { border-color:var(--verde); background:#ebf7f0; }
+  .op.sel .bola { border-color:var(--verde); box-shadow:inset 0 0 0 3.5px #fff; background:var(--verde); }
+  .op small { display:block; color:var(--cinza); font-size:.82rem; margin-top:1px; }
+  #ramo:empty { display:none; }
+  #ramo .q { animation:entra .3s ease both; }
+  @keyframes entra { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  .enviar { width:100%; font:inherit; font-weight:800; font-size:1.1rem; padding:17px; border-radius:14px; border:0; cursor:pointer;
+            background:var(--verde); color:#fff; margin-top:6px; box-shadow:0 8px 22px rgba(16,160,96,.28); transition:background .15s, transform .1s; }
+  .enviar:hover { background:var(--verde-esc); }
+  .enviar:active { transform:scale(.99); }
+  .enviar[disabled] { opacity:.7; cursor:wait; }
+  .rodape { text-align:center; margin-top:14px; font-size:.78rem; color:#8a9193; }
   .rodape a { color:inherit; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 </style>
 </head>
 <body>
 <div class="topo"><i id="barra"></i></div>
-<button class="voltar" id="voltar" hidden onclick="voltar()">← Voltar</button>
-<main><div id="app"></div></main>
+<main id="app"></main>
 
 <script>
 const ENDPOINT = 'https://okolawlvmfyxzvnnpvtv.supabase.co/functions/v1/form-lead';
-const CALCOM = 'https://cal.com/igor-miguel/demanda-infinita';
 
-// ---- perguntas -----------------------------------------------------------
 // codigo = o que a regra de produto lê no banco; texto = o que aparece no card do CRM.
 // Mudou texto de jornada/canal? Conferir o score (score_pontos casa por pedaço do texto).
 const PERFIL = { chave:'perfil', titulo:'Qual frase descreve você hoje?', opcoes:[
@@ -83,17 +79,16 @@ const PERFIL = { chave:'perfil', titulo:'Qual frase descreve você hoje?', opcoe
   ['clt', 'Trabalho como CLT/analista e quero crescer ou empreender'],
   ['comecando', 'Estou começando agora (estudante ou estagiário)'],
 ]};
-
 const RAMOS = {
   dono: [
     { chave:'faturamento_mensal', titulo:'Quanto a empresa fatura por mês, em média?', opcoes:[
-      ['ate30','Até R$30 mil'], ['30a100','De R$30 mil a R$100 mil'], ['100a500','De R$100 mil a R$500 mil'], ['500mais','Acima de R$500 mil'] ]},
+      ['ate30','Até R$30 mil'], ['30a100','R$30 mil a R$100 mil'], ['100a500','R$100 mil a R$500 mil'], ['500mais','Acima de R$500 mil'] ]},
     { chave:'quem_vende', titulo:'Quem vende hoje na empresa?', opcoes:[
       ['eu','Eu mesmo'], ['um_vendedor','Tenho 1 vendedor'], ['time','Tenho um time comercial'], ['ninguem','Ninguém fixo'] ]},
   ],
   consultor: [
     { chave:'faturamento_mensal', titulo:'Quanto você fatura por mês com o seu serviço?', opcoes:[
-      ['ate10','Até R$10 mil'], ['10a30','De R$10 mil a R$30 mil'], ['30mais','Acima de R$30 mil'] ]},
+      ['ate10','Até R$10 mil'], ['10a30','R$10 mil a R$30 mil'], ['30mais','Acima de R$30 mil'] ]},
     { chave:'canal', titulo:'Como a maioria dos seus clientes chega até você hoje?', opcoes:[
       ['indicacao','Indicação / boca a boca'], ['trafego','Tráfego pago (Meta Ads, Google)'],
       ['prospeccao','Prospecção ativa (SDR, cold call)'], ['linkedin','Conteúdo orgânico no LinkedIn'],
@@ -112,8 +107,7 @@ const RAMOS = {
   clt: [
     { chave:'objetivo', titulo:'Qual é o seu objetivo agora?', opcoes:[
       ['crescer_emprego','Crescer onde eu trabalho'], ['renda_extra','Ter renda extra com um serviço meu'], ['empreender','Sair e empreender'] ]},
-    { chave:'vende_por_fora', titulo:'Você já vende algum serviço por fora?', opcoes:[
-      ['sim','Sim'], ['nao','Ainda não'] ]},
+    { chave:'vende_por_fora', titulo:'Você já vende algum serviço por fora?', opcoes:[ ['sim','Sim'], ['nao','Ainda não'] ]},
   ],
   comecando: [
     { chave:'objetivo', titulo:'Qual é o seu objetivo agora?', opcoes:[
@@ -121,10 +115,9 @@ const RAMOS = {
       ['carreira','Crescer na carreira'] ]},
   ],
 };
-
 const FECHAMENTO = [
   { chave:'prioridade', titulo:'Qual a prioridade de resolver isso pra você hoje?', opcoes:[
-    ['alta','Alta','Preciso resolver agora'], ['media','Média','Quero resolver nos próximos meses'], ['baixa','Baixa','Não é foco agora'] ]},
+    ['alta','Alta','Preciso resolver agora'], ['media','Média','Nos próximos meses'], ['baixa','Baixa','Não é foco agora'] ]},
   { chave:'jornada_compra', titulo:'Em que momento você está?', opcoes:[
     ['pesquisando','Só estou pesquisando / estudando sobre o assunto'],
     ['quero_resolver','Já sei meu problema e estou em busca de solução'],
@@ -133,66 +126,79 @@ const FECHAMENTO = [
     ['no_meu_ritmo','Aprender no meu ritmo'], ['acompanhamento','Ter alguém do meu lado toda semana'], ['conhecendo','Ainda estou conhecendo'] ]},
 ];
 
-// ---- estado ----------------------------------------------------------------
 const params = new URLSearchParams(location.search);
 const slug = (params.get('m') || '').toLowerCase();
 const id = 'di-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
 const dados = { nome:'', telefone:'', email:'', respostas:{} };
-let isca = null, pilha = [], parcialEnviado = false, telaAtual = null;
+let isca = null, parcialEnviado = false, enviando = false;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todasPerguntas = () => [PERFIL, ...(RAMOS[dados.respostas.perfil?.codigo] || []), ...FECHAMENTO];
 
-function telas() {
-  const t = ['intro', 'nome', 'telefone', 'email', PERFIL];
-  const perfil = dados.respostas.perfil?.codigo;
-  if (perfil) t.push(...RAMOS[perfil], ...FECHAMENTO);
-  return t;
+function htmlPergunta(p) {
+  const curtas = p.opcoes.every(o => o[1].length <= 12 && !o[2]);
+  const atual = dados.respostas[p.chave]?.codigo;
+  return `<div class="q" id="q-${p.chave}"><div class="rot">${esc(p.titulo)}</div>
+    <div class="ops ${curtas ? 'curtas' : ''}" role="radiogroup">
+      ${p.opcoes.map(o => `<button type="button" role="radio" aria-checked="${atual === o[0]}" class="op ${atual === o[0] ? 'sel' : ''}"
+         data-chave="${p.chave}" data-codigo="${o[0]}"><span class="bola"></span><span>${esc(o[1])}${o[2] ? `<small>${esc(o[2])}</small>` : ''}</span></button>`).join('')}
+    </div><div class="aviso">Escolha uma opção.</div></div>`;
 }
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// ---- telas -----------------------------------------------------------------
-function render() {
-  const lista = telas(), i = pilha.length ? pilha[pilha.length - 1] : 0, t = lista[i];
-  telaAtual = t;
-  const total = dados.respostas.perfil ? lista.length : lista.length + 5;
-  document.getElementById('barra').style.width = (i / total * 100) + '%';
-  document.getElementById('voltar').hidden = i === 0;
-  const app = document.getElementById('app');
-  const passo = i > 0 ? `<div class="passo">${i} de ${total - 1}</div>` : '';
-
-  if (t === 'intro') {
-    app.innerHTML = `<div class="tela">
-      <div class="marca"><img class="igor" src="/igor-miguel.png" alt=""><img src="/logo-demanda-infinita.png" alt=""><span>Demanda Infinita</span></div>
-      <h1>${esc(isca.titulo)}</h1>
-      <p class="sub">${esc(isca.subtitulo || 'Responda em 1 minuto e libere o material.')}</p>
-      <div class="acoes"><button class="btn" onclick="avancar()">Começar →</button><span class="dica">leva ~1 minuto</span></div>
-    <div class="rodape">Ao responder, você concorda com a <a href="/privacidade/" target="_blank">política de privacidade</a>.</div>
-    </div>`;
-    return;
-  }
-  if (typeof t === 'string') {
-    const cfg = {
-      nome:     ['Qual é o seu nome e sobrenome?', 'text', 'Seu nome completo', 'name'],
-      telefone: ['Qual é o seu WhatsApp?', 'tel', '(11) 99999-9999', 'tel'],
-      email:    ['E o seu melhor e-mail?', 'email', 'voce@empresa.com', 'email'],
-    }[t];
-    app.innerHTML = `<div class="tela">${passo}<h2>${cfg[0]}</h2>
-      <form onsubmit="event.preventDefault(); salvarCampo('${t}')">
-        <input id="campo" type="${cfg[1]}" placeholder="${cfg[2]}" autocomplete="${cfg[3]}" value="${esc(dados[t])}" ${t === 'telefone' ? 'inputmode="tel"' : ''}>
+function montar() {
+  document.title = isca.titulo + ' · Demanda Infinita';
+  document.getElementById('app').innerHTML = `
+    <div class="marca"><img src="/logo-demanda-infinita.png" alt=""><span>Demanda Infinita</span></div>
+    <h1>${esc(isca.titulo)}</h1>
+    <p class="sub">${esc(isca.subtitulo || 'Preencha e libere o material na hora.')}</p>
+    <form id="form" novalidate>
+      <section class="bloco"><div class="bloco-tit"><b>1</b>Seus dados</div>
+        <div class="q" id="q-nome"><label for="nome">Nome e sobrenome</label>
+          <input id="nome" type="text" autocomplete="name" placeholder="Seu nome completo"><div class="aviso">Coloca nome e sobrenome.</div></div>
+        <div class="q" id="q-telefone"><label for="telefone">WhatsApp</label>
+          <input id="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"><div class="aviso">Confere o número com DDD.</div></div>
+        <div class="q" id="q-email"><label for="email">Melhor e-mail</label>
+          <input id="email" type="email" autocomplete="email" placeholder="voce@empresa.com"><div class="aviso">Esse e-mail parece incompleto.</div></div>
         <input class="hp" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="erro" id="erro"></div>
-        <div class="acoes"><button class="btn" type="submit">OK →</button><span class="dica">ou aperte Enter</span></div>
-      </form></div>`;
-    setTimeout(() => document.getElementById('campo').focus(), 50);
-    return;
-  }
-  const atual = dados.respostas[t.chave]?.codigo;
-  app.innerHTML = `<div class="tela">${passo}<h2>${esc(t.titulo)}</h2><div class="opcoes">
-    ${t.opcoes.map((o, k) => `<button class="op ${atual === o[0] ? 'sel' : ''}" onclick="escolher('${t.chave}', ${k})">
-      <kbd>${String.fromCharCode(65 + k)}</kbd><span>${esc(o[1])}${o[2] ? `<small>${esc(o[2])}</small>` : ''}</span></button>`).join('')}
-  </div></div>`;
+      </section>
+      <section class="bloco"><div class="bloco-tit"><b>2</b>Sobre você</div>
+        ${htmlPergunta(PERFIL)}<div id="ramo"></div>
+      </section>
+      <section class="bloco"><div class="bloco-tit"><b>3</b>Seu momento</div>
+        ${FECHAMENTO.map(htmlPergunta).join('')}
+      </section>
+      <button class="enviar" type="submit" id="btn">Liberar o material →</button>
+      <div class="rodape">Ao enviar, você concorda com a <a href="/privacidade/" target="_blank">política de privacidade</a>.</div>
+    </form>`;
+
+  const f = document.getElementById('form');
+  f.addEventListener('click', e => { const b = e.target.closest('.op'); if (b) escolher(b.dataset.chave, b.dataset.codigo); });
+  ['nome','telefone','email'].forEach(c => {
+    const el = document.getElementById(c);
+    el.addEventListener('input', () => { ler(); document.getElementById('q-' + c).classList.remove('faltando'); progresso(); });
+    el.addEventListener('blur', tentarParcial);
+  });
+  f.addEventListener('submit', e => { e.preventDefault(); concluir(); });
+  progresso();
 }
 
-function avancar() { const i = pilha.length ? pilha[pilha.length - 1] : 0; pilha.push(i + 1); render(); window.scrollTo(0, 0); }
-function voltar() { pilha.pop(); render(); }
+function escolher(chave, codigo) {
+  const p = todasPerguntas().find(x => x.chave === chave); if (!p) return;
+  const o = p.opcoes.find(x => x[0] === codigo);
+  if (chave === 'perfil' && dados.respostas.perfil?.codigo !== codigo) {
+    // trocou de perfil: as respostas do ramo antigo não valem mais
+    const fixas = new Set(['perfil', ...FECHAMENTO.map(x => x.chave)]);
+    Object.keys(dados.respostas).forEach(c => { if (!fixas.has(c)) delete dados.respostas[c]; });
+    dados.respostas.perfil = { codigo, texto:o[1] };
+    document.getElementById('ramo').innerHTML = RAMOS[codigo].map(htmlPergunta).join('');
+  } else {
+    dados.respostas[chave] = { codigo, texto:o[1] };
+  }
+  const q = document.getElementById('q-' + chave);
+  q.classList.remove('faltando');
+  q.querySelectorAll('.op').forEach(b => { const s = b.dataset.codigo === codigo; b.classList.toggle('sel', s); b.setAttribute('aria-checked', s); });
+  progresso();
+  tentarParcial();
+}
 
 function normalizarTelefone(v) {
   let d = v.replace(/\D/g, '');
@@ -200,89 +206,68 @@ function normalizarTelefone(v) {
   if (d.length === 10 || d.length === 11) d = '55' + d;
   return '+' + d;
 }
-function salvarCampo(campo) {
-  if (document.getElementById('site').value) window.__hp = true;
-  const v = document.getElementById('campo').value.trim(), erro = document.getElementById('erro');
-  if (campo === 'nome' && v.split(/\s+/).filter(Boolean).length < 2) return erro.textContent = 'Coloca nome e sobrenome.';
-  if (campo === 'telefone' && v.replace(/\D/g, '').length < 10) return erro.textContent = 'Confere o número com DDD.';
-  if (campo === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return erro.textContent = 'Esse e-mail parece incompleto.';
-  dados[campo] = campo === 'telefone' ? normalizarTelefone(v) : (campo === 'email' ? v.toLowerCase() : v);
-  avancar();
+function ler() {
+  const v = c => document.getElementById(c).value.trim();
+  dados.nome = v('nome'); dados.email = v('email').toLowerCase();
+  dados.telefone = v('telefone') ? normalizarTelefone(v('telefone')) : '';
+}
+const valido = {
+  nome: () => dados.nome.split(/\s+/).filter(Boolean).length >= 2,
+  telefone: () => dados.telefone.replace(/\D/g, '').length >= 10,
+  email: () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dados.email),
+};
+
+function progresso() {
+  const pergs = todasPerguntas(), total = 3 + pergs.length + (dados.respostas.perfil ? 0 : 2);
+  const feitas = Object.values(valido).filter(f => f()).length + pergs.filter(p => dados.respostas[p.chave]).length;
+  document.getElementById('barra').style.width = Math.min(100, feitas / total * 100) + '%';
 }
 
-function escolher(chave, k) {
-  const t = telaAtual;
-  const o = t.opcoes[k];
-  if (chave === 'perfil' && dados.respostas.perfil?.codigo !== o[0]) {
-    // trocou de perfil: as respostas do ramo antigo não valem mais
-    const fixas = new Set(['perfil', ...FECHAMENTO.map(f => f.chave)]);
-    Object.keys(dados.respostas).forEach(c => { if (!fixas.has(c)) delete dados.respostas[c]; });
-  }
-  dados.respostas[chave] = { codigo:o[0], texto:o[1] };
-  render();
-  const lista = telas(), i = pilha[pilha.length - 1];
-  if (chave === 'perfil' && !parcialEnviado) { parcialEnviado = true; enviar('parcial'); }
-  setTimeout(() => (i + 1 < lista.length ? avancar() : concluir()), 220);
+// o lead entra no CRM assim que deixa contato + perfil, mesmo que não termine
+function tentarParcial() {
+  ler();
+  if (parcialEnviado || !dados.respostas.perfil || !valido.nome() || !valido.telefone() || !valido.email()) return;
+  parcialEnviado = true; enviar('parcial');
 }
 
 function enviar(etapa) {
   return fetch(ENDPOINT, { method:'POST', headers:{ 'content-type':'application/json' }, keepalive:true,
     body: JSON.stringify({ submission_id:id, etapa, form_id:isca.form_id, form_nome:'Formulário DI · ' + isca.titulo,
       isca:isca.isca, nome:dados.nome, telefone:dados.telefone, email:dados.email, respostas:dados.respostas,
-      site: window.__hp ? 'x' : '' }) })
+      site: document.getElementById('site')?.value ? 'x' : '' }) })
     .then(r => r.json()).catch(() => ({}));
 }
 
 async function concluir() {
+  if (enviando) return;
+  ler();
+  const faltam = [];
+  ['nome','telefone','email'].forEach(c => { if (!valido[c]()) faltam.push('q-' + c); });
+  todasPerguntas().forEach(p => { if (!dados.respostas[p.chave]) faltam.push('q-' + p.chave); });
+  document.querySelectorAll('.q').forEach(q => q.classList.toggle('faltando', faltam.includes(q.id)));
+  if (faltam.length) { document.getElementById(faltam[0]).scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+
+  enviando = true;
+  const btn = document.getElementById('btn'); btn.disabled = true; btn.textContent = 'Liberando o seu material…';
   document.getElementById('barra').style.width = '100%';
-  document.getElementById('voltar').hidden = true;
-  document.getElementById('app').innerHTML = `<div class="tela"><h2>Liberando o seu material…</h2></div>`;
-  const r = await enviar('final');
-  fim(r.produto || null, r.evento || null);
+  // espera a resposta no máximo 2,5 s: o envio segue mesmo depois de sair da página (keepalive)
+  const r = await Promise.race([enviar('final'), new Promise(ok => setTimeout(() => ok({}), 2500))]);
+  try {
+    // o material lê isso pra montar o "próximo passo" (/f/proximo-passo.js)
+    localStorage.setItem('di_lead', JSON.stringify({ nome:dados.nome, email:dados.email, produto:r.produto || null,
+      grupo:r.evento?.link_grupo || null, evento_data:r.evento?.data || null, evento_hora:r.evento?.hora || null, em:Date.now() }));
+  } catch (e) {}
+  location.replace(isca.material);
 }
-
-function fim(produto, evento) {
-  const primeiro = esc(dados.nome.split(/\s+/)[0] || '');
-  const cal = CALCOM + '?name=' + encodeURIComponent(dados.nome) + '&email=' + encodeURIComponent(dados.email);
-  let quando = '';
-  if (evento?.data) {
-    const d = new Date(evento.data + 'T12:00:00');
-    quando = d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'2-digit' }) +
-             (evento.hora ? ' às ' + evento.hora.slice(0, 5).replace(':00', 'h').replace(':', 'h') : '');
-  }
-  const cartaoEvento = `<div class="cartao"><b>Entrar no grupo do próximo evento</b>
-      <p>${evento?.link_grupo ? `Evento ao vivo${quando ? ', ' + esc(quando) : ''}. No grupo você recebe o link e acompanha tudo por lá.`
-                              : 'O convite do próximo evento ao vivo chega no seu WhatsApp.'}</p>
-      ${evento?.link_grupo ? `<a class="btn claro" href="${esc(evento.link_grupo)}" target="_blank" rel="noopener">Entrar no grupo</a>` : ''}</div>`;
-  const cartaoCall = `<div class="cartao"><b>Conversar com o Igor</b>
-      <p>Uma conversa de 30 minutos pra entender o seu cenário e montar o caminho pra gerar demanda no LinkedIn.</p>
-      <a class="btn" href="${cal}" target="_blank" rel="noopener">Escolher horário</a></div>`;
-  const cartoes = produto === 'evento' ? cartaoEvento : cartaoCall + cartaoEvento;
-
-  document.getElementById('app').innerHTML = `<div class="tela fim">
-    <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1>Pronto${primeiro ? ', ' + primeiro : ''}! Seu material está liberado.</h1>
-    <div class="acoes"><a class="btn" href="${esc(isca.material)}">Abrir o material →</a></div>
-    <div class="proximo"><h3>Próximo passo</h3><div class="cartoes">${cartoes}</div></div>
-  </div>`;
-}
-
-// atalho de teclado: A, B, C… nas perguntas de opção
-document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey) return;
-  const k = e.key.toUpperCase().charCodeAt(0) - 65, b = document.querySelectorAll('.op')[k];
-  if (e.key.length === 1 && b) b.click();
-});
 
 fetch('iscas.json', { cache:'no-store' }).then(r => r.json()).then(m => {
   isca = m[slug];
   if (!isca) {
-    document.getElementById('app').innerHTML = `<div class="tela"><h2>Link incompleto</h2>
-      <p class="sub">Esse endereço não aponta pra nenhum material. Volte no post e clique no link de novo.</p></div>`;
+    document.getElementById('app').innerHTML = `<h1>Link incompleto</h1>
+      <p class="sub">Esse endereço não aponta pra nenhum material. Volte no post e clique no link de novo.</p>`;
     return;
   }
-  document.title = isca.titulo + ' · Demanda Infinita';
-  render();
+  montar();
 });
 </script>
 </body>
