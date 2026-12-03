@@ -3609,6 +3609,7 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
               <h2>Conversas</h2>
               <div class="wa-lhead-acoes">
                 <div id="whats-status" class="pill wa-status" title="Status da conexão">...</div>
+                <button class="wa-ico" type="button" title="API oficial: conexão, modelos e disparos" onclick="waofModo(true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.3 1.7 2.9-.1.9 2.7 2.3 1.7-.9 2.7.9 2.7-2.3 1.7-.9 2.7-2.9-.1L12 21.2l-2.3-1.7-2.9.1-.9-2.7-2.3-1.7.9-2.7-.9-2.7 2.3-1.7.9-2.7 2.9.1Z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></button>
                 <button class="wa-ico" type="button" title="Nova conversa" onclick="toggleForm('whats-novo-contato-form')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M12 8v6M9 11h6"/></svg></button>
                 <button class="wa-ico" type="button" title="Mais opções" onclick="wzMenuLista(event)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
               </div>
@@ -7872,8 +7873,8 @@ async function carregarNotificacoes() {
   }
 
   const desde3d = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
-  const { data: msgs } = await sb.from('com_whatsapp_mensagens').select('*')
-    .eq('direcao', 'recebida').gte('created_at', desde3d).order('created_at', { ascending: false }).limit(50);
+  const { data: msgs } = await sb.from('com_whatsapp_mensagens').select('id,telefone,mensagem,midia_tipo,nome_contato,created_at')
+    .eq('direcao', 'recebida').not('telefone', 'like', '%@g.us').gte('created_at', desde3d).order('created_at', { ascending: false }).limit(50);
   (msgs || []).forEach(m => {
     notifs.push({
       chave: `whatsapp-${m.id}`, tipo: 'whatsapp', pessoaId: null, createdAt: m.created_at,
@@ -8939,15 +8940,20 @@ function aplicarFotosNaTela(telefones) {
 // Quantas mensagens a carga inicial traz. O PostgREST deste projeto corta em 1000 linhas por
 // resposta (db-max-rows), então não adianta pedir mais que isso numa tacada.
 const WHATS_CARGA_INICIAL = 1000;
+// Sem o raw_payload inteiro (era ~85% do que o painel baixava): da carga bruta só interessa a mensagem citada.
+const WZ_COLS = 'id,telefone,mensagem,origem,origem_id,origem_nome,enviado_por,status,erro,created_at,direcao,mensagem_id,nome_contato,midia_tipo,midia_mimetype,midia_nome,instancia,participante,participante_nome,'
+  + 'cq1:raw_payload->data->contextInfo->quotedMessage,cq2:raw_payload->data->message->extendedTextMessage->contextInfo->quotedMessage';
 
 async function carregarMensagensWhats() {
   // 🐛 Era `.order('created_at', {ascending:true}).limit(500)`: com 825 mensagens na base, isso
   // trazia as 500 MAIS ANTIGAS e jogava fora as 325 mais recentes. O painel mostrava conversa
   // velha e parecia que o tempo real tinha parado. Ordenar DESC e inverter faz o corte cair no
   // fim antigo, que é o certo — o topo da lista é sempre a mensagem mais nova.
-  const { data } = await sb.from('com_whatsapp_mensagens').select('*')
-    .eq('instancia', EVOLUTION_INSTANCE)
+  const inst = EVOLUTION_INSTANCE;
+  const { data } = await sb.from('com_whatsapp_mensagens').select(WZ_COLS)
+    .eq('instancia', inst)
     .order('created_at', { ascending: false }).limit(WHATS_CARGA_INICIAL);
+  if (inst !== EVOLUTION_INSTANCE) return;   // trocou de número no meio da carga
   whatsMensagens = (data || []).slice().reverse();
   const { data: tags } = await sb.from('com_whatsapp_conversa_tags').select('*');
   whatsConversaTagsMap = {};
@@ -8968,7 +8974,7 @@ async function buscarMensagensNovasWhats() {
     ? whatsMensagens[whatsMensagens.length - 1].created_at
     : new Date(Date.now() - 86400000).toISOString();
   try {
-    const { data } = await sb.from('com_whatsapp_mensagens').select('*')
+    const { data } = await sb.from('com_whatsapp_mensagens').select(WZ_COLS)
       .eq('instancia', EVOLUTION_INSTANCE)
       .gt('created_at', ultima).order('created_at').limit(200);
     if (!data || !data.length) return;
@@ -12282,6 +12288,19 @@ const WZ_FILTROS = [
 let wzChatsEvo = [];          // conversas que a Evolution guarda
 let wzJidsDe = {};            // chave da conversa -> Set de jids reais na Evolution (número e @lid)
 let wzEvoMsgs = {};           // chave -> mensagens lidas direto da Evolution
+let wzGruposEvo = [];
+const wzGrupoInfo = {};         // jid do grupo -> { participantes, desc } (null = não deu pra buscar)
+async function wzCarregarGrupoInfo(jid) {
+  if (wzEhOficial()) { wzGrupoInfo[jid] = null; return; }
+  wzGrupoInfo[jid] = 'carregando';   // não pede duas vezes
+  try {
+    const resp = await chamarEvolution('GET', `/group/findGroupInfos/${EVOLUTION_INSTANCE}?groupJid=${encodeURIComponent(jid)}`);
+    const d = await resp.json().catch(() => null);
+    wzGrupoInfo[jid] = d && Array.isArray(d.participants) ? { participantes: d.participants, desc: d.desc || '' } : null;
+    if (d && d.pictureUrl) fotosPerfilCache[jid] = d.pictureUrl;
+  } catch (e) { wzGrupoInfo[jid] = null; /* fica só com quem já falou */ }
+  if (whatsConversaAtual === jid) wzRenderPainel();
+}        // todos os grupos em que o número está (mesmo os que ninguém falou ainda)
 let wzNaoLidasEvo = {};       // chave -> não lidas no celular (para conversas que não estão no banco)
 let wzListaLimite = 200;
 let wzLimiteMsgs = 150;
@@ -12375,10 +12394,11 @@ function wzChaveDoChat(c) {
 
 async function carregarChatsEvoWhats() {
   if (!EVOLUTION_INSTANCE || wzEhOficial()) { wzChatsEvo = []; return; }
+  const inst = EVOLUTION_INSTANCE;
   try {
-    const resp = await chamarEvolution('POST', `/chat/findChats/${EVOLUTION_INSTANCE}`, {});
+    const resp = await chamarEvolution('POST', `/chat/findChats/${inst}`, {});
     const data = await resp.json().catch(() => null);
-    if (!Array.isArray(data)) return;
+    if (!Array.isArray(data) || inst !== EVOLUTION_INSTANCE) return;
     const lista = [], jids = {}, naoLidas = {};
     data.forEach(c => {
       const jid = c.remoteJid || '';
@@ -12400,14 +12420,47 @@ async function carregarChatsEvoWhats() {
       });
     });
     wzChatsEvo = lista; wzJidsDe = jids; wzNaoLidasEvo = naoLidas;
+    // guarda a lista no navegador: na próxima abertura ela aparece na hora, antes da Evolution responder
+    try {
+      const j = {}; Object.keys(jids).forEach(k => { j[k] = [...jids[k]]; });
+      localStorage.setItem('wa_chats_' + inst, JSON.stringify({ lista, jids: j, naoLidas }));
+    } catch (e) { /* sem espaço no navegador: só não fica guardado */ }
   } catch (e) { /* sem a lista da Evolution, o painel mostra só o que está no banco */ }
+}
+
+// Grupo em que te adicionaram e ninguém falou ainda não aparece no findChats: busca a lista de grupos à parte
+// (é lenta, ~6 s, porque vem do próprio WhatsApp) e guarda no navegador.
+async function carregarGruposEvoWhats() {
+  if (!EVOLUTION_INSTANCE || wzEhOficial()) { wzGruposEvo = []; return; }
+  const inst = EVOLUTION_INSTANCE;
+  try {
+    const resp = await chamarEvolution('GET', `/group/fetchAllGroups/${inst}?getParticipants=false`);
+    const data = await resp.json().catch(() => null);
+    if (!Array.isArray(data) || inst !== EVOLUTION_INSTANCE) return;
+    wzGruposEvo = data.filter(g => g && g.id && !g.isCommunity)
+      .map(g => ({ id: g.id, nome: g.subject || null, criado: g.creation ? Number(g.creation) * 1000 : 0, foto: g.pictureUrl || null }));
+    wzGruposEvo.forEach(g => { if (g.foto && !fotosPerfilCache[g.id]) fotosPerfilCache[g.id] = g.foto; });
+    try { localStorage.setItem('wa_grupos_' + inst, JSON.stringify(wzGruposEvo)); } catch (e) { /* sem espaço */ }
+    renderListaConversas();
+  } catch (e) { /* número desconectado: fica com o que já estava guardado */ }
+}
+
+function wzRestaurarChatsCache() {
+  try { wzGruposEvo = JSON.parse(localStorage.getItem('wa_grupos_' + EVOLUTION_INSTANCE) || '[]') || []; } catch (e) { wzGruposEvo = []; }
+  if (!EVOLUTION_INSTANCE || wzEhOficial() || wzChatsEvo.length) return;
+  try {
+    const c = JSON.parse(localStorage.getItem('wa_chats_' + EVOLUTION_INSTANCE) || 'null');
+    if (!c || !Array.isArray(c.lista)) return;
+    wzChatsEvo = c.lista; wzNaoLidasEvo = c.naoLidas || {}; wzJidsDe = {};
+    Object.keys(c.jids || {}).forEach(k => { wzJidsDe[k] = new Set(c.jids[k]); });
+  } catch (e) { /* cache estragado: espera a Evolution */ }
 }
 
 async function carregarMsgsEvoWhats(chave) {
   if (!EVOLUTION_INSTANCE || wzEhOficial()) return;
   const jids = [...(wzJidsDe[chave] || [wzJid(chave)])];
   const lista = [];
-  for (const jid of jids) {
+  await Promise.all(jids.map(async (jid) => {
     try {
       const resp = await chamarEvolution('POST', `/chat/findMessages/${EVOLUTION_INSTANCE}`, { where: { key: { remoteJid: jid } }, page: 1, offset: 200 });
       const d = await resp.json().catch(() => null);
@@ -12431,7 +12484,7 @@ async function carregarMsgsEvoWhats(chave) {
         }, c));
       });
     } catch (e) { /* segue com o que o banco tem */ }
-  }
+  }));
   wzEvoMsgs[chave] = lista;
 }
 
@@ -12484,17 +12537,23 @@ async function carregarInstanciasWhats() {
   renderSeletorInstancia();
 }
 
+const wzMemoriaInst = {};   // o que já foi carregado de cada número: voltar pra ele é instantâneo
 async function trocarInstanciaWhats(nome) {
   if (nome === EVOLUTION_INSTANCE) return;
+  if (EVOLUTION_INSTANCE) wzMemoriaInst[EVOLUTION_INSTANCE] = { whatsMensagens, wzChatsEvo, wzEvoMsgs, wzJidsDe, wzNaoLidasEvo, wzMeta, wzGruposEvo };
   EVOLUTION_INSTANCE = nome;
   try { localStorage.setItem(WHATS_INST_CHAVE, nome); } catch (e) { /* segue sem lembrar */ }
   whatsConversaAtual = null;          // a conversa aberta é de outro número
-  whatsMensagens = []; wzChatsEvo = []; wzEvoMsgs = {}; wzJidsDe = {}; wzNaoLidasEvo = {}; wzListaLimite = 200;
+  const mem = wzMemoriaInst[nome];
+  if (mem) ({ whatsMensagens, wzChatsEvo, wzEvoMsgs, wzJidsDe, wzNaoLidasEvo, wzMeta, wzGruposEvo } = mem);
+  else { whatsMensagens = []; wzChatsEvo = []; wzEvoMsgs = {}; wzJidsDe = {}; wzNaoLidasEvo = {}; wzMeta = {}; wzGruposEvo = []; wzRestaurarChatsCache(); }
+  wzListaLimite = 200;
   renderSeletorInstancia();
   renderThreadWhats(); wzRenderPainel(); renderListaConversas();
-  await Promise.all([carregarMensagensWhats(), wzCarregarMeta(), carregarChatsEvoWhats(), carregarContatosWhats()]);
-  renderListaConversas();
   verificarStatusWhats();
+  carregarContatosWhats(); carregarGruposEvoWhats();
+  await Promise.all([carregarMensagensWhats(), wzCarregarMeta(), carregarChatsEvoWhats()]);
+  if (EVOLUTION_INSTANCE === nome) renderListaConversas();
 }
 
 function normalizarTelefoneWhats(tel) {
@@ -12566,7 +12625,12 @@ function conversasAgrupadasWhats() {
     telefone: c.chave, instancia: EVOLUTION_INSTANCE, nome: whatsNomesManual[c.chave] || c.nome || (whatsContatos.find(x => x.telefone === c.chave) || {}).nome || null,
     ultima: c.ultima, mensagens: [], temMensagem: true, grupo: wzEhGrupo(c.chave), soEvo: true,
   }));
-  const todas = comMensagens.concat(soEvo).sort((a, b) => new Date(b.ultima.created_at) - new Date(a.ultima.created_at));
+  const temEvo = new Set(soEvo.map(c => c.telefone));
+  const soGrupos = wzGruposEvo.filter(g => !tem.has(g.id) && !temEvo.has(g.id)).map(g => ({
+    telefone: g.id, instancia: EVOLUTION_INSTANCE, nome: whatsNomesManual[g.id] || g.nome, grupo: true, soEvo: true, temMensagem: true, mensagens: [],
+    ultima: { direcao: 'recebida', mensagem: 'Nenhuma mensagem ainda', created_at: new Date(g.criado || 0).toISOString(), sistema: true },
+  }));
+  const todas = comMensagens.concat(soEvo, soGrupos).sort((a, b) => new Date(b.ultima.created_at) - new Date(a.ultima.created_at));
 
   const cobertos = new Set(todas.map(c => c.telefone));
   const soContatos = whatsContatos
@@ -12659,9 +12723,16 @@ function renderListaConversas() {
 }
 
 // ---------------------------------------------------------------------- abrir conversa
+const wzRascunhos = {};   // texto digitado e não enviado, por conversa (igual ao WhatsApp)
 async function abrirConversaWhats(telefone) {
   telefone = String(telefone);
   const trocou = whatsConversaAtual !== telefone;
+  const campoTxt = document.getElementById('whats-thread-texto');
+  if (trocou && campoTxt) {
+    if (whatsConversaAtual) wzRascunhos[whatsConversaAtual] = campoTxt.value;
+    campoTxt.value = wzRascunhos[telefone] || '';
+    wzAutoAltura(campoTxt); wzBotaoEnviar();
+  }
   whatsConversaAtual = telefone;
   if (trocou) { wzLimiteMsgs = 150; wzBuscaMsgAberta = false; wzCancelarResposta(); wzFecharPrevia(); }
   const badge = document.getElementById('whats-badge');
@@ -12703,7 +12774,7 @@ function wzLegenda(m) {
 }
 
 function wzCitacaoHtml(m) {
-  let q = m.citado || null;
+  let q = m.citado || m.cq1 || m.cq2 || null;
   const rp = m.raw_payload;
   if (!q && rp && rp.data) {
     const d = rp.data;
@@ -13424,16 +13495,28 @@ function wzRenderPainel() {
       <div class="wa-perfil-sub">${grupo ? 'Grupo' : wzEsc(wzFmtTel(tel) || 'Contato')}</div></div>`;
 
   if (grupo) {
-    const part = {};
-    msgs.filter(x => x.direcao === 'recebida').forEach(x => {
-      const k = x.participante || x.participante_nome || x.nome_contato; if (!k) return;
-      part[k] = { nome: x.participante_nome || x.nome_contato || wzFmtTel(x.participante), tel: x.participante };
-    });
-    const lista = Object.values(part);
-    el.innerHTML = perfil + `
+    // nomes: de quem já falou no grupo, dos contatos do número e dos nomes salvos à mão
+    const nomes = {};
+    msgs.filter(x => x.direcao === 'recebida' && x.participante).forEach(x => { nomes[x.participante] = x.participante_nome || x.nome_contato || nomes[x.participante]; });
+    const info = wzGrupoInfo[tel];
+    if (info === undefined) wzCarregarGrupoInfo(tel);
+    const meu = String((whatsInstancias.find(i => i.instancia === EVOLUTION_INSTANCE) || {}).numero || '').replace(/\D/g, '');
+    let lista;
+    if (info && info.participantes) {
+      lista = info.participantes.map(p => {
+        const num = String(p.phoneNumber || p.id || '').split('@')[0].replace(/\D/g, '');
+        const eu = meu && num === meu;
+        const contato = whatsContatos.find(c => c.telefone === num);
+        return { tel: num, eu, admin: !!p.admin, nome: eu ? 'Você' : (whatsNomesManual[num] || nomes[num] || (contato && contato.nome) || null) };
+      }).sort((a, b) => (b.eu - a.eu) || (b.admin - a.admin) || (!!b.nome - !!a.nome) || String(a.nome || a.tel).localeCompare(String(b.nome || b.tel)));
+    } else {
+      lista = Object.keys(nomes).map(n => ({ tel: n, nome: nomes[n] }));
+    }
+    const tit = info && info.participantes ? `${info.participantes.length} membros` : (info === undefined || info === 'carregando' ? 'Carregando membros...' : 'Quem já falou aqui');
+    el.innerHTML = perfil + (info && info.desc ? `<div class="wz-bloco"><div class="wz-bloco-tit">Descrição do grupo</div><div style="white-space:pre-wrap; font-size:14px">${wzFormatarTexto(info.desc)}</div></div>` : '') + `
       <div class="wz-bloco">
-        <div class="wz-bloco-tit">${lista.length ? `${lista.length} participante(s) que já falaram aqui` : 'Participantes'}</div>
-        ${lista.length ? lista.map(p => `<div class="wa-participante"><div class="wa-av" style="background-color:${wzCorNome(p.tel || p.nome)}">${wzEsc(String(p.nome || '?').charAt(0).toUpperCase())}</div><div style="min-width:0"><div>${wzEsc(p.nome || 'Participante')}</div>${p.tel ? `<div class="muted" style="font-size:12px">${wzEsc(wzFmtTel(p.tel))}</div>` : ''}</div></div>`).join('')
+        <div class="wz-bloco-tit">${tit}</div>
+        ${lista.length ? lista.map(p => `<div class="wa-participante"><div class="wa-av" style="background-color:${wzCorNome(p.tel || p.nome)}">${wzEsc(String(p.nome || p.tel || '?').replace(/^\+/, '').charAt(0).toUpperCase())}</div><div style="min-width:0; flex:1"><div>${wzEsc(p.nome || wzFmtTel(p.tel) || 'Participante')}</div>${p.nome && p.tel && !p.eu ? `<div class="muted" style="font-size:12px">${wzEsc(wzFmtTel(p.tel))}</div>` : ''}</div>${p.admin ? '<span class="wa-mini">Admin</span>' : ''}</div>`).join('')
           : '<div class="wz-vazio">Ninguém falou no grupo ainda.</div>'}
       </div>
       <div class="wz-bloco ia">
@@ -13506,11 +13589,15 @@ async function initWhatsApp() {
     if (el) el.innerHTML = '<div class="wa-vazio-lista">Nenhum número de WhatsApp liberado para o seu acesso.</div>';
     return;
   }
-  await Promise.all([wzCarregarMeta(), wzCarregarRespostas()]);
+  // tudo em paralelo: a lista aparece já com o que estava guardado e vai se completando
+  wzRestaurarChatsCache();
+  renderListaConversas();
   verificarStatusWhats();
-  await carregarNomesManualWhats();
-  await Promise.all([carregarContatosWhats(), carregarChatsEvoWhats()]);
-  await carregarMensagensWhats();
+  carregarContatosWhats();   // só alimenta a busca de "nova conversa": não segura a tela
+  carregarGruposEvoWhats();
+  await Promise.all([wzCarregarMeta(), wzCarregarRespostas(), carregarNomesManualWhats(), carregarMensagensWhats(),
+    carregarChatsEvoWhats().then(() => renderListaConversas())]);
+  renderListaConversas();
   assinarRealtimeWhats();
   wzBotaoEnviar();
   if (!wzEvoTimer) {
@@ -13534,8 +13621,10 @@ async function wzCarregarMeta() {
     // filtra pelo número em uso: a view atende as duas caixas, e como o mapa é indexado só
     // por telefone, sem isso a ficha de um número sobrescreveria a do outro quando a mesma
     // pessoa falasse com os dois.
+    const inst = EVOLUTION_INSTANCE;
     const { data } = await sb.from('com_whatsapp_lista').select('*')
-      .eq('instancia', EVOLUTION_INSTANCE);
+      .eq('instancia', inst);
+    if (inst !== EVOLUTION_INSTANCE) return;
     wzMeta = {};
     (data || []).forEach(r => { wzMeta[r.telefone] = r; });
   } catch (e) { wzMeta = {}; }
@@ -13579,7 +13668,7 @@ function wzHoraCurta(iso) {
 async function carregarHistoricoDaConversa(telefone) {
   try {
     const linhas = await buscarPaginado('com_whatsapp_mensagens',
-      q => q.select('*').eq('instancia', EVOLUTION_INSTANCE).eq('telefone', telefone).order('created_at'));
+      q => q.select(WZ_COLS).eq('instancia', EVOLUTION_INSTANCE).eq('telefone', telefone).order('created_at'));
     if (!linhas || !linhas.length) return;
     const vistos = new Set(whatsMensagens.map(m => m.id));
     const novas = linhas.filter(m => !vistos.has(m.id));
@@ -16803,6 +16892,12 @@ html[data-tema="dark"] #tab-whatsapp {
 /* no computador a aba vira uma tela só: o chat ocupa exatamente o espaço que sobra (nada corta em cima) */
 @media (min-width: 781px) {
   #tab-whatsapp .whats-chat-shell { flex: 1; height: auto; min-height: 0; }
+  /* tela cheia como o WhatsApp Web: some o topo do painel e a faixa "Conversas | API oficial" */
+  .main-content .wrap:has(#tab-whatsapp.active) { max-width: none; padding: 0; }
+  .main-content .wrap:has(#tab-whatsapp.active) > header.topbar { display: none; }
+  #tab-whatsapp:not(.modo-of) > .waof-seg { display: none; }
+  #tab-whatsapp.modo-of { padding: 14px 18px; overflow: auto; }
+  #tab-whatsapp .wa-card { border-radius: 0; border: 0; box-shadow: none; }
 }
 #tab-whatsapp .whats-chat-shell.sem-painel { grid-template-columns: clamp(300px, 30%, 420px) minmax(0,1fr); }
 #tab-whatsapp .whats-conversas, #tab-whatsapp .whats-thread, #tab-whatsapp .wz-painel {
