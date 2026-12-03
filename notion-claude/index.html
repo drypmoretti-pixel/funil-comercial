@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion dentro do Claude: passo a passo e 10 pedidos | Demanda Infinita</title>
+<meta name="description" content="Passo a passo pra conectar o Notion ao Claude e 10 pedidos prontos pra copiar.">
+<style>
+:root{--g:#10A060;--gd:#0A6B40;--bg:#F8F7F4;--card:#fff;--t:#111;--gray:#6B6B6B;--line:#D8D5CE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:18px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:40px 20px 80px}.logo{width:64px;height:64px}
+h1{font-size:38px;line-height:1.12;margin:18px 0 12px}h2{font-size:26px;margin:34px 0 8px}h3{font-size:20px;margin:6px 0 10px}.lead{color:var(--gray)}
+.gr{color:var(--gd)}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:1.4px;color:var(--g);text-transform:uppercase}
+pre{white-space:pre-wrap;background:#161616;color:#f2f2f2;border-radius:12px;padding:16px;font:15px/1.55 ui-monospace,Menlo,monospace;margin:0 0 12px}
+button{background:var(--g);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}button:active{background:var(--gd)}
+.aviso{border-left:4px solid var(--g);background:#fff;padding:12px 18px;margin-top:16px;border-radius:0 12px 12px 0}
+a{color:var(--gd)}li{margin-bottom:6px}
+.rod{margin-top:36px;color:var(--gray);font-size:14px}
+</style></head><body><div class="w">
+<img class="logo" src="logo-demanda-infinita.png" alt="Demanda Infinita">
+<h1>Notion dentro do Claude</h1>
+<p class="lead">Você pede na conversa. O Claude procura, cria e atualiza páginas no seu Notion. Aqui está o passo a passo pra conectar e 10 pedidos prontos pra copiar.</p>
+<h2>O que é</h2>
+<p>O Notion virou um conector do Claude, feito pelo próprio Notion. Depois de conectar uma vez, o Claude consegue procurar no que você já tem no Notion, criar páginas novas, criar tarefas e atualizar as que existem. Ele só enxerga o que você já enxerga no Notion.</p>
+<p>Funciona em qualquer plano do Notion, até no gratuito. No plano de equipe do Claude (Team ou Enterprise), o dono da conta precisa liberar o conector antes. Quem é convidado num espaço do Notion (e não membro) não consegue conectar.</p>
+<h2>Conectar em 4 passos (uma vez só)</h2>
+<ol><li>No Claude, abra Personalizar → Conectores (em inglês: Customize → Connectors).</li><li>Clique no + ao lado de Conectores e procure o Notion.</li><li>Clique em Conectar, entre na sua conta do Notion e autorize.</li><li>Na conversa, clique no + no canto de baixo → Conectores e deixe o Notion ligado. Pronto: é só pedir.</li></ol>
+<p>Pra desligar depois: Personalizar → Conectores → Notion → Desconectar.</p>
+<h2>10 pedidos prontos</h2>
+<h2 class="gr">Achar e resumir</h2>
+<section class="p"><div class="k">Pedido 01</div><h3>O que eu combinei com o cliente</h3><pre id="p0">Procure no meu Notion o que combinei com o cliente [nome] e me resuma em 5 linhas, com a data de cada combinado.</pre><button onclick="copiar('p0',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 02</div><h3>Resposta rápida pro time</h3><pre id="p1">Procure no meu Notion como fazemos [processo, ex.: troca de produto] e me escreva a resposta em 3 passos simples pra mandar no grupo do time.</pre><button onclick="copiar('p1',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 03</div><h3>Antes da reunião</h3><pre id="p2">Tenho reunião com [cliente] amanhã. Procure no meu Notion tudo sobre ele e me dê: o que já foi feito, o que está pendente e 3 perguntas pra fazer.</pre><button onclick="copiar('p2',this)">Copiar</button></section>
+<h2 class="gr">Guardar e organizar</h2>
+<section class="p"><div class="k">Pedido 04</div><h3>A conversa vira página</h3><pre id="p3">Transforme esta conversa numa página no meu Notion, dentro de [nome da página], com título, tópicos e os próximos passos no fim.</pre><button onclick="copiar('p3',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 05</div><h3>Ata da reunião</h3><pre id="p4">Crie uma página de ata no meu Notion com estas anotações: [cole as anotações]. Separe em: decisões, tarefas com responsável e prazo, e dúvidas em aberto.</pre><button onclick="copiar('p4',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 06</div><h3>Ideias soltas</h3><pre id="p5">Organize estas ideias soltas numa página do meu Notion, agrupadas por tema e com a mais urgente no topo: [cole as ideias].</pre><button onclick="copiar('p5',this)">Copiar</button></section>
+<h2 class="gr">Tarefas e acompanhamento</h2>
+<section class="p"><div class="k">Pedido 07</div><h3>A reunião vira lista de tarefas</h3><pre id="p6">Crie na minha lista de tarefas do Notion um item pra cada ponto abaixo, com responsável e prazo: [cole as anotações].</pre><button onclick="copiar('p6',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 08</div><h3>Atualizar status</h3><pre id="p7">Na minha lista de tarefas do Notion, marque como concluídas: [tarefas]. E me diga quais estão com prazo vencido.</pre><button onclick="copiar('p7',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 09</div><h3>Revisão da sexta</h3><pre id="p8">Veja as páginas do meu Notion que mudaram nesta semana e me diga o que ficou sem resposta ou sem responsável.</pre><button onclick="copiar('p8',this)">Copiar</button></section>
+<section class="p"><div class="k">Pedido 10</div><h3>Plano da semana</h3><pre id="p9">Olhe minha lista de tarefas no Notion e monte o plano da próxima semana: no máximo 3 prioridades por dia, começando pelo que tem prazo mais perto.</pre><button onclick="copiar('p9',this)">Copiar</button></section>
+<h2>Antes de usar</h2>
+<div class="aviso"><ul><li>Leia o que o Claude criou antes de mandar pro time ou pro cliente. Ele ajuda, quem confere é você.</li><li>Comece com uma página de teste, pra ver como ele organiza.</li><li>Dado sensível de cliente (documento, saúde, dinheiro) não precisa ir pra conversa: peça pelo nome da página.</li><li>Se o Notion não aparecer na conversa: clique no + → Conectores e confira se ele está ligado.</li></ul></div>
+<h2>Fontes</h2>
+<ul><li><a href="https://claude.com/marketplace/connectors/notion" target="_blank" rel="noopener">Página do conector Notion no site do Claude</a></li><li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">Central de ajuda do Claude: Use connectors</a></li><li><a href="https://developers.notion.com/docs/get-started-with-mcp" target="_blank" rel="noopener">Notion: Get started with Notion MCP</a></li></ul>
+<p class="rod">Demanda Infinita · @igorr_miguel</p>
+</div>
+<script>function copiar(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){var o=b.textContent;b.textContent='Copiado!';setTimeout(function(){b.textContent=o},1500)})}</script>
+</body></html>
