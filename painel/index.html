@@ -4024,7 +4024,7 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
             <button class="btn" type="submit" form="form-contrato">Gerar contrato (baixar/imprimir)</button>
             <button class="btn btn-secondary" type="button" id="ctr-btn-autentique" onclick="enviarAutentique()">Enviar pra assinar (Autentique)</button>
             <button class="btn btn-secondary" type="button" id="ctr-btn-link" onclick="ctrGerarLink()" title="Preencha só as condições (valor, prazo, garantia). O cliente preenche os dados dele pelo link.">Gerar link pro cliente preencher</button>
-            <small class="ct-ajuda" style="margin-top:2px;">Link: preencha só as condições e, se quiser, o nome do cliente. Ele preenche o resto em demandainfinita.com/contrato. 4h depois chega o aviso no Discord pra aprovar.</small>
+            <small class="ct-ajuda" style="margin-top:2px;">Link: preencha só as condições e, se quiser, o nome do cliente (só pra achar no histórico). Ele escolhe PF ou empresa e preenche o resto em demandainfinita.com/contrato. 4h depois chega o aviso no Discord pra aprovar.</small>
           </div>
         </aside>
       </div>
@@ -14236,7 +14236,7 @@ async function ctrGerarLink() {
   const d = lerDadosContrato();
   ['cnpj', 'email', 'email_assinatura', 'telefone', 'endereco', 'bairro', 'cep', 'cidade', 'estado', 'cargo_responsavel', 'rg', 'cpf'].forEach(k => { d[k] = ''; });
   d.data_nascimento = null;
-  d.razao_social = document.getElementById('ctr-razao').value.trim();   // nome opcional: só pra saudar o cliente na página
+  d.razao_social = document.getElementById('ctr-razao').value.trim();   // nome opcional: só pra identificar no histórico (o cliente escolhe PF/PJ e preenche tudo)
   d.nome_responsavel = d.razao_social;
   const token = ctrNovoToken();
   const btn = document.getElementById('ctr-btn-link');

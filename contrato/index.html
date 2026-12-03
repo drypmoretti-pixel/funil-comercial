@@ -71,6 +71,23 @@
   .fim .prox p { margin:0 0 10px; font-size:.95rem; line-height:1.45; color:var(--cinza); }
   .fim .prox p:last-child { margin:0; }
   .fim .prox b { color:var(--tinta); }
+  .parabens { display:inline-flex; align-items:center; gap:8px; background:#ebf7f0; color:var(--verde-esc); font-weight:800; font-size:.78rem;
+              letter-spacing:.08em; text-transform:uppercase; padding:7px 13px 7px 9px; border-radius:999px; margin-bottom:14px; }
+  .parabens i { width:20px; height:20px; border-radius:50%; background:var(--verde); display:grid; place-items:center; }
+  .modo { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px; }
+  @media (max-width:520px) { .modo { grid-template-columns:1fr; } }
+  .modo button { text-align:left; font:inherit; padding:15px 16px; border:1.5px solid var(--linha); border-radius:14px; background:#fbfbf9; cursor:pointer;
+                 color:var(--tinta); display:flex; gap:12px; align-items:flex-start; transition:border-color .15s, background .15s; }
+  .modo button:hover { border-color:#9fd3b8; }
+  .modo button .bola { flex:none; width:18px; height:18px; margin-top:2px; border-radius:50%; border:2px solid #c5ccc8; }
+  .modo button b { display:block; font-size:1rem; margin-bottom:2px; }
+  .modo button small { color:var(--cinza); font-size:.84rem; line-height:1.35; }
+  .modo button.sel { border-color:var(--verde); background:#ebf7f0; }
+  .modo button.sel .bola { border-color:var(--verde); background:var(--verde); box-shadow:inset 0 0 0 3.5px #fff; }
+  #q-modo.faltando .aviso { display:block; }
+  #campos { display:flex; flex-direction:column; }
+  #campos[hidden], [hidden] { display:none !important; }
+  #campos .bloco { animation:entra .3s ease both; }
   @keyframes entra { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 </style>
 </head>
@@ -119,11 +136,12 @@ function campo(id, rotulo, extra, aviso, cls) {
   return `<div class="q ${cls || ''}" id="q-${id}"><label for="${id}">${rotulo}</label>${extra}<div class="aviso">${aviso}</div></div>`;
 }
 
-function telaForm(nome) {
-  const ola = nome ? 'Oi, ' + esc(nome) + '! ' : '';
+let MODO = '';   // 'pf' ou 'pj'
+function telaForm() {
   app.innerHTML = MARCA + `
-    <h1>${ola}Faltam só seus dados pro contrato</h1>
-    <p class="sub">Preencha com os dados de quem vai assinar. Leva uns 2 minutos e você não precisa mandar nada pelo WhatsApp.</p>
+    <div class="parabens"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Decisão tomada</div>
+    <h1>Parabéns pela decisão!</h1>
+    <p class="sub">A maioria fica só no "vou pensar". Você decidiu agir, e esse é o passo que mais pesa. Agora fica tranquilo que a gente cuida do resto: só faltam os dados pro contrato, leva uns 2 minutos.</p>
     <div class="passos">
       <div class="on"><b>1. Seus dados</b>Você está aqui</div>
       <div><b>2. Contrato pronto</b>A gente prepara</div>
@@ -131,27 +149,47 @@ function telaForm(nome) {
     </div>
     <form id="form" novalidate>
       <div class="bloco">
-        <div class="bloco-tit"><b>1</b>Dados pessoais</div>
-        <div class="grade">
-          ${campo('nome', 'Nome completo', '<input id="nome" autocomplete="name" placeholder="Como está no documento">', 'Escreva nome e sobrenome.', 'full')}
-          ${campo('cpf', 'CPF', '<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14">', 'CPF inválido. Confira os números.')}
-          ${campo('rg', 'RG', '<input id="rg" placeholder="Número do RG">', 'Preencha o RG.')}
-          ${campo('nasc', 'Data de nascimento', '<input id="nasc" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="bday">', 'Data inválida. Use DD/MM/AAAA.')}
-          ${campo('tel', 'Telefone/WhatsApp', '<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="16">', 'Telefone com DDD.')}
-          ${campo('email', 'E-mail <small>(o contrato chega nele)</small>', '<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">', 'E-mail inválido.', 'full')}
+        <div class="bloco-tit"><b>?</b>Em nome de quem sai o contrato?</div>
+        <div class="q" id="q-modo">
+          <div class="modo">
+            <button type="button" data-modo="pf"><span class="bola"></span><span><b>Pessoa física</b><small>No seu nome, com CPF</small></span></button>
+            <button type="button" data-modo="pj"><span class="bola"></span><span><b>Empresa</b><small>No nome da empresa, com CNPJ</small></span></button>
+          </div>
+          <div class="aviso">Escolha uma das opções.</div>
         </div>
       </div>
-      <div class="bloco">
-        <div class="bloco-tit"><b>2</b>Endereço</div>
-        <div class="grade">
-          ${campo('cep', 'CEP', '<input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><div class="cep-status" id="cep-status"></div>', 'CEP com 8 números.')}
-          <div class="q"></div>
-          ${campo('rua', 'Rua', '<input id="rua" autocomplete="address-line1">', 'Preencha a rua.', 'full')}
-          ${campo('num', 'Número', '<input id="num" inputmode="numeric" placeholder="123 ou s/n">', 'Preencha o número.')}
-          ${campo('comp', 'Complemento <small>(opcional)</small>', '<input id="comp" placeholder="Apto, bloco, sala">', '')}
-          ${campo('bairro', 'Bairro', '<input id="bairro">', 'Preencha o bairro.')}
-          ${campo('cidade', 'Cidade', '<input id="cidade" autocomplete="address-level2">', 'Preencha a cidade.')}
-          ${campo('uf', 'Estado (UF)', '<select id="uf"><option value="">Selecione</option>' + UFS.map(u => '<option>' + u + '</option>').join('') + '</select>', 'Selecione o estado.')}
+      <div id="campos" hidden>
+        <div class="bloco" id="bl-empresa">
+          <div class="bloco-tit"><b class="n"></b>Dados da empresa</div>
+          <div class="grade">
+            ${campo('cnpj', 'CNPJ', '<input id="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18"><div class="cep-status" id="cnpj-status"></div>', 'CNPJ inválido. Confira os números.', 'full')}
+            ${campo('razao', 'Razão social', '<input id="razao" placeholder="Como está no cartão CNPJ">', 'Preencha a razão social.', 'full')}
+          </div>
+        </div>
+        <div class="bloco" id="bl-pessoa">
+          <div class="bloco-tit"><b class="n"></b><span id="tit-pessoa">Dados pessoais</span></div>
+          <div class="grade">
+            ${campo('nome', 'Nome completo', '<input id="nome" autocomplete="name" placeholder="Como está no documento">', 'Escreva nome e sobrenome.', 'full')}
+            ${campo('cargo', 'Cargo na empresa', '<input id="cargo" placeholder="Ex.: sócio, diretor, CEO">', 'Preencha o cargo.', 'full')}
+            ${campo('cpf', 'CPF', '<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14">', 'CPF inválido. Confira os números.')}
+            ${campo('rg', 'RG', '<input id="rg" placeholder="Número do RG">', 'Preencha o RG.')}
+            ${campo('nasc', 'Data de nascimento', '<input id="nasc" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="bday">', 'Data inválida. Use DD/MM/AAAA.')}
+            ${campo('tel', 'Telefone/WhatsApp', '<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="16">', 'Telefone com DDD.')}
+            ${campo('email', 'E-mail <small>(o contrato pra assinar chega nele)</small>', '<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">', 'E-mail inválido.', 'full')}
+          </div>
+        </div>
+        <div class="bloco" id="bl-endereco">
+          <div class="bloco-tit"><b class="n"></b><span id="tit-endereco">Endereço</span></div>
+          <div class="grade">
+            ${campo('cep', 'CEP', '<input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><div class="cep-status" id="cep-status"></div>', 'CEP com 8 números.')}
+            <div class="q"></div>
+            ${campo('rua', 'Rua', '<input id="rua" autocomplete="address-line1">', 'Preencha a rua.', 'full')}
+            ${campo('num', 'Número', '<input id="num" inputmode="numeric" placeholder="123 ou s/n">', 'Preencha o número.')}
+            ${campo('comp', 'Complemento <small>(opcional)</small>', '<input id="comp" placeholder="Apto, bloco, sala">', '')}
+            ${campo('bairro', 'Bairro', '<input id="bairro">', 'Preencha o bairro.')}
+            ${campo('cidade', 'Cidade', '<input id="cidade" autocomplete="address-level2">', 'Preencha a cidade.')}
+            ${campo('uf', 'Estado (UF)', '<select id="uf"><option value="">Selecione</option>' + UFS.map(u => '<option>' + u + '</option>').join('') + '</select>', 'Selecione o estado.')}
+          </div>
         </div>
       </div>
       <div class="erro-geral" id="erro-geral"></div>
@@ -161,10 +199,30 @@ function telaForm(nome) {
   montarComportamento();
 }
 
+// PF: dados pessoais → endereço. PJ: empresa → endereço da sede → quem assina.
+function aplicarModo(m) {
+  MODO = m;
+  document.querySelectorAll('.modo button').forEach(b => b.classList.toggle('sel', b.dataset.modo === m));
+  document.getElementById('q-modo').classList.remove('faltando');
+  const pj = m === 'pj';
+  document.getElementById('campos').hidden = false;
+  document.getElementById('bl-empresa').hidden = !pj;
+  document.getElementById('q-cargo').hidden = !pj;
+  document.getElementById('q-nasc').hidden = pj;
+  document.getElementById('tit-pessoa').textContent = pj ? 'Quem assina pela empresa' : 'Dados pessoais';
+  document.getElementById('tit-endereco').textContent = pj ? 'Endereço da empresa' : 'Endereço';
+  document.getElementById('email').placeholder = pj ? 'voce@empresa.com.br' : 'voce@email.com';
+  const ordem = pj ? ['bl-empresa', 'bl-endereco', 'bl-pessoa'] : ['bl-pessoa', 'bl-endereco'];
+  ordem.forEach((id, i) => { const el = document.getElementById(id); el.style.order = i; el.querySelector('.n').textContent = i + 1; });
+  document.querySelectorAll('.q.faltando').forEach(q => q.classList.remove('faltando'));
+  progresso();
+}
+
 const so = v => v.replace(/\D/g, '');
 const mascaras = {
   cpf: v => so(v).slice(0, 11).replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'),
   cep: v => so(v).slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'),
+  cnpj: v => so(v).slice(0, 14).replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2'),
   nasc: v => so(v).slice(0, 8).replace(/(\d{2})(\d)/, '$1/$2').replace(/(\d{2})(\d)/, '$1/$2'),
   tel: v => { const d = so(v).slice(0, 11); if (d.length <= 2) return d.length ? '(' + d : ''; if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
     return d.length === 11 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7) : '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6); },
@@ -174,6 +232,11 @@ function cpfValido(c) {
   c = so(c); if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
   for (let t = 9; t < 11; t++) { let s = 0; for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i); if (((s * 10) % 11) % 10 !== +c[t]) return false; }
   return true;
+}
+function cnpjValido(c) {
+  c = so(c); if (c.length !== 14 || /^(\d)\1{13}$/.test(c)) return false;
+  const dv = n => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += +c[i] * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === +c[12] && dv(13) === +c[13];
 }
 function nascISO(v) {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); if (!m) return null;
@@ -186,7 +249,10 @@ function nascISO(v) {
 
 const val = id => document.getElementById(id).value.trim();
 const REGRAS = {
+  cnpj: () => cnpjValido(val('cnpj')),
+  razao: () => val('razao').length >= 3,
   nome: () => /\S{2,}\s+\S{2,}/.test(val('nome')),
+  cargo: () => val('cargo').length >= 2,
   cpf: () => cpfValido(val('cpf')),
   rg: () => val('rg').length >= 4,
   nasc: () => !!nascISO(val('nasc')),
@@ -199,10 +265,13 @@ const REGRAS = {
   cidade: () => val('cidade').length >= 2,
   uf: () => !!val('uf'),
 };
+const SO_PJ = ['cnpj', 'razao', 'cargo'], SO_PF = ['nasc'];
+const regrasAtivas = () => Object.keys(REGRAS).filter(k => MODO === 'pj' ? !SO_PF.includes(k) : !SO_PJ.includes(k));
 
 function progresso() {
-  const ok = Object.values(REGRAS).filter(f => f()).length;
-  document.getElementById('barra').style.width = Math.round(ok / Object.keys(REGRAS).length * 90) + '%';
+  if (!MODO) { document.getElementById('barra').style.width = '4%'; return; }
+  const ativas = regrasAtivas();
+  document.getElementById('barra').style.width = Math.round(4 + ativas.filter(k => REGRAS[k]()).length / ativas.length * 86) + '%';
 }
 
 let cepBuscado = '';
@@ -221,7 +290,28 @@ async function buscarCep() {
   } catch (e) { st.textContent = 'Não consegui buscar o CEP. Preencha o endereço abaixo.'; }
 }
 
+let cnpjBuscado = '';
+async function buscarCnpj() {
+  const c = so(val('cnpj')); const st = document.getElementById('cnpj-status');
+  if (c.length !== 14 || c === cnpjBuscado) return;
+  if (!cnpjValido(c)) { st.textContent = ''; return; }
+  cnpjBuscado = c; st.textContent = 'Buscando dados da empresa...';
+  try {
+    const r = await fetch('https://brasilapi.com.br/api/cnpj/v1/' + c);
+    if (!r.ok) throw new Error();
+    const e = await r.json();
+    const rua = [e.descricao_tipo_de_logradouro, e.logradouro].filter(Boolean).join(' ');
+    const por = { razao:e.razao_social, cep:mascaras.cep(String(e.cep || '')), rua, num:e.numero, comp:e.complemento, bairro:e.bairro, cidade:e.municipio, uf:e.uf };
+    Object.keys(por).forEach(k => { if (por[k] && !val(k)) { document.getElementById(k).value = por[k]; document.getElementById('q-' + k).classList.remove('faltando'); } });
+    if (por.cep) cepBuscado = so(por.cep);
+    st.textContent = 'Empresa encontrada. Confira a razão social e o endereço.';
+    progresso();
+  } catch (e) { st.textContent = 'Não consegui buscar o CNPJ. Preencha os dados abaixo.'; }
+}
+
 function montarComportamento() {
+  document.querySelectorAll('.modo button').forEach(b => b.addEventListener('click', () => aplicarModo(b.dataset.modo)));
+  document.getElementById('cnpj').addEventListener('input', buscarCnpj);
   Object.keys(mascaras).forEach(id => document.getElementById(id).addEventListener('input', e => { e.target.value = mascaras[id](e.target.value); }));
   document.getElementById('cep').addEventListener('input', buscarCep);
   const form = document.getElementById('form');
@@ -232,19 +322,24 @@ function montarComportamento() {
 
 async function enviar(ev) {
   ev.preventDefault();
-  const erros = Object.keys(REGRAS).filter(k => !REGRAS[k]());
-  Object.keys(REGRAS).forEach(k => document.getElementById('q-' + k).classList.toggle('faltando', erros.includes(k)));
+  if (!MODO) { const q = document.getElementById('q-modo'); q.classList.add('faltando'); q.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+  const ativas = regrasAtivas();
+  const erros = ativas.filter(k => !REGRAS[k]());
+  ativas.forEach(k => document.getElementById('q-' + k).classList.toggle('faltando', erros.includes(k)));
   if (erros.length) { document.getElementById('q-' + erros[0]).scrollIntoView({ behavior:'smooth', block:'center' }); document.getElementById(erros[0]).focus({ preventScroll:true }); return; }
 
   const btn = document.getElementById('enviar'), eg = document.getElementById('erro-geral');
   btn.disabled = true; btn.textContent = 'Enviando...'; eg.style.display = 'none';
   const endereco = val('rua') + ', ' + val('num') + (val('comp') ? ', ' + val('comp') : '');
-  const dados = { nome:val('nome').replace(/\s+/g, ' '), cpf:val('cpf'), rg:val('rg'), data_nascimento:nascISO(val('nasc')), telefone:val('tel'),
-                  email:val('email'), cep:val('cep'), endereco, bairro:val('bairro'), cidade:val('cidade'), estado:val('uf') };
+  const pj = MODO === 'pj';
+  const dados = { tipo_pessoa:MODO, nome:val('nome').replace(/\s+/g, ' '), cpf:val('cpf'), rg:val('rg'), telefone:val('tel'),
+                  email:val('email'), cep:val('cep'), endereco, bairro:val('bairro'), cidade:val('cidade'), estado:val('uf'),
+                  data_nascimento:pj ? null : nascISO(val('nasc')),
+                  razao_social:pj ? val('razao').replace(/\s+/g, ' ') : '', cnpj:pj ? val('cnpj') : '', cargo:pj ? val('cargo') : '' };
   try {
     const r = await rpc('ctr_link_enviar', { p_token:TOKEN, p_dados:dados });
     if (r && r.ok) { telaFim(); window.scrollTo(0, 0); return; }
-    const msg = { link:'Esse link não é mais válido. Fale com a gente no WhatsApp.', cpf:'Confira o CPF.', nome:'Escreva o nome completo.', rg:'Confira o RG.',
+    const msg = { razao:'Confira a razão social.', cnpj:'Confira o CNPJ.', cargo:'Preencha o cargo.', link:'Esse link não é mais válido. Fale com a gente no WhatsApp.', cpf:'Confira o CPF.', nome:'Escreva o nome completo.', rg:'Confira o RG.',
                   nascimento:'Confira a data de nascimento.', email:'Confira o e-mail.', telefone:'Confira o telefone.', endereco:'Confira o endereço.' }[r && r.motivo];
     eg.textContent = msg || 'Não consegui enviar. Tente de novo em instantes.'; eg.style.display = 'block';
   } catch (e) {
@@ -259,7 +354,7 @@ async function enviar(ev) {
     const r = await rpc('ctr_link_ler', { p_token:TOKEN });
     if (!r || !r.ok) { telaMensagem('Link inválido', 'Não encontramos esse link. Fale com a gente pelo WhatsApp que mandamos um novo.'); return; }
     if (r.status === 'recebido') { telaMensagem('Seus dados já chegaram', 'Recebemos tudo certo. O contrato chega no seu e-mail pela <b>Autentique</b> pra você assinar. Precisa corrigir algo? Fale com a gente no WhatsApp.'); return; }
-    telaForm(r.nome || '');
+    telaForm();
   } catch (e) {
     telaMensagem('Não consegui carregar', 'Verifique sua conexão e recarregue a página.');
   }
