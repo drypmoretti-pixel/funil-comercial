@@ -46,6 +46,11 @@ const RAMOS = {
   ],
 };
 const FECHAMENTO = [
+  { chave:'dor', titulo:'Qual é o seu maior problema na geração de clientes hoje?', opcoes:[
+    ['previsibilidade','Não tenho previsibilidade — mês bom e mês ruim sem saber por quê'],
+    ['lead_caro','Pago caro por lead que não tem perfil de compra'],
+    ['comercial_parado','Meu comercial fica parado esperando lead aparecer'],
+    ['depende_indicacao','Não sei gerar demanda sem depender de indicação ou tráfego'] ]},
   { chave:'prioridade', titulo:'Qual a prioridade de resolver isso pra você hoje?', opcoes:[
     ['alta','Alta','Preciso resolver agora'], ['media','Média','Nos próximos meses'], ['baixa','Baixa','Não é foco agora'] ]},
   { chave:'jornada_compra', titulo:'Em que momento você está?', opcoes:[
