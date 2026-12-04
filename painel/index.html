@@ -14933,12 +14933,12 @@ const IA_ETAPAS = {
 };
 const IA_CONVERSA = [['Mensagem 1 · modelo', 'Recebeu o material? (antigo: chegou a colocar em prática?)'], ['Mensagem 2 · IA', 'Vi que seu desafio é X. Como tá isso aí?'], ['SPIN', 'No máximo 2 perguntas'], ['Convite', 'Conversa com o Bruno · 2 horários reais'], ['CRM', 'Registra o momento do lead']];
 const IA_TEMPERATURAS = [
-  { t: '🔥 Quente', q: 'Baixou há menos de 24 h, ou marcou prioridade alta, "já sei meu problema" ou "escolhendo empresa", ou foi indicado pra Mentoria/Serviço', p: [['D0', 'Recebeu o material?'], ['D1', 'Desafio dele'], ['D3', 'Prova social do mesmo perfil'], ['D5', 'Convite com o Bruno'], ['D7', '"Relacionamento tóxico"'], ['D10', 'Encerramento']] },
-  { t: '🌤️ Morno', q: 'Baixou de 1 a 30 dias atrás e nunca recebeu mensagem', p: [['D0', 'Recebeu? Chegou a abrir?'], ['D2', 'Desafio dele'], ['D5', 'Prova social'], ['D8', '"Relacionamento tóxico"'], ['D12', 'Encerramento']] },
-  { t: '🧊 Frio', q: 'Baixou há mais de 30 dias e nunca recebeu mensagem; quem tem mais materiais sai primeiro', p: [['D0', 'Chegou a colocar em prática? (2+ materiais: usou algum?)'], ['D4', 'Desafio dele'], ['D10', 'Encerramento com porta aberta']] },
-  { t: '♻️ Sem resposta', q: 'Passou pela cadência inteira sem responder; só volta com motivo novo, 30 dias depois', p: [['D0', 'Evento gratuito ou material novo'], ['D3', '1 lembrete'], ['+60 dias', 'Pausa']] },
+  { t: '🔥 Quente', q: 'Baixou há menos de 24 h, ou marcou prioridade alta, "já sei meu problema" ou "escolhendo empresa", ou foi indicado pra Mentoria/Serviço', p: [['D0', 'Recebeu o material?'], ['D1', 'Desafio dele'], ['D3', 'Case do Lucas'], ['D5', 'Convite com o Bruno'], ['D7', '"Relacionamento tóxico"'], ['D10', 'Encerramento']] },
+  { t: '🌤️ Morno', q: 'Baixou de 1 a 30 dias atrás e nunca recebeu mensagem', p: [['D0', 'Recebeu? Chegou a abrir?'], ['D2', 'Desafio dele'], ['D5', 'Prova do perfil dele'], ['D8', '"Relacionamento tóxico"'], ['D12', 'Encerramento']] },
+  { t: '🧊 Frio', q: 'Baixou há mais de 30 dias e nunca recebeu mensagem; quem tem mais materiais sai primeiro', p: [['D0', 'Chegou a colocar em prática? (2+ materiais: usou algum?)'], ['D4', 'Desafio dele'], ['D10', 'Depoimento do Rodrigo (vídeo)']] },
+  { t: '♻️ Sem resposta', q: 'Passou pela cadência inteira sem responder; só volta com motivo novo, 30 dias depois', p: [['D0', 'Convite do evento com banner'], ['D3', 'Case do Lucas'], ['+60 dias', 'Pausa']] },
   { t: '💬 Conversou e sumiu', q: 'Respondeu, mas não agendou', p: [['D0', 'Retoma do ponto onde parou'], ['D3', 'Prova social parecida com o caso'], ['D7', 'Convite com o Bruno'], ['D12', 'Encerramento']] },
-  { t: '📅 Faltou na reunião', q: 'No show ou pediu pra remarcar', p: [['D0', '"Te esperamos na call"'], ['D1', '2 horários com o Bruno'], ['D4', 'Última tentativa']] },
+  { t: '📅 Faltou na reunião', q: 'No show ou pediu pra remarcar', p: [['D0', '"O Bruno te esperou na call"'], ['D1', 'Convite com o Bruno de novo'], ['D4', 'Encerramento']] },
   { t: '🤝 Já teve reunião', q: 'Proposta, negociação, stand by', pend: true, p: [['Decisão pendente', 'IA sugere a mensagem e o Bruno envia?']] },
 ];
 const iaTZ = 'America/Sao_Paulo';
