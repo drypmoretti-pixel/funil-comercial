@@ -5,5 +5,71 @@
     "isca": "guia-22-agentes-gratuito",
     "form_id": "GedYGj",
     "material": "https://demandainfinita.com/22-agentes-openbot/"
+  },
+  "last30days": {
+    "titulo": "Pesquise qualquer cliente antes da reunião",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-last30days",
+    "material": "https://demandainfinita.com/last30days/"
+  },
+  "matt-pocock-skills": {
+    "titulo": "A skill que enche seu plano de perguntas",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-matt-pocock-skills",
+    "material": "https://demandainfinita.com/matt-pocock-skills/"
+  },
+  "plugin-vendas-anthropic": {
+    "titulo": "O vendedor que a própria Anthropic lançou",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-plugin-vendas-anthropic",
+    "material": "https://demandainfinita.com/plugin-vendas-anthropic/"
+  },
+  "openworker": {
+    "titulo": "O funcionário de IA do criador do Google Brain",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-openworker",
+    "material": "https://demandainfinita.com/openworker/"
+  },
+  "diagram-design": {
+    "titulo": "O Claude desenhando seus diagramas",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-diagram-design",
+    "material": "https://demandainfinita.com/diagram-design/"
+  },
+  "autoclip": {
+    "titulo": "Sua live vira dez Reels",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-autoclip",
+    "material": "https://demandainfinita.com/autoclip/"
+  },
+  "marketing-skills": {
+    "titulo": "Um time de marketing dentro do Claude",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-marketing-skills",
+    "material": "https://demandainfinita.com/marketing-skills/"
+  },
+  "ai-marketing-skills": {
+    "titulo": "Aparecer na resposta do ChatGPT",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-ai-marketing-skills",
+    "material": "https://demandainfinita.com/ai-marketing-skills/"
+  },
+  "stitch-skills": {
+    "titulo": "O Google ensinou o Claude a desenhar telas",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-stitch-skills",
+    "material": "https://demandainfinita.com/stitch-skills/"
+  },
+  "ai-employees": {
+    "titulo": "8 funcionários de IA de um empreendedor só",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-ai-employees",
+    "material": "https://demandainfinita.com/ai-employees/"
+  },
+  "prompt-reuniao": {
+    "titulo": "O prompt antes de toda reunião de vendas",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-prompt-reuniao",
+    "material": "https://demandainfinita.com/prompt-reuniao/"
   }
 }
