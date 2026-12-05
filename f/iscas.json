@@ -71,5 +71,17 @@
     "subtitulo": "Responda em 1 minuto e libere o material.",
     "isca": "instagram-prompt-reuniao",
     "material": "https://demandainfinita.com/prompt-reuniao/"
+  },
+  "fontes-perplexity": {
+    "titulo": "Perplexity: veja de onde a IA tirou cada número",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-fontes-perplexity",
+    "material": "https://demandainfinita.com/fontes-perplexity/"
+  },
+  "muse-meta": {
+    "titulo": "Muse, o agente da Meta: o que muda pra quem vende",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-muse-meta",
+    "material": "https://demandainfinita.com/muse-meta/"
   }
 }
