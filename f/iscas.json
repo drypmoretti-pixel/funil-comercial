@@ -95,5 +95,17 @@
     "subtitulo": "Responda em 1 minuto e libere o material.",
     "isca": "instagram-tradutor-fone",
     "material": "https://demandainfinita.com/tradutor-fone/"
+  },
+  "skills-anthropic": {
+    "titulo": "O Claude criando Word, Excel, PowerPoint e PDF",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-skills-anthropic",
+    "material": "https://demandainfinita.com/skills-anthropic/"
+  },
+  "gstack": {
+    "titulo": "Um time de engenharia dentro do Claude Code",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-gstack",
+    "material": "https://demandainfinita.com/gstack/"
   }
 }
