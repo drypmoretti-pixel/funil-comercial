@@ -83,5 +83,17 @@
     "subtitulo": "Responda em 1 minuto e libere o material.",
     "isca": "instagram-muse-meta",
     "material": "https://demandainfinita.com/muse-meta/"
+  },
+  "gemini-notebook": {
+    "titulo": "Gemini Notebook: 4 pedidos prontos e onde clicar",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-gemini-notebook",
+    "material": "https://demandainfinita.com/gemini-notebook/"
+  },
+  "tradutor-fone": {
+    "titulo": "Seu fone virou tradutor: o passo a passo",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-tradutor-fone",
+    "material": "https://demandainfinita.com/tradutor-fone/"
   }
 }
