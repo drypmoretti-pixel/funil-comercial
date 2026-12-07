@@ -107,5 +107,17 @@
     "subtitulo": "Responda em 1 minuto e libere o material.",
     "isca": "instagram-gstack",
     "material": "https://demandainfinita.com/gstack/"
+  },
+  "salvar-gpt": {
+    "titulo": "Seu GPT sai do ar em 11/12: os 4 passos pra salvar ele",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-salvar-gpt",
+    "material": "https://demandainfinita.com/salvar-gpt/"
+  },
+  "site-chatgpt": {
+    "titulo": "O ChatGPT cria e põe no ar o site da sua empresa",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-site-chatgpt",
+    "material": "https://demandainfinita.com/site-chatgpt/"
   }
 }
