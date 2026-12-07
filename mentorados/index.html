@@ -834,7 +834,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .menu-movel{display:none}
 @media (max-width:1100px){.cine-aula-grid{grid-template-columns:1fr}.cine-eps{max-height:none}}
 @media (max-width:780px){
-  .nav-item[data-to="tutorial"],.nav-item[data-to="calendario"],.nav-item[data-to="eventos"],.nav-item[data-to="modelos"]{display:none}
+  .nav-item[data-to="tutorial"],.nav-item[data-to="calendario"],.nav-item[data-to="eventos"],.nav-item[data-to="modelos"],.nav-item[data-to="metricas"],.nav-item[data-to="formulario"]{display:none}
   .menu-movel:not([hidden]){display:block}
   .cine{border-radius:16px}.cine-hero{min-height:300px;padding:24px 18px 20px}.cine-row-cab{padding:0 18px}.cine-trilho{padding:6px 18px 12px;grid-auto-columns:72%;scroll-padding:0 18px}
   .cine-setas{display:none}.cine-curso{width:100%}.cine-aula{padding:14px 12px 18px}
@@ -966,6 +966,23 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
   .pi .tx{min-width:calc(100% - 44px)}
   .pi .lado{width:100%;flex-direction:row;align-items:center;flex-wrap:wrap;padding-left:32px;gap:8px}
 }
+/* v9: CRM, formulário e dashboard (kanban no mesmo desenho do CRM do painel) */
+.crm-barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.crm-barra input{flex:1;min-width:200px}
+.crm-quadro{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+.crm-col{background:var(--field-bg);border:1px solid var(--border);border-radius:10px;padding:8px;width:210px;min-height:220px;flex-shrink:0}
+.crm-col.sobre{outline:2px dashed var(--accent);outline-offset:-2px}
+.crm-col-cab{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.crm-card{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin-bottom:6px;cursor:pointer;box-shadow:var(--sombra-1);overflow-wrap:anywhere}
+.crm-nome{font-weight:600;font-size:.78rem;line-height:1.3}.crm-info{font-size:.7rem;color:var(--text-secondary);margin-top:2px}
+.crm-tag{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.64rem;font-weight:700;border-radius:5px;padding:1px 6px;background:var(--accent-wash);color:var(--on-wash)}
+.crm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--warning)}
+.crm-dot.atrasada{background:var(--critical)}.crm-dot.hoje{background:var(--good)}.crm-dot.futura{background:transparent;border:1.5px solid var(--muted)}
+.crm-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.crm-resp{font-size:.82rem;margin:6px 0 14px}.crm-resp dt{color:var(--muted)}.crm-resp dd{margin:0 0 6px;overflow-wrap:anywhere}
+.crm-hist{font-size:.8rem;margin-top:5px}.crm-passos{padding-left:18px;font-size:.88rem;line-height:1.8}
+.crm-barra-l{display:grid;grid-template-columns:minmax(90px,170px) 1fr 40px;gap:10px;align-items:center;font-size:.82rem;margin-top:8px}
+.crm-barra-l .rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary)}.crm-barra-l b{text-align:right}
+.crm-barra-l .trilho{height:14px}.crm-barra-l i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1054,6 +1071,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
         <div class="user-wrap">
           <button class="userchip" id="userchip" data-act="user-toggle" aria-haspopup="true"><span class="av" id="user-av"></span><span class="nm" id="user-nome"></span></button>
           <div class="menu-pop" id="user-menu">
+            <button data-act="ir-menu" data-to="metricas" class="menu-movel" hidden>Dashboard</button>
+            <button data-act="ir-menu" data-to="formulario" class="menu-movel" hidden>Formulário</button>
             <button data-act="ir-menu" data-to="eventos" class="menu-movel" hidden>Eventos</button>
             <button data-act="ir-menu" data-to="calendario" class="menu-movel" hidden>Calendário</button>
             <button data-act="ir-tutorial" id="menu-tutorial" hidden>Como funciona (vídeo)</button>
@@ -1171,6 +1190,9 @@ const ICO = {
   baixar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
   chave: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3"/>',
   config: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+  crm: '<rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="8" rx="1"/>',
+  metricas: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  formulario: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   grade: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   lista: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
@@ -1230,7 +1252,7 @@ const rota = () => location.hash.replace(/^#\/?/, '').split('?')[0].split('/').f
 const ir = caminho => { const alvo = '#/' + caminho; if (location.hash === alvo) render(); else location.hash = alvo; };
 window.addEventListener('hashchange', () => render());
 
-const NAV_CLIENTE = [['inicio', 'Início'], ['plano', 'Plano de ação'], ['posts', 'Posts'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['calendario', 'Calendário'], ['drive', 'Drive'], ['tutorial', 'Como funciona']];
+const NAV_CLIENTE = [['inicio', 'Início'], ['plano', 'Plano de ação'], ['posts', 'Posts'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['calendario', 'Calendário'], ['drive', 'Drive'], ['tutorial', 'Como funciona']];
 const NAV_ALUNO = [['inicio', 'Início'], ['aulas', 'Aulas'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: só vê aulas e encontros
 const TELAS_ALUNO = NAV_ALUNO.map(x => x[0]);
 const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alunos', 'Aluno', 'curso'], cliente: ['Clientes', 'Cliente', 'serviço'] };   // [plural, singular, o que comprou]
@@ -1423,7 +1445,7 @@ async function iniciar() {
   await render();
   await pNotifs;
   assinarRealtime();
-  if (!S.admin && !aluno) { await verificarTour(); await lembreteChecklist(); }
+  if (!S.admin && !aluno) { await verificarTour(); await avisoCRM().catch(e => console.warn('aviso', e)); await lembreteChecklist(); }
 }
 
 /* ---------- sino (notificações computadas ao vivo; só o "lida" é gravado) ---------- */
@@ -4612,9 +4634,197 @@ async function notifsIndicacaoCliente(out, clienteId) {
 }
 
 /* =====================================================================
+   v9: FORMULÁRIO (webhook) + CRM (kanban) + DASHBOARD do mentorado
+   ===================================================================== */
+const CRM_ETAPAS = [['novo', 'Novo lead'], ['mql', 'MQL'], ['mensagem', 'Mensagem enviada'], ['contato', 'Contato realizado'], ['followup', 'Follow Up'], ['agendada', 'Reunião agendada'], ['realizada', 'Reunião realizada'], ['proposta', 'Proposta enviada'], ['fechado', 'Fechado']];
+const CRM_MOTIVOS = ['Fora do perfil', 'Sem orçamento', 'Momento errado', 'Sumiu / não respondeu', 'Foi pro concorrente', 'Achou caro', 'Faz interno', 'Sem dor', 'Duplicado', 'Contato inválido', 'Outro'];
+const CRM = { leads: [], busca: '', ver: 'aberto', periodo: 'mes', ctx: null };
+const crmRS = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const crmCli = ctx => ctx.clienteId;
+const crmLer = ctx => paginado(() => sb.from('cli_leads').select('*').eq('cliente_id', crmCli(ctx)).order('created_at', { ascending: false }).order('id'));
+const crmSoLeitura = () => CRM.ctx && CRM.ctx.modo === 'preview';
+function crmTrava() { if (crmSoLeitura()) { toast('Modo somente leitura.', true); return true; } return false; }
+const crmSemAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function crmZap(t) { let d = String(t || '').replace(/\D/g, ''); if (!d) return ''; if (!String(t).trim().startsWith('+') && (d.length === 10 || d.length === 11)) d = '55' + d; return 'https://wa.me/' + d; }
+
+/* ---------- kanban ---------- */
+function crmBola(l) {
+  const [cls, tit] = !l.proxima_data ? ['sem', 'Sem próximo passo marcado'] : l.proxima_data < hojeISO() ? ['atrasada', 'Atrasado'] : l.proxima_data === hojeISO() ? ['hoje', 'Para hoje'] : ['futura', 'Agendado'];
+  return `<span class="crm-dot ${cls}" title="${tit}"></span>`;
+}
+function crmCartaoLead(l) {
+  const l2 = [l.cargo, l.telefone].filter(Boolean).join(' · '), l3 = [l.empresa, Number(l.valor) ? crmRS(l.valor) : ''].filter(Boolean).join(' · ');
+  return `<div class="crm-card" draggable="${!crmSoLeitura()}" data-lead="${l.id}" data-act="crm-abrir" tabindex="0" role="button">
+    ${l.origem ? `<span class="crm-tag">${esc(l.origem)}</span>` : ''}
+    <div class="crm-nome">${l.status === 'aberto' ? crmBola(l) : ''}${esc(l.nome)}</div>
+    ${l2 ? `<div class="crm-info">${esc(l2)}</div>` : ''}${l3 ? `<div class="crm-info">${esc(l3)}</div>` : ''}</div>`;
+}
+function crmQuadro() {
+  const termo = crmSemAcento(CRM.busca);
+  const vis = CRM.leads.filter(l => (CRM.ver === 'perdido' ? l.status === 'perdido' : l.status !== 'perdido') && (!termo || crmSemAcento([l.nome, l.email, l.telefone, l.cargo, l.empresa, l.origem].join(' ')).includes(termo)));
+  return CRM_ETAPAS.map(([id, nome]) => {
+    const col = vis.filter(l => l.estagio === id), soma = col.reduce((s, l) => s + Number(l.valor || 0), 0);
+    return `<div class="crm-col" data-estagio="${id}"><div class="crm-col-cab"><span>${nome}</span><span class="muted">${col.length}</span></div>${soma ? `<div class="crm-info">${crmRS(soma)}</div>` : ''}${col.slice(0, 150).map(crmCartaoLead).join('')}${col.length > 150 ? `<div class="crm-info">+ ${col.length - 150}: use a busca</div>` : ''}</div>`;
+  }).join('');
+}
+function crmRedesenhar() { const e = $('#crm-quadro'); if (!e) return; const x = e.scrollLeft; e.innerHTML = crmQuadro(); e.scrollLeft = x; }
+async function vCrm(ctx) {
+  CRM.ctx = ctx; CRM.leads = await crmLer(ctx);
+  const vazio = !CRM.leads.length ? `<div class="card"><h2>Nenhum lead ainda</h2><p class="desc">Conecte o seu formulário e cada resposta cai aqui sozinha. Também dá pra criar na mão.</p><a class="btn btn-primary btn-sm" href="${lnk(ctx, 'formulario')}">Conectar formulário</a></div>` : '';
+  return { kicker: 'Seus leads', titulo: 'CRM', refrescavel: false, html: `${vazio}
+    <div class="crm-barra"><input type="text" id="crm-busca" placeholder="Buscar nome, e-mail, telefone, empresa…" value="${esc(CRM.busca)}">
+      <button class="chip-btn ${CRM.ver === 'aberto' ? 'ativo' : ''}" data-act="crm-ver" data-v="aberto">Funil</button><button class="chip-btn ${CRM.ver === 'perdido' ? 'ativo' : ''}" data-act="crm-ver" data-v="perdido">Perdidos</button>
+      <button class="btn btn-sm" data-act="recarregar">Atualizar</button>
+      <button class="btn btn-sm" data-act="crm-rolar" data-d="-1" aria-label="Rolar para a esquerda">‹</button><button class="btn btn-sm" data-act="crm-rolar" data-d="1" aria-label="Rolar para a direita">›</button>
+      ${ctx.modo === 'preview' ? '' : '<button class="btn btn-sm btn-primary" data-act="crm-novo">+ Novo lead</button>'}</div>
+    <div class="crm-quadro" id="crm-quadro">${crmQuadro()}</div>
+    <p class="muted crm-info">Bolinha: vermelho atrasado · verde para hoje · contorno agendado · amarelo sem próximo passo.</p>` };
+}
+document.addEventListener('input', ev => { if (ev.target.id === 'crm-busca') { CRM.busca = ev.target.value; crmRedesenhar(); } });
+ACT['crm-ver'] = el => { CRM.ver = el.dataset.v; $$('[data-act="crm-ver"]').forEach(b => b.classList.toggle('ativo', b === el)); crmRedesenhar(); };
+ACT['crm-rolar'] = el => $('#crm-quadro').scrollBy({ left: 440 * Number(el.dataset.d), behavior: 'smooth' });
+document.addEventListener('dragstart', ev => { const c = ev.target.closest && ev.target.closest('.crm-card'); if (c) ev.dataTransfer.setData('text/lead', c.dataset.lead); });
+document.addEventListener('dragover', ev => { const c = ev.target.closest && ev.target.closest('.crm-col'); if (c && ev.dataTransfer.types.includes('text/lead')) { ev.preventDefault(); c.classList.add('sobre'); } });
+document.addEventListener('dragleave', ev => { const c = ev.target.closest && ev.target.closest('.crm-col'); if (c && !c.contains(ev.relatedTarget)) c.classList.remove('sobre'); });
+document.addEventListener('drop', ev => {
+  const col = ev.target.closest && ev.target.closest('.crm-col'); const id = col && Number(ev.dataTransfer.getData('text/lead'));
+  if (!id) return;
+  ev.preventDefault(); col.classList.remove('sobre');
+  const l = CRM.leads.find(x => x.id === id);
+  if (!l || l.estagio === col.dataset.estagio || crmTrava()) return;
+  crmGravar(l, { estagio: col.dataset.estagio }, `Etapa: ${crmNomeEtapa(l.estagio)} → ${crmNomeEtapa(col.dataset.estagio)}`).catch(erroAcao);
+});
+const crmNomeEtapa = id => (CRM_ETAPAS.find(e => e[0] === id) || [id, id])[1];
+async function crmGravar(l, patch, nota) {
+  if (nota) patch.historico = [...(l.historico || []), { em: new Date().toISOString(), texto: nota }].slice(-100);
+  const novo = await q(sb.from('cli_leads').update(patch).eq('id', l.id).select().single());
+  Object.assign(l, novo); crmRedesenhar();
+}
+
+/* ---------- ficha do lead ---------- */
+function crmFicha(l) {
+  const n = !l.id, v = k => esc(l[k] == null ? '' : l[k]);
+  const campo = (k, rot, extra = '') => `<div class="campo"><label class="lbl" for="cl-${k}">${rot}</label><input id="cl-${k}" name="${k}" value="${v(k)}" ${extra}></div>`;
+  const respostas = Object.entries(l.campos || {});
+  abrirModal(n ? 'Novo lead' : l.nome, `<form data-sub="crm-salvar" data-id="${l.id || ''}">
+    <div class="grid2">${campo('nome', 'Nome', 'required maxlength="200"')}${campo('empresa', 'Empresa')}${campo('email', 'E-mail', 'type="email"')}${campo('telefone', 'WhatsApp / telefone')}${campo('cargo', 'Cargo')}${campo('origem', 'Origem')}
+      <div class="campo"><label class="lbl" for="cl-estagio">Etapa</label><select id="cl-estagio" name="estagio">${CRM_ETAPAS.map(([id, nm]) => `<option value="${id}" ${l.estagio === id ? 'selected' : ''}>${nm}</option>`).join('')}</select></div>
+      ${campo('valor', 'Valor (R$)', 'type="number" min="0" step="0.01"')}${campo('proximo_passo', 'Próximo passo')}${campo('proxima_data', 'Quando', 'type="date"')}</div>
+    <div class="campo"><label class="lbl" for="cl-nota">Anotação</label><textarea id="cl-nota" name="nota" rows="2" placeholder="O que rolou nesse contato?"></textarea></div>
+    <div class="crm-acoes"><button class="btn btn-primary" type="submit">Salvar</button>
+      ${crmZap(l.telefone) ? `<a class="btn" target="_blank" rel="noopener" href="${esc(crmZap(l.telefone))}">Abrir WhatsApp</a>` : ''}
+      ${n ? '' : l.status === 'aberto' ? `<button type="button" class="btn" data-act="crm-ganho" data-id="${l.id}">Ganho</button><button type="button" class="btn btn-danger" data-act="crm-perder" data-id="${l.id}">Perdido</button>` : `<button type="button" class="btn" data-act="crm-reabrir" data-id="${l.id}">Reabrir (${l.status}${l.motivo_perda ? ': ' + esc(l.motivo_perda) : ''})</button>`}
+      ${n ? '' : `<button type="button" class="btn-link" data-act="crm-excluir" data-id="${l.id}">excluir</button>`}</div>
+    <div id="crm-motivo" hidden><label class="lbl">Por que perdeu?</label><div class="chips-filtro">${CRM_MOTIVOS.map(m => `<button type="button" class="chip-btn" data-act="crm-motivo" data-id="${l.id}" data-m="${m}">${m}</button>`).join('')}</div></div></form>
+    ${respostas.length ? `<h3>Respostas do formulário</h3><dl class="crm-resp">${respostas.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}
+    ${(l.historico || []).length ? `<h3>Histórico</h3>${[...l.historico].reverse().map(h => `<div class="crm-hist"><span class="muted">${esc(fmtQuando(h.em))}</span> ${esc(h.texto)}</div>`).join('')}` : ''}`, true);
+}
+const crmDe = el => CRM.leads.find(l => l.id === Number(el.dataset.id || el.dataset.lead));
+ACT['crm-abrir'] = el => { const l = crmDe(el); if (l) crmFicha(l); };
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('crm-card')) ev.target.click(); });
+ACT['crm-novo'] = () => crmFicha({ estagio: 'novo', origem: 'Manual', status: 'aberto' });
+SUB['crm-salvar'] = async f => {
+  if (crmTrava()) return;
+  const d = Object.fromEntries(new FormData(f)); const nota = (d.nota || '').trim(); delete d.nota;
+  Object.keys(d).forEach(k => { d[k] = String(d[k]).trim() || null; });
+  if (d.email) d.email = d.email.toLowerCase();
+  if (!d.nome) { toast('Preencha o nome.', true); return; }
+  await ocupado(f.querySelector('[type=submit]'), async () => {
+    const l = CRM.leads.find(x => x.id === Number(f.dataset.id));
+    if (l) await crmGravar(l, d, nota || (d.estagio !== l.estagio ? `Etapa: ${crmNomeEtapa(l.estagio)} → ${crmNomeEtapa(d.estagio)}` : ''));
+    else { CRM.leads.unshift(await q(sb.from('cli_leads').insert({ ...d, cliente_id: crmCli(CRM.ctx), historico: [{ em: new Date().toISOString(), texto: nota || 'Criado manualmente' }] }).select().single())); crmRedesenhar(); }
+    fecharModal(); toast('Salvo.');
+  });
+};
+async function crmDesfecho(el, patch, nota) { if (crmTrava()) return; await crmGravar(crmDe(el), patch, nota); fecharModal(); toast('Salvo.'); }
+ACT['crm-ganho'] = el => { const v = $('#cl-valor').value; return crmDesfecho(el, { status: 'ganho', ...(v ? { valor: v } : {}) }, 'Marcado como ganho'); };
+ACT['crm-perder'] = () => { $('#crm-motivo').hidden = false; };
+ACT['crm-motivo'] = el => crmDesfecho(el, { status: 'perdido', motivo_perda: el.dataset.m }, 'Perdido: ' + el.dataset.m);
+ACT['crm-reabrir'] = el => crmDesfecho(el, { status: 'aberto', motivo_perda: null }, 'Reaberto');
+ACT['crm-excluir'] = async el => {
+  if (crmTrava() || !confirm('Excluir este lead de vez?')) return;
+  const id = Number(el.dataset.id); await q(sb.from('cli_leads').delete().eq('id', id));
+  CRM.leads = CRM.leads.filter(l => l.id !== id); fecharModal(); crmRedesenhar();
+};
+
+/* ---------- formulário (webhook) ---------- */
+const crmUrlHook = t => `${SUPABASE_URL}/functions/v1/cli-lead-webhook?t=${t}`;
+async function vFormulario(ctx) {
+  CRM.ctx = ctx;
+  const html = [];
+  if (ctx.modo === 'preview') html.push('<div class="card"><p class="desc">O link do webhook é pessoal e só aparece no login do próprio mentorado.</p></div>');
+  else {
+    const url = crmUrlHook(await q(sb.rpc('cli_form_meu')));
+    const f = await q(sb.from('cli_forms').select('ultimo_em').eq('cliente_id', crmCli(ctx)).maybeSingle());
+    html.push(`<div class="card destaque"><h2>Seu link de webhook</h2><p class="desc">Cole este endereço no seu formulário. Cada resposta vira um card no seu CRM e entra no seu Dashboard.</p>
+      <input readonly id="crm-url" value="${esc(url)}" onfocus="this.select()">
+      <div class="crm-acoes"><button class="btn btn-primary btn-sm" data-act="crm-copiar">Copiar link</button><button class="btn btn-sm" data-act="crm-testar">Enviar lead de teste</button><button class="btn-link" data-act="crm-trocar">gerar outro link</button></div>
+      <p class="crm-info">${f && f.ultimo_em ? 'Último lead recebido ' + esc(tempoAtras(f.ultimo_em)) + '.' : 'Nenhum envio recebido ainda.'} Não compartilhe este link.</p></div>
+    <div class="card"><h2>Como conectar</h2><ol class="crm-passos">
+      <li><b>Tally:</b> abra o formulário → Integrations → Webhooks → Connect → cole o link.</li>
+      <li><b>Typeform:</b> Connect → Webhooks → Add a webhook → cole o link e ligue a chave.</li>
+      <li><b>Outras ferramentas</b> (Elementor, site próprio, Make, Zapier, n8n): ação “Webhook”, método POST, e cole o link.</li>
+      <li>Faça um envio de verdade pelo seu formulário e confira no CRM.</li></ol>
+      <p class="crm-info">Perguntas com “nome”, “e-mail”, “WhatsApp” ou “telefone”, “empresa” e “cargo” preenchem o card sozinhas. Quem se declara dono, sócio, CEO, diretor, gerente ou head já entra em MQL. Google Forms não tem webhook nativo: use Make ou Zapier.</p></div>`);
+  }
+  return { kicker: 'Conecte sua captação', titulo: 'Formulário', refrescavel: false, html: html.join('') };
+}
+ACT['crm-copiar'] = async () => { const i = $('#crm-url'); try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); document.execCommand('copy'); } toast('Link copiado.'); };
+ACT['crm-testar'] = el => ocupado(el, async () => {
+  const r = await fetch($('#crm-url').value, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: 'Lead de teste', email: 'teste@exemplo.com', cargo: 'Diretor', origem: 'Teste' }) });
+  if (!r.ok) throw new Error('O teste não passou (' + r.status + ').');
+  toast('Funcionou. O lead de teste está no CRM, pode excluir.'); await render();
+});
+ACT['crm-trocar'] = async () => { if (!confirm('O link atual para de funcionar. Você vai precisar colar o novo no formulário. Continuar?')) return; await q(sb.rpc('cli_form_meu', { p_trocar: true })); await render(); };
+
+/* ---------- dashboard ---------- */
+const CRM_PERIODOS = [['mes', 'Este mês'], ['passado', 'Mês passado'], ['90', '90 dias'], ['tudo', 'Tudo']];
+function crmJanela() {
+  const h = new Date(), m = (a) => new Date(h.getFullYear(), h.getMonth() + a, 1).getTime();
+  return CRM.periodo === 'mes' ? [m(0), m(1)] : CRM.periodo === 'passado' ? [m(-1), m(0)] : CRM.periodo === '90' ? [Date.now() - 90 * 86400000, Infinity] : [0, Infinity];
+}
+function crmBarras(itens) {
+  const max = Math.max(1, ...itens.map(i => i[1]));
+  return itens.map(([rot, n]) => `<div class="crm-barra-l" title="${esc(rot)}: ${n}"><span class="rot">${esc(rot)}</span><span class="trilho"><i style="width:${n ? Math.max(1.5, n / max * 100) : 0}%"></i></span><b>${n}</b></div>`).join('');
+}
+const crmContar = (lista, k) => Object.entries(lista.reduce((a, l) => { const x = l[k] || 'Não informado'; a[x] = (a[x] || 0) + 1; return a; }, Object.create(null))).sort((a, b) => b[1] - a[1]).slice(0, 8);
+async function vMetricas(ctx) {
+  CRM.ctx = ctx; CRM.leads = await crmLer(ctx);
+  const [de, ate] = crmJanela(), no = k => CRM.leads.filter(l => { if (!l[k]) return false; const t = new Date(l[k]).getTime(); return t >= de && t < ate; });
+  const leads = no('created_at'), mql = no('mql_em'), ag = no('reuniao_em'), re = no('realizada_em'), vd = no('ganho_em'), pd = no('perdido_em');
+  const fat = vd.reduce((s, l) => s + Number(l.valor || 0), 0), fu = CRM.leads.filter(l => l.status === 'aberto' && l.estagio === 'followup').length;
+  const tile = (v, r) => `<div class="tile"><div class="v">${v}</div><div class="l">${r}</div></div>`;
+  return { kicker: 'Seus números', titulo: 'Dashboard', refrescavel: false, html: `
+    <div class="chips-filtro">${CRM_PERIODOS.map(([id, nm]) => `<button class="chip-btn ${CRM.periodo === id ? 'ativo' : ''}" data-act="crm-periodo" data-p="${id}">${nm}</button>`).join('')}</div>
+    <div class="tiles">${tile(leads.length, 'Leads')}${tile(mql.length, 'MQL')}${tile(ag.length, 'Reuniões agendadas')}${tile(re.length, 'Reuniões realizadas')}${tile(vd.length, 'Vendas')}${tile(crmRS(fat), 'Faturamento')}${tile(vd.length ? crmRS(fat / vd.length) : '—', 'Ticket médio')}${tile(re.length ? Math.round(vd.length / re.length * 100) + '%' : '—', 'Vendas ÷ realizadas')}${tile(pd.length, 'Perdidos')}${tile(fu, 'Em follow up agora')}</div>
+    <div class="card"><h2>Funil do período</h2><p class="desc">Quantos chegaram em cada etapa dentro do período escolhido.</p>${crmBarras([['Leads', leads.length], ['MQL', mql.length], ['Agendadas', ag.length], ['Realizadas', re.length], ['Vendas', vd.length]])}</div>
+    <div class="card"><h2>De onde vêm os leads</h2>${leads.length ? crmBarras(crmContar(leads, 'origem')) : '<div class="vazio">Sem leads no período.</div>'}</div>
+    <div class="card"><h2>Por que perde</h2>${pd.length ? crmBarras(crmContar(pd, 'motivo_perda')) : '<div class="vazio">Nenhuma perda no período.</div>'}</div>` };
+}
+ACT['crm-periodo'] = el => { CRM.periodo = el.dataset.p; return render({ silencioso: true }); };
+
+/* ---------- aviso da novidade (uma vez por pessoa) ---------- */
+const AVISO_CRM = 'novidade-crm-1';
+async function avisoCRM() {
+  const t = $('#tour');
+  if (S.admin || TOUR.on || t.classList.contains('aberto')) return;
+  const visto = await q(sb.from('cli_novidades_vistas').select('versao').eq('perfil_id', S.user.id).eq('versao', AVISO_CRM).limit(1));
+  if (visto.length) return;
+  t.classList.add('aberto');
+  t.innerHTML = `<div class="tour-card lembrete-card"><div class="tour-titulo">Novidade: o seu CRM chegou</div>
+    <div class="tour-texto"><b>Formulário:</b> conecte o seu por webhook.<br><b>CRM:</b> os leads caem num kanban.<br><b>Dashboard:</b> seus números num lugar só.</div>
+    <div class="tour-rodape" style="justify-content:center"><div class="tour-botoes"><button class="btn" data-act="crm-aviso" data-ir="">Depois</button><button class="btn btn-primary" data-act="crm-aviso" data-ir="formulario">Conectar meu formulário</button></div></div></div>`;
+}
+ACT['crm-aviso'] = async el => {
+  ACT['tour-fechar-simples']();
+  if (el.dataset.ir) ir(el.dataset.ir);
+  await sb.from('cli_novidades_vistas').insert({ perfil_id: S.user.id, versao: AVISO_CRM });
+};
+
+/* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
    ===================================================================== */
-const VIEWS_CLIENTE = { inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes };
+const VIEWS_CLIENTE = { inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario };
 const VIEWS_ADMIN = { dashboard: vDashboard, aprovacoes: vAprovacoes, post: vPostAdmin, 'post-novo': vPostNovoAdmin, 'post-editar': vPostEditarAdmin, mentorados: vMentorados, mentorado: vMentorado, modelos: vModelos, modelo: vModelo, lancamento: vLancamento, config: vConfig, aulas: vAdminAulas, eventos: vAdminEventos, indicacoes: vAdminIndicacoes };
 boot();
 
