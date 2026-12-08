@@ -119,5 +119,11 @@
     "subtitulo": "Responda em 1 minuto e libere o material.",
     "isca": "instagram-site-chatgpt",
     "material": "https://demandainfinita.com/site-chatgpt/"
+  },
+  "design-claude": {
+    "titulo": "O Claude agora desenha pra você: 8 pedidos pra copiar",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-design-claude",
+    "material": "https://demandainfinita.com/design-claude/"
   }
 }
