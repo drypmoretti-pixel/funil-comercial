@@ -1050,25 +1050,30 @@ input.sc-in[type=text]{background:rgba(255,255,255,.07);color:#fff;border:1px so
 .sc-enviar:hover{background:#1A4FC2}.sc-enviar:disabled{opacity:.55;cursor:default}
 .sc-vazio{text-align:center;color:var(--cine-mut);padding:34px 16px;font-size:.9rem;border:1px dashed rgba(255,255,255,.16);border-radius:16px;margin-bottom:14px}
 .sc-aviso{color:var(--cine-mut);font-size:.84rem;text-align:center;padding:6px}
-.chat-painel{background:#0A1740;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;margin-top:26px;padding:0}
-.ch-cab{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(180deg,#10246A,#0C1C55);border-bottom:1px solid rgba(255,255,255,.1)}
-.ch-cab h2{font-size:1rem;color:#fff;margin:0}.ch-cab small{color:#9CC6FF;font-size:.78rem}.ch-ic{width:38px;height:38px;border-radius:12px;background:#1F5FE0;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-.sc-lista.chat{max-height:460px;min-height:180px;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;background:radial-gradient(500px 240px at 90% 0%,rgba(42,107,255,.12),transparent 70%)}
+.chat-painel{background:#fff;border:1px solid #dbe4f3;border-radius:18px;overflow:hidden;margin-top:26px;padding:0;color:#14213a;box-shadow:0 10px 30px rgba(8,30,90,.18)}
+.ch-cab{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;border-bottom:1px solid #e6edf8}
+.ch-cab h2{font-size:1rem;color:#0B1B4A;margin:0}.ch-cab small{color:#5b6b8c;font-size:.78rem}.ch-ic{width:38px;height:38px;border-radius:12px;background:#1F5FE0;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sc-lista.chat{max-height:460px;min-height:180px;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;background:#F4F7FC}
 .ch-m{display:flex;gap:9px;align-items:flex-end;max-width:86%}.ch-m.meu{align-self:flex-end;flex-direction:row-reverse}
 .ch-av .sc-av{width:32px;height:32px;font-size:.7rem}
-.ch-b{background:rgba(255,255,255,.08);border-radius:16px 16px 16px 4px;padding:9px 13px;min-width:90px;overflow-wrap:anywhere}
-.ch-m.meu .ch-b{background:#1F5FE0;border-radius:16px 16px 4px 16px}
-.ch-m.eq .ch-b{background:rgba(111,177,255,.16);box-shadow:inset 0 0 0 1px rgba(111,177,255,.4)}
-.ch-n{font-size:.78rem;margin-bottom:2px}.ch-n b{color:#fff}.ch-t{font-size:.92rem;line-height:1.5;color:#F2F6FF}.ch-t a{color:#B8D7FF}
-.ch-cit{font-size:.74rem;color:#9CC6FF;border-left:3px solid rgba(111,177,255,.7);padding:2px 8px;margin:3px 0 5px;background:rgba(0,0,0,.18);border-radius:0 8px 8px 0}
-.ch-r{display:flex;align-items:center;gap:2px;margin-top:3px;font-size:.7rem;color:rgba(226,235,255,.6);flex-wrap:wrap}.ch-r span{margin-right:6px}
-.ch-bt{background:none;border:0;color:rgba(226,235,255,.7);font-size:.72rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer}.ch-bt:hover{background:rgba(255,255,255,.12);color:#fff}.ch-bt.on{color:#FF8FA3}
-.ch-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#9CC6FF;padding:34px 16px;font-size:.88rem;margin:auto}.ch-vazio b{color:#fff}
-.ch-resp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 16px;background:rgba(111,177,255,.14);border-top:1px solid rgba(111,177,255,.3);font-size:.8rem;color:#CFE3FF}.ch-resp[hidden]{display:none}.ch-resp button{background:none;border:0;color:#fff;cursor:pointer;font-size:.9rem}
-.sc-comp.chat-in{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;background:#081338;border-top:1px solid rgba(255,255,255,.1)}
+.ch-b{background:#fff;border:1px solid #e1e8f5;border-radius:16px 16px 16px 4px;padding:9px 13px;min-width:90px;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(8,30,90,.06)}
+.ch-m.meu .ch-b{background:#1F5FE0;border-color:#1F5FE0;border-radius:16px 16px 4px 16px}
+.ch-m.eq .ch-b{background:#E8F1FF;border-color:#9CC6FF}
+.ch-n{font-size:.78rem;margin-bottom:2px}.ch-n b{color:#0B1B4A}.ch-t{font-size:.92rem;line-height:1.5;color:#14213a}.ch-t a{color:#1565d8}
+.ch-m.meu .ch-t{color:#fff}.ch-m.meu .ch-t a{color:#D6E6FF}
+.ch-cit{font-size:.74rem;color:#3a5a9c;border-left:3px solid #6FB1FF;padding:2px 8px;margin:3px 0 5px;background:rgba(31,95,224,.08);border-radius:0 8px 8px 0}
+.ch-m.meu .ch-cit{color:#EAF2FF;background:rgba(255,255,255,.16);border-left-color:#fff}
+.ch-r{display:flex;align-items:center;gap:2px;margin-top:3px;font-size:.7rem;color:#7a88a6;flex-wrap:wrap}.ch-r span{margin-right:6px}
+.ch-m.meu .ch-r{color:rgba(255,255,255,.75)}
+.ch-bt{background:none;border:0;color:#5b6b8c;font-size:.72rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer}.ch-bt:hover{background:rgba(31,95,224,.1);color:#1F5FE0}.ch-bt.on{color:#E0245E}
+.ch-m.meu .ch-bt{color:rgba(255,255,255,.85)}.ch-m.meu .ch-bt:hover{background:rgba(255,255,255,.2);color:#fff}.ch-m.meu .ch-bt.on{color:#FFD0DC}
+.ch-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#5b6b8c;padding:34px 16px;font-size:.88rem;margin:auto}.ch-vazio b{color:#0B1B4A}
+.ch-resp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 16px;background:#E8F1FF;border-top:1px solid #cfe0fa;font-size:.8rem;color:#264a8f}.ch-resp[hidden]{display:none}.ch-resp button{background:none;border:0;color:#264a8f;cursor:pointer;font-size:.9rem}
+.sc-comp.chat-in{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;background:#fff;border-top:1px solid #e6edf8}
+.chat-painel .sc-in{background:#F4F7FC;color:#14213a;border:1px solid #d3deef}.chat-painel .sc-in::placeholder{color:#8190ad}.chat-painel .sc-in:focus{outline:2px solid #1F5FE0;outline-offset:0;background:#fff}
 .chat-in .sc-b{flex:1;resize:none;border-radius:22px;padding:11px 16px;max-height:120px;min-height:44px}
 .ch-send{width:46px;height:46px;border-radius:50%;border:0;background:#1F5FE0;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}.ch-send:hover{background:#2C70F5}.ch-send:disabled{opacity:.5}
-.chat-painel .sc-aviso{padding:14px}
+.chat-painel .sc-aviso{padding:14px;color:#5b6b8c}
 @media (max-width:640px){.ch-m{max-width:94%}.sc-lista.chat{max-height:420px}}
 .sc-chat{margin-top:26px;padding-top:6px}
 .sc-chat-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sc-chat-cab h2{font-size:1.1rem}.sc-chat-cab span{color:var(--cine-mut);font-size:.82rem}
@@ -4922,7 +4927,7 @@ ACT['crm-aviso'] = async el => {
    ===================================================================== */
 const START_SLUG = 'demanda-start';
 const lnkS = (ctx, x) => ctx.modo === 'admin' ? '#/admin/' + x : lnk(ctx, x);
-const podeEscrever = ctx => ctx.modo === 'cliente' || ctx.modo === 'admin';   // "ver como" é só leitura
+const podeEscrever = ctx => ctx.modo === 'cliente' || ctx.modo === 'admin' || (ctx.modo === 'preview' && S.admin);   // no "ver como" o admin escreve como ele mesmo (Equipe), para testar
 const CM = { ctx: null, filtro: null, d: null, aulas: {}, abertos: new Set(), timer: null };
 
 /* ---------- pequenos helpers ---------- */
@@ -5029,14 +5034,16 @@ function iniciarPollCom() {
 ACT['com-postar'] = el => ocupado(el, async () => {
   const box = el.closest('.sc-comp'), corpo = $('.sc-b', box).value.trim(), t = $('.sc-t', box);
   if (!corpo) { toast('Escreva alguma coisa antes de publicar.', true); return; }
+  const ta0 = $('.sc-b', box), t0 = t ? t.value : '', chatIn = box.classList.contains('chat-in');
+  if (chatIn) { ta0.value = ''; ta0.style.height = 'auto'; }   // limpa na hora: dá para já digitar a próxima; se falhar, devolve o texto
   try {
-    const pai = box.classList.contains('chat-in') && CM.resp ? CM.resp.id : null;
+    const pai = chatIn && CM.resp ? CM.resp.id : null;
     await rpc('cli_com_postar', { p_titulo: t ? t.value.trim() || null : null, p_corpo: corpo, p_aula: box.dataset.aula && !pai ? Number(box.dataset.aula) : null, p_pai: pai });
     if (pai) { CM.abertos.add(pai); CM.resp = null; atualizarRespChat(); }
     $('.sc-b', box).value = ''; if (t) t.value = '';
     if (box.classList.contains('chat-in')) { await recarregarCom(true); const l = $('#sc-lista'); if (l) l.scrollTop = l.scrollHeight; }
     else { toast(box.dataset.aula ? 'Dúvida enviada.' : 'Publicado na comunidade.'); await recarregarCom(); }
-  } catch (e) { toast(msgErro(e), true); }
+  } catch (e) { if (chatIn && !ta0.value) ta0.value = corpo; toast(msgErro(e), true); }
 });
 ACT['com-resp-enviar'] = el => ocupado(el, async () => {
   const box = el.closest('.sc-resp-form'), ta = $('textarea', box), corpo = ta.value.trim();
