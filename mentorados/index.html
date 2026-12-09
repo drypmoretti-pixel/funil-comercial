@@ -1050,6 +1050,26 @@ input.sc-in[type=text]{background:rgba(255,255,255,.07);color:#fff;border:1px so
 .sc-enviar:hover{background:#1A4FC2}.sc-enviar:disabled{opacity:.55;cursor:default}
 .sc-vazio{text-align:center;color:var(--cine-mut);padding:34px 16px;font-size:.9rem;border:1px dashed rgba(255,255,255,.16);border-radius:16px;margin-bottom:14px}
 .sc-aviso{color:var(--cine-mut);font-size:.84rem;text-align:center;padding:6px}
+.chat-painel{background:#0A1740;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;margin-top:26px;padding:0}
+.ch-cab{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(180deg,#10246A,#0C1C55);border-bottom:1px solid rgba(255,255,255,.1)}
+.ch-cab h2{font-size:1rem;color:#fff;margin:0}.ch-cab small{color:#9CC6FF;font-size:.78rem}.ch-ic{width:38px;height:38px;border-radius:12px;background:#1F5FE0;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sc-lista.chat{max-height:460px;min-height:180px;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;background:radial-gradient(500px 240px at 90% 0%,rgba(42,107,255,.12),transparent 70%)}
+.ch-m{display:flex;gap:9px;align-items:flex-end;max-width:86%}.ch-m.meu{align-self:flex-end;flex-direction:row-reverse}
+.ch-av .sc-av{width:32px;height:32px;font-size:.7rem}
+.ch-b{background:rgba(255,255,255,.08);border-radius:16px 16px 16px 4px;padding:9px 13px;min-width:90px;overflow-wrap:anywhere}
+.ch-m.meu .ch-b{background:#1F5FE0;border-radius:16px 16px 4px 16px}
+.ch-m.eq .ch-b{background:rgba(111,177,255,.16);box-shadow:inset 0 0 0 1px rgba(111,177,255,.4)}
+.ch-n{font-size:.78rem;margin-bottom:2px}.ch-n b{color:#fff}.ch-t{font-size:.92rem;line-height:1.5;color:#F2F6FF}.ch-t a{color:#B8D7FF}
+.ch-cit{font-size:.74rem;color:#9CC6FF;border-left:3px solid rgba(111,177,255,.7);padding:2px 8px;margin:3px 0 5px;background:rgba(0,0,0,.18);border-radius:0 8px 8px 0}
+.ch-r{display:flex;align-items:center;gap:2px;margin-top:3px;font-size:.7rem;color:rgba(226,235,255,.6);flex-wrap:wrap}.ch-r span{margin-right:6px}
+.ch-bt{background:none;border:0;color:rgba(226,235,255,.7);font-size:.72rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer}.ch-bt:hover{background:rgba(255,255,255,.12);color:#fff}.ch-bt.on{color:#FF8FA3}
+.ch-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#9CC6FF;padding:34px 16px;font-size:.88rem;margin:auto}.ch-vazio b{color:#fff}
+.ch-resp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 16px;background:rgba(111,177,255,.14);border-top:1px solid rgba(111,177,255,.3);font-size:.8rem;color:#CFE3FF}.ch-resp[hidden]{display:none}.ch-resp button{background:none;border:0;color:#fff;cursor:pointer;font-size:.9rem}
+.sc-comp.chat-in{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;background:#081338;border-top:1px solid rgba(255,255,255,.1)}
+.chat-in .sc-b{flex:1;resize:none;border-radius:22px;padding:11px 16px;max-height:120px;min-height:44px}
+.ch-send{width:46px;height:46px;border-radius:50%;border:0;background:#1F5FE0;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}.ch-send:hover{background:#2C70F5}.ch-send:disabled{opacity:.5}
+.chat-painel .sc-aviso{padding:14px}
+@media (max-width:640px){.ch-m{max-width:94%}.sc-lista.chat{max-height:420px}}
 .sc-chat{margin-top:26px;padding-top:6px}
 .sc-chat-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sc-chat-cab h2{font-size:1.1rem}.sc-chat-cab span{color:var(--cine-mut);font-size:.82rem}
 @media (max-width:640px){.st-barra{padding:14px 16px}.st-com{padding:6px 12px}.st-mats{padding:14px 16px}.sc-card{padding:14px}.st-abas{padding:0 8px}}
@@ -4974,6 +4994,7 @@ function cartaoCom(ctx, m, d, opt = {}) {
   </article>`;
 }
 function listaCom(ctx, d, opt) {
+  if (opt.chat) return chatMsgs(ctx, d, opt);
   if (!d.tops.length) return `<div class="sc-vazio">${opt.vazio}</div>`;
   return d.tops.map(m => cartaoCom(ctx, m, d, opt)).join('');
 }
@@ -4991,7 +5012,9 @@ async function recarregarCom(silencioso) {
   try {
     const d = await carregarCom(CM.filtro); if (!$('#sc-lista')) return;
     CM.d = d;
-    const y = window.scrollY; alvo.innerHTML = listaCom(CM.ctx, d, CM.opt); window.scrollTo(0, y);
+    const y = window.scrollY, chat = alvo.classList.contains('chat'), fundo = chat && alvo.scrollHeight - alvo.scrollTop - alvo.clientHeight < 80, st = alvo.scrollTop;
+    alvo.innerHTML = listaCom(CM.ctx, d, CM.opt); window.scrollTo(0, y);
+    if (chat) alvo.scrollTop = fundo ? alvo.scrollHeight : st;
   } catch (e) { if (!silencioso) toast(msgErro(e), true); }
 }
 function iniciarPollCom() {
@@ -5007,9 +5030,12 @@ ACT['com-postar'] = el => ocupado(el, async () => {
   const box = el.closest('.sc-comp'), corpo = $('.sc-b', box).value.trim(), t = $('.sc-t', box);
   if (!corpo) { toast('Escreva alguma coisa antes de publicar.', true); return; }
   try {
-    await rpc('cli_com_postar', { p_titulo: t ? t.value.trim() || null : null, p_corpo: corpo, p_aula: box.dataset.aula ? Number(box.dataset.aula) : null, p_pai: null });
+    const pai = box.classList.contains('chat-in') && CM.resp ? CM.resp.id : null;
+    await rpc('cli_com_postar', { p_titulo: t ? t.value.trim() || null : null, p_corpo: corpo, p_aula: box.dataset.aula && !pai ? Number(box.dataset.aula) : null, p_pai: pai });
+    if (pai) { CM.abertos.add(pai); CM.resp = null; atualizarRespChat(); }
     $('.sc-b', box).value = ''; if (t) t.value = '';
-    toast(box.dataset.aula ? 'Dúvida enviada.' : 'Publicado na comunidade.'); await recarregarCom();
+    if (box.classList.contains('chat-in')) { await recarregarCom(true); const l = $('#sc-lista'); if (l) l.scrollTop = l.scrollHeight; }
+    else { toast(box.dataset.aula ? 'Dúvida enviada.' : 'Publicado na comunidade.'); await recarregarCom(); }
   } catch (e) { toast(msgErro(e), true); }
 });
 ACT['com-resp-enviar'] = el => ocupado(el, async () => {
@@ -5094,16 +5120,46 @@ async function vStart(ctx) {
 }
 
 /* ---------- chat embaixo da aula (chamado por vAula) ---------- */
+function bolhaChat(ctx, m, d, resp) {
+  const meu = m.perfil_id === S.user.id, adm = ctx.modo === 'admin', escreve = podeEscrever(ctx);
+  const pai = resp ? (d.tops.find(t => t.id === m.pai_id) || null) : null;
+  const c = d.curt[m.id] || { n: 0, eu: false };
+  return `<div class="ch-m ${meu ? 'meu' : ''} ${m.autor_equipe ? 'eq' : ''}" id="msg-${m.id}">${meu ? '' : `<div class="ch-av">${avatarCom(m)}</div>`}
+    <div class="ch-b">${meu ? '' : `<div class="ch-n"><b>${esc(m.autor_nome)}</b>${m.autor_equipe ? '<span class="sc-eq">Equipe</span>' : ''}</div>`}
+      ${pai ? `<div class="ch-cit">↩ ${esc(pai.autor_nome)}: ${esc(pai.corpo.length > 70 ? pai.corpo.slice(0, 70) + '…' : pai.corpo)}</div>` : ''}
+      <div class="ch-t">${textoCom(m.corpo)}</div>
+      <div class="ch-r"><span>${esc(tempoRel(m.created_at))}</span>
+        <button class="ch-bt ${c.eu ? 'on' : ''}" data-act="com-curtir" data-id="${m.id}" title="Curtir" aria-pressed="${c.eu}">${c.eu ? '♥' : '♡'}${c.n ? ' ' + c.n : ''}</button>
+        ${escreve ? `<button class="ch-bt" data-act="chat-resp" data-id="${resp ? m.pai_id : m.id}" data-nome="${esc(m.autor_nome)}">Responder</button>` : ''}
+        ${escreve && (meu || adm) ? `<button class="ch-bt" data-act="com-apagar" data-id="${m.id}">Apagar</button>` : ''}</div></div></div>`;
+}
+function chatMsgs(ctx, d, opt) {
+  if (!d.tops.length) return `<div class="ch-vazio"><b>Nenhuma dúvida ainda.</b><span>${esc(opt.vazio)}</span></div>`;
+  return d.tops.map(m => bolhaChat(ctx, m, d, false) + (d.reps[m.id] || []).map(r => bolhaChat(ctx, r, d, true)).join('')).join('');
+}
+function atualizarRespChat() {
+  const el = $('#ch-resp'); if (!el) return;
+  el.hidden = !CM.resp; el.innerHTML = CM.resp ? `<span>Respondendo a <b>${esc(CM.resp.nome)}</b></span><button type="button" data-act="chat-resp-x" aria-label="Cancelar resposta">✕</button>` : '';
+}
+ACT['chat-resp'] = el => { CM.resp = { id: Number(el.dataset.id), nome: el.dataset.nome }; atualizarRespChat(); const ta = $('.chat-in .sc-b'); if (ta) ta.focus(); };
+ACT['chat-resp-x'] = () => { CM.resp = null; atualizarRespChat(); };
+document.addEventListener('keydown', ev => {
+  const ta = ev.target; if (!ta || !ta.classList || !ta.classList.contains('sc-b') || !ta.closest('.chat-in')) return;
+  if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); const b = $('.chat-in [data-act="com-postar"]'); if (b && !b.disabled) b.click(); }
+});
+document.addEventListener('input', ev => { const ta = ev.target; if (ta && ta.classList && ta.classList.contains('sc-b') && ta.closest('.chat-in')) { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; } });
 function chatAulaHtml(ctx, a) {
-  return `<section class="sc-chat" aria-label="Dúvidas desta aula"><div class="sc-chat-cab"><h2>Dúvidas desta aula</h2><span>Pergunte aqui embaixo. O Igor e a equipe respondem.</span></div>
-    <div id="sc-lista" class="sc-lista"><div class="sc-vazio">carregando…</div></div>
-    <div class="sc-card sc-novo">${composerCom(ctx, { aula: a.id, placeholder: 'Qual é a sua dúvida sobre esta aula?', botao: 'Enviar dúvida', dica: 'Diga em que parte do vídeo travou, se puder.' })}</div></section>`;
+  const escreve = podeEscrever(ctx);
+  return `<section class="sc-chat chat-painel" aria-label="Dúvidas desta aula"><div class="ch-cab"><span class="ch-ic">${svg('aulas', 18)}</span><div><h2>Dúvidas desta aula</h2><small>Pergunte aqui. O Igor e a equipe respondem.</small></div></div>
+    <div id="sc-lista" class="sc-lista chat" aria-live="polite"><div class="ch-vazio"><span>carregando…</span></div></div>
+    ${escreve ? `<div id="ch-resp" class="ch-resp" hidden></div><div class="sc-comp chat-in" data-aula="${a.id}"><textarea class="sc-in sc-b" rows="1" maxlength="4000" placeholder="Escreva sua dúvida… (Enter envia, Shift+Enter quebra a linha)" aria-label="Mensagem"></textarea><button class="ch-send" data-act="com-postar" aria-label="Enviar"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></div>`
+      : `<div class="sc-aviso">Você está no modo de visualização: aqui não dá para enviar mensagens.</div>`}</section>`;
 }
 async function montarChatAula(ctx, a, mod) {
   CM.aulas = {}; mod.aulas.forEach((x, i) => { CM.aulas[x.id] = { n: i + 1, titulo: x.titulo }; });
-  CM.ctx = ctx; CM.filtro = { t: 'aula', id: a.id }; CM.opt = { sempreAberto: true, vazio: 'Ainda não tem dúvida nesta aula. Seja a primeira pessoa a perguntar.' };
+  CM.ctx = ctx; CM.filtro = { t: 'aula', id: a.id }; CM.resp = null; CM.opt = { chat: true, sempreAberto: true, vazio: 'Seja a primeira pessoa a perguntar sobre esta aula.' };
   try { CM.d = await carregarCom(CM.filtro); } catch (e) { const l = $('#sc-lista'); if (l) l.innerHTML = `<div class="sc-vazio">${esc(msgErro(e))}</div>`; return; }
-  const l = $('#sc-lista'); if (l) l.innerHTML = listaCom(ctx, CM.d, CM.opt);
+  const l = $('#sc-lista'); if (l) { l.innerHTML = listaCom(ctx, CM.d, CM.opt); l.scrollTop = l.scrollHeight; }
   iniciarPollCom();
 }
 
