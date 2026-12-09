@@ -984,6 +984,74 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .crm-barra-l .rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary)}.crm-barra-l b{text-align:right}
 .crm-barra-l .trilho{height:14px}.crm-barra-l i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Demanda Start (azul da Demanda Infinita, um tom mais fundo) + Comunidade ---------- */
+.cine.start{--cine-bg:#050E2B;--cine-card:#0C1A44;--cine-mut:rgba(226,235,255,.68);--accent-light:#6FB1FF;--accent-fill:#1F5FE0;background:radial-gradient(900px 420px at 85% -10%,rgba(47,110,255,.20),transparent 60%),var(--cine-bg)}
+.start .cine-hero-k{color:#6FB1FF}
+.start .cine-btn-play:hover{background:#E1ECFB}
+.start .cine-thumb-gen{background:radial-gradient(120% 120% at 100% 0%,rgba(47,110,255,.6),transparent 55%),linear-gradient(135deg,#0B2A86,#050E2B)}
+.start .cine-card:hover .cine-thumb,.start .cine-card:focus-visible .cine-thumb{border-color:rgba(111,177,255,.75)}
+.start .cine-ep.atual{background:rgba(47,110,255,.2)}
+.start .cine-vazio-ic{background:rgba(47,110,255,.2)}
+.cine.start.cine-vazio{padding:56px 24px}
+.st-hero img{display:block;width:100%;height:auto}
+.st-hero.sem{padding:60px 30px;background:linear-gradient(115deg,#04123f,#0e47c4)}
+.st-barra{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 26px;border-bottom:1px solid rgba(255,255,255,.08)}
+.st-prog{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:1;max-width:420px}
+.st-prog>span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cine-mut)}
+.st-prog-l{font-size:.84rem;color:var(--cine-mut);display:flex;flex-direction:column;gap:7px}.st-prog-l b{color:#fff;font-family:var(--f-title);font-size:1.15rem}
+.st-prog>b{font-family:var(--f-title);color:#fff}
+.st-abas{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none}
+.st-abas a{padding:14px 16px;font-family:var(--f-title);font-weight:700;font-size:.9rem;color:var(--cine-mut);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.st-abas a:hover{color:#fff}.st-abas a.ativa{color:#fff;border-color:#6FB1FF}
+.st-corpo{padding:18px 0 8px}
+.st-com{max-width:780px;margin:0 auto;padding:6px 20px 10px}
+.st-dica{color:var(--cine-mut);font-size:.88rem;margin:0 0 14px}
+.st-mats{padding:14px 30px 10px}.st-mats h2{font-size:1.05rem;margin-bottom:12px}
+.st-mats-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.st-mat{display:flex;gap:12px;align-items:center;padding:13px 15px;background:var(--cine-card);border:1px solid rgba(255,255,255,.09);border-radius:12px;color:#fff;text-decoration:none}
+.st-mat:hover{border-color:rgba(111,177,255,.6)}.st-mat svg{color:#6FB1FF;flex:0 0 auto}
+.st-mat b{display:block;font-size:.88rem}.st-mat small{color:var(--cine-mut);font-size:.74rem}
+/* comunidade */
+.sc-card{background:var(--cine-card,#0C1A44);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px 18px;margin-bottom:14px;color:#EAF0FF}
+.sc-card.fixado{border-color:rgba(111,177,255,.55);box-shadow:inset 0 0 0 1px rgba(111,177,255,.18)}
+.sc-card.sc-novo{padding:14px 16px}
+.sc-cab{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.sc-cab-tx{flex:1;min-width:0}.sc-cab-tx b{font-family:var(--f-title);font-size:.94rem;color:#fff}.sc-cab-tx small{display:block;color:var(--cine-mut);font-size:.74rem}
+.sc-av{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.8rem;flex:0 0 auto;overflow:hidden}
+.sc-av.equipe{background:#1F5FE0;box-shadow:0 0 0 2px #6FB1FF}.sc-av img{width:100%;height:100%;object-fit:cover}
+.sc-eq{display:inline-block;margin-left:7px;background:#1F5FE0;color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:99px;vertical-align:middle}
+.sc-fix{margin-left:8px;font-size:.72rem;color:#9CC6FF;font-weight:700}
+.sc-semresp{font-size:.68rem;font-weight:700;color:#F2CD66;background:rgba(229,184,74,.16);padding:3px 9px;border-radius:99px}
+.sc-aula-chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;color:#9CC6FF;text-decoration:none;background:rgba(111,177,255,.12);padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.sc-aula-chip:hover{background:rgba(111,177,255,.22)}
+.sc-tit{font-size:1.08rem;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px;color:#fff}
+.sc-corpo{font-size:.92rem;line-height:1.62;color:rgba(240,245,255,.92);overflow-wrap:anywhere}
+.sc-corpo a,.sc-r-tx a{color:#8EC2FF}
+.sc-acoes{display:flex;align-items:center;gap:4px;margin-top:12px;flex-wrap:wrap}
+.sc-ac-sp{flex:1}
+.sc-ac{background:none;border:0;color:var(--cine-mut);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.8rem;padding:7px 11px;border-radius:99px;cursor:pointer}
+.sc-ac:hover{background:rgba(255,255,255,.08);color:#fff}.sc-ac.on{color:#6FB1FF}
+.sc-resps{margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px}
+.sc-r{display:flex;gap:10px}.sc-r .sc-av{width:32px;height:32px;font-size:.7rem}
+.sc-r-bolha{flex:1;min-width:0;background:rgba(255,255,255,.06);border-radius:14px;padding:9px 13px}
+.sc-r-cab{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.sc-r-cab b{font-size:.84rem;color:#fff}.sc-r-cab small{color:var(--cine-mut);font-size:.72rem}.sc-r-cab .sc-eq{margin-left:0}
+.sc-r-tx{font-size:.88rem;line-height:1.55;margin-top:2px;overflow-wrap:anywhere;color:rgba(240,245,255,.92)}
+.sc-r-ac{margin-top:4px;margin-left:-8px}.sc-r-ac .sc-ac{padding:4px 9px;font-size:.74rem}
+.sc-resp-form{display:flex;gap:10px;align-items:flex-end}.sc-resp-form textarea{flex:1;min-height:44px}
+.sc-in{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:10px 13px;font-size:.92rem;line-height:1.5;resize:vertical}
+input.sc-in[type=text]{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 13px}
+.sc-in::placeholder{color:rgba(226,235,255,.45)}
+.sc-in:focus{outline:2px solid #6FB1FF;outline-offset:1px;border-color:transparent}
+.sc-t{margin-bottom:8px;font-weight:700}
+.sc-comp-rod{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}.sc-comp-rod small{color:var(--cine-mut);font-size:.76rem}
+.sc-enviar{background:#1F5FE0;color:#fff;border:0;border-radius:10px;padding:9px 20px;font-family:var(--f-title);font-weight:800;font-size:.88rem;cursor:pointer;margin-left:auto;white-space:nowrap}
+.sc-enviar:hover{background:#1A4FC2}.sc-enviar:disabled{opacity:.55;cursor:default}
+.sc-vazio{text-align:center;color:var(--cine-mut);padding:34px 16px;font-size:.9rem;border:1px dashed rgba(255,255,255,.16);border-radius:16px;margin-bottom:14px}
+.sc-aviso{color:var(--cine-mut);font-size:.84rem;text-align:center;padding:6px}
+.sc-chat{margin-top:26px;padding-top:6px}
+.sc-chat-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sc-chat-cab h2{font-size:1.1rem}.sc-chat-cab span{color:var(--cine-mut);font-size:.82rem}
+@media (max-width:640px){.st-barra{padding:14px 16px}.st-com{padding:6px 12px}.st-mats{padding:14px 16px}.sc-card{padding:14px}.st-abas{padding:0 8px}}
 </style>
 </head>
 <body>
@@ -1205,6 +1273,7 @@ const ICO = {
   alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   usuario: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   tutorial: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+  start: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
   aulas: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8.5v5l4.5-2.5z"/><path d="M7 21h10"/>',
   eventos: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m12 13 1.1 2.2 2.4.3-1.75 1.7.4 2.4L12 18.5l-2.15 1.1.4-2.4-1.75-1.7 2.4-.3z"/>',
   indicacoes: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/>',
@@ -1253,13 +1322,13 @@ const ir = caminho => { const alvo = '#/' + caminho; if (location.hash === alvo)
 window.addEventListener('hashchange', () => render());
 
 const NAV_CLIENTE = [['inicio', 'Início'], ['plano', 'Plano de ação'], ['posts', 'Posts'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['calendario', 'Calendário'], ['drive', 'Drive'], ['tutorial', 'Como funciona']];
-const NAV_ALUNO = [['inicio', 'Início'], ['aulas', 'Aulas'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: só vê aulas e encontros
-const TELAS_ALUNO = NAV_ALUNO.map(x => x[0]);
+const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: só vê aulas e encontros
+const TELAS_ALUNO = [...NAV_ALUNO.map(x => x[0]), 'aulas'];   // 'aulas' = o player de dentro do curso (fora do menu)
 const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alunos', 'Aluno', 'curso'], cliente: ['Clientes', 'Cliente', 'serviço'] };   // [plural, singular, o que comprou]
 const tipoDe = c => (c && TIPOS[c.tipo] ? c.tipo : 'mentorado');
 const tipoDoCtx = ctx => ctx.modo === 'admin' ? null : tipoDe((S.clientes || []).find(c => c.id === ctx.clienteId));
 const ehAluno = ctx => tipoDoCtx(ctx) === 'aluno';
-const NAV_ADMIN = [['dashboard', 'Dashboard'], ['aprovacoes', 'Aprovações'], ['mentorados', 'Pessoas'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['modelos', 'Modelos de plano'], ['config', 'Configurações']];
+const NAV_ADMIN = [['dashboard', 'Dashboard'], ['aprovacoes', 'Aprovações'], ['mentorados', 'Pessoas'], ['aulas', 'Aulas'], ['start', 'Demanda Start'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['modelos', 'Modelos de plano'], ['config', 'Configurações']];
 const ADMIN_ATIVA = { post: 'aprovacoes', mentorado: 'mentorados', modelo: 'modelos', lancamento: 'config' };
 
 function resolverCtx(p) {
@@ -1275,7 +1344,7 @@ const lnkPost = (ctx, id) => ctx.modo === 'admin' ? `#/admin/post/${id}` : lnk(c
 
 function montarNav(ctx) {
   const itens = ctx.modo === 'admin' ? NAV_ADMIN : ehAluno(ctx) ? NAV_ALUNO : NAV_CLIENTE;
-  const ativa = ctx.modo === 'admin' ? (ADMIN_ATIVA[ctx.tela] || ctx.tela) : ctx.tela;
+  const ativa = ctx.modo === 'admin' ? (ADMIN_ATIVA[ctx.tela] || ctx.tela) : (ehAluno(ctx) && ctx.tela === 'aulas') ? 'start' : ctx.tela;
   $('#nav').innerHTML = itens.map(([id, nome]) => {
     const cont = id === 'aprovacoes' ? S.contAguardando : (id === 'indicacoes' && ctx.modo === 'admin') ? S.contIndicacoes : (id === 'posts' && ctx.modo === 'cliente') ? S.contPosts : 0;
     return `${id === 'config' ? '<div class="nav-sep"></div>' : ''}<button class="nav-item ${id === ativa ? 'ativo' : ''}" data-act="nav" data-to="${id}" ${id === ativa ? 'aria-current="page"' : ''}>${svg(id)}<span>${esc(nome)}</span><span class="cont" style="${cont ? 'display:inline-flex' : ''}">${cont || ''}</span></button>`;
@@ -4093,15 +4162,16 @@ async function vAula(ctx, id) {
   const lista = mod.aulas.map((x, k) => { const px = prog[x.id], pct = pctAula(x, px);
     return `<a class="cine-ep ${x.id === a.id ? 'atual' : ''}" href="${lnk(ctx, 'aulas/' + x.id)}"><span class="cine-ep-n mono">${k + 1}</span><div class="cine-ep-tx"><b>${esc(x.titulo)}</b><small>${px && px.assistida_em ? 'assistida' : pct ? `${pct}% assistida` : (x.duracao_seg ? fmtMinSeg(x.duracao_seg) : 'não assistida')}</small></div>${px && px.assistida_em ? `<span class="cine-ok sm">${svg('check', 12)}</span>` : ''}</a>`; }).join('');
   return { kicker: `${mod.titulo} · aula ${i + 1}`, titulo: a.titulo, refrescavel: false,
-    html: `<div class="cine cine-aula"><div style="margin-bottom:12px"><a class="cine-voltar" href="${lnk(ctx, 'aulas')}">← todas as aulas</a></div>
+    html: `<div class="cine cine-aula${mod.slug ? ' start' : ''}"><div style="margin-bottom:12px">${mod.slug ? `<a class="cine-voltar" href="${lnk(ctx, 'start')}">← Demanda Start</a>` : `<a class="cine-voltar" href="${lnk(ctx, 'aulas')}">← todas as aulas</a>`}</div>
       <div class="cine-aula-grid"><div><div class="cine-player">${player}</div>
         <div class="cine-aula-info"><div class="cine-hero-k">${esc(mod.titulo)} · aula ${i + 1} de ${mod.aulas.length}</div><h1>${esc(a.titulo)}</h1>
           <div class="cine-aula-acoes"><div id="aula-status">${statusAulaHtml()}</div>
             ${mat ? `<a class="cine-btn-sec" href="${esc(mat)}" target="_blank" rel="noopener noreferrer">${svg('baixar', 15)} ${esc(a.material_rotulo || 'Material de apoio')}</a>` : ''}
             ${prox ? `<a class="cine-btn-sec" id="aula-prox" href="${lnk(ctx, 'aulas/' + prox.id)}">Próxima aula ${svg('seta', 15)}</a>` : ''}</div>
-          ${a.descricao ? `<div class="cine-desc">${paragrafos(a.descricao)}</div>` : ''}</div></div>
+          ${a.descricao ? `<div class="cine-desc">${paragrafos(a.descricao)}</div>` : ''}</div>
+        ${mod.slug ? chatAulaHtml(ctx, a) : ''}</div>
         <aside class="cine-eps"><div class="cine-eps-cab"><b>${esc(mod.titulo)}</b><span>${mod.aulas.filter(x => prog[x.id] && prog[x.id].assistida_em).length}/${mod.aulas.length} assistidas</span></div>${lista}</aside></div></div>`,
-    depois: () => montarPlayer(v, a, inicio),
+    depois: () => { montarPlayer(v, a, inicio); if (mod.slug) montarChatAula(ctx, a, mod); },
   };
 }
 async function montarPlayer(v, a, inicio) {
@@ -4820,12 +4890,207 @@ ACT['crm-aviso'] = async el => {
   if (el.dataset.ir) ir(el.dataset.ir);
   await sb.from('cli_novidades_vistas').insert({ perfil_id: S.user.id, versao: AVISO_CRM });
 };
+/* =====================================================================
+   DEMANDA START — o curso do aluno: capa, Aulas, Comunidade (estilo Skool) e dúvidas por aula
+   - Módulo de aulas com `slug = 'demanda-start'` vira o curso. Capa em `capa_url` (arquivo em mentorados/start/).
+   - Comunidade: posts + respostas + curtidas em `cli_com_msgs` / `cli_com_curtidas`. Aluno só escreve pelas RPCs
+     `cli_com_postar|curtir|apagar|fixar` (nome vem do cadastro, limite por hora). Só aluno e admin leem.
+   - Chat da aula: mesma tabela com `aula_id`; aparece embaixo do player (`montarChatAula`).
+   - Admin (menu "Demanda Start") vê só Comunidade + Dúvidas das aulas, responde como Igor, fixa e apaga.
+   ===================================================================== */
+const START_SLUG = 'demanda-start';
+const lnkS = (ctx, x) => ctx.modo === 'admin' ? '#/admin/' + x : lnk(ctx, x);
+const podeEscrever = ctx => ctx.modo === 'cliente' || ctx.modo === 'admin';   // "ver como" é só leitura
+const CM = { ctx: null, filtro: null, d: null, aulas: {}, abertos: new Set(), timer: null };
+
+/* ---------- pequenos helpers ---------- */
+function tempoRel(iso) {
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return 'agora';
+  if (s < 3600) return `há ${Math.floor(s / 60)} min`;
+  if (s < 86400) return `há ${Math.floor(s / 3600)} h`;
+  if (s < 7 * 86400) return `há ${Math.floor(s / 86400)} d`;
+  return fmtData(String(iso).slice(0, 10));
+}
+const iniciaisDe = n => { const p = String(n || '?').replace(/\./g, '').trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
+const corAvatar = n => { let h = 0; for (const c of String(n || '')) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 52% 40%)`; };
+const avatarCom = m => m.autor_equipe
+  ? `<span class="sc-av equipe"><img src="start/igor.jpg" alt="" loading="lazy"></span>`
+  : `<span class="sc-av" style="background:${corAvatar(m.autor_nome)}">${esc(iniciaisDe(m.autor_nome))}</span>`;
+// texto do aluno: escapa tudo, depois só transforma http(s) em link e quebra de linha em <br>
+const textoCom = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`).replace(/\n/g, '<br>');
+
+/* ---------- dados ---------- */
+async function startModulo(ctx) {
+  const bib = await carregarBiblioteca(tipoDoCtx(ctx));
+  return { bib, mod: bib.modulos.find(m => m.slug === START_SLUG) || null };
+}
+// filtro: {t:'feed'} | {t:'duvidas'} | {t:'aula', id}
+async function carregarCom(f) {
+  let qy = sb.from('cli_com_msgs').select('*').is('pai_id', null);
+  if (f.t === 'feed') qy = qy.is('aula_id', null).order('fixado', { ascending: false }).order('created_at', { ascending: false }).limit(60);
+  else if (f.t === 'duvidas') qy = qy.not('aula_id', 'is', null).order('created_at', { ascending: false }).limit(60);
+  else qy = qy.eq('aula_id', f.id).order('created_at', { ascending: true }).limit(200);
+  const tops = await q(qy), ids = tops.map(t => t.id);
+  const resp = ids.length ? await q(sb.from('cli_com_msgs').select('*').in('pai_id', ids).order('created_at', { ascending: true }).limit(1000)) : [];
+  const todos = [...ids, ...resp.map(r => r.id)];
+  const cu = todos.length ? await q(sb.from('cli_com_curtidas').select('msg_id,perfil_id').in('msg_id', todos).limit(5000)) : [];
+  const curt = {}; cu.forEach(c => { const x = curt[c.msg_id] || (curt[c.msg_id] = { n: 0, eu: false }); x.n++; if (c.perfil_id === S.user.id) x.eu = true; });
+  const reps = {}; resp.forEach(r => { (reps[r.pai_id] || (reps[r.pai_id] = [])).push(r); });
+  return { tops, reps, curt };
+}
+
+/* ---------- peças de tela ---------- */
+function botaoCurtir(m, d) {
+  const c = d.curt[m.id] || { n: 0, eu: false };
+  return `<button class="sc-ac ${c.eu ? 'on' : ''}" data-act="com-curtir" data-id="${m.id}" aria-pressed="${c.eu}" title="Curtir"><svg viewBox="0 0 24 24" width="17" height="17" fill="${c.eu ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>${c.n || ''}<span class="sr-only">curtir</span></button>`;
+}
+function respostaHtml(ctx, r, d) {
+  const meu = r.perfil_id === S.user.id, pode = podeEscrever(ctx) && (meu || ctx.modo === 'admin');
+  return `<div class="sc-r"><div>${avatarCom(r)}</div><div class="sc-r-bolha"><div class="sc-r-cab"><b>${esc(r.autor_nome)}</b>${r.autor_equipe ? '<span class="sc-eq">Equipe</span>' : ''}<small>${esc(tempoRel(r.created_at))}</small></div>
+    <div class="sc-r-tx">${textoCom(r.corpo)}</div>
+    <div class="sc-r-ac">${botaoCurtir(r, d)}${pode ? `<button class="sc-ac" data-act="com-apagar" data-id="${r.id}">Apagar</button>` : ''}</div></div></div>`;
+}
+function cartaoCom(ctx, m, d, opt = {}) {
+  const reps = d.reps[m.id] || [], aberto = opt.aberto !== false && (opt.sempreAberto || CM.abertos.has(m.id));
+  const meu = m.perfil_id === S.user.id, adm = ctx.modo === 'admin', escreve = podeEscrever(ctx);
+  const aula = m.aula_id ? CM.aulas[m.aula_id] : null;
+  const semResp = m.aula_id && !reps.length;
+  return `<article class="sc-card ${m.fixado ? 'fixado' : ''}" id="msg-${m.id}">
+    <div class="sc-cab">${avatarCom(m)}<div class="sc-cab-tx"><div><b>${esc(m.autor_nome)}</b>${m.autor_equipe ? '<span class="sc-eq">Equipe</span>' : ''}${m.fixado ? '<span class="sc-fix">📌 Fixado</span>' : ''}</div><small>${esc(tempoRel(m.created_at))}</small></div>
+      ${semResp ? '<span class="sc-semresp">sem resposta</span>' : ''}</div>
+    ${aula && opt.chipAula ? `<a class="sc-aula-chip" href="${lnkS(ctx, 'aulas/' + m.aula_id)}">${svg('aulas', 13)} Aula ${aula.n} · ${esc(aula.titulo)}</a>` : ''}
+    ${m.titulo ? `<h3 class="sc-tit">${esc(m.titulo)}</h3>` : ''}
+    <div class="sc-corpo">${textoCom(m.corpo)}</div>
+    <div class="sc-acoes">${botaoCurtir(m, d)}
+      <button class="sc-ac ${aberto ? 'on' : ''}" data-act="com-abrir" data-id="${m.id}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${reps.length ? reps.length + (reps.length === 1 ? ' resposta' : ' respostas') : 'Responder'}</button>
+      <span class="sc-ac-sp"></span>
+      ${adm && !m.aula_id ? `<button class="sc-ac" data-act="com-fixar" data-id="${m.id}" data-fixar="${m.fixado ? 0 : 1}">${m.fixado ? 'Desafixar' : 'Fixar'}</button>` : ''}
+      ${escreve && (meu || adm) ? `<button class="sc-ac" data-act="com-apagar" data-id="${m.id}">Apagar</button>` : ''}</div>
+    ${aberto ? `<div class="sc-resps">${reps.map(r => respostaHtml(ctx, r, d)).join('')}
+      ${escreve ? `<div class="sc-resp-form" data-pai="${m.id}"><textarea class="sc-in" rows="2" maxlength="4000" placeholder="Escreva uma resposta…" aria-label="Resposta"></textarea><button class="sc-enviar" data-act="com-resp-enviar" data-id="${m.id}">Responder</button></div>` : ''}</div>` : ''}
+  </article>`;
+}
+function listaCom(ctx, d, opt) {
+  if (!d.tops.length) return `<div class="sc-vazio">${opt.vazio}</div>`;
+  return d.tops.map(m => cartaoCom(ctx, m, d, opt)).join('');
+}
+function composerCom(ctx, o) {
+  if (!podeEscrever(ctx)) return `<div class="sc-aviso">Você está no modo de visualização: aqui não dá para publicar.</div>`;
+  return `<div class="sc-comp" ${o.aula ? `data-aula="${o.aula}"` : ''}>
+    ${o.titulo ? `<input type="text" class="sc-in sc-t" maxlength="160" placeholder="Título (opcional)" aria-label="Título">` : ''}
+    <textarea class="sc-in sc-b" rows="${o.titulo ? 3 : 2}" maxlength="4000" placeholder="${esc(o.placeholder)}" aria-label="Mensagem"></textarea>
+    <div class="sc-comp-rod"><small>${esc(o.dica || '')}</small><button class="sc-enviar" data-act="com-postar">${esc(o.botao || 'Publicar')}</button></div></div>`;
+}
+
+/* ---------- ações ---------- */
+async function recarregarCom(silencioso) {
+  const alvo = $('#sc-lista'); if (!alvo || !CM.filtro) return;
+  try {
+    const d = await carregarCom(CM.filtro); if (!$('#sc-lista')) return;
+    CM.d = d;
+    const y = window.scrollY; alvo.innerHTML = listaCom(CM.ctx, d, CM.opt); window.scrollTo(0, y);
+  } catch (e) { if (!silencioso) toast(msgErro(e), true); }
+}
+function iniciarPollCom() {
+  if (CM.timer) clearInterval(CM.timer);
+  CM.timer = setInterval(() => {
+    const alvo = $('#sc-lista');
+    if (!alvo) { clearInterval(CM.timer); CM.timer = null; return; }
+    if (document.hidden || $$('textarea', alvo).some(t => t.value.trim())) return;   // não apaga o que a pessoa está digitando
+    recarregarCom(true);
+  }, 25000);
+}
+ACT['com-postar'] = el => ocupado(el, async () => {
+  const box = el.closest('.sc-comp'), corpo = $('.sc-b', box).value.trim(), t = $('.sc-t', box);
+  if (!corpo) { toast('Escreva alguma coisa antes de publicar.', true); return; }
+  try {
+    await rpc('cli_com_postar', { p_titulo: t ? t.value.trim() || null : null, p_corpo: corpo, p_aula: box.dataset.aula ? Number(box.dataset.aula) : null, p_pai: null });
+    $('.sc-b', box).value = ''; if (t) t.value = '';
+    toast(box.dataset.aula ? 'Dúvida enviada.' : 'Publicado na comunidade.'); await recarregarCom();
+  } catch (e) { toast(msgErro(e), true); }
+});
+ACT['com-resp-enviar'] = el => ocupado(el, async () => {
+  const box = el.closest('.sc-resp-form'), ta = $('textarea', box), corpo = ta.value.trim();
+  if (!corpo) { toast('Escreva a resposta antes de enviar.', true); return; }
+  try { await rpc('cli_com_postar', { p_titulo: null, p_corpo: corpo, p_aula: null, p_pai: Number(box.dataset.pai) }); CM.abertos.add(Number(box.dataset.pai)); ta.value = ''; await recarregarCom(); }
+  catch (e) { toast(msgErro(e), true); }
+});
+ACT['com-abrir'] = el => {
+  const id = Number(el.dataset.id); if (CM.abertos.has(id)) CM.abertos.delete(id); else CM.abertos.add(id);
+  const m = (CM.d.tops || []).find(x => x.id === id); if (!m) return;
+  const art = $('#msg-' + id); if (art) { art.outerHTML = cartaoCom(CM.ctx, m, CM.d, CM.opt); const ta = $(`#msg-${id} textarea`); if (ta && CM.abertos.has(id)) ta.focus(); }
+};
+ACT['com-curtir'] = el => ocupado(el, async () => {
+  if (!podeEscrever(CM.ctx)) { toast('No modo de visualização não dá para curtir.'); return; }
+  try { await rpc('cli_com_curtir', { p_msg: Number(el.dataset.id) }); await recarregarCom(true); } catch (e) { toast(msgErro(e), true); }
+});
+ACT['com-apagar'] = el => ocupado(el, async () => {
+  if (!confirm('Apagar esta mensagem? As respostas dela também somem.')) return;
+  try { await rpc('cli_com_apagar', { p_msg: Number(el.dataset.id) }); await recarregarCom(true); toast('Mensagem apagada.'); } catch (e) { toast(msgErro(e), true); }
+});
+ACT['com-fixar'] = el => ocupado(el, async () => {
+  try { await rpc('cli_com_fixar', { p_msg: Number(el.dataset.id), p_fixar: el.dataset.fixar === '1' }); await recarregarCom(true); } catch (e) { toast(msgErro(e), true); }
+});
+
+/* ---------- a tela: capa + abas ---------- */
+async function vStart(ctx) {
+  const adm = ctx.modo === 'admin';
+  const aba = ctx.args[0] === 'comunidade' || ctx.args[0] === 'duvidas' ? ctx.args[0] : (adm ? 'comunidade' : 'aulas');
+  if (adm && aba === 'aulas') return vStart({ ...ctx, args: ['comunidade'] });
+  const [{ bib, mod }, perfil] = await Promise.all([startModulo(ctx), perfilAlvo(ctx)]);
+  if (!mod) return { kicker: 'Curso', titulo: 'Demanda Start', html: `<div class="cine start cine-vazio"><div class="cine-vazio-ic">${svg('aulas', 30)}</div><h2>O Demanda Start está chegando</h2><p>Assim que o Igor liberar o curso, as aulas e a comunidade aparecem aqui.</p></div>` };
+  CM.aulas = {}; mod.aulas.forEach((a, i) => { CM.aulas[a.id] = { n: i + 1, titulo: a.titulo }; });
+  const prog = await progressoMapa(perfil), aulas = mod.aulas, total = aulas.length;
+  const vistas = aulas.filter(a => prog[a.id] && prog[a.id].assistida_em).length, pct = total ? Math.round(vistas / total * 100) : 0;
+  const prox = aulas.find(a => !(prog[a.id] && prog[a.id].assistida_em)) || aulas[0];
+  const emAnd = prox && prog[prox.id] && !prog[prox.id].assistida_em && prog[prox.id].posicao_seg > 5;
+  const capa = urlSegura(mod.capa_url);
+  const abas = [['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['duvidas', 'Dúvidas das aulas']].filter(([k]) => !(adm && k === 'aulas'));
+  const topo = `${capa ? `<div class="st-hero"><img src="${esc(capa)}" alt="Demanda Start"></div>` : `<div class="st-hero sem"><h1>Demanda Start</h1></div>`}
+    <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a>`
+      : `<div class="st-prog"><span>Seu progresso</span><div class="st-prog-l"><b>${vistas}/${total}</b> aulas assistidas<div class="cine-prog solta"><i style="width:${pct}%"></i></div></div></div>
+      ${prox ? `<a class="cine-btn-play" href="${lnk(ctx, 'aulas/' + prox.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> ${emAnd ? 'Continuar' : vistas ? 'Próxima aula' : 'Começar'}</a>` : ''}`}</div>
+    <nav class="st-abas" aria-label="Seções do curso">${abas.map(([k, n]) => `<a class="${k === aba ? 'ativa' : ''}" href="${lnkS(ctx, 'start' + (k === 'aulas' ? '' : '/' + k))}" ${k === aba ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+  let corpo = '', depois = null;
+  if (aba === 'aulas') {
+    if (!total) corpo = `<div class="cine-vazio"><div class="cine-vazio-ic">${svg('aulas', 30)}</div><h2>As aulas estão chegando</h2><p>Assim que o Igor publicar as aulas do Demanda Start, elas aparecem aqui, com os materiais de cada uma.</p></div>`;
+    else {
+      const mats = aulas.filter(a => urlSegura(a.material_url));
+      corpo = fileira(ctx, mod.titulo, `${vistas}/${total} assistidas`, aulas.map((a, i) => cartaoAula(ctx, a, prog[a.id], i, mod)), 'start')
+        + (mats.length ? `<section class="st-mats"><h2>Materiais do curso</h2><div class="st-mats-grade">${mats.map(a => `<a class="st-mat" href="${esc(urlSegura(a.material_url))}" target="_blank" rel="noopener noreferrer">${svg('baixar', 18)}<div><b>${esc(a.material_rotulo || 'Material de apoio')}</b><small>Aula ${CM.aulas[a.id].n} · ${esc(a.titulo)}</small></div></a>`).join('')}</div></section>` : '');
+      depois = () => $$('.cine-trilho').forEach(atualizarSetas);
+    }
+  } else {
+    const feed = aba === 'comunidade';
+    CM.ctx = ctx; CM.filtro = { t: feed ? 'feed' : 'duvidas' }; CM.d = await carregarCom(CM.filtro);
+    CM.opt = { chipAula: !feed, vazio: feed ? 'Ninguém publicou ainda. Seja a primeira pessoa: conte onde você está e o que quer destravar.' : 'Nenhuma dúvida de aula ainda. Quando alguém perguntar embaixo de uma aula, aparece aqui.' };
+    corpo = `<div class="st-com">${feed ? `<div class="sc-card sc-novo">${composerCom(ctx, { titulo: true, placeholder: 'Tire uma dúvida, conte uma conquista ou peça feedback…', dica: 'Seja específico: quanto mais contexto, melhor a resposta.' })}</div>` : `<p class="st-dica">Dúvidas feitas embaixo de cada aula. ${adm ? 'Responda aqui mesmo.' : 'Veja se a sua já foi respondida antes de perguntar.'}</p>`}
+      <div id="sc-lista">${listaCom(ctx, CM.d, CM.opt)}</div></div>`;
+    depois = iniciarPollCom;
+  }
+  return { kicker: adm ? 'Admin' : 'Curso', titulo: adm ? 'Demanda Start' : 'Demanda Start', refrescavel: false, html: `<div class="cine start">${topo}<div class="st-corpo">${corpo}</div></div>`, depois };
+}
+
+/* ---------- chat embaixo da aula (chamado por vAula) ---------- */
+function chatAulaHtml(ctx, a) {
+  return `<section class="sc-chat" aria-label="Dúvidas desta aula"><div class="sc-chat-cab"><h2>Dúvidas desta aula</h2><span>Pergunte aqui embaixo. O Igor e a equipe respondem.</span></div>
+    <div id="sc-lista" class="sc-lista"><div class="sc-vazio">carregando…</div></div>
+    <div class="sc-card sc-novo">${composerCom(ctx, { aula: a.id, placeholder: 'Qual é a sua dúvida sobre esta aula?', botao: 'Enviar dúvida', dica: 'Diga em que parte do vídeo travou, se puder.' })}</div></section>`;
+}
+async function montarChatAula(ctx, a, mod) {
+  CM.aulas = {}; mod.aulas.forEach((x, i) => { CM.aulas[x.id] = { n: i + 1, titulo: x.titulo }; });
+  CM.ctx = ctx; CM.filtro = { t: 'aula', id: a.id }; CM.opt = { sempreAberto: true, vazio: 'Ainda não tem dúvida nesta aula. Seja a primeira pessoa a perguntar.' };
+  try { CM.d = await carregarCom(CM.filtro); } catch (e) { const l = $('#sc-lista'); if (l) l.innerHTML = `<div class="sc-vazio">${esc(msgErro(e))}</div>`; return; }
+  const l = $('#sc-lista'); if (l) l.innerHTML = listaCom(ctx, CM.d, CM.opt);
+  iniciarPollCom();
+}
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
    ===================================================================== */
-const VIEWS_CLIENTE = { inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario };
-const VIEWS_ADMIN = { dashboard: vDashboard, aprovacoes: vAprovacoes, post: vPostAdmin, 'post-novo': vPostNovoAdmin, 'post-editar': vPostEditarAdmin, mentorados: vMentorados, mentorado: vMentorado, modelos: vModelos, modelo: vModelo, lancamento: vLancamento, config: vConfig, aulas: vAdminAulas, eventos: vAdminEventos, indicacoes: vAdminIndicacoes };
+const VIEWS_CLIENTE = { inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario, start: vStart };
+const VIEWS_ADMIN = { dashboard: vDashboard, aprovacoes: vAprovacoes, post: vPostAdmin, 'post-novo': vPostNovoAdmin, 'post-editar': vPostEditarAdmin, mentorados: vMentorados, mentorado: vMentorado, modelos: vModelos, modelo: vModelo, lancamento: vLancamento, config: vConfig, aulas: vAdminAulas, eventos: vAdminEventos, indicacoes: vAdminIndicacoes, start: vStart };
 boot();
 
 </script>
