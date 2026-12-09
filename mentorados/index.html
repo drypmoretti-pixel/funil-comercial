@@ -1042,7 +1042,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .sc-r-ac{margin-top:4px;margin-left:-8px}.sc-r-ac .sc-ac{padding:4px 9px;font-size:.74rem}
 .sc-resp-form{display:flex;gap:10px;align-items:flex-end}.sc-resp-form textarea{flex:1;min-height:44px}
 .sc-in{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:10px 13px;font-size:.92rem;line-height:1.5;resize:vertical}
-input.sc-in[type=text]{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 13px}
+input.sc-in[type=url],input.sc-in[type=text]{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 13px}
 .sc-in::placeholder{color:rgba(226,235,255,.45)}
 .sc-in:focus{outline:2px solid #6FB1FF;outline-offset:1px;border-color:transparent}
 .sc-t{margin-bottom:8px;font-weight:700}
@@ -1051,6 +1051,10 @@ input.sc-in[type=text]{background:rgba(255,255,255,.07);color:#fff;border:1px so
 .sc-enviar:hover{background:#1A4FC2}.sc-enviar:disabled{opacity:.55;cursor:default}
 .sc-vazio{text-align:center;color:var(--cine-mut);padding:34px 16px;font-size:.9rem;border:1px dashed rgba(255,255,255,.16);border-radius:16px;margin-bottom:14px}
 .sc-aviso{color:var(--cine-mut);font-size:.84rem;text-align:center;padding:6px}
+.dp-topo{display:flex;flex-direction:column;gap:2px;background:linear-gradient(115deg,#0B2A86,#1F5FE0);color:#fff;border-radius:16px;padding:16px 20px;margin-bottom:14px}.dp-topo b{font-family:var(--f-title);font-size:1.05rem}.dp-topo span{color:#CFE0FF;font-size:.88rem}
+.dp-form{display:flex;flex-direction:column;gap:10px;background:var(--cine-card,#0C1A44);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.dp-tit{font-size:1rem;color:#fff;margin:6px 0 10px}.dp-item{background:var(--cine-card,#0C1A44);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 18px;margin-bottom:12px;color:#EAF0FF}
+.dp-cab{display:flex;align-items:center;gap:10px;margin-bottom:6px}.dp-cab b{color:#fff}.dp-cab small{color:var(--cine-mut);flex:1}.dp-video{display:inline-block;margin-top:8px;color:#8EC2FF;font-weight:700;font-size:.88rem}
 .x-feed{margin-top:28px;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;background:#07122F}
 .x-cab{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1)}.x-cab h2{font-size:1.1rem;color:#fff;margin:0}.x-cab small{color:#9CC6FF;font-size:.8rem}
 .x-comp{display:flex;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1)}.x-comp-av{flex:0 0 auto}.x-comp-c{flex:1;min-width:0}
@@ -5043,6 +5047,16 @@ ACT['com-apagar'] = el => ocupado(el, async () => {
   if (!confirm('Apagar esta mensagem? As respostas dela também somem.')) return;
   try { await rpc('cli_com_apagar', { p_msg: Number(el.dataset.id) }); await recarregarCom(true); toast('Mensagem apagada.'); } catch (e) { toast(msgErro(e), true); }
 });
+ACT['dep-enviar'] = el => ocupado(el, async () => {
+  const t = $('#dp-texto'), v = $('#dp-video'), texto = t.value.trim(), video = v.value.trim();
+  if (texto.length < 10) { toast('Escreva pelo menos uma frase contando o seu resultado.', true); return; }
+  if (video && !urlSegura(video)) { toast('O link do vídeo precisa começar com https://', true); return; }
+  try { await rpc('cli_depoimento_enviar', { p_texto: texto, p_video: video || null }); toast('Depoimento enviado. Obrigado!'); render({ silencioso: true }); } catch (e) { toast(msgErro(e), true); }
+});
+ACT['dep-apagar'] = el => ocupado(el, async () => {
+  if (!confirm('Apagar este depoimento?')) return;
+  try { const { error } = await sb.from('cli_depoimentos').delete().eq('id', Number(el.dataset.id)); if (error) throw error; toast('Depoimento apagado.'); render({ silencioso: true }); } catch (e) { toast(msgErro(e), true); }
+});
 ACT['com-fixar'] = el => ocupado(el, async () => {
   try { await rpc('cli_com_fixar', { p_msg: Number(el.dataset.id), p_fixar: el.dataset.fixar === '1' }); await recarregarCom(true); } catch (e) { toast(msgErro(e), true); }
 });
@@ -5056,7 +5070,7 @@ function verComoAluno() {
 /* ---------- a tela: capa + abas ---------- */
 async function vStart(ctx) {
   const adm = ctx.modo === 'admin';
-  const aba = ctx.args[0] === 'comunidade' || ctx.args[0] === 'duvidas' ? ctx.args[0] : (adm ? 'comunidade' : 'aulas');
+  const aba = ['comunidade', 'duvidas', 'depoimentos'].includes(ctx.args[0]) ? ctx.args[0] : (adm ? 'comunidade' : 'aulas');
   if (adm && aba === 'aulas') return vStart({ ...ctx, args: ['comunidade'] });
   const [{ bib, mod }, perfil] = await Promise.all([startModulo(ctx), perfilAlvo(ctx)]);
   if (!mod) return { kicker: 'Curso', titulo: 'Demanda Start', html: `<div class="cine start cine-vazio"><div class="cine-vazio-ic">${svg('aulas', 30)}</div><h2>O Demanda Start está chegando</h2><p>Assim que o Igor liberar o curso, as aulas e a comunidade aparecem aqui.</p></div>` };
@@ -5066,7 +5080,7 @@ async function vStart(ctx) {
   const prox = aulas.find(a => !(prog[a.id] && prog[a.id].assistida_em)) || aulas[0];
   const emAnd = prox && prog[prox.id] && !prog[prox.id].assistida_em && prog[prox.id].posicao_seg > 5;
   const capa = urlSegura(mod.capa_url);
-  const abas = [['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['duvidas', 'Dúvidas das aulas']].filter(([k]) => !(adm && k === 'aulas'));
+  const abas = [['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['duvidas', 'Dúvidas das aulas'], ['depoimentos', 'Depoimentos']].filter(([k]) => !(adm && k === 'aulas'));
   const topo = `${capa ? `<div class="st-hero"><img src="${esc(capa)}" alt="Demanda Start"></div>` : `<div class="st-hero sem"><h1>Demanda Start</h1></div>`}
     <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><div class="row">${verComoAluno()}<a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a></div>`
       : `<div class="st-prog"><span>Seu progresso</span><div class="st-prog-l"><b>${vistas}/${total}</b> aulas assistidas<div class="cine-prog solta"><i style="width:${pct}%"></i></div></div></div>
@@ -5087,6 +5101,17 @@ async function vStart(ctx) {
       corpo += temMat ? `<section class="st-mats"><a class="st-central" href="${MATERIAIS_URL}" target="_blank" rel="noopener noreferrer"><span class="st-central-ic">${svg('baixar', 26)}</span><div><b>Central de materiais</b><small>Checklists, modelos e skills prontos, organizados por módulo e por aula.</small></div><span class="st-central-go">Abrir ↗</span></a></section>` : '';
       depois = () => $$('.cine-trilho').forEach(atualizarSetas);
     }
+  } else if (aba === 'depoimentos') {
+    const lista = await q(sb.from('cli_depoimentos').select('*').order('created_at', { ascending: false }).limit(200));
+    const item = d => `<article class="dp-item"><div class="dp-cab"><b>${esc(d.autor_nome)}</b><small>${esc(tempoRel(d.created_at))}</small>${adm ? `<button class="sc-ac" data-act="dep-apagar" data-id="${d.id}">Apagar</button>` : ''}</div>
+      <div class="sc-corpo">${textoCom(d.texto)}</div>${urlSegura(d.video_url) ? `<a class="dp-video" href="${esc(urlSegura(d.video_url))}" target="_blank" rel="noopener noreferrer">▶ Ver o vídeo do depoimento</a>` : ''}</article>`;
+    const form = podeEscrever(ctx) ? `<div class="dp-form"><textarea class="sc-in" id="dp-texto" rows="5" maxlength="4000" placeholder="Como era antes, o que mudou depois do Demanda Start e para quem você recomendaria."></textarea>
+      <input type="url" class="sc-in" id="dp-video" maxlength="500" placeholder="Link do vídeo, se você gravou um (opcional)">
+      <div class="x-comp-r"><small>Pode ser um texto curto ou um vídeo de até 1 minuto.</small><button class="sc-enviar" data-act="dep-enviar">Enviar depoimento</button></div></div>` : `<div class="sc-aviso">Você está no modo de visualização: aqui não dá para enviar.</div>`;
+    corpo = `<div class="st-com">${adm ? '' : `<div class="dp-topo"><b>Envie seu depoimento e ganhe 1 hora individual.</b><span>Conte o resultado que você teve. O Igor lê todos.</span></div>${form}`}
+      ${adm && podeEscrever(ctx) && ctx.modo === 'preview' ? form : ''}
+      <h3 class="dp-tit">${adm ? `Depoimentos recebidos (${lista.length})` : 'Seus depoimentos enviados'}</h3>
+      <div id="dp-lista">${lista.length ? lista.map(item).join('') : `<div class="sc-vazio">${adm ? 'Nenhum depoimento recebido ainda.' : 'Você ainda não enviou nenhum depoimento.'}</div>`}</div></div>`;
   } else {
     const feed = aba === 'comunidade';
     CM.ctx = ctx; CM.filtro = { t: feed ? 'feed' : 'duvidas' }; CM.d = await carregarCom(CM.filtro);
