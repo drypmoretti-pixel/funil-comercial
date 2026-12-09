@@ -5033,6 +5033,12 @@ ACT['com-fixar'] = el => ocupado(el, async () => {
   try { await rpc('cli_com_fixar', { p_msg: Number(el.dataset.id), p_fixar: el.dataset.fixar === '1' }); await recarregarCom(true); } catch (e) { toast(msgErro(e), true); }
 });
 
+/* ---------- admin: "ver como aluno" (usa o modo de visualização de uma conta de aluno) ---------- */
+function verComoAluno() {
+  const al = (S.clientes || []).find(c => tipoDe(c) === 'aluno');
+  return al ? `<a class="cine-btn-sec" href="#/ver/${al.id}/start">${svg('olho', 16)} Ver como aluno</a>` : '';
+}
+
 /* ---------- a tela: capa + abas ---------- */
 async function vStart(ctx) {
   const adm = ctx.modo === 'admin';
@@ -5048,7 +5054,7 @@ async function vStart(ctx) {
   const capa = urlSegura(mod.capa_url);
   const abas = [['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['duvidas', 'Dúvidas das aulas']].filter(([k]) => !(adm && k === 'aulas'));
   const topo = `${capa ? `<div class="st-hero"><img src="${esc(capa)}" alt="Demanda Start"></div>` : `<div class="st-hero sem"><h1>Demanda Start</h1></div>`}
-    <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a>`
+    <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><div class="row">${verComoAluno()}<a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a></div>`
       : `<div class="st-prog"><span>Seu progresso</span><div class="st-prog-l"><b>${vistas}/${total}</b> aulas assistidas<div class="cine-prog solta"><i style="width:${pct}%"></i></div></div></div>
       ${prox ? `<a class="cine-btn-play" href="${lnk(ctx, 'aulas/' + prox.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> ${emAnd ? 'Continuar' : vistas ? 'Próxima aula' : 'Começar'}</a>` : ''}`}</div>
     <nav class="st-abas" aria-label="Seções do curso">${abas.map(([k, n]) => `<a class="${k === aba ? 'ativa' : ''}" href="${lnkS(ctx, 'start' + (k === 'aulas' ? '' : '/' + k))}" ${k === aba ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
