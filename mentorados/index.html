@@ -1008,6 +1008,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .st-com{max-width:780px;margin:0 auto;padding:6px 20px 10px}
 .st-dica{color:var(--cine-mut);font-size:.88rem;margin:0 0 14px}
 .st-mats{padding:14px 30px 10px}.st-mats h2{font-size:1.05rem;margin-bottom:12px}
+.st-central{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(115deg,#0B2A86,#1F5FE0);box-shadow:0 12px 30px rgba(10,40,130,.35)}.st-central:hover{filter:brightness(1.08)}.st-central-ic{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}.st-central b{display:block;font-family:var(--f-title);font-size:1.1rem}.st-central small{color:#CFE0FF;font-size:.86rem}.st-central>div{flex:1}.st-central-go{font-weight:800;background:#fff;color:#1F5FE0;border-radius:99px;padding:8px 16px;font-size:.85rem}
 .st-blocos .cine-row{margin-bottom:6px}.st-mat-bloco{margin:0 0 22px}.st-mat-bloco h3{font-size:.95rem;margin:0 0 10px;color:#fff}.st-mat-bloco h3 span{color:#9CC6FF;font-weight:600;margin-left:6px}
 .st-mats-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .st-mat{display:flex;gap:12px;align-items:center;padding:13px 15px;background:var(--cine-card);border:1px solid rgba(255,255,255,.09);border-radius:12px;color:#fff;text-decoration:none}
@@ -4926,6 +4927,7 @@ ACT['crm-aviso'] = async el => {
    - Admin (menu "Demanda Start") vê só Comunidade + Dúvidas das aulas, responde como Igor, fixa e apaga.
    ===================================================================== */
 const START_SLUG = 'demanda-start';
+const MATERIAIS_URL = 'https://pub-1ce4067bce6d4bb7a36e3b843a8ccbe0.r2.dev/materiais/index.html';
 const lnkS = (ctx, x) => ctx.modo === 'admin' ? '#/admin/' + x : lnk(ctx, x);
 const podeEscrever = ctx => ctx.modo === 'cliente' || ctx.modo === 'admin' || (ctx.modo === 'preview' && S.admin);   // no "ver como" o admin escreve como ele mesmo (Equipe), para testar
 const CM = { ctx: null, filtro: null, d: null, aulas: {}, abertos: new Set(), timer: null };
@@ -5104,15 +5106,8 @@ async function vStart(ctx) {
         const [n1, n2] = partes(g.nome), v = g.aulas.filter(a => prog[a.id] && prog[a.id].assistida_em).length;
         return fileira(ctx, n1, `${n2 ? n2 + ' · ' : ''}${g.aulas.length} ${g.aulas.length === 1 ? 'aula' : 'aulas'} · ${v}/${g.aulas.length} assistidas`, g.aulas.map(a => cartaoAula(ctx, a, prog[a.id], aulas.indexOf(a), mod, n2 || mod.titulo)), 'start' + bi);
       }).join('')}</div>`;
-      const comMat = blocos.map(g => {
-        const por = new Map();
-        g.aulas.filter(a => urlSegura(a.material_url)).forEach(a => { const k = a.material_url; if (!por.has(k)) por.set(k, []); por.get(k).push(a); });
-        return { nome: g.nome, itens: [...por.values()] };
-      }).filter(g => g.itens.length);
-      const numAula = t => { const m = /^Aula ([\d.]+)/.exec(t); return m ? m[1] : ''; };
-      corpo += comMat.length ? `<section class="st-mats"><h2>Materiais do curso</h2>${comMat.map(g => { const [n1, n2] = partes(g.nome); return `<div class="st-mat-bloco"><h3><b>${esc(n1)}</b>${n2 ? ` <span>${esc(n2)}</span>` : ''}</h3><div class="st-mats-grade">${g.itens.map(l => {
-        const a = l[0], t = l.length > 1 ? `Aula ${numAula(a.titulo)} · partes 1 a ${l.length}` : a.titulo;
-        return `<a class="st-mat" href="${esc(urlSegura(a.material_url))}" target="_blank" rel="noopener noreferrer">${svg('baixar', 18)}<div><b>${esc(t)}</b><small>Guia, slides e materiais</small></div></a>`; }).join('')}</div></div>`; }).join('')}</section>` : '';
+      const temMat = aulas.some(x => urlSegura(x.material_url));
+      corpo += temMat ? `<section class="st-mats"><a class="st-central" href="${MATERIAIS_URL}" target="_blank" rel="noopener noreferrer"><span class="st-central-ic">${svg('baixar', 26)}</span><div><b>Central de materiais</b><small>Checklists, modelos e skills prontos, organizados por módulo e por aula.</small></div><span class="st-central-go">Abrir ↗</span></a></section>` : '';
       depois = () => $$('.cine-trilho').forEach(atualizarSetas);
     }
   } else {
