@@ -1008,6 +1008,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .st-com{max-width:780px;margin:0 auto;padding:6px 20px 10px}
 .st-dica{color:var(--cine-mut);font-size:.88rem;margin:0 0 14px}
 .st-mats{padding:14px 30px 10px}.st-mats h2{font-size:1.05rem;margin-bottom:12px}
+.st-blocos .cine-row{margin-bottom:6px}.st-mat-bloco{margin:0 0 22px}.st-mat-bloco h3{font-size:.95rem;margin:0 0 10px;color:#fff}.st-mat-bloco h3 span{color:#9CC6FF;font-weight:600;margin-left:6px}
 .st-mats-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .st-mat{display:flex;gap:12px;align-items:center;padding:13px 15px;background:var(--cine-card);border:1px solid rgba(255,255,255,.09);border-radius:12px;color:#fff;text-decoration:none}
 .st-mat:hover{border-color:rgba(111,177,255,.6)}.st-mat svg{color:#6FB1FF;flex:0 0 auto}
@@ -4055,14 +4056,14 @@ async function progressoMapa(perfilId) {
 const pctAula = (a, p) => { if (!p) return 0; if (p.assistida_em) return 100; const d = p.duracao_seg || a.duracao_seg; return d ? Math.min(99, Math.round(p.posicao_seg / d * 100)) : 0; };
 
 /* ---------- AULAS: a vitrine ---------- */
-function cartaoAula(ctx, a, p, i, mod) {
+function cartaoAula(ctx, a, p, i, mod, sub) {
   const capa = capaDe(a), pct = pctAula(a, p), dur = (p && p.duracao_seg) || a.duracao_seg;
   return `<a class="cine-card ${p && p.assistida_em ? 'vista' : ''}" href="${lnk(ctx, 'aulas/' + a.id)}" data-aula="${a.id}">
     <div class="cine-thumb">${capa ? `<img src="${esc(capa)}" alt="" loading="lazy">` : `<div class="cine-thumb-gen"><span>${esc(mod.titulo)}</span><b>Aula ${i + 1}</b></div>`}
       <span class="cine-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
       ${p && p.assistida_em ? `<span class="cine-ok" title="Assistida">${svg('check', 14)}</span>` : ''}${dur ? `<span class="cine-dur mono">${esc(fmtMinSeg(dur))}</span>` : ''}
       ${pct > 0 && pct < 100 ? `<span class="cine-prog"><i style="width:${pct}%"></i></span>` : ''}</div>
-    <div class="cine-card-tx"><b>${esc(a.titulo)}</b><small>${esc(mod.titulo)} · aula ${i + 1}${a.publicado ? '' : ' · rascunho'}</small></div></a>`;
+    <div class="cine-card-tx"><b>${esc(a.titulo)}</b><small>${esc(sub || `${mod.titulo} · aula ${i + 1}`)}${a.publicado ? '' : ' · rascunho'}</small></div></a>`;
 }
 function fileira(ctx, titulo, sub, itens, chave) {
   return `<section class="cine-row"><div class="cine-row-cab"><h2>${esc(titulo)}</h2>${sub ? `<span>${esc(sub)}</span>` : ''}
@@ -4405,6 +4406,7 @@ function modalAula(a, modId) {
     <div class="campo"><label class="lbl" for="au-m">Módulo</label><select id="au-m">${BIB.modulos.map(m => `<option value="${m.id}" ${m.id === mod ? 'selected' : ''}>${esc(m.titulo)}</option>`).join('')}</select></div></div>
     <div class="campo"><label class="lbl" for="au-v">Link do vídeo</label><input type="url" id="au-v" required maxlength="500" value="${esc(a ? a.video_url : '')}" placeholder="https://youtu.be/…  (YouTube não listado, Vimeo, Loom ou .mp4)"><div class="hint" id="au-v-hint"></div></div>
     <div class="campo"><label class="lbl" for="au-d">Sobre a aula (opcional)</label><textarea id="au-d" rows="4" maxlength="4000">${esc(a ? a.descricao || '' : '')}</textarea></div>
+    <div class="campo"><label class="lbl" for="au-b">Bloco (opcional, agrupa as aulas do Demanda Start)</label><input type="text" id="au-b" maxlength="80" value="${esc(a ? a.bloco || '' : '')}" placeholder="Ex: Módulo 2 · Soluções que clientes querem comprar"></div>
     <div class="grid2"><div class="campo"><label class="lbl" for="au-mr">Material de apoio: nome do botão</label><input type="text" id="au-mr" maxlength="80" value="${esc(a ? a.material_rotulo || '' : '')}" placeholder="Ex: Baixar o roteiro"></div>
     <div class="campo"><label class="lbl" for="au-mu">Material de apoio: link</label><input type="url" id="au-mu" maxlength="500" value="${esc(a ? a.material_url || '' : '')}" placeholder="https://…"></div></div>
     <div class="grid2"><div class="campo"><label class="lbl" for="au-c">Capa (link de imagem, opcional)</label><input type="url" id="au-c" maxlength="500" value="${esc(a ? a.capa_url || '' : '')}" placeholder="No YouTube a capa vem sozinha"></div>
@@ -4427,7 +4429,7 @@ SUB['adm-aula'] = async f => {
   if (mu && !urlSegura(mu)) { toast('O link do material precisa começar com https://', true); return; }
   if (cp && !urlSegura(cp)) { toast('O link da capa precisa começar com https://', true); return; }
   const min = parseInt($('#au-du').value), modulo = Number($('#au-m').value);
-  const d = { titulo: $('#au-t').value.trim(), modulo_id: modulo, video_url: url, descricao: $('#au-d').value.trim() || null, material_rotulo: $('#au-mr').value.trim() || null, material_url: mu || null, capa_url: cp || null, publicado: $('#au-p').checked };
+  const d = { titulo: $('#au-t').value.trim(), modulo_id: modulo, video_url: url, descricao: $('#au-d').value.trim() || null, material_rotulo: $('#au-mr').value.trim() || null, material_url: mu || null, capa_url: cp || null, bloco: $('#au-b').value.trim() || null, publicado: $('#au-p').checked };
   if (min > 0) d.duracao_seg = Math.min(86400, min * 60); else if (!id) d.duracao_seg = null;
   const ant = id ? aulaPorId(id) : null;
   if (!ant || ant.modulo_id !== modulo) d.ordem = (modPorId(modulo).aulas.reduce((m, x) => Math.max(m, x.ordem), 0)) + 1;
@@ -5062,9 +5064,22 @@ async function vStart(ctx) {
   if (aba === 'aulas') {
     if (!total) corpo = `<div class="cine-vazio"><div class="cine-vazio-ic">${svg('aulas', 30)}</div><h2>As aulas estão chegando</h2><p>Assim que o Igor publicar as aulas do Demanda Start, elas aparecem aqui, com os materiais de cada uma.</p></div>`;
     else {
-      const mats = aulas.filter(a => urlSegura(a.material_url));
-      corpo = fileira(ctx, mod.titulo, `${vistas}/${total} assistidas`, aulas.map((a, i) => cartaoAula(ctx, a, prog[a.id], i, mod)), 'start')
-        + (mats.length ? `<section class="st-mats"><h2>Materiais do curso</h2><div class="st-mats-grade">${mats.map(a => `<a class="st-mat" href="${esc(urlSegura(a.material_url))}" target="_blank" rel="noopener noreferrer">${svg('baixar', 18)}<div><b>${esc(a.material_rotulo || 'Material de apoio')}</b><small>Aula ${CM.aulas[a.id].n} · ${esc(a.titulo)}</small></div></a>`).join('')}</div></section>` : '');
+      const blocos = [];   // aulas agrupadas por bloco, na ordem em que aparecem
+      aulas.forEach(a => { const nome = a.bloco || 'Aulas'; let g = blocos.find(x => x.nome === nome); if (!g) blocos.push(g = { nome, aulas: [] }); g.aulas.push(a); });
+      const partes = nome => { const k = nome.split(' · '); return k.length > 1 ? [k[0], k.slice(1).join(' · ')] : [nome, '']; };
+      corpo = `<div class="st-blocos">${blocos.map((g, bi) => {
+        const [n1, n2] = partes(g.nome), v = g.aulas.filter(a => prog[a.id] && prog[a.id].assistida_em).length;
+        return fileira(ctx, n1, `${n2 ? n2 + ' · ' : ''}${g.aulas.length} ${g.aulas.length === 1 ? 'aula' : 'aulas'} · ${v}/${g.aulas.length} assistidas`, g.aulas.map(a => cartaoAula(ctx, a, prog[a.id], aulas.indexOf(a), mod, n2 || mod.titulo)), 'start' + bi);
+      }).join('')}</div>`;
+      const comMat = blocos.map(g => {
+        const por = new Map();
+        g.aulas.filter(a => urlSegura(a.material_url)).forEach(a => { const k = a.material_url; if (!por.has(k)) por.set(k, []); por.get(k).push(a); });
+        return { nome: g.nome, itens: [...por.values()] };
+      }).filter(g => g.itens.length);
+      const numAula = t => { const m = /^Aula ([\d.]+)/.exec(t); return m ? m[1] : ''; };
+      corpo += comMat.length ? `<section class="st-mats"><h2>Materiais do curso</h2>${comMat.map(g => { const [n1, n2] = partes(g.nome); return `<div class="st-mat-bloco"><h3><b>${esc(n1)}</b>${n2 ? ` <span>${esc(n2)}</span>` : ''}</h3><div class="st-mats-grade">${g.itens.map(l => {
+        const a = l[0], t = l.length > 1 ? `Aula ${numAula(a.titulo)} · partes 1 a ${l.length}` : a.titulo;
+        return `<a class="st-mat" href="${esc(urlSegura(a.material_url))}" target="_blank" rel="noopener noreferrer">${svg('baixar', 18)}<div><b>${esc(t)}</b><small>Guia, slides e materiais</small></div></a>`; }).join('')}</div></div>`; }).join('')}</section>` : '';
       depois = () => $$('.cine-trilho').forEach(atualizarSetas);
     }
   } else {
