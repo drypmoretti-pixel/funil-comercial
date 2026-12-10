@@ -3253,7 +3253,18 @@ const formDados = (cli, metas = true) => `<div class="card"><h2>${metas ? 'Dados
       <div class="campo"><label class="lbl" for="ec-status">Status</label><select id="ec-status">${['ativo', 'pausado', 'encerrado'].map(s => `<option value="${s}" ${cli.status === s ? 'selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}</select></div>
       ${metas ? `<div class="campo"><label class="lbl" for="ec-meta">Posts por semana</label><input type="number" id="ec-meta" min="1" max="7" value="${cli.meta_semanal || 4}"></div><div class="campo"><label class="lbl" for="ec-con">Conexões por dia</label><input type="number" id="ec-con" min="0" value="${cli.meta_conexoes || 5}"></div>
       <div class="campo"><label class="lbl" for="ec-cmin">Comentários por dia (mín)</label><input type="number" id="ec-cmin" min="0" value="${cli.meta_comentarios_min || 5}"></div><div class="campo"><label class="lbl" for="ec-cmax">Comentários por dia (máx)</label><input type="number" id="ec-cmax" min="0" value="${cli.meta_comentarios_max || 10}"></div>` : ''}</div>
-      <button class="btn btn-primary btn-sm" type="submit">Salvar</button></form></div>`;
+      <button class="btn btn-primary btn-sm" type="submit">Salvar</button></form></div>
+    <div class="card"><h2>Excluir</h2><p class="desc">Apaga ${esc(cli.nome)} do portal com tudo o que é dele (plano, posts, progresso, indicações). Não tem como desfazer. Para só tirar o acesso, mude o status para Encerrado.</p>
+      <button class="btn btn-sm" style="color:var(--danger,#c0392b);border-color:currentColor" type="button" data-act="cliente-excluir">Excluir ${esc(TIPOS[tipoDe(cli)][1].toLowerCase())}</button></div>`;
+ACT['cliente-excluir'] = async () => {
+  const cli = (await clientes()).find(c => c.id === S.ctx.clienteId); if (!cli) return;
+  const digitado = prompt(`Excluir ${cli.nome} de vez? Isso apaga plano, posts e progresso e não tem volta.\n\nPara confirmar, digite EXCLUIR:`);
+  if ((digitado || '').trim().toUpperCase() !== 'EXCLUIR') { toast('Exclusão cancelada.'); return; }
+  const { error } = await sb.from('cli_clientes').delete().eq('id', cli.id);
+  if (error) throw error;
+  await clientes(true); toast(`${cli.nome} foi excluído.`);
+  location.hash = '#/admin/mentorados' + (tipoDe(cli) === 'mentorado' ? '' : '/' + tipoDe(cli));
+};
 async function visaoConteudo(cli) {
   const [prog, pend, ativ] = await Promise.all([q(sb.from('cli_progresso').select('*').eq('cliente_id', cli.id)),
     q(sb.from('cli_materiais_pendentes').select('*').eq('cliente_id', cli.id).eq('status', 'pendente').order('pedido_em')),
