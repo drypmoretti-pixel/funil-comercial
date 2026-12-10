@@ -485,6 +485,12 @@ footer a:hover{color:#fff}
   .lucas,.video{grid-template-columns:1fr;padding:26px 22px;gap:30px}
   .lucas .shots{height:360px}
 }
+.rcases{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:22px}
+.nw{display:flex;flex-direction:column;padding:34px;border-radius:28px;border:1px solid var(--line2);background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--g) 12%,transparent),transparent 55%),rgba(255,255,255,.015)}
+.nw h3{font-size:clamp(24px,2.4vw,32px);margin:14px 0 12px}
+.nw .pic{flex:1;display:flex;align-items:center;padding-top:26px}
+.nw .pic img{display:block;width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(0,0,0,.85);cursor:zoom-in}
+@media (max-width:820px){.rcases{grid-template-columns:1fr}.nw{padding:26px 22px}}
 </style>
 </head>
 <body>
@@ -655,6 +661,20 @@ footer a:hover{color:#fff}
         <p class="small" style="margin-top:18px">Nomes e dados borrados para preservar quem aparece no print.</p>
       </div>
       <div class="shots"><img class="p1" src="img/lucas-post.webp" alt="Post do LinkedIn com 14.621 impressões e 220 comentários" loading="lazy"><img class="p2" src="img/lucas-zap.webp" alt="Mensagem: 3 reuniões feitas, 2 avançaram para proposta" loading="lazy"></div>
+    </div>
+    <div class="rcases">
+      <article class="nw rv">
+        <span class="eyebrow">Case real · cliente Demanda Infinita</span>
+        <h3>Primeiro contrato pelo LinkedIn <em>em menos de 3 semanas.</em></h3>
+        <p class="muted">O lead chegou pelo conteúdo, pediu para revisar o contrato e já avisou do primeiro pagamento.</p>
+        <div class="pic"><img src="img/prova-contrato.webp" alt="Conversa no WhatsApp: o lead pede o contrato e avisa do primeiro pagamento" loading="lazy"></div>
+      </article>
+      <article class="nw rv" style="--i:1">
+        <span class="eyebrow">O cliente vem até você</span>
+        <h3>Quando o conteúdo é certo, <em>o decisor pede a conversa.</em></h3>
+        <p class="muted">Mensagens que chegaram depois de posts no LinkedIn, no perfil do Igor e no do Bruno, especialista da Demanda Infinita.</p>
+        <div class="pic"><img src="img/prova-inbound.webp" alt="Mensagens no LinkedIn de decisores pedindo uma conversa" loading="lazy"></div>
+      </article>
     </div>
     <p class="src rv" style="margin-top:22px">Resultados reais de clientes. Mostram o que a estrutura já gerou, não são promessa de resultado.</p>
   </div>
@@ -914,7 +934,7 @@ function count(el){const to=+el.dataset.to,f=el.dataset.fmt,t0=performance.now()
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');el.querySelectorAll('[data-to]').forEach(count);io.unobserve(el)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv,.road').forEach(el=>io.observe(el));
 const z=document.getElementById('zoom');
-document.querySelectorAll('.mq .it img,.lucas .shots img').forEach(i=>i.addEventListener('click',()=>{z.querySelector('img').src=i.src;z.classList.add('on')}));
+document.querySelectorAll('.mq .it img,.lucas .shots img,.nw .pic img').forEach(i=>i.addEventListener('click',()=>{z.querySelector('img').src=i.src;z.classList.add('on')}));
 z.addEventListener('click',()=>z.classList.remove('on'));
 document.querySelectorAll('.yt').forEach(y=>{const go=()=>{y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.id}?autoplay=1&rel=0" title="Depoimento" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`};y.addEventListener('click',go);y.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 document.getElementById('ano').textContent=new Date().getFullYear();
