@@ -2755,7 +2755,7 @@ function todasPastas() {
 function filhasDe(caminho) {
   const pref = caminho ? caminho + '/' : '', out = [];
   todasPastas().forEach(p => { if (p.startsWith(pref) && p !== caminho && !p.slice(pref.length).includes('/')) out.push(p); });
-  return out.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  return out.sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
 }
 const dentroDe = (a, p) => a.pasta === p || a.pasta.startsWith(p + '/');
 const contar = p => DR.arquivos.filter(a => dentroDe(a, p)).length;
@@ -2888,7 +2888,7 @@ ACT['dr-renomear'] = async el => {
   a.nome = novo; desenharDrive(); toast('Renomeado.');
 };
 ACT['dr-mover'] = el => {
-  fecharMenuDrive(); const a = arqPorId(el.dataset.id), pastas = [...todasPastas()].sort((x, y) => x.localeCompare(y, 'pt-BR'));
+  fecharMenuDrive(); const a = arqPorId(el.dataset.id), pastas = [...todasPastas()].sort((x, y) => x.localeCompare(y, 'pt-BR', { numeric: true }));
   abrirModal('Mover para…', `<p class="desc">${esc(a.nome)}</p><div class="campo"><label class="lbl" for="mv-p">Pasta de destino</label><select id="mv-p"><option value="">Meu drive (raiz)</option>${pastas.map(p => `<option value="${esc(p)}" ${p === a.pasta ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
     <button class="btn btn-primary" data-act="dr-mover-ok" data-id="${a.id}">Mover</button>`);
 };
