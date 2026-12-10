@@ -1338,7 +1338,7 @@ const ir = caminho => { const alvo = '#/' + caminho; if (location.hash === alvo)
 window.addEventListener('hashchange', () => render());
 
 const NAV_CLIENTE = [['inicio', 'Início'], ['plano', 'Plano de ação'], ['posts', 'Posts'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['calendario', 'Calendário'], ['drive', 'Drive'], ['tutorial', 'Como funciona']];
-const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: só vê aulas e encontros
+const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: aulas, encontros e o próprio CRM
 const TELAS_ALUNO = [...NAV_ALUNO.map(x => x[0]), 'aulas'];   // 'aulas' = o player de dentro do curso (fora do menu)
 const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alunos', 'Aluno', 'curso'], cliente: ['Clientes', 'Cliente', 'serviço'] };   // [plural, singular, o que comprou]
 const tipoDe = c => (c && TIPOS[c.tipo] ? c.tipo : 'mentorado');
