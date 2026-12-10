@@ -996,6 +996,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .cine.start.cine-vazio{padding:56px 24px}
 .st-hero img{display:block;width:100%;height:auto}
 .st-hero.sem{padding:60px 30px;background:linear-gradient(115deg,#04123f,#0e47c4)}
+.st-add{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4da3ff,#1f5fe0);color:#fff;border:0;font-family:var(--f-title);font-weight:800;font-size:.92rem;padding:11px 20px;border-radius:11px;cursor:pointer;box-shadow:0 8px 24px rgba(31,95,224,.45)}
+.st-add:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .st-barra{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 26px;border-bottom:1px solid rgba(255,255,255,.08)}
 .st-prog{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:1;max-width:420px}
 .st-prog>span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cine-mut)}
@@ -3286,7 +3288,7 @@ ACT['pend-recebido'] = async el => {
 /* ---------- acesso: criar login / resetar senha ---------- */
 function mensagemBoasVindas(nome, email, senha, clienteId) {
   const c = (S.clientes || []).find(x => (clienteId ? x.id === Number(clienteId) : x.nome === nome));   // sem id, tenta pelo nome
-  if (tipoDe(c) === 'aluno') return `Oi, ${primeiroNome(nome)}! Seu acesso ao curso Demanda Infinita está pronto.\n\nLink: ${PORTAL_URL}\nE-mail: ${email}\nSenha: ${senha}\n\nLá estão as aulas do curso e a agenda dos encontros ao vivo. Quando entrar, pode trocar a senha pelo menu no canto superior direito.`;
+  if (tipoDe(c) === 'aluno') return `Oi, ${primeiroNome(nome)}! Seu acesso ao Demanda Start está pronto.\n\nLink: ${PORTAL_URL}\nE-mail: ${email}\nSenha: ${senha}\n\nLá estão as aulas do curso e a agenda dos encontros ao vivo. Quando entrar, pode trocar a senha pelo menu no canto superior direito.`;
   return `Oi, ${primeiroNome(nome)}! Seu acesso ao portal da mentoria Demanda Infinita está pronto.\n\nLink: ${PORTAL_URL}\nE-mail: ${email}\nSenha: ${senha}\n\nLá você acompanha seu plano de ação, manda seus posts pra aprovação e guarda seus arquivos. Quando entrar, pode trocar a senha pelo menu no canto superior direito.`;
 }
 const modoPostsCard = cli => `<div class="card"><h2>Quem escreve os posts</h2><p class="desc">No modo <b>equipe</b>, a equipe escreve e envia o post, e o cliente aprova e publica. No modo <b>mentorado</b>, ele escreve e você aprova.</p>
@@ -5067,6 +5069,29 @@ function verComoAluno() {
   return al ? `<a class="cine-btn-sec" href="#/ver/${al.id}/start">${svg('olho', 16)} Ver como aluno</a>` : '';
 }
 
+/* ---------- admin: adicionar aluno (cadastro + login de uma vez) ---------- */
+function alunosChip() {
+  const n = (S.clientes || []).filter(c => tipoDe(c) === 'aluno' && c.status === 'ativo').length;
+  return `<a class="cine-btn-sec" href="#/admin/mentorados/aluno">${svg('mentorados', 16)} ${n} ${n === 1 ? 'aluno' : 'alunos'}</a>`;
+}
+ACT['aluno-add'] = () => abrirModal('Adicionar aluno ao Demanda Start', `<form data-sub="aluno-add">
+  <div class="campo"><label class="lbl" for="al-nome">Nome completo</label><input type="text" id="al-nome" required autocomplete="off"></div>
+  <div class="campo"><label class="lbl" for="al-email">E-mail de login</label><input type="email" id="al-email" required autocomplete="off" placeholder="o e-mail que o aluno vai usar pra entrar"></div>
+  <div class="campo"><label class="lbl" for="al-ini">Data da compra</label><input type="date" id="al-ini" value="${hojeISO()}"></div>
+  <p class="hint" style="margin-bottom:12px">O login é criado na hora. A senha aparece uma única vez, com a mensagem de boas-vindas pronta pra copiar e mandar no WhatsApp.</p>
+  <button class="btn btn-primary" type="submit">${svg('mais', 16)} Cadastrar e criar login</button></form>`);
+SUB['aluno-add'] = async () => {
+  const nome = $('#al-nome').value.trim(), email = $('#al-email').value.trim().toLowerCase();
+  if (!nome) { toast('Coloque o nome do aluno.', true); return; }
+  if (!EMAIL_RE.test(email)) { toast('E-mail inválido.', true); return; }
+  if ((S.clientes || []).some(c => (c.email || '').toLowerCase() === email)) { toast('Já existe um cadastro com esse e-mail.', true); return; }
+  const { data, error } = await sb.from('cli_clientes').insert({ nome, email, data_inicio: $('#al-ini').value || null, status: 'ativo', tipo: 'aluno' }).select('id').single();
+  if (error) throw error;
+  await clientes(true); fecharModal();
+  try { const r = await fnAdmin({ acao: 'criar_login', cliente_id: data.id, email }); modalCredenciais({ nome: r.nome, email: r.email, senha: r.senha, cliente_id: data.id }); toast('Aluno cadastrado e login criado.'); }
+  catch (e) { erroAcao(new Error('Aluno cadastrado, mas o login não foi criado: ' + msgErro(e) + '. Crie em Pessoas › Alunos › Acesso.')); }
+};
+
 /* ---------- a tela: capa + abas ---------- */
 async function vStart(ctx) {
   const adm = ctx.modo === 'admin';
@@ -5082,7 +5107,7 @@ async function vStart(ctx) {
   const capa = urlSegura(mod.capa_url);
   const abas = [['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['duvidas', 'Dúvidas das aulas'], ['depoimentos', 'Depoimentos']].filter(([k]) => !(adm && k === 'aulas'));
   const topo = `${capa ? `<div class="st-hero"><img src="${esc(capa)}" alt="Demanda Start"></div>` : `<div class="st-hero sem"><h1>Demanda Start</h1></div>`}
-    <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><div class="row">${verComoAluno()}<a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a></div>`
+    <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><div class="row">${alunosChip()}${verComoAluno()}<a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a><button class="st-add" data-act="aluno-add">${svg('mais', 17)} Adicionar aluno</button></div>`
       : `<div class="st-prog"><span>Seu progresso</span><div class="st-prog-l"><b>${vistas}/${total}</b> aulas assistidas<div class="cine-prog solta"><i style="width:${pct}%"></i></div></div></div>
       ${prox ? `<a class="cine-btn-play" href="${lnk(ctx, 'aulas/' + prox.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> ${emAnd ? 'Continuar' : vistas ? 'Próxima aula' : 'Começar'}</a>` : ''}`}</div>
     <nav class="st-abas" aria-label="Seções do curso">${abas.map(([k, n]) => `<a class="${k === aba ? 'ativa' : ''}" href="${lnkS(ctx, 'start' + (k === 'aulas' ? '' : '/' + k))}" ${k === aba ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
