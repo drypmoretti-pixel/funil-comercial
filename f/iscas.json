@@ -143,5 +143,13 @@
     "subtitulo": "Responda em 1 minuto e libere o material.",
     "isca": "instagram-meta-ai-whatsapp",
     "material": "https://demandainfinita.com/meta-ai-whatsapp/"
+  },
+  "demanda-infinita": {
+    "titulo": "Quero aprender a gerar demanda",
+    "subtitulo": "Responda em 1 minuto e escolha o melhor horário para a sua conversa.",
+    "isca": "site-demanda-infinita",
+    "material": "https://cal.com/igor-miguel/demanda-infinita",
+    "botao": "Escolher o horário da conversa →",
+    "carregando": "Abrindo a agenda…"
   }
 }

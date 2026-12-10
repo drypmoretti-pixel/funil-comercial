@@ -188,7 +188,7 @@ async function concluir() {
   enviando = true;
   await carregandoIsca;
   if (!isca.material) { enviando = false; return; }
-  const btn = document.getElementById('btn'); btn.disabled = true; btn.textContent = 'Liberando o seu material…';
+  const btn = document.getElementById('btn'); btn.disabled = true; btn.textContent = isca.carregando || 'Liberando o seu material…';
   document.getElementById('barra').style.width = '100%';
   // espera a resposta no máximo 2,5 s: o envio segue mesmo depois de sair da página (keepalive)
   const r = await Promise.race([enviar('final'), new Promise(ok => setTimeout(() => ok({}), 2500))]);
@@ -212,4 +212,5 @@ const carregandoIsca = fetch('/f/iscas.json', { cache:'no-store' }).then(r => r.
   document.title = isca.titulo + ' · Demanda Infinita';
   document.getElementById('titulo').textContent = isca.titulo;
   if (isca.subtitulo) document.getElementById('subtitulo').textContent = isca.subtitulo;
+  if (isca.botao) document.getElementById('btn').textContent = isca.botao;
 }).catch(() => {});
