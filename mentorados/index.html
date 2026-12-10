@@ -1320,7 +1320,8 @@ document.addEventListener('click', ev => {
   if (fn) Promise.resolve(fn(el, ev)).catch(erroAcao);
 });
 document.addEventListener('change', ev => { const el = ev.target.closest('[data-chg]'); const fn = el && CHG[el.dataset.chg]; if (fn) Promise.resolve(fn(el, ev)).catch(erroAcao); });
-document.addEventListener('submit', ev => { const f = ev.target.closest('[data-sub]'); const fn = f && SUB[f.dataset.sub]; if (fn) { ev.preventDefault(); Promise.resolve(fn(f, ev)).catch(erroAcao); } });
+document.addEventListener('submit', ev => { const f = ev.target.closest('[data-sub]'); const fn = f && SUB[f.dataset.sub]; if (fn) { ev.preventDefault(); if (f.dataset.enviando) return; f.dataset.enviando = '1'; const bts = [...f.querySelectorAll('button[type=submit],button:not([type])')]; bts.forEach(b => b.disabled = true);
+  Promise.resolve(fn(f, ev)).catch(erroAcao).finally(() => { delete f.dataset.enviando; bts.forEach(b => b.disabled = false); }); } });   // trava clique duplo (em 12-10 criou 16 cadastros iguais)
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') { fecharModal(); $('#notif-panel').classList.remove('aberto'); $('#user-menu').classList.remove('aberto'); }
 });
@@ -3260,7 +3261,7 @@ ACT['cliente-excluir'] = async () => {
   const cli = (await clientes()).find(c => c.id === S.ctx.clienteId); if (!cli) return;
   const digitado = prompt(`Excluir ${cli.nome} de vez? Isso apaga plano, posts e progresso e não tem volta.\n\nPara confirmar, digite EXCLUIR:`);
   if ((digitado || '').trim().toUpperCase() !== 'EXCLUIR') { toast('Exclusão cancelada.'); return; }
-  const { error } = await sb.from('cli_clientes').delete().eq('id', cli.id);
+  const { error } = await sb.rpc('cli_admin_excluir_cliente', { p_id: cli.id });
   if (error) throw error;
   await clientes(true); toast(`${cli.nome} foi excluído.`);
   location.hash = '#/admin/mentorados' + (tipoDe(cli) === 'mentorado' ? '' : '/' + tipoDe(cli));
