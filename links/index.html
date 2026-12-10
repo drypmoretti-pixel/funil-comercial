@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Igor Miguel · Links | Demanda Infinita®</title>
+<meta name="description" content="Acesse os links do Igor Miguel: consultoria Demanda Infinita® e o curso Demanda Start.">
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Igor Miguel · Demanda Infinita®">
+<meta property="og:description" content="Consultoria Demanda Infinita® e curso Demanda Start: escolha o seu próximo passo.">
+<meta property="og:url" content="https://demandainfinita.com/links/">
+<meta property="og:image" content="https://demandainfinita.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/banner-inf.webp">
+<link rel="preload" as="image" href="img/banner-start.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#050706}
+body{font-family:'Manrope',system-ui,sans-serif;color:#fff;min-height:100vh;min-height:100dvh;background:#050706;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* fundo */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg::before{content:"";position:absolute;width:620px;height:620px;left:-260px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(46,204,96,.22),transparent 65%);filter:blur(10px)}
+.bg::after{content:"";position:absolute;width:640px;height:640px;right:-280px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(47,124,255,.22),transparent 65%);filter:blur(10px)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
+.grain{position:absolute;inset:-50%;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:48px 20px calc(36px + env(safe-area-inset-bottom))}
+
+/* perfil */
+.me{text-align:center;margin-bottom:34px}
+.av{width:104px;height:104px;margin:0 auto 16px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#2ecc60,#8ef0a8,#4f9bff,#2f7cff,#2ecc60);box-shadow:0 0 0 6px rgba(255,255,255,.03),0 12px 40px rgba(46,204,96,.18),0 12px 40px rgba(47,124,255,.14)}
+.av span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1d2a24,#0a0f0c 70%)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.me h1{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.me .role{margin-top:6px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7ee29b}
+.me p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.66)}
+.me p b{color:#fff;font-weight:700}
+
+/* banners */
+.list{display:grid;gap:18px}
+.bn{position:relative;display:block;aspect-ratio:16/10;border-radius:18px;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.1);background:#0a0d0c;transform:translateZ(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;opacity:0;animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.bn:nth-child(2){animation-delay:.12s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.bn>img.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,5,4,.94) 0%,rgba(3,5,4,.78) 34%,rgba(3,5,4,.15) 60%,transparent 75%),linear-gradient(0deg,rgba(3,5,4,.55),transparent 40%)}
+.bn.start::before{background:linear-gradient(90deg,rgba(4,9,24,.95) 0%,rgba(4,9,24,.8) 34%,rgba(4,9,24,.15) 60%,transparent 75%),linear-gradient(0deg,rgba(4,9,24,.55),transparent 40%)}
+.bn::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5.5s ease-in-out 1.2s infinite}
+.bn.start::after{animation-delay:3.9s}
+@keyframes shine{0%,62%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+.bn .in{position:absolute;inset:0;padding:18px 18px 16px;display:flex;flex-direction:column;width:57%}
+.brand{display:flex;align-items:center;gap:8px}
+.brand img{height:20px;width:auto}
+.brand span{font-size:8.5px;font-weight:800;letter-spacing:.24em;line-height:1.15;text-transform:uppercase}
+.brand span i{display:block;font-style:normal}
+.inf .brand span i{color:#5fdc86}
+.start .brand span i{color:#6aa8ff}
+.bn h2{margin-top:auto;font-size:clamp(16px,4.7vw,21px);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.inf h2 em{font-style:normal;background:linear-gradient(90deg,#8ef0a8,#2ecc60);-webkit-background-clip:text;background-clip:text;color:transparent}
+.start h2 em{font-style:normal;background:linear-gradient(90deg,#9cc6ff,#3d86ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:8px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.62)}
+.cta{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#04130a;white-space:nowrap}
+.inf .cta{background:linear-gradient(180deg,#5fe58a,#25b553);box-shadow:0 6px 22px rgba(46,204,96,.35)}
+.start .cta{color:#fff;background:linear-gradient(180deg,#5b9bff,#2a6fe8);box-shadow:0 6px 22px rgba(47,124,255,.38)}
+.cta svg{width:14px;height:14px;transition:transform .3s}
+@media (hover:hover){
+  .bn:hover{transform:translateY(-4px)}
+  .bn:hover>img.bgi{transform:scale(1.04)}
+  .bn:hover .cta svg{transform:translateX(3px)}
+  .inf:hover{border-color:rgba(46,204,96,.55);box-shadow:0 18px 50px rgba(46,204,96,.2)}
+  .start:hover{border-color:rgba(79,155,255,.6);box-shadow:0 18px 50px rgba(47,124,255,.22)}
+}
+.bn:active{transform:scale(.985)}
+.bn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+footer{margin-top:34px;text-align:center;font-size:12px;color:rgba(255,255,255,.38);line-height:1.7}
+footer a{color:rgba(255,255,255,.55)}
+footer a:hover{color:#fff}
+
+@media (max-width:360px){.bn .in{width:60%;padding:14px}.cta{padding:8px 12px;font-size:10.5px}.tag{display:none}}
+@media (prefers-reduced-motion:reduce){.bn{animation:none;opacity:1}.bn::after{animation:none;display:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="grid"></div><div class="grain"></div></div>
+
+<main class="wrap">
+  <header class="me">
+    <div class="av"><span><img src="img/avatar.webp" alt="Igor Miguel" width="160" height="160"></span></div>
+    <h1>Igor Miguel</h1>
+    <div class="role">Fundador da Demanda Infinita®</div>
+    <p>Escolha o seu <b>próximo passo:</b></p>
+  </header>
+
+  <nav class="list" aria-label="Links">
+    <a class="bn inf" href="/?utm_source=links&amp;utm_medium=bio">
+      <img class="bgi" src="img/banner-inf.webp" alt="" width="1120" height="700">
+      <div class="in">
+        <div class="brand"><img src="img/d1-verde.png" alt="" width="22" height="20"><span>Demanda<i>Infinita</i></span></div>
+        <h2>Clientes todo mês, <em>sem depender de indicação.</em></h2>
+        <div class="tag">Consultoria de 6 meses</div>
+        <span class="cta">Quero gerar demanda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+    <a class="bn start" href="/start/?utm_source=links&amp;utm_medium=bio">
+      <img class="bgi" src="img/banner-start.webp" alt="" width="1120" height="700">
+      <div class="in">
+        <div class="brand"><img src="img/d1-azul.png" alt="" width="22" height="20"><span>Demanda<i>Start</i></span></div>
+        <h2>Crie agentes de IA e feche seus <em>primeiros clientes.</em></h2>
+        <div class="tag">Curso · 21 aulas + 5 agentes</div>
+        <span class="cta">Quero começar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </nav>
+
+  <footer>
+    Demanda Infinita® · <a href="/privacidade/">Privacidade</a><br>
+    © <span id="y">2026</span> Igor Miguel
+  </footer>
+</main>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
