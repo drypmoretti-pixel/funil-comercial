@@ -131,5 +131,11 @@
     "subtitulo": "Responda em 1 minuto e libere o material.",
     "isca": "instagram-arte-google-pics",
     "material": "https://demandainfinita.com/arte-google-pics/"
+  },
+  "cora-canva": {
+    "titulo": "Cora, a nova IA do Canva: um mês de posts com 1 pedido",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-cora-canva",
+    "material": "https://demandainfinita.com/cora-canva/"
   }
 }
