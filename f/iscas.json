@@ -138,6 +138,18 @@
     "isca": "instagram-cora-canva",
     "material": "https://demandainfinita.com/cora-canva/"
   },
+  "gemini-live": {
+    "titulo": "Mostra pro Gemini: 4 usos do Gemini Live na sua empresa",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-gemini-live",
+    "material": "https://demandainfinita.com/gemini-live/"
+  },
+  "duet-sem-fila": {
+    "titulo": "Claude Duet: o Claude que começa o trabalho antes de você pedir",
+    "subtitulo": "Responda em 1 minuto e libere o material.",
+    "isca": "instagram-duet-sem-fila",
+    "material": "https://demandainfinita.com/duet-sem-fila/"
+  },
   "meta-ai-whatsapp": {
     "titulo": "A IA que já está no seu WhatsApp: 4 usos pra empresa",
     "subtitulo": "Responda em 1 minuto e libere o material.",
