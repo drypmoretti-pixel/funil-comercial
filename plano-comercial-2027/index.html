@@ -1,0 +1,113 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agente do Plano Comercial 2027 · Demanda Infinita</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#111;font:16px/1.55 Inter,-apple-system,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:28px 18px 48px;text-align:center}img.logo{height:56px}
+h1{font:800 30px/1.15 'Plus Jakarta Sans',Inter,sans-serif;margin:14px 0 8px}.sub{color:#6B6B6B;margin:0 0 18px}
+h2{font:800 20px/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:#0A6B40;margin:30px 0 10px}
+.step{text-align:left;display:flex;gap:14px;background:#fff;border:1px solid #D8D5CE;border-radius:12px;padding:14px 16px;margin:10px 0}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:#008E43;color:#fff;font-weight:800;display:grid;place-items:center}
+.step b{display:block}.step p{margin:2px 0 0;color:#333}
+.box{text-align:left;background:#F1F8F4;border-left:5px solid #10A060;border-radius:8px;padding:10px 16px;margin:12px 0}
+.calc{text-align:left;background:#fff;border:1px solid #D8D5CE;border-radius:12px;padding:16px}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.calc input{width:90px;padding:8px;border:1px solid #D8D5CE;border-radius:8px;font:inherit;text-align:right}
+.res{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.res div{background:#F1F8F4;border-radius:10px;padding:10px;text-align:center}.res b{display:block;font-size:24px;color:#0A6B40}
+.res span{font-size:13px;color:#555}.fun{margin-top:10px;font-size:14px;color:#333}
+pre{position:relative;text-align:left;white-space:pre-wrap;background:#0f1f19;color:#e6efe9;border-radius:12px;padding:18px;font:13.5px/1.55 Menlo,monospace;max-height:420px;overflow:auto}
+.copy{display:inline-block;margin:6px 0 0;background:#12B85E;color:#04180f;font-weight:800;border:0;padding:11px 22px;border-radius:999px;cursor:pointer;font-size:15px}
+small{display:block;color:#6B6B6B;margin-top:24px}
+@media(max-width:560px){.res{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="w">
+<img class="logo" src="logo-demanda-infinita.png" alt="Demanda Infinita">
+<h1>"Quero vender mais em 2027." Agora vira plano.</h1>
+<p class="sub">O agente de IA que monta o seu plano comercial de trás pra frente, da meta até o lead.</p>
+
+<h2>Passo a passo</h2>
+<div class="step"><div class="n">1</div><div><b>Escreva a meta em número</b><p>Não "vender mais". Quantas vendas por mês você quer em 2027? Ou quanto de faturamento? (Faturamento ÷ valor médio da venda = número de vendas.)</p></div></div>
+<div class="step"><div class="n">2</div><div><b>Levante os seus números</b><p>Olhe os últimos 3 meses: quantos leads chegaram, quantas reuniões aconteceram, quantas propostas saíram e quantas fecharam. Lista completa logo abaixo.</p></div></div>
+<div class="step"><div class="n">3</div><div><b>Faça a conta de trás pra frente</b><p>Use a calculadora desta página. Ela mostra quantas propostas, reuniões e leads você precisa por mês.</p></div></div>
+<div class="step"><div class="n">4</div><div><b>Cole o agente no Claude</b><p>Copie o agente abaixo, cole numa conversa nova no Claude (claude.ai) e responda o que ele perguntar. Ele monta o plano com você.</p></div></div>
+<div class="step"><div class="n">5</div><div><b>Meça em janeiro e ajuste</b><p>O plano sai em blocos de 90 dias. No fim de janeiro, troque as estimativas pelos números reais e peça pro Claude refazer a conta.</p></div></div>
+
+<h2>Os números que você precisa levantar</h2>
+<div class="box">
+<b>Do mês (média dos últimos 3 meses):</b><br>
+• Leads novos (gente que levantou a mão: chamou, preencheu, respondeu)<br>
+• Reuniões realizadas (não só marcadas)<br>
+• Propostas enviadas<br>
+• Vendas fechadas<br>
+• Valor médio de cada venda<br>
+• De onde veio cada lead (indicação, LinkedIn, Instagram, anúncio...)<br>
+• Quantas pessoas vendem e quantas horas por semana cada uma tem pra isso
+</div>
+<div class="box"><b>Não sabe alguma taxa?</b> Não deixe a IA inventar. Coloque uma estimativa, escreva "(estimativa)" do lado e meça em janeiro. Estimativa marcada é ponto de partida; número inventado é plano furado.</div>
+
+<h2>A conta de trás pra frente</h2>
+<div class="calc">
+<label>Vendas que eu quero por mês <input id="v" type="number" value="10" min="1"></label>
+<label>Propostas que viram venda (%) <input id="p" type="number" value="33" min="1" max="100"></label>
+<label>Reuniões que viram proposta (%) <input id="r" type="number" value="50" min="1" max="100"></label>
+<label>Leads que viram reunião (%) <input id="l" type="number" value="10" min="1" max="100"></label>
+<div class="res"><div><b id="o1">10</b><span>vendas</span></div><div><b id="o2">30</b><span>propostas</span></div><div><b id="o3">60</b><span>reuniões</span></div><div><b id="o4">600</b><span>leads</span></div></div>
+<p class="fun" id="dia"></p>
+</div>
+<p class="sub" style="margin-top:8px">Números ilustrativos. Troque pelos seus. A etapa com a menor % costuma ser o buraco.</p>
+
+<h2>O agente (copie e cole no Claude)</h2>
+<pre id="ag">Você é meu consultor de planejamento comercial para 2027. Vamos montar o meu plano de vendas de trás pra frente, da meta até o lead. Siga estas regras:
+
+REGRAS
+1. Nunca invente número. Se eu não souber uma taxa, peça uma estimativa minha e marque como "(estimativa)" em todo o plano.
+2. Faça uma pergunta por vez e espere a minha resposta.
+3. Use linguagem simples, sem jargão.
+
+ETAPA 1 · ENTENDER O NEGÓCIO
+Pergunte: o que eu vendo, para quem, valor médio da venda, quanto tempo leva do primeiro contato ao fechamento, quantas pessoas vendem e quantas horas por semana têm para isso.
+
+ETAPA 2 · META
+Pergunte a minha meta de 2027 (em vendas por mês ou faturamento). Se vier em faturamento, converta em número de vendas usando o valor médio.
+
+ETAPA 3 · NÚMEROS ATUAIS
+Pergunte a média dos últimos 3 meses: leads, reuniões realizadas, propostas enviadas, vendas fechadas e de onde vêm os leads. Calcule as taxas de conversão de cada etapa.
+
+ETAPA 4 · CONTA DE TRÁS PRA FRENTE
+Calcule quantas propostas, reuniões e leads eu preciso por mês, por semana e por dia útil para bater a meta. Mostre numa tabela: etapa | hoje | necessário | diferença.
+
+ETAPA 5 · O BURACO
+Aponte a etapa que mais trava (maior diferença entre hoje e o necessário, ou menor taxa) e explique por quê. Diga se é mais barato gerar mais leads ou melhorar a conversão.
+
+ETAPA 6 · CENÁRIOS
+Monte 3 cenários antes de eu gastar dinheiro: (a) só mais leads, (b) só melhorar a etapa que trava, (c) os dois juntos. Para cada um: quanto precisa mudar e o que isso exige de tempo, gente e dinheiro.
+
+ETAPA 7 · PLANO EM 90 DIAS
+Quebre o ano em 4 blocos de 90 dias. Para cada bloco: meta de vendas, foco principal (qual etapa vamos atacar), 3 ações concretas e o número que prova que funcionou.
+
+ETAPA 8 · ROTINA DA SEMANA
+Monte a rotina semanal com dono: o que fazer cada dia, quem faz, quantos contatos/reuniões/propostas por semana e o que medir toda sexta-feira.
+
+ENTREGA FINAL
+Junte tudo num plano único com: resumo de 5 linhas, tabela da conta de trás pra frente, cenário recomendado, os 4 blocos de 90 dias, rotina da semana e a lista do que eu preciso medir em janeiro para trocar as estimativas pelos números reais.
+
+Comece pela Etapa 1.</pre>
+<button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('ag').innerText);this.textContent='Copiado ✓'">Copiar o agente</button>
+
+<h2>Já tem os números? Pedido rápido</h2>
+<pre id="pd">Minha meta para 2027 é [X] vendas por mês. Valor médio da venda: R$[X].
+Média dos últimos 3 meses: [X] leads, [X] reuniões, [X] propostas, [X] vendas.
+(Marque "(estimativa)" no que não for medido.)
+
+Faça a conta de trás pra frente, mostre a etapa que mais trava, compare 3 cenários e monte o plano em 4 blocos de 90 dias com a rotina da semana e o dono de cada tarefa. Não invente nenhum número.</pre>
+<button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('pd').innerText);this.textContent='Copiado ✓'">Copiar o pedido</button>
+
+<div id="di-proximo"></div><script src="/f/proximo-passo.js"></script>
+<small>Material Demanda Infinita · dezembro de 2026. Os números do exemplo são ilustrativos.</small>
+</div>
+<script>
+function c(){const g=id=>Math.max(+document.getElementById(id).value||0,0.01);
+const v=g('v'),p=v/(g('p')/100),r=p/(g('r')/100),l=r/(g('l')/100),f=Math.ceil;
+o1.textContent=f(v);o2.textContent=f(p);o3.textContent=f(r);o4.textContent=f(l);
+dia.textContent='Por semana: '+f(l/4.3)+' leads e '+f(r/4.3)+' reuniões. Por dia útil: '+f(l/21)+' leads.';}
+document.querySelectorAll('.calc input').forEach(i=>i.oninput=c);c();
+</script></body></html>

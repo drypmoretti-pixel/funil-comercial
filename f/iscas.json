@@ -1,167 +1,173 @@
 {
-  "22-agentes": {
-    "titulo": "Guia 22 agentes gratuito",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "guia-22-agentes-gratuito",
-    "form_id": "GedYGj",
-    "material": "https://demandainfinita.com/22-agentes-openbot/"
-  },
-  "last30days": {
-    "titulo": "Pesquise qualquer cliente antes da reunião",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-last30days",
-    "material": "https://demandainfinita.com/last30days/"
-  },
-  "matt-pocock-skills": {
-    "titulo": "A skill que enche seu plano de perguntas",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-matt-pocock-skills",
-    "material": "https://demandainfinita.com/matt-pocock-skills/"
-  },
-  "plugin-vendas-anthropic": {
-    "titulo": "O vendedor que a própria Anthropic lançou",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-plugin-vendas-anthropic",
-    "material": "https://demandainfinita.com/plugin-vendas-anthropic/"
-  },
-  "openworker": {
-    "titulo": "O funcionário de IA do criador do Google Brain",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-openworker",
-    "material": "https://demandainfinita.com/openworker/"
-  },
-  "diagram-design": {
-    "titulo": "O Claude desenhando seus diagramas",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-diagram-design",
-    "material": "https://demandainfinita.com/diagram-design/"
-  },
-  "autoclip": {
-    "titulo": "Sua live vira dez Reels",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-autoclip",
-    "material": "https://demandainfinita.com/autoclip/"
-  },
-  "marketing-skills": {
-    "titulo": "Um time de marketing dentro do Claude",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-marketing-skills",
-    "material": "https://demandainfinita.com/marketing-skills/"
-  },
-  "ai-marketing-skills": {
-    "titulo": "Aparecer na resposta do ChatGPT",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-ai-marketing-skills",
-    "material": "https://demandainfinita.com/ai-marketing-skills/"
-  },
-  "stitch-skills": {
-    "titulo": "O Google ensinou o Claude a desenhar telas",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-stitch-skills",
-    "material": "https://demandainfinita.com/stitch-skills/"
-  },
-  "ai-employees": {
-    "titulo": "8 funcionários de IA de um empreendedor só",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-ai-employees",
-    "material": "https://demandainfinita.com/ai-employees/"
-  },
-  "prompt-reuniao": {
-    "titulo": "O prompt antes de toda reunião de vendas",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-prompt-reuniao",
-    "material": "https://demandainfinita.com/prompt-reuniao/"
-  },
-  "fontes-perplexity": {
-    "titulo": "Perplexity: veja de onde a IA tirou cada número",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-fontes-perplexity",
-    "material": "https://demandainfinita.com/fontes-perplexity/"
-  },
-  "muse-meta": {
-    "titulo": "Muse, o agente da Meta: o que muda pra quem vende",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-muse-meta",
-    "material": "https://demandainfinita.com/muse-meta/"
-  },
-  "gemini-notebook": {
-    "titulo": "Gemini Notebook: 4 pedidos prontos e onde clicar",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-gemini-notebook",
-    "material": "https://demandainfinita.com/gemini-notebook/"
-  },
-  "tradutor-fone": {
-    "titulo": "Seu fone virou tradutor: o passo a passo",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-tradutor-fone",
-    "material": "https://demandainfinita.com/tradutor-fone/"
-  },
-  "skills-anthropic": {
-    "titulo": "O Claude criando Word, Excel, PowerPoint e PDF",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-skills-anthropic",
-    "material": "https://demandainfinita.com/skills-anthropic/"
-  },
-  "gstack": {
-    "titulo": "Um time de engenharia dentro do Claude Code",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-gstack",
-    "material": "https://demandainfinita.com/gstack/"
-  },
-  "salvar-gpt": {
-    "titulo": "Seu GPT sai do ar em 11/12: os 4 passos pra salvar ele",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-salvar-gpt",
-    "material": "https://demandainfinita.com/salvar-gpt/"
-  },
-  "site-chatgpt": {
-    "titulo": "O ChatGPT cria e põe no ar o site da sua empresa",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-site-chatgpt",
-    "material": "https://demandainfinita.com/site-chatgpt/"
-  },
-  "design-claude": {
-    "titulo": "O Claude agora desenha pra você: 8 pedidos pra copiar",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-design-claude",
-    "material": "https://demandainfinita.com/design-claude/"
-  },
-  "arte-google-pics": {
-    "titulo": "Google Pics: a arte da sua empresa sem designer",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-arte-google-pics",
-    "material": "https://demandainfinita.com/arte-google-pics/"
-  },
-  "cora-canva": {
-    "titulo": "Cora, a nova IA do Canva: um mês de posts com 1 pedido",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-cora-canva",
-    "material": "https://demandainfinita.com/cora-canva/"
-  },
-  "gemini-live": {
-    "titulo": "Mostra pro Gemini: 4 usos do Gemini Live na sua empresa",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-gemini-live",
-    "material": "https://demandainfinita.com/gemini-live/"
-  },
-  "duet-sem-fila": {
-    "titulo": "Claude Duet: o Claude que começa o trabalho antes de você pedir",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-duet-sem-fila",
-    "material": "https://demandainfinita.com/duet-sem-fila/"
-  },
-  "meta-ai-whatsapp": {
-    "titulo": "A IA que já está no seu WhatsApp: 4 usos pra empresa",
-    "subtitulo": "Responda em 1 minuto e libere o material.",
-    "isca": "instagram-meta-ai-whatsapp",
-    "material": "https://demandainfinita.com/meta-ai-whatsapp/"
-  },
-  "demanda-infinita": {
-    "titulo": "Quero aprender a gerar demanda",
-    "subtitulo": "Responda em 1 minuto e escolha o melhor horário para a sua conversa.",
-    "isca": "site-demanda-infinita",
-    "material": "https://cal.com/igor-miguel/demanda-infinita",
-    "botao": "Escolher o horário da conversa →",
-    "carregando": "Abrindo a agenda…"
-  }
+ "22-agentes": {
+  "titulo": "Guia 22 agentes gratuito",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "guia-22-agentes-gratuito",
+  "form_id": "GedYGj",
+  "material": "https://demandainfinita.com/22-agentes-openbot/"
+ },
+ "last30days": {
+  "titulo": "Pesquise qualquer cliente antes da reunião",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-last30days",
+  "material": "https://demandainfinita.com/last30days/"
+ },
+ "matt-pocock-skills": {
+  "titulo": "A skill que enche seu plano de perguntas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-matt-pocock-skills",
+  "material": "https://demandainfinita.com/matt-pocock-skills/"
+ },
+ "plugin-vendas-anthropic": {
+  "titulo": "O vendedor que a própria Anthropic lançou",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-plugin-vendas-anthropic",
+  "material": "https://demandainfinita.com/plugin-vendas-anthropic/"
+ },
+ "openworker": {
+  "titulo": "O funcionário de IA do criador do Google Brain",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-openworker",
+  "material": "https://demandainfinita.com/openworker/"
+ },
+ "diagram-design": {
+  "titulo": "O Claude desenhando seus diagramas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-diagram-design",
+  "material": "https://demandainfinita.com/diagram-design/"
+ },
+ "autoclip": {
+  "titulo": "Sua live vira dez Reels",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-autoclip",
+  "material": "https://demandainfinita.com/autoclip/"
+ },
+ "marketing-skills": {
+  "titulo": "Um time de marketing dentro do Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-marketing-skills",
+  "material": "https://demandainfinita.com/marketing-skills/"
+ },
+ "ai-marketing-skills": {
+  "titulo": "Aparecer na resposta do ChatGPT",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-ai-marketing-skills",
+  "material": "https://demandainfinita.com/ai-marketing-skills/"
+ },
+ "stitch-skills": {
+  "titulo": "O Google ensinou o Claude a desenhar telas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-stitch-skills",
+  "material": "https://demandainfinita.com/stitch-skills/"
+ },
+ "ai-employees": {
+  "titulo": "8 funcionários de IA de um empreendedor só",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-ai-employees",
+  "material": "https://demandainfinita.com/ai-employees/"
+ },
+ "prompt-reuniao": {
+  "titulo": "O prompt antes de toda reunião de vendas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-prompt-reuniao",
+  "material": "https://demandainfinita.com/prompt-reuniao/"
+ },
+ "fontes-perplexity": {
+  "titulo": "Perplexity: veja de onde a IA tirou cada número",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-fontes-perplexity",
+  "material": "https://demandainfinita.com/fontes-perplexity/"
+ },
+ "muse-meta": {
+  "titulo": "Muse, o agente da Meta: o que muda pra quem vende",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-muse-meta",
+  "material": "https://demandainfinita.com/muse-meta/"
+ },
+ "gemini-notebook": {
+  "titulo": "Gemini Notebook: 4 pedidos prontos e onde clicar",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-gemini-notebook",
+  "material": "https://demandainfinita.com/gemini-notebook/"
+ },
+ "tradutor-fone": {
+  "titulo": "Seu fone virou tradutor: o passo a passo",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-tradutor-fone",
+  "material": "https://demandainfinita.com/tradutor-fone/"
+ },
+ "skills-anthropic": {
+  "titulo": "O Claude criando Word, Excel, PowerPoint e PDF",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-skills-anthropic",
+  "material": "https://demandainfinita.com/skills-anthropic/"
+ },
+ "gstack": {
+  "titulo": "Um time de engenharia dentro do Claude Code",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-gstack",
+  "material": "https://demandainfinita.com/gstack/"
+ },
+ "salvar-gpt": {
+  "titulo": "Seu GPT sai do ar em 11/12: os 4 passos pra salvar ele",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-salvar-gpt",
+  "material": "https://demandainfinita.com/salvar-gpt/"
+ },
+ "site-chatgpt": {
+  "titulo": "O ChatGPT cria e põe no ar o site da sua empresa",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-site-chatgpt",
+  "material": "https://demandainfinita.com/site-chatgpt/"
+ },
+ "design-claude": {
+  "titulo": "O Claude agora desenha pra você: 8 pedidos pra copiar",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-design-claude",
+  "material": "https://demandainfinita.com/design-claude/"
+ },
+ "arte-google-pics": {
+  "titulo": "Google Pics: a arte da sua empresa sem designer",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-arte-google-pics",
+  "material": "https://demandainfinita.com/arte-google-pics/"
+ },
+ "cora-canva": {
+  "titulo": "Cora, a nova IA do Canva: um mês de posts com 1 pedido",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-cora-canva",
+  "material": "https://demandainfinita.com/cora-canva/"
+ },
+ "gemini-live": {
+  "titulo": "Mostra pro Gemini: 4 usos do Gemini Live na sua empresa",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-gemini-live",
+  "material": "https://demandainfinita.com/gemini-live/"
+ },
+ "duet-sem-fila": {
+  "titulo": "Claude Duet: o Claude que começa o trabalho antes de você pedir",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-duet-sem-fila",
+  "material": "https://demandainfinita.com/duet-sem-fila/"
+ },
+ "meta-ai-whatsapp": {
+  "titulo": "A IA que já está no seu WhatsApp: 4 usos pra empresa",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-meta-ai-whatsapp",
+  "material": "https://demandainfinita.com/meta-ai-whatsapp/"
+ },
+ "demanda-infinita": {
+  "titulo": "Quero aprender a gerar demanda",
+  "subtitulo": "Responda em 1 minuto e escolha o melhor horário para a sua conversa.",
+  "isca": "site-demanda-infinita",
+  "material": "https://cal.com/igor-miguel/demanda-infinita",
+  "botao": "Escolher o horário da conversa →",
+  "carregando": "Abrindo a agenda…"
+ },
+ "plano-2027": {
+  "titulo": "Agente do Plano Comercial 2027",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "plano-comercial-2027",
+  "material": "https://demandainfinita.com/plano-comercial-2027/"
+ }
 }
