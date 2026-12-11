@@ -85,6 +85,24 @@ footer a:hover{color:#fff}
 
 @media (max-width:360px){.bn .in{width:60%;padding:14px}.cta{padding:8px 12px;font-size:10.5px}.tag{display:none}}
 @media (prefers-reduced-motion:reduce){.bn{animation:none;opacity:1}.bn::after{animation:none;display:none}}
+
+/* video gratuito */
+.yt{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0d0a0a;opacity:0;animation:up .7s cubic-bezier(.2,.8,.2,1) .24s forwards;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.yt .th{position:relative;aspect-ratio:16/9;overflow:hidden}
+.yt .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.yt .th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,10,10,.55),transparent 45%)}
+.yt .free{position:absolute;top:12px;left:12px;z-index:1;padding:6px 11px;border-radius:999px;background:#ff2d2d;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 18px rgba(255,45,45,.4)}
+.yt .play{position:absolute;left:50%;top:50%;z-index:1;width:64px;height:46px;margin:-23px 0 0 -32px;border-radius:14px;background:#ff0000;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pulse 2.4s ease-in-out infinite}
+.yt .play svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.yt .info{padding:14px 16px 16px;display:flex;align-items:center;gap:14px}
+.yt .info div{flex:1;min-width:0}
+.yt small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff6b6b}
+.yt h3{margin-top:5px;font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.yt .go{flex:none;padding:9px 13px;border-radius:999px;background:#fff;color:#0d0a0a;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+@media (hover:hover){.yt:hover{transform:translateY(-4px);border-color:rgba(255,45,45,.55);box-shadow:0 18px 50px rgba(255,45,45,.18)}.yt:hover .th img{transform:scale(1.04)}}
+.yt:active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){.yt{animation:none;opacity:1}.yt .play{animation:none}}
 </style>
 </head>
 <body>
@@ -116,6 +134,17 @@ footer a:hover{color:#fff}
         <h2>Crie agentes de IA <em>e aprenda a vender.</em></h2>
         <div class="tag">Curso · ganhe dinheiro com IA</div>
         <span class="cta">Quero começar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="yt" href="https://youtu.be/dQiAdW0Dguc" target="_blank" rel="noopener">
+      <div class="th">
+        <img src="img/banner-yt.jpg" alt="Aula: Claude Skills para gerar +1.000 leads/mês no LinkedIn" width="1280" height="720" loading="lazy">
+        <span class="free">Grátis</span>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </div>
+      <div class="info">
+        <div><small>Aula no YouTube</small><h3>Claude Skills para gerar +1.000 leads/mês no LinkedIn, sem tráfego pago</h3></div>
+        <span class="go">Assistir</span>
       </div>
     </a>
   </nav>
