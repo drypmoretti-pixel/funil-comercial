@@ -1289,17 +1289,23 @@ body.sk-travado{overflow:hidden}
 @media (max-width:640px){.dsh{padding:12px}.dsh-painel{padding:14px}.dsh-btn{margin-left:0}}
 
 /* ---------- CRM do aluno: o quadro escuro com tags coloridas da proposta ---------- */
-/* ---------- barra lateral estreita (só ícones), como no painel ---------- */
+/* ---------- barra lateral: estreita (só ícones) por padrão; a setinha abre e fecha ---------- */
+.barra-seta{display:none}
 @media (min-width:781px){
-  :root{--sidebar-w:60px}
-  .sidebar{padding:12px 6px}
-  .sidebar .marca{justify-content:center;padding:0 0 14px}
-  .sidebar .marca img{width:34px;height:34px}
-  .sidebar .marca div,.sidebar .rodape{display:none}
-  .sidebar .nav-item{justify-content:center;padding:12px 0;gap:0}
-  .sidebar .nav-item > span:not(.cont){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .sidebar .nav-item svg{width:21px;height:21px}
-  .sidebar .nav-item .cont{position:absolute;top:2px;right:2px;margin:0;min-width:17px;height:17px;font-size:.6rem}
+  .sidebar .barra-seta{display:flex;align-items:center;justify-content:center;align-self:flex-end;flex-shrink:0;width:32px;height:32px;margin-top:auto;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;padding:0}
+  .sidebar .barra-seta:hover{background:rgba(255,255,255,.16)}
+  .sidebar .barra-seta + .rodape{margin-top:0}
+  :root[data-barra="aberta"] .barra-seta svg{transform:rotate(180deg)}
+  :root:not([data-barra="aberta"]){--sidebar-w:60px}
+  :root:not([data-barra="aberta"]) .sidebar{padding:12px 6px}
+  :root:not([data-barra="aberta"]) .sidebar .barra-seta{align-self:center}
+  :root:not([data-barra="aberta"]) .sidebar .marca{justify-content:center;padding:0 0 14px}
+  :root:not([data-barra="aberta"]) .sidebar .marca img{width:34px;height:34px}
+  :root:not([data-barra="aberta"]) .sidebar .marca div,:root:not([data-barra="aberta"]) .sidebar .rodape{display:none}
+  :root:not([data-barra="aberta"]) .sidebar .nav-item{justify-content:center;padding:12px 0;gap:0}
+  :root:not([data-barra="aberta"]) .sidebar .nav-item > span:not(.cont){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :root:not([data-barra="aberta"]) .sidebar .nav-item svg{width:21px;height:21px}
+  :root:not([data-barra="aberta"]) .sidebar .nav-item .cont{position:absolute;top:2px;right:2px;margin:0;min-width:17px;height:17px;font-size:.6rem}
 }
 #view.largo{max-width:1760px}
 #view.medio{max-width:1360px}
@@ -1445,6 +1451,7 @@ body.sk-travado{overflow:hidden}
   <aside class="sidebar">
     <div class="marca"><img src="../logo-demanda-infinita.png" alt=""><div>Demanda Infinita<small>Mentorados</small></div></div>
     <nav id="nav" aria-label="Navegação principal"></nav>
+    <button class="barra-seta" id="barra-seta" data-act="barra" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="rodape" id="side-rodape"></div>
   </aside>
   <div class="main">
@@ -1645,6 +1652,19 @@ function abrirModal(titulo, html, largo) {
 }
 function fecharModal() { $('#modal-bg').classList.remove('aberto'); $('#modal-body').innerHTML = ''; }
 ACT['modal-fechar'] = fecharModal;
+
+/* ---------- setinha da barra lateral (a escolha fica no navegador) ---------- */
+function barraAberta(aberta) {
+  if (aberta) document.documentElement.setAttribute('data-barra', 'aberta'); else document.documentElement.removeAttribute('data-barra');
+  const b = $('#barra-seta'), rot = aberta ? 'Diminuir o menu' : 'Aumentar o menu';
+  b.title = rot; b.setAttribute('aria-label', rot); b.setAttribute('aria-expanded', String(aberta));
+}
+ACT['barra'] = () => {
+  const aberta = !document.documentElement.hasAttribute('data-barra');
+  barraAberta(aberta);
+  try { localStorage.setItem('portal_barra', aberta ? 'aberta' : ''); } catch (e) { /* sem armazenamento: vale só nesta visita */ }
+};
+barraAberta((() => { try { return localStorage.getItem('portal_barra') === 'aberta'; } catch (e) { return false; } })());
 
 /* ---------- roteador por hash ---------- */
 const rota = () => location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).map(decodeURIComponent);
