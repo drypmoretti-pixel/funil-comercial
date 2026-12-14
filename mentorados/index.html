@@ -1188,17 +1188,6 @@ body.sk-travado{overflow:hidden}
 .sk-ic-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:0;background:none;color:var(--muted);cursor:pointer}.sk-ic-btn:hover{background:var(--field-bg);color:var(--text-primary)}
 .sk-esp{flex:1}
 
-.sk-cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.sk-curso{overflow:hidden;text-decoration:none;display:flex;flex-direction:column;margin:0;transition:box-shadow .15s,transform .15s}.sk-curso:hover{box-shadow:var(--sombra-2);transform:translateY(-2px)}
-.sk-curso-capa{aspect-ratio:16/8;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(125deg,#0B2A86,#1F5FE0)}
-.sk-curso-capa.c1{background:linear-gradient(125deg,#050E2B,#0B2A86)}.sk-curso-capa.c2{background:linear-gradient(125deg,#1F5FE0,#4DA3FF)}.sk-curso-capa.c3{background:linear-gradient(125deg,#1A1F4B,#2E5BD6)}
-.sk-curso-capa span{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.sk-curso-capa b{font-family:var(--f-title);font-size:2.8rem;line-height:1;align-self:flex-end}
-.sk-curso-c{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.sk-curso-c h3{font-size:1rem}.sk-curso-c p{font-size:.8rem;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
-.sk-curso-c small{font-size:.74rem;color:var(--muted);font-weight:700}
-.sk-barra{position:relative;height:16px;border-radius:99px;background:var(--field-bg);overflow:hidden}.sk-barra i{position:absolute;inset:0 auto 0 0;background:var(--sk-azul);border-radius:99px}.sk-barra span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:800;mix-blend-mode:difference;color:#fff}
-
 .sk-cal{padding:14px}
 .sk-cal-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sk-cal-cab>div{display:flex;align-items:center;gap:8px}.sk-cal-cab b{font-family:var(--f-title);text-transform:capitalize}.sk-cal-cab>span{width:60px}
 .sk-semana,.sk-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -1251,6 +1240,72 @@ body.sk-travado{overflow:hidden}
 :root[data-produto="start"] body{background:radial-gradient(1100px 520px at 78% -12%,rgba(31,95,224,.07),transparent 62%),var(--plane)}
 :root[data-produto="start"] .hero{background-image:radial-gradient(520px 260px at 95% 0%,rgba(61,139,255,.38),transparent 65%)}
 :root[data-produto="start"] .btn-primary{box-shadow:0 8px 20px -10px rgba(31,95,224,.7)}
+
+.sk-escrever{cursor:default}
+.sk-minha-foto{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:0 0 auto}
+.sk-minha-foto i{position:absolute;right:-5px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--surface-1);border:1px solid var(--line);font-style:normal;font-size:.62rem;display:flex;align-items:center;justify-content:center}
+.sk-escrever-bt{flex:1;text-align:left;border:0;background:none;color:var(--muted);font-weight:700;font-size:1rem;padding:10px 0;cursor:text}
+.sk-grupo{position:relative}
+.sk-trocar-capa{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.62);color:#fff;font-size:.72rem;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer}
+.sk-grupo-c .sk-btn.cheio + .sk-btn.cheio{margin-top:8px}
+.sk-foto-atual{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 14px}
+
+/* ---------- Dashboard do aluno: igual ao "Funil Comercial" da proposta, em azul ---------- */
+.dsh{background:#101216;border-radius:20px;padding:20px;color:#eaf1ff}
+.dsh-topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:0 2px 16px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.09)}
+.dsh-topo h2{color:#fff;font-size:1.35rem}.dsh-topo small{color:#8b93a5;font-size:.76rem;overflow-wrap:anywhere}
+.dsh-mes{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.dsh-mes b{min-width:140px;text-align:center;font-size:.86rem;color:#fff}
+.dsh-mes button{width:30px;height:30px;border:0;border-radius:50%;background:none;color:#eaf1ff;font-size:1.2rem;cursor:pointer}.dsh-mes button:hover{background:rgba(77,155,255,.25)}
+.dsh-btn{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.16);color:#eaf1ff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.8rem;cursor:pointer}.dsh-btn:hover{background:rgba(255,255,255,.07)}
+.dsh-painel{position:relative;overflow:hidden;border-radius:20px;padding:18px 20px 20px;margin-bottom:22px;container-type:inline-size;border:1px solid rgba(77,155,255,.28);
+  background:radial-gradient(120% 90% at 0% 0%,rgba(63,139,255,.30) 0%,transparent 55%),radial-gradient(90% 80% at 100% 100%,rgba(31,95,224,.20) 0%,transparent 60%),linear-gradient(150deg,#161a22 0%,#1b1f28 55%,#13161d 100%);box-shadow:0 20px 55px rgba(31,95,224,.16),inset 0 1px 0 rgba(255,255,255,.07)}
+.dsh .fn-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dsh-selo{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8ec2ff;background:rgba(77,155,255,.14);border:1px solid rgba(77,155,255,.34);padding:4px 11px;border-radius:999px}
+.dsh .fn-mes{font-size:.8rem;font-weight:700;color:#b4c2dc}
+.fn-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fn-grade .fn-larga{grid-column:span 2}
+@container (min-width:620px){.fn-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (min-width:900px){.fn-grade{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.3fr)}.fn-grade .fn-larga{grid-column:auto}}
+.fn-cel{position:relative;display:flex;flex-direction:column;min-height:164px;padding:14px 11px 13px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.10);min-width:0}
+.fn-cel.bateu{border-color:rgba(77,155,255,.7);background:linear-gradient(160deg,rgba(77,155,255,.24),rgba(31,95,224,.06));box-shadow:0 8px 28px rgba(31,95,224,.25)}
+.fn-check{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#4d9bff;color:#04122e;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:900}
+.fn-rot{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:4.7em;font-size:.63rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#b4c2dc;line-height:1.25}
+.fn-idx{flex:none;font-size:.6rem;font-weight:800;color:#8ec2ff;background:rgba(77,155,255,.16);border-radius:999px;padding:1px 6px}
+.dsh .fn-val{margin-top:10px;font-family:var(--f-title);font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dsh .fn-val.moeda{font-size:1.32rem;line-height:1.55}
+.fn-sub{margin-top:5px;font-size:.75rem;color:#b4c2dc}
+.fn-rodape{margin-top:auto;padding-top:12px}
+.fn-meta{display:inline-block;font-size:.69rem;font-weight:700;color:#8ec2ff;background:rgba(77,155,255,.14);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.fn-barra{height:6px;border-radius:99px;background:rgba(255,255,255,.10);margin-top:9px;overflow:hidden}.fn-barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1f5fe0,#8ec2ff);box-shadow:0 0 12px rgba(77,155,255,.6)}
+.fn-nota{display:inline-block;font-size:.69rem;font-weight:600;color:rgba(234,241,255,.55);line-height:1.35}
+.dsh .fv-sub{margin:2px 0 20px;font-size:.84rem;color:#b4c2dc}
+.fv-funil{display:flex;align-items:center;height:230px}
+.fv-bloco{flex:0 0 19%;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 18px;border-radius:16px;z-index:1;background:linear-gradient(165deg,rgba(77,155,255,.34),rgba(31,95,224,.10));border:1px solid rgba(77,155,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -16px rgba(31,95,224,.6)}
+.fv-bloco.fim{background:linear-gradient(165deg,rgba(77,155,255,.58),rgba(31,95,224,.24));border-color:rgba(142,194,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 44px -8px rgba(77,155,255,.65)}
+.fv-rot{font-size:.63rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b4c2dc}
+.dsh .fv-num{font-family:var(--f-title);font-size:3rem;font-weight:800;letter-spacing:-.035em;line-height:1;color:#fff}
+.fv-sub2{font-size:.76rem;color:#b4c2dc}
+.fv-liga{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(77,155,255,.24),rgba(77,155,255,.06))}
+.fv-taxa{display:inline-flex;flex-direction:column;align-items:center;padding:7px 14px;border-radius:14px;background:rgba(7,12,24,.74);border:1px solid rgba(77,155,255,.45)}
+.dsh .fv-taxa b{font-size:1.15rem;font-weight:800;color:#8ec2ff;line-height:1.1}.fv-taxa small{font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#b4c2dc}
+.fv-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}
+.fv-chip{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:#d6e2f8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px}.dsh .fv-chip b{color:#fff}
+.fv-chip.ruim{background:rgba(240,101,95,.12);border-color:rgba(240,101,95,.38);color:#ffcfcc}
+.fv-vazio{padding:20px 2px;color:#b4c2dc;font-size:.9rem}
+@container (max-width:619px){.fv-funil{flex-direction:column;height:auto;align-items:stretch}.fv-bloco{flex:none;width:max(64%,calc(var(--p) * 1%));height:auto!important;margin:0 auto;flex-direction:row;align-items:baseline;justify-content:space-between}.fv-liga{height:46px!important;flex:none;clip-path:none!important;background:none}.dsh .fv-num{font-size:2rem}}
+.dsh-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}.dsh-duas .dsh-painel{margin:0}
+.dsh .crm-barra-l .rot{color:#d6e2f8}.dsh .crm-barra-l b{color:#fff}.dsh .crm-barra-l .trilho{background:rgba(255,255,255,.08);border-radius:99px}.dsh .crm-barra-l i{background:linear-gradient(90deg,#1f5fe0,#8ec2ff)}
+@media (max-width:640px){.dsh{padding:12px}.dsh-painel{padding:14px}.dsh-btn{margin-left:0}}
+
+/* ---------- CRM do aluno: o quadro escuro com tags coloridas da proposta ---------- */
+:root[data-produto="start"] .crm-quadro{background:#101216;border-radius:16px;padding:10px}
+:root[data-produto="start"] .crm-col{background:#1a1d23;border:1px solid rgba(255,255,255,.09);color:#eaf1ff}
+:root[data-produto="start"] .crm-col-cab,:root[data-produto="start"] .crm-col-cab .muted{color:#eaf1ff}
+:root[data-produto="start"] .crm-col.sobre{border-color:#4d9bff}
+:root[data-produto="start"] .crm-card{background:#22262e;border:1px solid rgba(255,255,255,.09);color:#fff}
+:root[data-produto="start"] .crm-card .crm-nome{color:#fff}
+:root[data-produto="start"] .crm-col .crm-info{color:#9aa4b8}
+:root[data-produto="start"] .crm-tag{background:hsl(var(--h,215) 72% 62%);color:#0b0d12;border:0;border-radius:99px;font-weight:800;padding:2px 9px;display:inline-block}
 </style>
 </head>
 <body>
@@ -4941,10 +4996,11 @@ function crmBola(l) {
   const [cls, tit] = !l.proxima_data ? ['sem', 'Sem próximo passo marcado'] : l.proxima_data < hojeISO() ? ['atrasada', 'Atrasado'] : l.proxima_data === hojeISO() ? ['hoje', 'Para hoje'] : ['futura', 'Agendado'];
   return `<span class="crm-dot ${cls}" title="${tit}"></span>`;
 }
+const crmMatiz = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };   // cor da tag da isca
 function crmCartaoLead(l) {
   const l2 = [l.cargo, l.telefone].filter(Boolean).join(' · '), l3 = [l.empresa, Number(l.valor) ? crmRS(l.valor) : ''].filter(Boolean).join(' · ');
   return `<div class="crm-card" draggable="${!crmSoLeitura()}" data-lead="${l.id}" data-act="crm-abrir" tabindex="0" role="button">
-    ${l.origem ? `<span class="crm-tag">${esc(l.origem)}</span>` : ''}
+    ${l.origem ? `<span class="crm-tag" style="--h:${crmMatiz(l.origem)}">${esc(l.origem)}</span>` : ''}
     <div class="crm-nome">${l.status === 'aberto' ? crmBola(l) : ''}${esc(l.nome)}</div>
     ${l2 ? `<div class="crm-info">${esc(l2)}</div>` : ''}${l3 ? `<div class="crm-info">${esc(l3)}</div>` : ''}</div>`;
 }
@@ -5003,6 +5059,7 @@ function crmFicha(l) {
     <div class="crm-acoes"><button class="btn btn-primary" type="submit">Salvar</button>
       ${crmZap(l.telefone) ? `<a class="btn" target="_blank" rel="noopener" href="${esc(crmZap(l.telefone))}">Abrir WhatsApp</a>` : ''}
       ${n ? '' : l.status === 'aberto' ? `<button type="button" class="btn" data-act="crm-ganho" data-id="${l.id}">Ganho</button><button type="button" class="btn btn-danger" data-act="crm-perder" data-id="${l.id}">Perdido</button>` : `<button type="button" class="btn" data-act="crm-reabrir" data-id="${l.id}">Reabrir (${l.status}${l.motivo_perda ? ': ' + esc(l.motivo_perda) : ''})</button>`}
+      ${!n && ehAluno(CRM.ctx) && l.reuniao_em && !l.realizada_em ? `<button type="button" class="btn" data-act="crm-noshow" data-id="${l.id}">${l.no_show_em ? 'Desfazer no-show' : 'Não compareceu (no-show)'}</button>` : ''}
       ${n ? '' : `<button type="button" class="btn-link" data-act="crm-excluir" data-id="${l.id}">excluir</button>`}</div>
     <div id="crm-motivo" hidden><label class="lbl">Por que perdeu?</label><div class="chips-filtro">${CRM_MOTIVOS.map(m => `<button type="button" class="chip-btn" data-act="crm-motivo" data-id="${l.id}" data-m="${m}">${m}</button>`).join('')}</div></div></form>
     ${respostas.length ? `<h3>Respostas do formulário</h3><dl class="crm-resp">${respostas.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}
@@ -5027,6 +5084,7 @@ SUB['crm-salvar'] = async f => {
 };
 async function crmDesfecho(el, patch, nota) { if (crmTrava()) return; await crmGravar(crmDe(el), patch, nota); fecharModal(); toast('Salvo.'); }
 ACT['crm-ganho'] = el => { const v = $('#cl-valor').value; return crmDesfecho(el, { status: 'ganho', ...(v ? { valor: v } : {}) }, 'Marcado como ganho'); };
+ACT['crm-noshow'] = el => { const l = crmDe(el); return crmDesfecho(el, { no_show_em: l.no_show_em ? null : new Date().toISOString() }, l.no_show_em ? 'No-show desfeito' : 'Não compareceu à reunião'); };
 ACT['crm-perder'] = () => { $('#crm-motivo').hidden = false; };
 ACT['crm-motivo'] = el => crmDesfecho(el, { status: 'perdido', motivo_perda: el.dataset.m }, 'Perdido: ' + el.dataset.m);
 ACT['crm-reabrir'] = el => crmDesfecho(el, { status: 'aberto', motivo_perda: null }, 'Reaberto');
@@ -5078,6 +5136,7 @@ function crmBarras(itens) {
 }
 const crmContar = (lista, k) => Object.entries(lista.reduce((a, l) => { const x = l[k] || 'Não informado'; a[x] = (a[x] || 0) + 1; return a; }, Object.create(null))).sort((a, b) => b[1] - a[1]).slice(0, 8);
 async function vMetricas(ctx) {
+  if (ehAluno(ctx)) return vDashStart(ctx);   // aluno: o painel igual ao da proposta
   CRM.ctx = ctx; CRM.leads = await crmLer(ctx);
   const [de, ate] = crmJanela(), no = k => CRM.leads.filter(l => { if (!l[k]) return false; const t = new Date(l[k]).getTime(); return t >= de && t < ate; });
   const leads = no('created_at'), mql = no('mql_em'), ag = no('reuniao_em'), re = no('realizada_em'), vd = no('ganho_em'), pd = no('perdido_em');
@@ -5371,9 +5430,9 @@ async function montarChatAula(ctx, a, mod) {
    ===================================================================== */
 const COM_CURSO = 'demanda-start';
 const COM_BUCKET = 'cli-comunidade';
-const COM_CATS = { geral: ['💬', 'Discussão geral'], apresente: ['👋', 'Apresente-se'], vitorias: ['🏆', 'Vitórias'], duvidas: ['🙋', 'Dúvidas'], avisos: ['📢', 'Avisos'] };
+const COM_CATS = { geral: ['💬', 'Discussão geral'], avisos: ['📢', 'Avisos'] };
 const COM_NIVEIS = [0, 5, 20, 65, 155, 515, 2015, 8015, 33015];
-const COM_ABAS = [['', 'Comunidade'], ['aulas', 'Sala de aula'], ['calendario', 'Calendário'], ['membros', 'Membros'], ['rankings', 'Rankings'], ['sobre', 'Sobre']];
+const COM_ABAS = [['', 'Comunidade'], ['calendario', 'Calendário'], ['membros', 'Membros'], ['rankings', 'Rankings'], ['sobre', 'Sobre']];
 const COM_SOBRE = 'O primeiro passo da Demanda Infinita: aprenda a criar agentes e fechar seus primeiros clientes.';
 const K = { ctx: null, d: null, membros: [], porId: {}, urls: {}, aulas: {}, filtro: 'todos', ordem: 'recentes', busca: '', mostrar: 20, aberto: null, timer: null, novo: null, membrosFiltro: 'todos', mes: null, eventos: [] };
 
@@ -5422,7 +5481,7 @@ const naoLido = m => { const r = K.d.reps[m.id], ult = r ? r[r.length - 1] : m; 
 const catDe = m => m.aula_id ? ['🎓', 'Dúvida de aula'] : COM_CATS[m.categoria] || COM_CATS.geral;
 function comFiltrados() {
   const busca = K.busca.trim().toLowerCase();
-  let l = K.d.tops.filter(m => K.filtro === 'aulas' ? !!m.aula_id : !m.aula_id && (K.filtro === 'todos' || m.categoria === K.filtro));
+  let l = K.d.tops.filter(m => K.filtro === 'todos' ? true : K.filtro === 'aulas' ? !!m.aula_id : !m.aula_id && (K.filtro === 'avisos' ? m.categoria === 'avisos' : m.categoria !== 'avisos'));
   if (busca) l = K.d.tops.filter(m => [m.titulo, m.corpo, m.autor_nome, ...(K.d.reps[m.id] || []).map(r => r.corpo)].join(' ').toLowerCase().includes(busca));
   if (K.ordem === 'curtidos') l = [...l].sort((a, b) => curtidasDe(b.id) - curtidasDe(a.id));
   else if (K.ordem === 'semresposta') l = l.filter(m => !K.d.reps[m.id]);
@@ -5583,15 +5642,15 @@ async function comEnviarImagem(img) {
 function comNovo(categoria) {
   if (!podeEscrever(K.ctx)) { toast('No modo de visualização não dá para publicar.'); return; }
   K.novo = { imagens: [] };
-  const adm = S.admin, modelo = categoria === 'apresente' ? 'Sou [seu nome], trabalho com [o que você faz] em [cidade].\nO resultado que eu quero destravar com o Demanda Start é: ' : '';
+  const adm = S.admin;
   comJanela('sk-novo', `<div class="sk-jan-cab">${comAvatar({ perfil_id: S.user.id, autor_nome: (S.perfil && S.perfil.nome) || 'Eu', autor_equipe: adm }, 36, true)}<div class="sk-cab-tx"><small>Publicando na comunidade <b>Demanda Start</b></small></div><button class="sk-x" data-act="sk-fechar" aria-label="Fechar">${skIc('fechar', 20)}</button></div>
     <input type="text" id="sk-n-tit" maxlength="160" placeholder="Título" aria-label="Título">
-    <textarea id="sk-n-tx" rows="7" maxlength="4000" placeholder="Tire uma dúvida, conte uma vitória ou peça feedback…" aria-label="Texto do post">${esc(modelo)}</textarea>
+    <textarea id="sk-n-tx" rows="7" maxlength="4000" placeholder="Tire uma dúvida, conte uma vitória ou peça feedback…" aria-label="Texto do post"></textarea>
     <div id="sk-n-prev" class="sk-prev"></div>
     <input type="url" id="sk-n-video" maxlength="500" placeholder="Cole o link do vídeo (YouTube, Loom ou Vimeo)" aria-label="Link do vídeo" hidden>
     <div class="sk-n-rod"><label class="sk-ic-btn" title="Adicionar imagem">${skIc('img', 20)}<input type="file" id="sk-n-file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden><span class="sr-only">Adicionar imagem</span></label>
       <button class="sk-ic-btn" data-act="sk-video" title="Adicionar vídeo" aria-label="Adicionar vídeo">${skIc('video', 20)}</button>
-      <select id="sk-n-cat" aria-label="Categoria">${Object.entries(COM_CATS).filter(([k]) => adm || k !== 'avisos').map(([k, [ic, n]]) => `<option value="${k}" ${k === (categoria || 'geral') ? 'selected' : ''}>${ic} ${n}</option>`).join('')}</select>
+      <select id="sk-n-cat" aria-label="Categoria" ${adm ? '' : 'hidden'}>${Object.entries(COM_CATS).filter(([k]) => adm || k !== 'avisos').map(([k, [ic, n]]) => `<option value="${k}" ${k === (categoria || 'geral') ? 'selected' : ''}>${ic} ${n}</option>`).join('')}</select>
       <span class="sk-esp"></span><button class="sk-btn" data-act="sk-fechar">Cancelar</button><button class="sk-btn primario" data-act="sk-publicar">Publicar</button></div>`, 'Novo post');
   $('#sk-n-file').addEventListener('change', async ev => {
     for (const f of [...ev.target.files]) {
@@ -5626,8 +5685,10 @@ ACT['sk-publicar'] = el => ocupado(el, async () => {
 /* ---------- meu perfil ---------- */
 ACT['sk-perfil'] = () => {
   const eu = K.porId[S.user.id] || {};
+  const foto = (eu.foto && comUrl(eu.foto)) || (S.admin ? 'start/igor.jpg' : '');
   abrirModal('Meu perfil na comunidade', `<form data-sub="sk-perfil">
-    <div class="campo"><label class="lbl" for="sk-p-foto">Sua foto</label><input type="file" id="sk-p-foto" accept="image/jpeg,image/png,image/webp"><div class="hint">Aparece nos seus posts, comentários e no ranking.</div></div>
+    ${foto ? `<img class="sk-foto-atual" src="${esc(foto)}" alt="Sua foto atual">` : ''}
+    <div class="campo"><label class="lbl" for="sk-p-foto">Escolher nova foto</label><input type="file" id="sk-p-foto" accept="image/jpeg,image/png,image/webp"><div class="hint">Aparece nos seus posts, comentários e no ranking.</div></div>
     <div class="campo"><label class="lbl" for="sk-p-bio">O que você faz (uma frase)</label><input type="text" id="sk-p-bio" maxlength="160" value="${esc(eu.bio || '')}" placeholder="Ex.: ajudo clínicas a encher a agenda"></div>
     <button class="btn btn-primary" type="submit">Salvar perfil</button></form>`);
 };
@@ -5637,6 +5698,18 @@ SUB['sk-perfil'] = async () => {
   await rpc('cli_com_perfil_salvar', { p_foto: foto, p_bio: bio });
   if (foto && antiga) await sb.storage.from(COM_BUCKET).remove([antiga]);
   fecharModal(); toast('Perfil salvo.'); render({ silencioso: true });
+};
+
+CHG['sk-capa'] = async el => {
+  const arq = el.files[0]; if (!arq) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(arq.type)) { toast('Use uma imagem JPG, PNG ou WEBP.', true); return; }
+  const img = await comReduzir(arq, 1600);
+  const caminho = `comunidade-${Date.now()}.jpg`;
+  const { error } = await sb.storage.from('cli-capas').upload(caminho, img.blob, { contentType: 'image/jpeg' });
+  if (error) throw error;
+  const url = sb.storage.from('cli-capas').getPublicUrl(caminho).data.publicUrl;
+  await q(sb.from('cli_aula_modulos').update({ com_capa_url: url }).eq('id', Number(el.dataset.mod)));
+  toast('Capa trocada.'); await render({ silencioso: true });
 };
 
 /* ---------- filtros e busca ---------- */
@@ -5652,16 +5725,17 @@ document.addEventListener('input', ev => {
 function comLateral(ctx, mod) {
   const equipe = K.membros.filter(m => m.equipe).length, on = K.membros.filter(online).length;
   const top = K.membros.filter(m => !m.equipe && m.pontos_30 > 0).sort((a, b) => b.pontos_30 - a.pontos_30).slice(0, 5);
-  const capa = urlSegura(mod && mod.capa_url), adm = ctx.modo === 'admin';
+  const capa = urlSegura(mod && (mod.com_capa_url || mod.capa_url)), adm = ctx.modo === 'admin';
   return `<aside class="sk-lado">
     <div class="sk-card sk-grupo">${capa ? `<img class="sk-capa" src="${esc(capa)}" alt="Demanda Start">` : ''}
+      ${adm && mod ? `<label class="sk-trocar-capa">📷 Trocar capa<input type="file" data-chg="sk-capa" data-mod="${mod.id}" accept="image/jpeg,image/png,image/webp" hidden></label>` : ''}
       <div class="sk-grupo-c"><h3>Demanda Start</h3><small>Comunidade privada dos alunos</small><p>${esc(COM_SOBRE)}</p>
-        <a class="sk-linha" href="${comLink(ctx, 'aulas')}">🎓 Ir para as aulas</a>
+        <a class="sk-linha" href="${adm ? '#/admin/start' : lnk(ctx, 'start')}">🎓 Ir para as aulas</a>
         <a class="sk-linha" href="${MATERIAIS_URL}" target="_blank" rel="noopener noreferrer">🧰 Central de materiais</a>
         ${adm ? '' : `<a class="sk-linha" href="${lnk(ctx, 'start/depoimentos')}">🎁 Envie um depoimento e ganhe 1 h individual</a>`}
         <div class="sk-nums"><a href="${comLink(ctx, 'membros')}"><b>${K.membros.length}</b><span>${K.membros.length === 1 ? 'Membro' : 'Membros'}</span></a><a href="${comLink(ctx, 'membros')}"><b>${on}</b><span>Online</span></a><a href="${comLink(ctx, 'membros')}"><b>${equipe}</b><span>Equipe</span></a></div>
         <div class="sk-pilha">${K.membros.slice(0, 8).map(m => comAvatar(m, 30, true)).join('')}</div>
-        ${adm ? '<button class="sk-btn cheio" data-act="aluno-add">Adicionar aluno</button>' : '<button class="sk-btn cheio" data-act="sk-perfil">Editar meu perfil</button>'}</div></div>
+        <button class="sk-btn cheio" data-act="sk-perfil">Trocar minha foto</button>${adm ? '<button class="sk-btn cheio" data-act="aluno-add">Adicionar aluno</button>' : ''}</div></div>
     <div class="sk-card sk-rank"><h4>Ranking (30 dias)</h4>${top.length ? top.map((m, i) => `<div class="sk-rank-l"><span class="sk-pos p${i + 1}">${i + 1}</span>${comAvatar(m, 32)}<span class="sk-rank-n">${esc(m.nome)}</span><b>+${m.pontos_30}</b></div>`).join('') : '<p class="sk-mini">Cada curtida que você recebe vale 1 ponto. Publique e entre no ranking.</p>'}
       <a class="sk-ver" href="${comLink(ctx, 'rankings')}">Ver todos os rankings</a></div></aside>`;
 }
@@ -5674,24 +5748,12 @@ function comEventoAviso(ctx) {
 }
 function comFeed(ctx) {
   const eu = { perfil_id: S.user.id, autor_nome: (S.perfil && S.perfil.nome) || 'Eu', autor_equipe: S.admin };
-  const chips = [['todos', '', 'Todos'], ...Object.entries(COM_CATS).map(([k, [ic, n]]) => [k, ic, n]), ['aulas', '🎓', 'Dúvidas das aulas']];
-  return `${podeEscrever(ctx) ? `<button class="sk-card sk-escrever" data-act="sk-novo">${comAvatar(eu, 40, true)}<span>Escreva algo</span></button>` : '<div class="sk-card sk-vazio">Modo de visualização: aqui não dá para publicar.</div>'}
+  const chips = [['todos', '', 'Todos'], ['avisos', '📢', 'Avisos'], ['aulas', '🎓', 'Dúvidas das aulas'], ['geral', '💬', 'Discussão geral']];
+  return `${podeEscrever(ctx) ? `<div class="sk-card sk-escrever"><button class="sk-minha-foto" data-act="sk-perfil" title="Trocar minha foto" aria-label="Trocar minha foto">${comAvatar(eu, 40, true)}<i>📷</i></button><button class="sk-escrever-bt" data-act="sk-novo">Escreva algo</button></div>` : '<div class="sk-card sk-vazio">Modo de visualização: aqui não dá para publicar.</div>'}
     ${comEventoAviso(ctx)}
     <div class="sk-filtros"><div class="sk-chips">${chips.map(([k, ic, n]) => `<button class="sk-chip ${K.filtro === k ? 'ativa' : ''}" data-act="sk-filtro" data-f="${k}">${ic} ${n}</button>`).join('')}</div>
       <select data-chg="sk-ordem" aria-label="Ordenar">${[['recentes', 'Recentes'], ['curtidos', 'Mais curtidos'], ['semresposta', 'Sem resposta']].map(([k, n]) => `<option value="${k}" ${K.ordem === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
     <div id="sk-lista">${comListaHtml()}</div>`;
-}
-function comSalaDeAula(ctx, mod, prog) {
-  if (!mod || !mod.aulas.length) return '<div class="sk-card sk-vazio">As aulas estão chegando.</div>';
-  const blocos = []; mod.aulas.forEach(a => { const nome = a.bloco || 'Aulas'; let g = blocos.find(x => x.nome === nome); if (!g) blocos.push(g = { nome, aulas: [] }); g.aulas.push(a); });
-  const visto = a => !!(prog[a.id] && prog[a.id].assistida_em);
-  return `<div class="sk-cursos">${blocos.map((g, i) => {
-    const partes = g.nome.split(' · '), titulo = partes.length > 1 ? partes.slice(1).join(' · ') : g.nome, rot = partes.length > 1 ? partes[0] : 'Demanda Start';
-    const v = g.aulas.filter(visto).length, pct = Math.round(v / g.aulas.length * 100), prox = g.aulas.find(a => !visto(a)) || g.aulas[0];
-    return `<a class="sk-card sk-curso" href="${lnkS(ctx, 'aulas/' + prox.id)}"><div class="sk-curso-capa c${i % 4}"><span>${esc(rot)}</span><b>${pad((rot.match(/\d+/) || [i + 1])[0])}</b></div>
-      <div class="sk-curso-c"><h3>${esc(titulo)}</h3><p>${esc(g.aulas.map(a => a.titulo.replace(/^Aula \d+\s*[.—-]?\s*/i, '')).join(' · '))}</p>
-        <small>${g.aulas.length} ${g.aulas.length === 1 ? 'aula' : 'aulas'}</small><div class="sk-barra"><i style="width:${pct}%"></i><span>${pct}%</span></div></div></a>`; }).join('')}
-    <a class="sk-card sk-curso" href="${MATERIAIS_URL}" target="_blank" rel="noopener noreferrer"><div class="sk-curso-capa c1"><span>Downloads</span><b>🧰</b></div><div class="sk-curso-c"><h3>Central de materiais</h3><p>Checklists, modelos e skills prontos, organizados por módulo e por aula.</p><small>Abrir ↗</small></div></a></div>`;
 }
 function comCalendario(ctx) {
   const hoje = new Date(), mes = K.mes || (K.mes = new Date(hoje.getFullYear(), hoje.getMonth(), 1));
@@ -5729,9 +5791,9 @@ function comRankings() {
     <p class="sk-mini" style="margin:4px 2px 12px">Cada curtida que outra pessoa dá no seu post ou comentário vale 1 ponto.</p>
     <div class="sk-rankings">${coluna('Últimos 7 dias', 'pontos_7')}${coluna('Últimos 30 dias', 'pontos_30')}${coluna('Desde o começo', 'pontos')}</div>`;
 }
-const comSobre = mod => `<div class="sk-card sk-sobre">${urlSegura(mod && mod.capa_url) ? `<img class="sk-capa" src="${esc(urlSegura(mod.capa_url))}" alt="Demanda Start">` : ''}
+const comSobre = mod => `<div class="sk-card sk-sobre">${urlSegura(mod && (mod.com_capa_url || mod.capa_url)) ? `<img class="sk-capa" src="${esc(urlSegura(mod.com_capa_url || mod.capa_url))}" alt="Demanda Start">` : ''}
   <div class="sk-sobre-c"><h2>Demanda Start</h2><p>${esc(COM_SOBRE)}</p>
-    <h4>Como aproveitar</h4><ol><li>Siga as aulas na ordem, módulo por módulo, na <b>Sala de aula</b>.</li><li>Colocou em prática? Conte em <b>🏆 Vitórias</b> o que você fez e o que aconteceu.</li><li>Travou numa aula? Pergunte no chat embaixo da própria aula. Dúvida geral vai em <b>🙋 Dúvidas</b>.</li></ol>
+    <h4>Como tirar dúvidas</h4><ol><li>Travou numa aula? Pergunte no chat embaixo da própria aula. Ela aparece aqui em <b>🎓 Dúvidas das aulas</b>.</li><li>Dúvida geral ou conquista para contar vai em <b>💬 Discussão geral</b>.</li><li>Os recados da equipe ficam em <b>📢 Avisos</b>.</li></ol>
     <h4>Combinados</h4><ul><li>Respeito sempre. Aqui ninguém nasceu sabendo.</li><li>Sem propaganda nem venda para os colegas.</li><li>O que é contado aqui fica aqui.</li></ul></div></div>`;
 
 /* ---------- a tela ---------- */
@@ -5749,15 +5811,14 @@ async function vComunidade(ctx) {
   K.ctx = ctx;
   const [a0, a1] = ctx.args;
   const aba = COM_ABAS.some(x => x[0] === a0) ? a0 : '';
-  const [{ mod }, evs, perfil] = await Promise.all([startModulo(ctx),
-    q(sb.from('cli_eventos').select('*').gte('inicio', new Date(Date.now() - 62 * 864e5).toISOString()).order('inicio')), perfilAlvo(ctx),
+  const [{ mod }, evs] = await Promise.all([startModulo(ctx),
+    q(sb.from('cli_eventos').select('*').gte('inicio', new Date(Date.now() - 62 * 864e5).toISOString()).order('inicio')),
     ctx.modo === 'preview' ? null : rpc('cli_com_presenca').catch(() => {})]);
   K.eventos = evs.filter(e => vePublico(e, 'aluno'));
   K.aulas = {}; (mod ? mod.aulas : []).forEach((a, i) => { K.aulas[a.id] = { n: i + 1, titulo: a.titulo }; });
   await comCarregarMembros();
   let corpo, lado = false;
-  if (aba === 'aulas') corpo = comSalaDeAula(ctx, mod, await progressoMapa(perfil));
-  else if (aba === 'calendario') corpo = comCalendario(ctx);
+  if (aba === 'calendario') corpo = comCalendario(ctx);
   else if (aba === 'membros') { corpo = comMembrosHtml(); lado = true; }
   else if (aba === 'rankings') corpo = comRankings();
   else if (aba === 'sobre') { corpo = comSobre(mod); lado = true; }
@@ -5785,7 +5846,7 @@ async function extrasInicioAluno(ctx) {
       q(sb.from('cli_depoimentos').select('id').eq('perfil_id', perfil).limit(1))]);
     const passos = [
       ['Assista à primeira aula', Object.values(prog).some(p => p.assistida_em), lnk(ctx, 'start')],
-      ['Apresente-se na comunidade', posts.length > 0, lnk(ctx, 'comunidade/novo/apresente')],
+      ['Faça seu primeiro post na comunidade', posts.length > 0, lnk(ctx, 'comunidade/novo')],
       ['Coloque sua foto no perfil', !!(meuPerfil && meuPerfil.foto), lnk(ctx, 'comunidade')],
       ['Faça o primeiro lead cair no seu CRM', leads.length > 0, lnk(ctx, 'formulario')],
       ['Conte um resultado e ganhe 1 h individual', deps.length > 0, lnk(ctx, 'start/depoimentos')]];
@@ -5820,6 +5881,93 @@ async function notifsComunidade(out) {
     if (titulo) out.push({ chave: `com-${m.id}`, sec: 'Comunidade', titulo, desc: sobre, quando: new Date(m.created_at), href: base + topo.id });
   });
 }
+/* =====================================================================
+   DASHBOARD DO ALUNO — o mesmo desenho do "Funil Comercial" que aparece na proposta do Demanda Start
+   (Funil do mês com 7 cartões + Funil de reuniões), em azul, com os leads do CRM do próprio aluno.
+   Desenho copiado do painel (painel-demo/index.html): classes fn-* e fv-*, aqui sob .dsh.
+   Metas em `cli_crm_metas` (sem linha = padrão abaixo); no-show em `cli_leads.no_show_em`.
+   ===================================================================== */
+const DSH_METAS = { leads: 100, mql: 40, reunioes: 10, vendas: 2, faturamento: 3000 };
+const DSH = { mes: null, metas: DSH_METAS };
+const dshRS = v => 'R$ ' + Math.round(Number(v) || 0).toLocaleString('pt-BR');
+const dshRSCurto = v => v >= 1000 ? 'R$ ' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : dshRS(v);
+const dshPct = (a, b) => b ? Math.round(a / b * 100) : null;
+const dshTaxa = t => t === null ? '—' : t + '%';
+
+function dshNumeros() {
+  const ini = DSH.mes.getTime(), fim = new Date(DSH.mes.getFullYear(), DSH.mes.getMonth() + 1, 1).getTime();
+  const no = k => CRM.leads.filter(l => { if (!l[k]) return false; const t = new Date(l[k]).getTime(); return t >= ini && t < fim; });
+  const vendas = no('ganho_em'), fat = vendas.reduce((s, l) => s + Number(l.valor || 0), 0);
+  const mesa = CRM.leads.filter(l => l.status === 'aberto' && Number(l.valor) > 0);
+  return { leads: no('created_at').length, mql: no('mql_em').length, agendadas: no('reuniao_em').length, realizadas: no('realizada_em').length,
+    noShow: no('no_show_em').filter(l => !l.realizada_em).length, vendas: vendas.length, fat, ticket: vendas.length ? fat / vendas.length : 0,
+    mesa: mesa.length, valorMesa: mesa.reduce((s, l) => s + Number(l.valor), 0), perdidos: no('perdido_em') };
+}
+function dshCartoes(n) {
+  const m = DSH.metas;
+  const passos = [
+    { rot: 'Leads geral', val: n.leads, sub: 'preencheram uma isca no mês', atual: n.leads, meta: m.leads },
+    { rot: 'Leads MQL', val: n.mql, sub: n.leads ? `${dshPct(n.mql, n.leads)}% dos leads` : 'cargo de decisão', atual: n.mql, meta: m.mql },
+    { rot: 'Reuniões do mês', val: `${n.realizadas}/${n.agendadas}`, sub: 'realizadas / agendadas', atual: n.agendadas, meta: m.reunioes },
+    { rot: 'Negociação na mesa', val: n.mesa, sub: dshRS(n.valorMesa), nota: 'em aberto agora, qualquer mês' },
+    { rot: 'Vendas fechadas', val: n.vendas, sub: dshRS(n.fat), atual: n.vendas, meta: m.vendas },
+    { rot: 'Ticket médio', val: dshRS(n.ticket), moeda: true, sub: `${n.vendas} venda(s) no mês`, nota: 'valor médio por venda' },
+    { rot: 'Faturamento', val: dshRS(n.fat), moeda: true, sub: !m.faturamento ? 'no mês' : n.fat >= m.faturamento ? 'meta batida' : `faltam ${dshRS(m.faturamento - n.fat)}`,
+      atual: n.fat, meta: m.faturamento, chip: 'Meta: ' + dshRSCurto(m.faturamento), larga: true },
+  ];
+  return passos.map((p, i) => {
+    const tem = p.meta > 0, pct = tem ? Math.min(100, p.atual / p.meta * 100) : 0, bateu = tem && p.atual >= p.meta;
+    return `<div class="fn-cel${bateu ? ' bateu' : ''}${p.larga ? ' fn-larga' : ''}">${bateu ? '<span class="fn-check">✓</span>' : ''}
+      <div class="fn-rot"><span class="fn-idx">${pad(i + 1)}</span>${p.rot}</div>
+      <div class="fn-val${p.moeda ? ' moeda' : ''}">${p.val}</div><div class="fn-sub">${p.sub}</div>
+      <div class="fn-rodape">${tem ? `<span class="fn-meta">${p.chip || 'Meta: ' + p.meta}</span><div class="fn-barra"><i style="width:${pct}%"></i></div>` : `<span class="fn-nota">${p.nota || ''}</span>`}</div></div>`;
+  }).join('');
+}
+function dshFunil(n) {
+  const ag = n.agendadas, re = n.realizadas, ve = n.vendas;
+  if (!ag) return '<div class="fv-vazio">Nenhuma reunião agendada neste mês ainda. O funil aparece assim que a primeira entrar.</div>';
+  // altura proporcional ao volume, com piso pra caber o número; os trapézios ligam um bloco ao outro
+  const H = 230, MIN = 104, alt = x => Math.min(H, Math.max(MIN, Math.round(H * x / ag))), hs = [H, alt(re), alt(ve)];
+  const poli = (a, b) => `polygon(0 ${(H - a) / 2}px, 100% ${(H - b) / 2}px, 100% ${(H + b) / 2}px, 0 ${(H + a) / 2}px)`;
+  const bloco = (cls, rot, x, sub, h) => `<div class="fv-bloco ${cls}" style="height:${h}px;--p:${Math.round(h / H * 100)}"><span class="fv-rot">${rot}</span><b class="fv-num">${x}</b><span class="fv-sub2">${sub}</span></div>`;
+  const liga = (a, b, taxa, rot) => `<div class="fv-liga" style="clip-path:${poli(a, b)}"><span class="fv-taxa"><b>${dshTaxa(taxa)}</b><small>${rot}</small></span></div>`;
+  return `<div class="fv-funil">${bloco('', 'Agendadas', ag, 'reuniões marcadas', hs[0])}${liga(hs[0], hs[1], dshPct(re, ag), 'compareceram')}${bloco('', 'Realizadas', re, 'aconteceram', hs[1])}${liga(hs[1], hs[2], dshPct(ve, re), 'conversão')}${bloco('fim', 'Vendas', ve, 'fechadas no mês', hs[2])}</div>
+    <div class="fv-chips"><span class="fv-chip ruim">⊘ No-show <b>${n.noShow}</b> · ${dshTaxa(dshPct(n.noShow, ag))} das agendadas</span><span class="fv-chip">Vendas sobre agendadas <b>${dshTaxa(dshPct(ve, ag))}</b></span></div>`;
+}
+async function vDashStart(ctx) {
+  CRM.ctx = ctx;
+  const h = new Date(); if (!DSH.mes) DSH.mes = new Date(h.getFullYear(), h.getMonth(), 1);
+  const [leads, metas, login] = await Promise.all([crmLer(ctx), q(sb.from('cli_crm_metas').select('*').eq('cliente_id', ctx.clienteId)),
+    getCliente(ctx.clienteId)]);
+  CRM.leads = leads; DSH.metas = metas[0] || DSH_METAS;
+  const n = dshNumeros(), mes = DSH.mes.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  const mesTit = mes.charAt(0).toUpperCase() + mes.slice(1);
+  const quem = ctx.modo === 'cliente' ? S.user.email : (login && login.nome) || '';
+  const extra = (titulo, itens, vazio) => `<section class="dsh-painel"><div class="fn-topo"><span class="dsh-selo">${titulo}</span></div>${itens.length ? crmBarras(itens) : `<div class="fv-vazio">${vazio}</div>`}</section>`;
+  const doMes = CRM.leads.filter(l => { const t = new Date(l.created_at); return t.getMonth() === DSH.mes.getMonth() && t.getFullYear() === DSH.mes.getFullYear(); });
+  return { kicker: 'Seus números', titulo: 'Dashboard', refrescavel: false, html: `<div class="dsh">
+    <header class="dsh-topo"><div><h2>Funil Comercial</h2><small>${esc(quem)}</small></div>
+      <div class="dsh-mes"><button data-act="dsh-mes" data-d="-1" aria-label="Mês anterior">‹</button><b>${esc(mesTit)}</b><button data-act="dsh-mes" data-d="1" aria-label="Próximo mês">›</button></div>
+      ${crmSoLeitura() ? '' : '<button class="dsh-btn" data-act="dsh-metas">Editar metas</button>'}</header>
+    <section class="dsh-painel fn-painel"><div class="fn-topo"><span class="dsh-selo">Funil do mês</span><span class="fn-mes">${esc(mes)}</span></div><div class="fn-grade">${dshCartoes(n)}</div></section>
+    <section class="dsh-painel fv-painel"><div class="fn-topo"><span class="dsh-selo">Funil de reuniões</span><span class="fn-mes">${esc(mes)}</span></div>
+      <p class="fv-sub">Agendadas → realizadas → vendas, com a taxa de passagem entre cada etapa.</p>${dshFunil(n)}</section>
+    <div class="dsh-duas">${extra('De onde vêm os leads', crmContar(doMes, 'origem'), 'Sem leads no mês.')}${extra('Por que perde', crmContar(n.perdidos, 'motivo_perda'), 'Nenhuma perda no mês.')}</div></div>` };
+}
+ACT['dsh-mes'] = el => { DSH.mes = new Date(DSH.mes.getFullYear(), DSH.mes.getMonth() + Number(el.dataset.d), 1); return render({ silencioso: true }); };
+ACT['dsh-metas'] = () => {
+  const campo = (k, rot) => `<div class="campo"><label class="lbl" for="mt-${k}">${rot}</label><input type="number" min="0" step="1" required id="mt-${k}" value="${Math.round(Number(DSH.metas[k]))}"></div>`;
+  abrirModal('Metas do mês', `<form data-sub="dsh-metas"><div class="grid2">${campo('leads', 'Leads')}${campo('mql', 'Leads MQL')}${campo('reunioes', 'Reuniões agendadas')}${campo('vendas', 'Vendas')}${campo('faturamento', 'Faturamento (R$)')}</div>
+    <p class="hint" style="margin-bottom:12px">Valem para todos os meses. Zero esconde a meta do cartão.</p><button class="btn btn-primary" type="submit">Salvar metas</button></form>`);
+};
+SUB['dsh-metas'] = async () => {
+  if (crmTrava()) return;
+  const d = { cliente_id: CRM.ctx.clienteId };
+  Object.keys(DSH_METAS).forEach(k => { d[k] = Math.max(0, Math.round(Number($('#mt-' + k).value) || 0)); });
+  const { error } = await sb.from('cli_crm_metas').upsert(d, { onConflict: 'cliente_id' });
+  if (error) throw error;
+  fecharModal(); toast('Metas salvas.'); await render({ silencioso: true });
+};
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
