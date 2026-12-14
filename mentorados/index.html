@@ -1070,6 +1070,187 @@ input.sc-in[type=url],input.sc-in[type=text]{background:rgba(255,255,255,.07);co
 .sc-chat{margin-top:26px;padding-top:6px}
 .sc-chat-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sc-chat-cab h2{font-size:1.1rem}.sc-chat-cab span{color:var(--cine-mut);font-size:.82rem}
 @media (max-width:640px){.st-barra{padding:14px 16px}.st-com{padding:6px 12px}.st-mats{padding:14px 16px}.sc-card{padding:14px}.st-abas{padding:0 8px}}
+
+/* ---------- v11: Comunidade estilo Skool (azul do Demanda Start) ---------- */
+.sk{--sk-azul:#1F5FE0;--sk-azul-tx:#1A4FC2;--sk-wash:rgba(31,95,224,.10);--sk-ouro:#F4CF6A;color:var(--text-primary)}
+:root[data-theme="dark"] .sk{--sk-azul-tx:#8EC2FF;--sk-wash:rgba(111,177,255,.16);--sk-ouro:#8C7430}
+.sk a{color:inherit}
+.sk h2,.sk h3,.sk h4,.sk p{margin:0}
+.sk-card{display:block;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sombra-1);margin-bottom:12px}
+.sk-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);border-radius:10px;padding:9px 16px;font-family:var(--f-title);font-weight:700;font-size:.84rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.sk-btn:hover{background:var(--field-bg)}
+.sk-btn.primario{background:var(--sk-azul);border-color:var(--sk-azul);color:#fff}.sk-btn.primario:hover{filter:brightness(1.08)}
+.sk-btn.cheio{width:100%;text-transform:uppercase;letter-spacing:.04em;font-size:.78rem;color:var(--text-secondary);padding:12px}
+.sk-btn.curtido{background:var(--sk-wash);border-color:var(--sk-azul);color:var(--sk-azul-tx)}
+.sk-btn:disabled{opacity:.55;cursor:default}
+.sk-ac{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:5px 8px;border-radius:8px;color:var(--muted);font-weight:700;font-size:.82rem;cursor:pointer}
+button.sk-ac:hover{background:var(--field-bg);color:var(--text-primary)}
+.sk-ac.on{color:var(--sk-azul-tx)}
+.sk-av{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:var(--t);height:var(--t);border-radius:50%;color:#fff;font-weight:800;font-size:calc(var(--t) * .34);font-family:var(--f-title)}
+.sk-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.sk-niv{position:absolute;right:-4px;bottom:-3px;min-width:18px;height:18px;border-radius:99px;background:var(--sk-azul);border:2px solid var(--surface-1);color:#fff;font-style:normal;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sk-eq{display:inline-block;margin-left:7px;background:var(--sk-wash);color:var(--sk-azul-tx);font-size:.6rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:99px;vertical-align:middle}
+.sk-pilha{display:inline-flex;align-items:center}.sk-pilha .sk-av{margin-left:-7px;box-shadow:0 0 0 2px var(--surface-1)}.sk-pilha .sk-av:first-child{margin-left:0}
+
+.sk-topo{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sombra-1);margin-bottom:18px}
+.sk-topo-l{display:flex;align-items:center;gap:12px;padding:14px 18px 6px}
+.sk-topo-l>b{font-family:var(--f-title);font-size:1.12rem;white-space:nowrap}
+.sk-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1F5FE0,#0B2A86);color:#fff;font-family:var(--f-title);font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sk-busca{flex:1;display:flex;align-items:center;gap:9px;background:var(--field-bg);border-radius:10px;padding:0 13px;max-width:520px;margin-left:auto;margin-right:auto;color:var(--muted)}
+.sk .sk-busca input{width:100%;border:0;background:none;padding:10px 0;font-size:.9rem;color:var(--text-primary);outline:0;box-shadow:none}
+.sk-abas{display:flex;gap:6px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.sk-abas a{padding:12px 10px 11px;font-family:var(--f-title);font-weight:700;font-size:.88rem;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.sk-abas a:hover{color:var(--text-primary)}.sk-abas a.ativa{color:var(--text-primary);border-color:var(--text-primary)}
+.sk-grade{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+.sk-grade.larga{grid-template-columns:minmax(0,1fr)}
+
+.sk-escrever{width:100%;display:flex;align-items:center;gap:13px;padding:14px 18px;cursor:pointer;text-align:left;box-shadow:var(--sombra-2)}
+.sk-escrever span:last-child{color:var(--muted);font-weight:700;font-size:1rem}
+.sk-evento{display:block;text-align:center;font-size:.86rem;padding:6px 10px 12px;text-decoration:none}.sk-evento:hover b{text-decoration:underline}
+.sk-filtros{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.sk-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.sk-chip{border:1px solid var(--line);background:var(--surface-1);color:var(--muted);border-radius:99px;padding:8px 14px;font-weight:700;font-size:.8rem;cursor:pointer;white-space:nowrap}
+.sk-chip:hover{color:var(--text-primary)}.sk-chip.ativa{background:var(--text-primary);border-color:var(--text-primary);color:var(--surface-1)}
+.sk-filtros select{border:1px solid var(--line);background:var(--surface-1);color:var(--muted);border-radius:99px;padding:7px 10px;font-weight:700;font-size:.78rem;width:auto}
+
+.sk-post{padding:16px 18px;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.sk-post:hover{box-shadow:var(--sombra-2);border-color:var(--baseline)}
+.sk-post.fixado{border-color:var(--sk-ouro);box-shadow:0 0 0 1px var(--sk-ouro)}
+.sk-cab{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sk-cab-tx{flex:1;min-width:0}.sk-cab-tx b{font-size:.92rem}.sk-cab-tx small{display:block;color:var(--muted);font-size:.76rem}
+.sk-fixado{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:.76rem}
+.sk-semresp{font-size:.68rem;font-weight:800;background:var(--st-aguardando-bg);color:var(--st-aguardando-tx);padding:3px 9px;border-radius:99px}
+.sk-meio{display:flex;gap:16px;align-items:flex-start}
+.sk-tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.sk-tx h3{font-size:1.06rem;margin-bottom:5px}
+.sk-tx p{font-size:.9rem;line-height:1.55;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sk-ponto{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sk-azul);margin-right:7px;vertical-align:1px}
+.sk-thumb{position:relative;width:112px;height:90px;border-radius:9px;overflow:hidden;flex:0 0 auto;background:var(--field-bg);display:block}
+.sk-thumb img{width:100%;height:100%;object-fit:cover}
+.sk-thumb b{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.sk-thumb i{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:99px}
+.sk-rod{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.sk-ult{font-size:.76rem;font-weight:700;color:var(--muted)}.sk-ult.novo{color:var(--sk-azul-tx)}
+.sk-vazio{padding:30px 18px;text-align:center;color:var(--muted);font-size:.9rem}
+.sk-mais{width:100%}
+
+.sk-lado{position:sticky;top:84px}
+.sk-capa{display:block;width:100%;aspect-ratio:12/5;object-fit:cover;border-radius:11px 11px 0 0}
+.sk-grupo-c{padding:16px}
+.sk-grupo-c h3{font-size:1.1rem}.sk-grupo-c>small{display:block;color:var(--muted);font-size:.76rem;margin-bottom:10px}
+.sk-grupo-c>p{font-size:.86rem;line-height:1.55;margin-bottom:10px}
+.sk-linha{display:block;font-size:.83rem;color:var(--muted);text-decoration:none;padding:3px 0;font-weight:600}.sk .sk-linha{color:var(--muted)}.sk .sk-linha:hover{color:var(--sk-azul-tx)}
+.sk-nums{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--grid);margin:12px 0;padding:10px 0}
+.sk-nums a{text-align:center;text-decoration:none;border-left:1px solid var(--grid)}.sk-nums a:first-child{border-left:0}
+.sk-nums b{display:block;font-family:var(--f-title);font-size:1.12rem}.sk-nums span{font-size:.7rem;color:var(--muted)}
+.sk-grupo-c .sk-pilha{margin-bottom:14px;flex-wrap:wrap}
+.sk-rank{padding:16px}
+.sk-rank h4{font-size:.9rem;margin-bottom:10px}
+.sk-rank-l{display:flex;align-items:center;gap:10px;padding:6px 0}
+.sk-rank-l>b{color:var(--sk-azul-tx);font-size:.8rem}
+.sk-rank-n{flex:1;min-width:0;font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-pos{width:22px;height:22px;border-radius:50%;background:var(--field-bg);color:var(--muted);font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sk-pos.p1{background:#F2C14E;color:#4A3500}.sk-pos.p2{background:#C3C7CE;color:#2E333B}.sk-pos.p3{background:#D89B6A;color:#41230B}
+.sk-ver{display:block;margin-top:8px;font-size:.8rem;font-weight:700;text-decoration:none}.sk .sk-ver{color:var(--sk-azul-tx)}
+.sk-mini{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+body.sk-travado{overflow:hidden}
+.sk-jan{position:fixed;inset:0;z-index:150;background:var(--overlay);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px}
+.sk-caixa{background:var(--surface-1);border-radius:14px;width:100%;max-width:700px;max-height:92vh;overflow-y:auto;padding:20px 22px;box-shadow:var(--sombra-3)}
+.sk-jan-cab{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sk-x{background:none;border:0;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}.sk-x:hover{background:var(--field-bg);color:var(--text-primary)}
+.sk .sk-jan-tit,.sk-jan-tit{font-size:1.35rem;margin-bottom:10px;overflow-wrap:anywhere}
+.sk-chip-aula{display:inline-block;font-size:.76rem;font-weight:700;background:var(--sk-wash);padding:4px 11px;border-radius:99px;margin-bottom:10px;text-decoration:none}.sk .sk-chip-aula{color:var(--sk-azul-tx)}
+.sk-corpo{font-size:.95rem;line-height:1.65;overflow-wrap:anywhere}
+.sk .sk-corpo a,.sk .sk-com-tx a{color:var(--sk-azul-tx)}
+.sk-imgs{display:grid;gap:8px;margin-top:14px;grid-template-columns:1fr 1fr}.sk-imgs.n1{grid-template-columns:1fr}
+.sk-imgs img{display:block;width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:10px}.sk-imgs.n1 img{object-fit:contain;background:var(--field-bg)}
+.sk-video{margin-top:14px;aspect-ratio:16/9}.sk-video iframe{width:100%;height:100%;border:0;border-radius:10px;background:#000}
+.sk-link{display:inline-block;margin-top:12px;font-weight:700}
+.sk-jan .sk-rod{padding-bottom:14px;border-bottom:1px solid var(--grid);margin-bottom:14px}
+.sk-com{display:flex;gap:11px;margin-bottom:12px}
+.sk-com-c{flex:1;min-width:0}
+.sk-bolha{background:var(--field-bg);border-radius:12px;padding:9px 13px}.sk-bolha b{font-size:.84rem}
+.sk-com-tx{font-size:.9rem;line-height:1.55;overflow-wrap:anywhere;margin-top:2px}
+.sk-com-ac{display:flex;align-items:center;gap:4px;padding:2px 4px}.sk-com-ac small{color:var(--muted);font-size:.72rem;margin-right:6px}.sk-com-ac .sk-ac{font-size:.74rem;padding:3px 7px}
+.sk-responder{display:flex;align-items:flex-end;gap:10px;position:sticky;bottom:-20px;background:var(--surface-1);padding:10px 0 20px;margin-bottom:-20px}
+.sk .sk-responder textarea{flex:1;min-width:0;min-height:40px;resize:none;border-radius:20px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);padding:9px 15px;font-size:.92rem;line-height:1.45}
+.sk .sk-caixa>input,.sk .sk-caixa>textarea{width:100%;border:0;background:none;color:var(--text-primary);padding:8px 0;font-size:.98rem;box-shadow:none}
+.sk .sk-caixa>input#sk-n-tit{font-family:var(--f-title);font-weight:800;font-size:1.35rem}
+.sk .sk-caixa>textarea{resize:vertical;line-height:1.6}
+.sk .sk-caixa>input:focus,.sk .sk-caixa>textarea:focus{outline:0}
+.sk .sk-caixa>input#sk-n-video{border-top:1px solid var(--grid);font-size:.9rem}
+.sk .sk-caixa>input[hidden]{display:none}
+.sk-prev{display:flex;gap:8px;flex-wrap:wrap}.sk-prev span{position:relative}.sk-prev img{width:96px;height:72px;object-fit:cover;border-radius:8px;display:block;margin:6px 0}
+.sk-prev button{position:absolute;top:0;right:-5px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink-solid);color:#fff;cursor:pointer;line-height:1}
+.sk-n-rod{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--grid);padding-top:12px;margin-top:8px}
+.sk-n-rod select{width:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);color:var(--text-primary);padding:8px 10px;font-weight:700;font-size:.82rem}
+.sk-ic-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:0;background:none;color:var(--muted);cursor:pointer}.sk-ic-btn:hover{background:var(--field-bg);color:var(--text-primary)}
+.sk-esp{flex:1}
+
+.sk-cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.sk-curso{overflow:hidden;text-decoration:none;display:flex;flex-direction:column;margin:0;transition:box-shadow .15s,transform .15s}.sk-curso:hover{box-shadow:var(--sombra-2);transform:translateY(-2px)}
+.sk-curso-capa{aspect-ratio:16/8;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(125deg,#0B2A86,#1F5FE0)}
+.sk-curso-capa.c1{background:linear-gradient(125deg,#050E2B,#0B2A86)}.sk-curso-capa.c2{background:linear-gradient(125deg,#1F5FE0,#4DA3FF)}.sk-curso-capa.c3{background:linear-gradient(125deg,#1A1F4B,#2E5BD6)}
+.sk-curso-capa span{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.sk-curso-capa b{font-family:var(--f-title);font-size:2.8rem;line-height:1;align-self:flex-end}
+.sk-curso-c{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sk-curso-c h3{font-size:1rem}.sk-curso-c p{font-size:.8rem;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.sk-curso-c small{font-size:.74rem;color:var(--muted);font-weight:700}
+.sk-barra{position:relative;height:16px;border-radius:99px;background:var(--field-bg);overflow:hidden}.sk-barra i{position:absolute;inset:0 auto 0 0;background:var(--sk-azul);border-radius:99px}.sk-barra span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:800;mix-blend-mode:difference;color:#fff}
+
+.sk-cal{padding:14px}
+.sk-cal-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sk-cal-cab>div{display:flex;align-items:center;gap:8px}.sk-cal-cab b{font-family:var(--f-title);text-transform:capitalize}.sk-cal-cab>span{width:60px}
+.sk-semana,.sk-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.sk-semana b{font-size:.7rem;color:var(--muted);text-align:center;padding:5px 0}
+.sk-mes{border-top:1px solid var(--grid);border-left:1px solid var(--grid)}
+.sk-dia{min-height:86px;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:5px 6px}
+.sk-dia>span{font-size:.74rem;font-weight:700}.sk-dia.fora{opacity:.4}
+.sk-dia.hoje>span{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--sk-azul);color:#fff;align-items:center;justify-content:center}
+.sk-dia em{display:block;font-style:normal;font-size:.68rem;font-weight:700;color:var(--sk-azul-tx);background:var(--sk-wash);border-radius:6px;padding:3px 5px;margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sk .sk-sub{font-size:.95rem;margin:18px 0 10px}
+.sk-ev{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;align-items:center}.sk-ev small{display:block;color:var(--sk-azul-tx);font-weight:700}.sk-ev p{font-size:.84rem;color:var(--muted);margin-top:4px}.sk-ev-bt{display:flex;gap:8px;flex-wrap:wrap}
+
+.sk-membros{padding:4px 18px}
+.sk-membro{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--grid)}.sk-membro:last-child{border-bottom:0}
+.sk-membro p{font-size:.86rem;margin-top:3px}.sk-membro small{display:block;color:var(--muted);font-size:.76rem;margin-top:4px}
+.sk-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2BB673}
+
+.sk-eu{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:22px;align-items:center}
+.sk-eu-q{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}.sk-eu-q h3{margin-top:8px}.sk-eu-q>b{color:var(--sk-azul-tx)}.sk-eu-q>small{color:var(--muted);font-size:.78rem}
+.sk-eu-q .sk-niv{min-width:28px;height:28px;font-size:.84rem}
+.sk-niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sk-nv{display:flex;gap:10px;align-items:center}.sk-nv i{width:32px;height:32px;border-radius:50%;background:var(--sk-wash);color:var(--sk-azul-tx);font-style:normal;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sk-nv.atual i{background:var(--sk-azul);color:#fff}.sk-nv.fechado i{background:var(--field-bg);font-size:.72rem}
+.sk-nv b{display:block;font-size:.84rem}.sk-nv small{color:var(--muted);font-size:.72rem}
+.sk-rankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+
+.sk-sobre{overflow:hidden}.sk-sobre-c{padding:22px;line-height:1.65;font-size:.92rem}.sk-sobre-c h2{margin-bottom:6px}.sk .sk-sobre-c h4{margin:18px 0 6px}.sk-sobre-c ul,.sk-sobre-c ol{margin:0;padding-left:20px}
+
+.sk-inicio{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.sk-passo{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--grid);text-decoration:none;font-weight:700;font-size:.88rem}.sk-passo:last-child{border-bottom:0}
+.sk-passo i{width:22px;height:22px;border-radius:50%;border:2px solid var(--baseline);font-style:normal;font-size:.72rem;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sk-passo.ok i{background:var(--sk-azul);border-color:var(--sk-azul);color:#fff}.sk-passo.ok span{color:var(--muted);text-decoration:line-through}
+.sk-passo span{flex:1}.sk-passo b{color:var(--sk-azul-tx)}
+.sk-mini-post{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--grid);text-decoration:none}.sk-mini-post>div{min-width:0}.sk-mini-post b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sk-mini-post small{color:var(--muted);font-size:.74rem}
+
+@media (max-width:1000px){.sk-grade{grid-template-columns:minmax(0,1fr)}.sk-lado{position:static}.sk-rankings{grid-template-columns:1fr}.sk-niveis{grid-template-columns:repeat(2,1fr)}.sk-eu{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .sk-topo-l{flex-wrap:wrap;padding:12px 12px 4px}.sk-busca{max-width:none;flex-basis:100%}
+  .sk-filtros{flex-direction:column}.sk-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  .sk-post{padding:14px}.sk-thumb{width:72px;height:60px}
+  .sk-jan{padding:0}.sk-caixa{max-width:none;max-height:100%;height:100%;border-radius:0;padding:16px}.sk-responder{bottom:-16px;padding-bottom:16px;margin-bottom:-16px}
+  .sk-dia{min-height:54px;padding:3px}.sk-dia em{font-size:0;height:6px;padding:0;background:var(--sk-azul)}
+  .sk-imgs{grid-template-columns:1fr}
+}
+
+/* portal do aluno = Demanda Start = azul (esteira: Start azul, Pro vermelho, Infinita verde) */
+:root[data-produto="start"]{--accent:#1F5FE0;--accent-light:#4D9BFF;--accent-deep:#1A4FC2;--accent-wash:#E4EDFC;--accent-glow:rgba(31,95,224,.16);--accent-hover:#1A4FC2;--accent-fill:#1F5FE0;--side-bg:#06102E;--ink-solid:#0A1638;--on-wash:#14285C;--destaque-bg:#EEF4FF}
+:root[data-theme="dark"][data-produto="start"]{--accent-light:#6FB1FF;--accent-deep:#8EC2FF;--accent-wash:#12213F;--accent-glow:rgba(111,177,255,.18);--side-bg:#040A1F;--ink-solid:#101C3C;--on-wash:#D6E6FF;--destaque-bg:#101C36}
+:root[data-produto="start"] .nav-item.ativo{background:rgba(77,155,255,.18)}
+:root[data-produto="start"] body{background:radial-gradient(1100px 520px at 78% -12%,rgba(31,95,224,.07),transparent 62%),var(--plane)}
+:root[data-produto="start"] .hero{background-image:radial-gradient(520px 260px at 95% 0%,rgba(61,139,255,.38),transparent 65%)}
+:root[data-produto="start"] .btn-primary{box-shadow:0 8px 20px -10px rgba(31,95,224,.7)}
 </style>
 </head>
 <body>
@@ -1291,6 +1472,7 @@ const ICO = {
   alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   usuario: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   tutorial: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+  comunidade: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   start: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
   aulas: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8.5v5l4.5-2.5z"/><path d="M7 21h10"/>',
   eventos: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m12 13 1.1 2.2 2.4.3-1.75 1.7.4 2.4L12 18.5l-2.15 1.1.4-2.4-1.75-1.7 2.4-.3z"/>',
@@ -1341,13 +1523,13 @@ const ir = caminho => { const alvo = '#/' + caminho; if (location.hash === alvo)
 window.addEventListener('hashchange', () => render());
 
 const NAV_CLIENTE = [['inicio', 'Início'], ['plano', 'Plano de ação'], ['posts', 'Posts'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['calendario', 'Calendário'], ['drive', 'Drive'], ['tutorial', 'Como funciona']];
-const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: aulas, encontros e o próprio CRM
+const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['comunidade', 'Comunidade'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: aulas, encontros e o próprio CRM
 const TELAS_ALUNO = [...NAV_ALUNO.map(x => x[0]), 'aulas'];   // 'aulas' = o player de dentro do curso (fora do menu)
 const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alunos', 'Aluno', 'curso'], cliente: ['Clientes', 'Cliente', 'serviço'] };   // [plural, singular, o que comprou]
 const tipoDe = c => (c && TIPOS[c.tipo] ? c.tipo : 'mentorado');
 const tipoDoCtx = ctx => ctx.modo === 'admin' ? null : tipoDe((S.clientes || []).find(c => c.id === ctx.clienteId));
 const ehAluno = ctx => tipoDoCtx(ctx) === 'aluno';
-const NAV_ADMIN = [['dashboard', 'Dashboard'], ['aprovacoes', 'Aprovações'], ['mentorados', 'Pessoas'], ['aulas', 'Aulas'], ['start', 'Demanda Start'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['modelos', 'Modelos de plano'], ['config', 'Configurações']];
+const NAV_ADMIN = [['dashboard', 'Dashboard'], ['aprovacoes', 'Aprovações'], ['mentorados', 'Pessoas'], ['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['start', 'Demanda Start'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['modelos', 'Modelos de plano'], ['config', 'Configurações']];
 const ADMIN_ATIVA = { post: 'aprovacoes', mentorado: 'mentorados', modelo: 'modelos', lancamento: 'config' };
 
 function resolverCtx(p) {
@@ -1368,6 +1550,9 @@ function montarNav(ctx) {
     const cont = id === 'aprovacoes' ? S.contAguardando : (id === 'indicacoes' && ctx.modo === 'admin') ? S.contIndicacoes : (id === 'posts' && ctx.modo === 'cliente') ? S.contPosts : 0;
     return `${id === 'config' ? '<div class="nav-sep"></div>' : ''}<button class="nav-item ${id === ativa ? 'ativo' : ''}" data-act="nav" data-to="${id}" ${id === ativa ? 'aria-current="page"' : ''}>${svg(id)}<span>${esc(nome)}</span><span class="cont" style="${cont ? 'display:inline-flex' : ''}">${cont || ''}</span></button>`;
   }).join('');
+  const start = ctx.modo !== 'admin' && ehAluno(ctx);   // cor do produto
+  if (start) document.documentElement.setAttribute('data-produto', 'start'); else document.documentElement.removeAttribute('data-produto');
+  $('.sidebar .marca small').textContent = start ? 'Start' : 'Mentorados';
   $('#side-rodape').textContent = ctx.modo === 'admin' ? 'Painel do Igor' : ehAluno(ctx) ? 'Portal do aluno' : 'Portal dos mentorados';
 }
 ACT['ir-menu'] = el => { $('#user-menu').classList.remove('aberto'); ir((S.ctx && S.ctx.base ? S.ctx.base + '/' : '') + el.dataset.to); };
@@ -1537,7 +1722,7 @@ async function iniciar() {
 }
 
 /* ---------- sino (notificações computadas ao vivo; só o "lida" é gravado) ---------- */
-const NOTIF_SECOES = ['Aprovações', 'Indicações', 'Eventos', 'Posts', 'Aulas', 'Drive', 'Checklist', 'Plano', 'Pendências'];
+const NOTIF_SECOES = ['Comunidade', 'Aprovações', 'Indicações', 'Eventos', 'Posts', 'Aulas', 'Drive', 'Checklist', 'Plano', 'Pendências'];
 async function carregarNotifs() {
   const lista = [];
   const aluno = !S.admin && tipoDe((S.clientes || []).find(c => c.id === S.perfil.cliente_id)) === 'aluno';
@@ -1549,6 +1734,9 @@ async function carregarNotifs() {
       if (S.admin) { const cls = await clientes(); await notifsIndicacaoAdmin(lista, id => (cls.find(c => c.id === id) || {}).nome || 'Mentorado'); }
       else { await notifsEventosAulas(lista); if (!aluno) await notifsIndicacaoCliente(lista, S.perfil.cliente_id); }
     } catch (e) { console.warn('notifs (aulas/eventos/indicações)', e); } })(),
+    (async () => { try {
+      if (S.admin || aluno) await notifsComunidade(lista);
+    } catch (e) { console.warn('notifs (comunidade)', e); } })(),
     (async () => { try {
       const l = await paginado(() => sb.from('cli_notif_lidas').select('chave').eq('perfil_id', S.user.id).order('chave'));
       S.lidas = new Set(l.map(x => x.chave));
@@ -4325,7 +4513,7 @@ async function cardsInicioExtras(ctx) {
 
 /* ---------- Início do ALUNO (curso): só progresso, próxima aula e próximo encontro ---------- */
 async function vInicioAluno(ctx, cli) {
-  const [bib, perfil, extras] = await Promise.all([carregarBiblioteca('aluno'), perfilAlvo(ctx), cardsInicioExtras(ctx)]);
+  const [bib, perfil, extras, turma] = await Promise.all([carregarBiblioteca('aluno'), perfilAlvo(ctx), cardsInicioExtras(ctx), extrasInicioAluno(ctx)]);
   const prog = await progressoMapa(perfil), aulas = bib.modulos.filter(m => m.publicado).flatMap(m => m.aulas.filter(a => a.publicado));
   const feita = a => !!(prog[a.id] && prog[a.id].assistida_em), n = aulas.filter(feita).length, pct = aulas.length ? Math.round(n / aulas.length * 100) : 0;
   const prox = aulas.find(a => !feita(a)), md = prox ? bib.modulos.find(m => m.id === prox.modulo_id) : null;
@@ -4336,7 +4524,7 @@ async function vInicioAluno(ctx, cli) {
     html: `<div class="hero"><div class="kicker">Curso Demanda Infinita</div><h2>${esc(manchete[0])}</h2><p>${esc(manchete[1])}</p>
       <div class="hero-metrics"><div><b>${pct}<small>%</small></b><span>do curso assistido</span><div class="bar"><i style="width:${pct}%"></i></div></div>
         <div><b>${n}<small>/${aulas.length}</small></b><span>aulas assistidas</span></div></div>
-      ${aulas.length ? `<div style="margin-top:16px"><a class="btn btn-primary" href="${lnk(ctx, prox ? 'aulas/' + prox.id : 'aulas')}">${n ? 'Continuar o curso' : 'Começar o curso'}</a></div>` : ''}</div>${extras}` };
+      ${aulas.length ? `<div style="margin-top:16px"><a class="btn btn-primary" href="${lnk(ctx, prox ? 'aulas/' + prox.id : 'aulas')}">${n ? 'Continuar o curso' : 'Começar o curso'}</a></div>` : ''}</div>${turma}${extras}` };
 }
 
 /* ---------- sino: eventos e aulas novas ---------- */
@@ -4922,12 +5110,12 @@ ACT['crm-aviso'] = async el => {
   await sb.from('cli_novidades_vistas').insert({ perfil_id: S.user.id, versao: AVISO_CRM });
 };
 /* =====================================================================
-   DEMANDA START — o curso do aluno: capa, Aulas, Comunidade (estilo Skool) e dúvidas por aula
+   DEMANDA START — o curso do aluno: capa, Aulas, Depoimentos e dúvidas por aula (a Comunidade fica no 17_comunidade.js)
    - Módulo de aulas com `slug = 'demanda-start'` vira o curso. Capa em `capa_url` (arquivo em mentorados/start/).
-   - Comunidade: posts + respostas + curtidas em `cli_com_msgs` / `cli_com_curtidas`. Aluno só escreve pelas RPCs
+   - Chat/respostas: mensagens + curtidas em `cli_com_msgs` / `cli_com_curtidas`. Aluno só escreve pelas RPCs
      `cli_com_postar|curtir|apagar|fixar` (nome vem do cadastro, limite por hora). Só aluno e admin leem.
    - Chat da aula: mesma tabela com `aula_id`; aparece embaixo do player (`montarChatAula`).
-   - Admin (menu "Demanda Start") vê só Comunidade + Dúvidas das aulas, responde como Igor, fixa e apaga.
+   - Admin (menu "Demanda Start") vê os depoimentos e os atalhos de gestão.
    ===================================================================== */
 const START_SLUG = 'demanda-start';
 const MATERIAIS_URL = 'https://pub-1ce4067bce6d4bb7a36e3b843a8ccbe0.r2.dev/materiais/index.html';
@@ -4946,7 +5134,9 @@ function tempoRel(iso) {
 }
 const iniciaisDe = n => { const p = String(n || '?').replace(/\./g, '').trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
 const corAvatar = n => { let h = 0; for (const c of String(n || '')) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 52% 40%)`; };
-const avatarCom = m => m.autor_equipe
+const avatarCom = m => K.porId[m.perfil_id] && K.porId[m.perfil_id].foto && comUrl(K.porId[m.perfil_id].foto)
+  ? `<span class="sc-av"><img src="${esc(comUrl(K.porId[m.perfil_id].foto))}" alt="" loading="lazy"></span>`
+  : m.autor_equipe
   ? `<span class="sc-av equipe"><img src="start/igor.jpg" alt="" loading="lazy"></span>`
   : `<span class="sc-av" style="background:${corAvatar(m.autor_nome)}">${esc(iniciaisDe(m.autor_nome))}</span>`;
 // texto do aluno: escapa tudo, depois só transforma http(s) em link e quebra de linha em <br>
@@ -5107,8 +5297,11 @@ SUB['aluno-add'] = async () => {
 /* ---------- a tela: capa + abas ---------- */
 async function vStart(ctx) {
   const adm = ctx.modo === 'admin';
-  const aba = ['comunidade', 'duvidas', 'depoimentos'].includes(ctx.args[0]) ? ctx.args[0] : (adm ? 'comunidade' : 'aulas');
-  if (adm && aba === 'aulas') return vStart({ ...ctx, args: ['comunidade'] });
+  if (['comunidade', 'duvidas'].includes(ctx.args[0])) {   // endereços antigos: a comunidade agora tem tela própria
+    if (ctx.args[0] === 'duvidas') K.filtro = 'aulas';
+    history.replaceState(null, '', comLink(ctx)); return vComunidade({ ...ctx, tela: 'comunidade', args: [] });
+  }
+  const aba = ctx.args[0] === 'depoimentos' || adm ? 'depoimentos' : 'aulas';
   const [{ bib, mod }, perfil] = await Promise.all([startModulo(ctx), perfilAlvo(ctx)]);
   if (!mod) return { kicker: 'Curso', titulo: 'Demanda Start', html: `<div class="cine start cine-vazio"><div class="cine-vazio-ic">${svg('aulas', 30)}</div><h2>O Demanda Start está chegando</h2><p>Assim que o Igor liberar o curso, as aulas e a comunidade aparecem aqui.</p></div>` };
   CM.aulas = {}; mod.aulas.forEach((a, i) => { CM.aulas[a.id] = { n: i + 1, titulo: a.titulo }; });
@@ -5117,9 +5310,9 @@ async function vStart(ctx) {
   const prox = aulas.find(a => !(prog[a.id] && prog[a.id].assistida_em)) || aulas[0];
   const emAnd = prox && prog[prox.id] && !prog[prox.id].assistida_em && prog[prox.id].posicao_seg > 5;
   const capa = urlSegura(mod.capa_url);
-  const abas = [['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['duvidas', 'Dúvidas das aulas'], ['depoimentos', 'Depoimentos']].filter(([k]) => !(adm && k === 'aulas'));
+  const abas = [['aulas', 'Aulas'], ['depoimentos', 'Depoimentos']].filter(([k]) => !(adm && k === 'aulas'));
   const topo = `${capa ? `<div class="st-hero"><img src="${esc(capa)}" alt="Demanda Start"></div>` : `<div class="st-hero sem"><h1>Demanda Start</h1></div>`}
-    <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><div class="row">${alunosChip()}${verComoAluno()}<a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a><button class="st-add" data-act="aluno-add">${svg('mais', 17)} Adicionar aluno</button></div>`
+    <div class="st-barra">${adm ? `<div class="st-prog"><span>Como o aluno vê o curso</span><b>${total} ${total === 1 ? 'aula cadastrada' : 'aulas cadastradas'}</b></div><div class="row"><a class="cine-btn-sec" href="#/admin/comunidade">${svg('comunidade', 16)} Abrir a comunidade</a>${alunosChip()}${verComoAluno()}<a class="cine-btn-sec" href="#/admin/aulas">Gerenciar aulas e materiais</a><button class="st-add" data-act="aluno-add">${svg('mais', 17)} Adicionar aluno</button></div>`
       : `<div class="st-prog"><span>Seu progresso</span><div class="st-prog-l"><b>${vistas}/${total}</b> aulas assistidas<div class="cine-prog solta"><i style="width:${pct}%"></i></div></div></div>
       ${prox ? `<a class="cine-btn-play" href="${lnk(ctx, 'aulas/' + prox.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> ${emAnd ? 'Continuar' : vistas ? 'Próxima aula' : 'Começar'}</a>` : ''}`}</div>
     <nav class="st-abas" aria-label="Seções do curso">${abas.map(([k, n]) => `<a class="${k === aba ? 'ativa' : ''}" href="${lnkS(ctx, 'start' + (k === 'aulas' ? '' : '/' + k))}" ${k === aba ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
@@ -5149,15 +5342,8 @@ async function vStart(ctx) {
       ${adm && podeEscrever(ctx) && ctx.modo === 'preview' ? form : ''}
       <h3 class="dp-tit">${adm ? `Depoimentos recebidos (${lista.length})` : 'Seus depoimentos enviados'}</h3>
       <div id="dp-lista">${lista.length ? lista.map(item).join('') : `<div class="sc-vazio">${adm ? 'Nenhum depoimento recebido ainda.' : 'Você ainda não enviou nenhum depoimento.'}</div>`}</div></div>`;
-  } else {
-    const feed = aba === 'comunidade';
-    CM.ctx = ctx; CM.filtro = { t: feed ? 'feed' : 'duvidas' }; CM.d = await carregarCom(CM.filtro);
-    CM.opt = { chipAula: !feed, vazio: feed ? 'Ninguém publicou ainda. Seja a primeira pessoa: conte onde você está e o que quer destravar.' : 'Nenhuma dúvida de aula ainda. Quando alguém perguntar embaixo de uma aula, aparece aqui.' };
-    corpo = `<div class="st-com">${feed ? `<div class="sc-card sc-novo">${composerCom(ctx, { titulo: true, placeholder: 'Tire uma dúvida, conte uma conquista ou peça feedback…', dica: 'Seja específico: quanto mais contexto, melhor a resposta.' })}</div>` : `<p class="st-dica">Dúvidas feitas embaixo de cada aula. ${adm ? 'Responda aqui mesmo.' : 'Veja se a sua já foi respondida antes de perguntar.'}</p>`}
-      <div id="sc-lista">${listaCom(ctx, CM.d, CM.opt)}</div></div>`;
-    depois = iniciarPollCom;
   }
-  return { kicker: adm ? 'Admin' : 'Curso', titulo: adm ? 'Demanda Start' : 'Demanda Start', refrescavel: false, html: `<div class="cine start">${topo}<div class="st-corpo">${corpo}</div></div>`, depois };
+  return { kicker: adm ? 'Admin' : 'Curso', titulo: 'Demanda Start', refrescavel: false, html: `<div class="cine start">${topo}<div class="st-corpo">${corpo}</div></div>`, depois };
 }
 
 /* ---------- chat embaixo da aula (chamado por vAula) ---------- */
@@ -5171,16 +5357,475 @@ function chatAulaHtml(ctx, a) {
 async function montarChatAula(ctx, a, mod) {
   CM.aulas = {}; mod.aulas.forEach((x, i) => { CM.aulas[x.id] = { n: i + 1, titulo: x.titulo }; });
   CM.ctx = ctx; CM.filtro = { t: 'aula', id: a.id }; CM.opt = { sempreAberto: true, vazio: 'Ainda não tem dúvida nesta aula. Seja a primeira pessoa a perguntar.' };
-  try { CM.d = await carregarCom(CM.filtro); } catch (e) { const l = $('#sc-lista'); if (l) l.innerHTML = `<div class="sc-vazio">${esc(msgErro(e))}</div>`; return; }
+  try { await comCarregarMembros().catch(() => {}); CM.d = await carregarCom(CM.filtro); } catch (e) { const l = $('#sc-lista'); if (l) l.innerHTML = `<div class="sc-vazio">${esc(msgErro(e))}</div>`; return; }
   const l = $('#sc-lista'); if (l) l.innerHTML = listaCom(ctx, CM.d, CM.opt);
   iniciarPollCom();
+}
+/* =====================================================================
+   COMUNIDADE (estilo Skool) — tela própria dos alunos do Demanda Start e do admin
+   - Abas: Comunidade | Sala de aula | Calendário | Membros | Rankings | Sobre  (#/comunidade[/aba], post em #/comunidade/post/ID)
+   - Posts em `cli_com_msgs` (RPC `cli_com_publicar`; respostas pela `cli_com_postar`), curtidas em `cli_com_curtidas`.
+   - Pontos = curtidas recebidas; níveis como no Skool. Membros/pontos vêm da RPC `cli_com_membros` (nome abreviado).
+   - Fotos e imagens no bucket privado `cli-comunidade` (link assinado), sempre na pasta de quem enviou.
+   - A tela usa o mesmo estado `K`; só a lista é redesenhada no refresh de 30 s, para não apagar o que a pessoa digita.
+   ===================================================================== */
+const COM_CURSO = 'demanda-start';
+const COM_BUCKET = 'cli-comunidade';
+const COM_CATS = { geral: ['💬', 'Discussão geral'], apresente: ['👋', 'Apresente-se'], vitorias: ['🏆', 'Vitórias'], duvidas: ['🙋', 'Dúvidas'], avisos: ['📢', 'Avisos'] };
+const COM_NIVEIS = [0, 5, 20, 65, 155, 515, 2015, 8015, 33015];
+const COM_ABAS = [['', 'Comunidade'], ['aulas', 'Sala de aula'], ['calendario', 'Calendário'], ['membros', 'Membros'], ['rankings', 'Rankings'], ['sobre', 'Sobre']];
+const COM_SOBRE = 'O primeiro passo da Demanda Infinita: aprenda a criar agentes e fechar seus primeiros clientes.';
+const K = { ctx: null, d: null, membros: [], porId: {}, urls: {}, aulas: {}, filtro: 'todos', ordem: 'recentes', busca: '', mostrar: 20, aberto: null, timer: null, novo: null, membrosFiltro: 'todos', mes: null, eventos: [] };
+
+/* ---------- pessoas, níveis, imagens ---------- */
+const nivelDe = p => COM_NIVEIS.filter(x => (p || 0) >= x).length;
+const online = m => !!(m && m.visto_em && Date.now() - new Date(m.visto_em).getTime() < 5 * 60000);
+const comUrl = caminho => urlCache(K.urls, caminho) || '';
+const comLink = (ctx, x) => ctx.modo === 'admin' ? '#/admin/comunidade' + (x ? '/' + x : '') : lnk(ctx, 'comunidade' + (x ? '/' + x : ''));
+async function comAssinar(caminhos) {
+  const falta = [...new Set(caminhos.filter(c => c && !urlCache(K.urls, c)))];
+  if (!falta.length) return;
+  const { data } = await sb.storage.from(COM_BUCKET).createSignedUrls(falta, 3600);
+  (data || []).forEach(x => { if (x.signedUrl) urlGuardar(K.urls, x.path, x.signedUrl, 3600); });
+}
+async function comCarregarMembros() {
+  K.membros = await rpc('cli_com_membros', { p_curso: COM_CURSO }) || [];
+  K.porId = {}; K.membros.forEach(m => { K.porId[m.perfil_id] = m; });
+  await comAssinar(K.membros.map(m => m.foto));
+}
+// avatar com o selo do nível. `m` = {perfil_id, autor_nome|nome, autor_equipe|equipe}
+function comAvatar(m, tam = 40, semNivel) {
+  const p = K.porId[m.perfil_id], nome = (p && p.nome) || m.autor_nome || m.nome || '?', equipe = m.autor_equipe || m.equipe;
+  const foto = p && p.foto ? comUrl(p.foto) : equipe ? 'start/igor.jpg' : '';
+  const dentro = foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : esc(iniciaisDe(nome));
+  return `<span class="sk-av" style="--t:${tam}px;background:${corAvatar(nome)}">${dentro}${semNivel ? '' : `<i class="sk-niv" title="Nível ${nivelDe(p && p.pontos)}">${nivelDe(p && p.pontos)}</i>`}</span>`;
+}
+
+/* ---------- posts ---------- */
+async function comCarregarPosts() {
+  const tops = await q(sb.from('cli_com_msgs').select('*').is('pai_id', null).eq('curso', COM_CURSO).order('fixado', { ascending: false }).order('created_at', { ascending: false }).limit(150));
+  // dúvida de aula só entra se for de aula do curso que está aberto
+  const meus = tops.filter(t => !t.aula_id || K.aulas[t.aula_id]), ids = meus.map(t => t.id);
+  const resp = ids.length ? await paginado(() => sb.from('cli_com_msgs').select('*').in('pai_id', ids).order('created_at', { ascending: true }).order('id')) : [];
+  const todos = [...ids, ...resp.map(r => r.id)], curtidas = [];
+  for (let i = 0; i < todos.length; i += 200) curtidas.push(...await paginado(() => sb.from('cli_com_curtidas').select('msg_id,perfil_id').in('msg_id', todos.slice(i, i + 200)).order('msg_id').order('perfil_id')));
+  const curt = {}; curtidas.forEach(c => { const x = curt[c.msg_id] || (curt[c.msg_id] = { n: 0, eu: false }); x.n++; if (c.perfil_id === S.user.id) x.eu = true; });
+  const reps = {}; resp.forEach(r => { (reps[r.pai_id] || (reps[r.pai_id] = [])).push(r); });
+  K.d = { tops: meus, reps, curt };
+  await comAssinar(meus.flatMap(t => t.imagens || []));
+}
+const curtidasDe = id => (K.d.curt[id] || { n: 0 }).n;
+const ultimaAtividade = m => { const r = K.d.reps[m.id]; return r ? r[r.length - 1].created_at : m.created_at; };
+const comLidos = () => { try { return JSON.parse(lsGet('di-com-lidos') || '{}'); } catch (e) { return {}; } };
+function comMarcarLido(id) { const l = comLidos(); l[id] = Date.now(); lsSet('di-com-lidos', JSON.stringify(l)); }
+const naoLido = m => { const r = K.d.reps[m.id], ult = r ? r[r.length - 1] : m; return ult.perfil_id !== S.user.id && Date.now() - new Date(ult.created_at) < 14 * 864e5 && (comLidos()[m.id] || 0) < new Date(ult.created_at).getTime(); };
+const catDe = m => m.aula_id ? ['🎓', 'Dúvida de aula'] : COM_CATS[m.categoria] || COM_CATS.geral;
+function comFiltrados() {
+  const busca = K.busca.trim().toLowerCase();
+  let l = K.d.tops.filter(m => K.filtro === 'aulas' ? !!m.aula_id : !m.aula_id && (K.filtro === 'todos' || m.categoria === K.filtro));
+  if (busca) l = K.d.tops.filter(m => [m.titulo, m.corpo, m.autor_nome, ...(K.d.reps[m.id] || []).map(r => r.corpo)].join(' ').toLowerCase().includes(busca));
+  if (K.ordem === 'curtidos') l = [...l].sort((a, b) => curtidasDe(b.id) - curtidasDe(a.id));
+  else if (K.ordem === 'semresposta') l = l.filter(m => !K.d.reps[m.id]);
+  else l = [...l].sort((a, b) => (b.fixado - a.fixado) || (new Date(ultimaAtividade(b)) - new Date(ultimaAtividade(a))));
+  return l;
+}
+const SK_IC = {
+  curtir: '<path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7 10l4-7a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 17.6 21H7"/>',
+  coment: '<path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/>',
+  pin: '<path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/>',
+  img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>',
+  busca: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  fechar: '<path d="M18 6 6 18M6 6l12 12"/>',
+};
+const skIc = (n, w = 18) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SK_IC[n]}</svg>`;
+function miniatura(m) {
+  const img = (m.imagens || []).map(comUrl).find(Boolean);
+  if (img) return `<span class="sk-thumb"><img src="${esc(img)}" alt="" loading="lazy">${m.imagens.length > 1 ? `<i>+${m.imagens.length - 1}</i>` : ''}</span>`;
+  if (!m.video_url) return '';
+  const v = videoInfo(m.video_url), capa = v.tipo === 'youtube' ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '';
+  return `<span class="sk-thumb video">${capa ? `<img src="${capa}" alt="" loading="lazy">` : ''}<b>▶</b></span>`;
+}
+function comCartao(m) {
+  const reps = K.d.reps[m.id] || [], c = K.d.curt[m.id] || { n: 0, eu: false }, [ic, cat] = catDe(m), aula = m.aula_id && K.aulas[m.aula_id];
+  const quem = [...new Map(reps.slice().reverse().map(r => [r.perfil_id, r])).values()].slice(0, 5);
+  const ult = reps.length ? reps[reps.length - 1].created_at : null, novo = ult && Date.now() - new Date(ult) < 3 * 864e5;
+  return `<article class="sk-card sk-post ${m.fixado ? 'fixado' : ''}" id="sk-${m.id}" data-act="sk-abrir" data-id="${m.id}" tabindex="0" role="button" aria-label="Abrir: ${esc(m.titulo || m.corpo.slice(0, 80))}">
+    <div class="sk-cab">${comAvatar(m)}<div class="sk-cab-tx"><div><b>${esc(m.autor_nome)}</b>${m.autor_equipe ? '<span class="sk-eq">Equipe</span>' : ''}</div><small>${esc(tempoRel(m.created_at))} · ${ic} ${esc(cat)}${aula ? ` · Aula ${aula.n}` : ''}</small></div>
+      ${m.fixado ? `<span class="sk-fixado">${skIc('pin', 14)} Fixado</span>` : m.aula_id && !reps.length ? '<span class="sk-semresp">sem resposta</span>' : ''}</div>
+    <div class="sk-meio"><div class="sk-tx">${m.titulo ? `<h3>${naoLido(m) ? '<i class="sk-ponto" title="Novidade"></i>' : ''}${esc(m.titulo)}</h3>` : ''}<p>${esc(m.corpo.slice(0, 260))}</p></div>${miniatura(m)}</div>
+    <div class="sk-rod"><button class="sk-ac ${c.eu ? 'on' : ''}" data-act="sk-curtir" data-id="${m.id}" aria-pressed="${c.eu}" aria-label="Curtir">${skIc('curtir')}<span>${c.n}</span></button>
+      <span class="sk-ac">${skIc('coment')}<span>${reps.length}</span></span>
+      ${quem.length ? `<span class="sk-pilha">${quem.map(r => comAvatar(r, 26, true)).join('')}</span><span class="sk-ult ${novo ? 'novo' : ''}">${novo ? 'Novo comentário' : 'Último comentário'} ${esc(tempoRel(ult))}</span>` : ''}</div>
+  </article>`;
+}
+function comListaHtml() {
+  const l = comFiltrados();
+  if (!l.length) return `<div class="sk-card sk-vazio">${K.busca ? 'Nada encontrado com esse termo.' : K.filtro === 'aulas' ? 'Nenhuma dúvida de aula por enquanto. As perguntas feitas embaixo de cada aula aparecem aqui.' : 'Ninguém publicou aqui ainda. Seja a primeira pessoa.'}</div>`;
+  return l.slice(0, K.mostrar).map(comCartao).join('') + (l.length > K.mostrar ? '<button class="sk-btn sk-mais" data-act="sk-mais">Ver mais posts</button>' : '');
+}
+function comRedesenhar() {
+  const alvo = $('#sk-lista'); if (alvo) { const y = window.scrollY; alvo.innerHTML = comListaHtml(); window.scrollTo(0, y); }
+  if (K.aberto) comDesenharPost();
+}
+async function comAtualizar() { await comCarregarPosts(); comRedesenhar(); }
+
+/* ---------- post aberto (janela por cima, como no Skool) ---------- */
+function comJanela(id, html, rotulo) {
+  let j = $('#' + id);
+  if (!j) { j = document.createElement('div'); j.id = id; j.className = 'sk sk-jan'; j.setAttribute('role', 'dialog'); j.setAttribute('aria-modal', 'true'); document.body.appendChild(j);
+    j.addEventListener('mousedown', ev => { if (ev.target === j) comFechar(); }); }
+  j.setAttribute('aria-label', rotulo);
+  j.innerHTML = `<div class="sk-caixa">${html}</div>`;
+  document.body.classList.add('sk-travado');
+  return j;
+}
+function comFechar() {
+  $$('.sk-jan').forEach(j => j.remove()); document.body.classList.remove('sk-travado');
+  K.aberto = null; K.novo = null;
+  if (/\/comunidade\/(post|novo)/.test(location.hash) && K.ctx) history.replaceState(null, '', comLink(K.ctx));
+}
+window.addEventListener('hashchange', comFechar);
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && $('.sk-jan') && !$$('.sk-jan textarea, .sk-jan input[type=text], .sk-jan input[type=url]').some(x => x.value.trim())) comFechar();
+  if (ev.key === 'Enter' && ev.target.matches('article.sk-post')) ev.target.click();
+  if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey) && ev.target.id === 'sk-resp') { const b = $('[data-act="sk-comentar"]'); if (b) b.click(); }
+});
+function comVideoHtml(url) {
+  const v = videoInfo(url), link = urlSegura(url); if (!link) return '';
+  const src = v.tipo === 'youtube' ? `https://www.youtube.com/embed/${v.id}?rel=0` : v.tipo === 'iframe' ? v.src : '';
+  return src ? `<div class="sk-video"><iframe src="${esc(src)}" title="Vídeo do post" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>` : `<a class="sk-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">▶ Abrir o vídeo</a>`;
+}
+function comDesenharPost() {
+  const m = K.d.tops.find(x => x.id === K.aberto); if (!m) { comFechar(); return; }
+  const ctx = K.ctx, escreve = podeEscrever(ctx), adm = ctx.modo === 'admin', c = K.d.curt[m.id] || { n: 0, eu: false }, reps = K.d.reps[m.id] || [], [ic, cat] = catDe(m), aula = m.aula_id && K.aulas[m.aula_id];
+  const antes = $('#sk-resp'), rascunho = antes ? antes.value : '', foco = antes && document.activeElement === antes;
+  const rolagem = $('#sk-post .sk-caixa') ? $('#sk-post .sk-caixa').scrollTop : 0;
+  if ($('#sk-post iframe') && $('#sk-post').dataset.id === String(m.id)) {   // com vídeo tocando, redesenha só os comentários
+    $('#sk-coments').innerHTML = comComentarios(m); $('#sk-post-acoes').innerHTML = comAcoesPost(m); return;
+  }
+  const j = comJanela('sk-post', `<div class="sk-jan-cab">${comAvatar(m, 44)}<div class="sk-cab-tx"><div><b>${esc(m.autor_nome)}</b>${m.autor_equipe ? '<span class="sk-eq">Equipe</span>' : ''}</div><small>${esc(tempoRel(m.created_at))} · ${ic} ${esc(cat)}</small></div>
+      ${adm && !m.aula_id ? `<button class="sk-ac" data-act="sk-fixar" data-id="${m.id}" data-fixar="${m.fixado ? 0 : 1}">${skIc('pin', 15)} ${m.fixado ? 'Desafixar' : 'Fixar'}</button>` : ''}
+      ${escreve && (m.perfil_id === S.user.id || adm) ? `<button class="sk-ac" data-act="sk-apagar" data-id="${m.id}">Apagar</button>` : ''}
+      <button class="sk-x" data-act="sk-fechar" aria-label="Fechar">${skIc('fechar', 20)}</button></div>
+    ${aula ? `<a class="sk-chip-aula" href="${lnkS(ctx, 'aulas/' + m.aula_id)}">🎓 Aula ${aula.n} · ${esc(aula.titulo)}</a>` : ''}
+    ${m.titulo ? `<h2 class="sk-jan-tit">${esc(m.titulo)}</h2>` : ''}
+    <div class="sk-corpo">${textoCom(m.corpo)}</div>
+    ${(m.imagens || []).length ? `<div class="sk-imgs n${m.imagens.length}">${m.imagens.map(x => comUrl(x) ? `<a href="${esc(comUrl(x))}" target="_blank" rel="noopener noreferrer"><img src="${esc(comUrl(x))}" alt="Imagem do post" loading="lazy"></a>` : '').join('')}</div>` : ''}
+    ${m.video_url ? comVideoHtml(m.video_url) : ''}
+    <div id="sk-post-acoes" class="sk-rod">${comAcoesPost(m)}</div>
+    <div id="sk-coments">${comComentarios(m)}</div>
+    ${escreve ? `<div class="sk-responder">${comAvatar({ perfil_id: S.user.id, autor_nome: (S.perfil && S.perfil.nome) || 'Eu', autor_equipe: S.admin }, 34, true)}<textarea id="sk-resp" rows="1" maxlength="4000" placeholder="Escreva um comentário" aria-label="Seu comentário"></textarea><button class="sk-btn primario" data-act="sk-comentar" data-id="${m.id}">Comentar</button></div>` : '<p class="sk-vazio">Modo de visualização: aqui não dá para comentar.</p>'}`, m.titulo || 'Post');
+  j.dataset.id = m.id;
+  const ta = $('#sk-resp'); if (ta) { ta.value = rascunho; if (foco) ta.focus(); ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 180) + 'px'; }); }
+  $('#sk-post .sk-caixa').scrollTop = rolagem;
+}
+function comAcoesPost(m) {
+  const c = K.d.curt[m.id] || { n: 0, eu: false }, n = (K.d.reps[m.id] || []).length;
+  return `<button class="sk-btn ${c.eu ? 'curtido' : ''}" data-act="sk-curtir" data-id="${m.id}" aria-pressed="${c.eu}">${skIc('curtir', 16)} ${c.eu ? 'Curtido' : 'Curtir'} · ${c.n}</button><span class="sk-ac">${skIc('coment')} ${n} ${n === 1 ? 'comentário' : 'comentários'}</span>`;
+}
+function comComentarios(m) {
+  const escreve = podeEscrever(K.ctx), adm = K.ctx.modo === 'admin';
+  return (K.d.reps[m.id] || []).map(r => { const c = K.d.curt[r.id] || { n: 0, eu: false };
+    return `<div class="sk-com">${comAvatar(r, 34)}<div class="sk-com-c"><div class="sk-bolha"><div><b>${esc(r.autor_nome)}</b>${r.autor_equipe ? '<span class="sk-eq">Equipe</span>' : ''}</div><div class="sk-com-tx">${textoCom(r.corpo)}</div></div>
+      <div class="sk-com-ac"><small>${esc(tempoRel(r.created_at))}</small><button class="sk-ac ${c.eu ? 'on' : ''}" data-act="sk-curtir" data-id="${r.id}" aria-pressed="${c.eu}">${skIc('curtir', 14)} ${c.n || 'Curtir'}</button>
+        ${escreve ? `<button class="sk-ac" data-act="sk-citar" data-nome="${esc(r.autor_nome)}">Responder</button>` : ''}${escreve && (r.perfil_id === S.user.id || adm) ? `<button class="sk-ac" data-act="sk-apagar" data-id="${r.id}">Apagar</button>` : ''}</div></div></div>`; }).join('');
+}
+async function comAbrirPost(id) {
+  if (!K.d.tops.some(m => m.id === id)) { const r = await q(sb.from('cli_com_msgs').select('*').eq('id', id).is('pai_id', null)); if (r[0]) K.d.tops.push(r[0]); else { toast('Esse post não existe mais.', true); return; } }
+  K.aberto = id; comMarcarLido(id); comDesenharPost();
+  const card = $(`#sk-${id} .sk-ponto`); if (card) card.remove();
+}
+ACT['sk-abrir'] = el => comAbrirPost(Number(el.dataset.id));
+ACT['sk-fechar'] = () => comFechar();
+ACT['sk-mais'] = () => { K.mostrar += 20; comRedesenhar(); };
+ACT['sk-citar'] = el => { const t = $('#sk-resp'); if (!t) return; t.value = `@${el.dataset.nome} ${t.value.replace(/^@\S+(\s\S\.)?\s/, '')}`; t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
+ACT['sk-curtir'] = el => ocupado(el, async () => {
+  if (!podeEscrever(K.ctx)) { toast('No modo de visualização não dá para curtir.'); return; }
+  await rpc('cli_com_curtir', { p_msg: Number(el.dataset.id) });
+  await comCarregarMembros(); await comAtualizar();   // curtida vira ponto: nível e ranking mudam junto
+});
+ACT['sk-comentar'] = el => ocupado(el, async () => {
+  const t = $('#sk-resp'), corpo = t.value.trim();
+  if (!corpo) { toast('Escreva o comentário antes de enviar.', true); return; }
+  await rpc('cli_com_postar', { p_titulo: null, p_corpo: corpo, p_aula: null, p_pai: Number(el.dataset.id) });
+  t.value = ''; t.style.height = 'auto'; comMarcarLido(Number(el.dataset.id)); await comAtualizar();
+});
+ACT['sk-fixar'] = el => ocupado(el, async () => { await rpc('cli_com_fixar', { p_msg: Number(el.dataset.id), p_fixar: el.dataset.fixar === '1' }); await comAtualizar(); toast(el.dataset.fixar === '1' ? 'Post fixado no topo.' : 'Post desafixado.'); });
+ACT['sk-apagar'] = el => ocupado(el, async () => {
+  const id = Number(el.dataset.id), post = K.d.tops.find(x => x.id === id);
+  if (!confirm(post ? 'Apagar este post? Os comentários dele também somem.' : 'Apagar este comentário?')) return;
+  await rpc('cli_com_apagar', { p_msg: id });
+  if (post) { if ((post.imagens || []).length) await sb.storage.from(COM_BUCKET).remove(post.imagens); comFechar(); }
+  await comAtualizar(); toast(post ? 'Post apagado.' : 'Comentário apagado.');
+});
+
+/* ---------- imagens: reduz no navegador antes de subir ---------- */
+async function comReduzir(arquivo, lado, quadrado) {
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(arquivo.type)) throw new Error('Use uma imagem JPG, PNG, WEBP ou GIF.');
+  if (arquivo.type === 'image/gif' && !quadrado) { if (arquivo.size > 5 * 1048576) throw new Error('O GIF precisa ter até 5 MB.'); return { blob: arquivo, ext: 'gif' }; }
+  const bmp = await createImageBitmap(arquivo);
+  const corte = quadrado ? Math.min(bmp.width, bmp.height) : null;
+  const sw = corte || bmp.width, sh = corte || bmp.height, k = Math.min(1, lado / Math.max(sw, sh));
+  const cv = document.createElement('canvas'); cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
+  const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  g.drawImage(bmp, (bmp.width - sw) / 2, (bmp.height - sh) / 2, sw, sh, 0, 0, cv.width, cv.height);
+  return { blob: await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .86)), ext: 'jpg' };
+}
+async function comEnviarImagem(img) {
+  const caminho = `${S.user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${img.ext}`;
+  const { error } = await sb.storage.from(COM_BUCKET).upload(caminho, img.blob, { contentType: img.ext === 'gif' ? 'image/gif' : 'image/jpeg' });
+  if (error) throw error;
+  return caminho;
+}
+
+/* ---------- novo post ---------- */
+function comNovo(categoria) {
+  if (!podeEscrever(K.ctx)) { toast('No modo de visualização não dá para publicar.'); return; }
+  K.novo = { imagens: [] };
+  const adm = S.admin, modelo = categoria === 'apresente' ? 'Sou [seu nome], trabalho com [o que você faz] em [cidade].\nO resultado que eu quero destravar com o Demanda Start é: ' : '';
+  comJanela('sk-novo', `<div class="sk-jan-cab">${comAvatar({ perfil_id: S.user.id, autor_nome: (S.perfil && S.perfil.nome) || 'Eu', autor_equipe: adm }, 36, true)}<div class="sk-cab-tx"><small>Publicando na comunidade <b>Demanda Start</b></small></div><button class="sk-x" data-act="sk-fechar" aria-label="Fechar">${skIc('fechar', 20)}</button></div>
+    <input type="text" id="sk-n-tit" maxlength="160" placeholder="Título" aria-label="Título">
+    <textarea id="sk-n-tx" rows="7" maxlength="4000" placeholder="Tire uma dúvida, conte uma vitória ou peça feedback…" aria-label="Texto do post">${esc(modelo)}</textarea>
+    <div id="sk-n-prev" class="sk-prev"></div>
+    <input type="url" id="sk-n-video" maxlength="500" placeholder="Cole o link do vídeo (YouTube, Loom ou Vimeo)" aria-label="Link do vídeo" hidden>
+    <div class="sk-n-rod"><label class="sk-ic-btn" title="Adicionar imagem">${skIc('img', 20)}<input type="file" id="sk-n-file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden><span class="sr-only">Adicionar imagem</span></label>
+      <button class="sk-ic-btn" data-act="sk-video" title="Adicionar vídeo" aria-label="Adicionar vídeo">${skIc('video', 20)}</button>
+      <select id="sk-n-cat" aria-label="Categoria">${Object.entries(COM_CATS).filter(([k]) => adm || k !== 'avisos').map(([k, [ic, n]]) => `<option value="${k}" ${k === (categoria || 'geral') ? 'selected' : ''}>${ic} ${n}</option>`).join('')}</select>
+      <span class="sk-esp"></span><button class="sk-btn" data-act="sk-fechar">Cancelar</button><button class="sk-btn primario" data-act="sk-publicar">Publicar</button></div>`, 'Novo post');
+  $('#sk-n-file').addEventListener('change', async ev => {
+    for (const f of [...ev.target.files]) {
+      if (K.novo.imagens.length >= 4) { toast('No máximo 4 imagens por post.', true); break; }
+      try { const img = await comReduzir(f, 1600); img.url = URL.createObjectURL(img.blob); K.novo.imagens.push(img); } catch (e) { toast(msgErro(e), true); }
+    }
+    ev.target.value = ''; comPrevia();
+  });
+  $('#sk-n-tit').focus();
+}
+function comPrevia() { const p = $('#sk-n-prev'); if (p) p.innerHTML = K.novo.imagens.map((i, n) => `<span><img src="${i.url}" alt=""><button data-act="sk-tirar" data-n="${n}" aria-label="Tirar imagem">×</button></span>`).join(''); }
+ACT['sk-novo'] = el => comNovo(el.dataset.cat);
+ACT['sk-tirar'] = el => { K.novo.imagens.splice(Number(el.dataset.n), 1); comPrevia(); };
+ACT['sk-video'] = () => { const v = $('#sk-n-video'); v.hidden = false; v.focus(); };
+ACT['sk-publicar'] = el => ocupado(el, async () => {
+  const titulo = $('#sk-n-tit').value.trim(), corpo = $('#sk-n-tx').value.trim(), video = $('#sk-n-video').value.trim(), categoria = $('#sk-n-cat').value;
+  if (!titulo) { toast('Dê um título ao seu post.', true); return; }
+  if (!corpo) { toast('Escreva alguma coisa antes de publicar.', true); return; }
+  if (video && !urlSegura(video)) { toast('O link do vídeo precisa começar com https://', true); return; }
+  const caminhos = [];
+  try {
+    for (const img of K.novo.imagens) caminhos.push(await comEnviarImagem(img));
+    await rpc('cli_com_publicar', { p_titulo: titulo, p_corpo: corpo, p_categoria: categoria, p_imagens: caminhos, p_video: video || null, p_curso: COM_CURSO });
+  } catch (e) { if (caminhos.length) await sb.storage.from(COM_BUCKET).remove(caminhos); throw e; }
+  comFechar(); K.filtro = 'todos'; K.ordem = 'recentes'; K.busca = ''; K.mostrar = 20;
+  $$('.sk-chip').forEach(c => c.classList.toggle('ativa', c.dataset.f === 'todos'));
+  if ($('#sk-busca')) $('#sk-busca').value = '';
+  const sel = $('[data-chg="sk-ordem"]'); if (sel) sel.value = 'recentes';
+  await comAtualizar(); toast('Publicado na comunidade.'); window.scrollTo(0, 0);
+});
+
+/* ---------- meu perfil ---------- */
+ACT['sk-perfil'] = () => {
+  const eu = K.porId[S.user.id] || {};
+  abrirModal('Meu perfil na comunidade', `<form data-sub="sk-perfil">
+    <div class="campo"><label class="lbl" for="sk-p-foto">Sua foto</label><input type="file" id="sk-p-foto" accept="image/jpeg,image/png,image/webp"><div class="hint">Aparece nos seus posts, comentários e no ranking.</div></div>
+    <div class="campo"><label class="lbl" for="sk-p-bio">O que você faz (uma frase)</label><input type="text" id="sk-p-bio" maxlength="160" value="${esc(eu.bio || '')}" placeholder="Ex.: ajudo clínicas a encher a agenda"></div>
+    <button class="btn btn-primary" type="submit">Salvar perfil</button></form>`);
+};
+SUB['sk-perfil'] = async () => {
+  const f = $('#sk-p-foto').files[0], bio = $('#sk-p-bio').value.trim(), antiga = (K.porId[S.user.id] || {}).foto;
+  const foto = f ? await comEnviarImagem(await comReduzir(f, 320, true)) : null;
+  await rpc('cli_com_perfil_salvar', { p_foto: foto, p_bio: bio });
+  if (foto && antiga) await sb.storage.from(COM_BUCKET).remove([antiga]);
+  fecharModal(); toast('Perfil salvo.'); render({ silencioso: true });
+};
+
+/* ---------- filtros e busca ---------- */
+ACT['sk-filtro'] = el => { K.filtro = el.dataset.f; K.mostrar = 20; $$('.sk-chip').forEach(c => c.classList.toggle('ativa', c.dataset.f === K.filtro)); comRedesenhar(); };
+CHG['sk-ordem'] = el => { K.ordem = el.value; comRedesenhar(); };
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'sk-busca') return;
+  K.busca = ev.target.value; K.mostrar = 20;
+  if ($('#sk-lista')) comRedesenhar();
+});
+
+/* ---------- coluna da direita ---------- */
+function comLateral(ctx, mod) {
+  const equipe = K.membros.filter(m => m.equipe).length, on = K.membros.filter(online).length;
+  const top = K.membros.filter(m => !m.equipe && m.pontos_30 > 0).sort((a, b) => b.pontos_30 - a.pontos_30).slice(0, 5);
+  const capa = urlSegura(mod && mod.capa_url), adm = ctx.modo === 'admin';
+  return `<aside class="sk-lado">
+    <div class="sk-card sk-grupo">${capa ? `<img class="sk-capa" src="${esc(capa)}" alt="Demanda Start">` : ''}
+      <div class="sk-grupo-c"><h3>Demanda Start</h3><small>Comunidade privada dos alunos</small><p>${esc(COM_SOBRE)}</p>
+        <a class="sk-linha" href="${comLink(ctx, 'aulas')}">🎓 Ir para as aulas</a>
+        <a class="sk-linha" href="${MATERIAIS_URL}" target="_blank" rel="noopener noreferrer">🧰 Central de materiais</a>
+        ${adm ? '' : `<a class="sk-linha" href="${lnk(ctx, 'start/depoimentos')}">🎁 Envie um depoimento e ganhe 1 h individual</a>`}
+        <div class="sk-nums"><a href="${comLink(ctx, 'membros')}"><b>${K.membros.length}</b><span>${K.membros.length === 1 ? 'Membro' : 'Membros'}</span></a><a href="${comLink(ctx, 'membros')}"><b>${on}</b><span>Online</span></a><a href="${comLink(ctx, 'membros')}"><b>${equipe}</b><span>Equipe</span></a></div>
+        <div class="sk-pilha">${K.membros.slice(0, 8).map(m => comAvatar(m, 30, true)).join('')}</div>
+        ${adm ? '<button class="sk-btn cheio" data-act="aluno-add">Adicionar aluno</button>' : '<button class="sk-btn cheio" data-act="sk-perfil">Editar meu perfil</button>'}</div></div>
+    <div class="sk-card sk-rank"><h4>Ranking (30 dias)</h4>${top.length ? top.map((m, i) => `<div class="sk-rank-l"><span class="sk-pos p${i + 1}">${i + 1}</span>${comAvatar(m, 32)}<span class="sk-rank-n">${esc(m.nome)}</span><b>+${m.pontos_30}</b></div>`).join('') : '<p class="sk-mini">Cada curtida que você recebe vale 1 ponto. Publique e entre no ranking.</p>'}
+      <a class="sk-ver" href="${comLink(ctx, 'rankings')}">Ver todos os rankings</a></div></aside>`;
+}
+
+/* ---------- abas ---------- */
+function comEventoAviso(ctx) {
+  const e = K.eventos.find(x => fimEvento(x) > new Date()); if (!e) return '';
+  const c = contagem(e);
+  return `<a class="sk-evento" href="${comLink(ctx, 'calendario')}">📅 <b>${esc(e.titulo)}</b> ${c ? `vai acontecer em ${c[0]} ${c[1]}` : 'está acontecendo agora'}</a>`;
+}
+function comFeed(ctx) {
+  const eu = { perfil_id: S.user.id, autor_nome: (S.perfil && S.perfil.nome) || 'Eu', autor_equipe: S.admin };
+  const chips = [['todos', '', 'Todos'], ...Object.entries(COM_CATS).map(([k, [ic, n]]) => [k, ic, n]), ['aulas', '🎓', 'Dúvidas das aulas']];
+  return `${podeEscrever(ctx) ? `<button class="sk-card sk-escrever" data-act="sk-novo">${comAvatar(eu, 40, true)}<span>Escreva algo</span></button>` : '<div class="sk-card sk-vazio">Modo de visualização: aqui não dá para publicar.</div>'}
+    ${comEventoAviso(ctx)}
+    <div class="sk-filtros"><div class="sk-chips">${chips.map(([k, ic, n]) => `<button class="sk-chip ${K.filtro === k ? 'ativa' : ''}" data-act="sk-filtro" data-f="${k}">${ic} ${n}</button>`).join('')}</div>
+      <select data-chg="sk-ordem" aria-label="Ordenar">${[['recentes', 'Recentes'], ['curtidos', 'Mais curtidos'], ['semresposta', 'Sem resposta']].map(([k, n]) => `<option value="${k}" ${K.ordem === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div id="sk-lista">${comListaHtml()}</div>`;
+}
+function comSalaDeAula(ctx, mod, prog) {
+  if (!mod || !mod.aulas.length) return '<div class="sk-card sk-vazio">As aulas estão chegando.</div>';
+  const blocos = []; mod.aulas.forEach(a => { const nome = a.bloco || 'Aulas'; let g = blocos.find(x => x.nome === nome); if (!g) blocos.push(g = { nome, aulas: [] }); g.aulas.push(a); });
+  const visto = a => !!(prog[a.id] && prog[a.id].assistida_em);
+  return `<div class="sk-cursos">${blocos.map((g, i) => {
+    const partes = g.nome.split(' · '), titulo = partes.length > 1 ? partes.slice(1).join(' · ') : g.nome, rot = partes.length > 1 ? partes[0] : 'Demanda Start';
+    const v = g.aulas.filter(visto).length, pct = Math.round(v / g.aulas.length * 100), prox = g.aulas.find(a => !visto(a)) || g.aulas[0];
+    return `<a class="sk-card sk-curso" href="${lnkS(ctx, 'aulas/' + prox.id)}"><div class="sk-curso-capa c${i % 4}"><span>${esc(rot)}</span><b>${pad((rot.match(/\d+/) || [i + 1])[0])}</b></div>
+      <div class="sk-curso-c"><h3>${esc(titulo)}</h3><p>${esc(g.aulas.map(a => a.titulo.replace(/^Aula \d+\s*[.—-]?\s*/i, '')).join(' · '))}</p>
+        <small>${g.aulas.length} ${g.aulas.length === 1 ? 'aula' : 'aulas'}</small><div class="sk-barra"><i style="width:${pct}%"></i><span>${pct}%</span></div></div></a>`; }).join('')}
+    <a class="sk-card sk-curso" href="${MATERIAIS_URL}" target="_blank" rel="noopener noreferrer"><div class="sk-curso-capa c1"><span>Downloads</span><b>🧰</b></div><div class="sk-curso-c"><h3>Central de materiais</h3><p>Checklists, modelos e skills prontos, organizados por módulo e por aula.</p><small>Abrir ↗</small></div></a></div>`;
+}
+function comCalendario(ctx) {
+  const hoje = new Date(), mes = K.mes || (K.mes = new Date(hoje.getFullYear(), hoje.getMonth(), 1));
+  const ano = mes.getFullYear(), m = mes.getMonth(), ini = new Date(ano, m, 1 - new Date(ano, m, 1).getDay()), dias = Math.ceil((new Date(ano, m, 1).getDay() + new Date(ano, m + 1, 0).getDate()) / 7) * 7;
+  const porDia = {}; K.eventos.forEach(e => { const k = isoLocal(new Date(e.inicio)); (porDia[k] || (porDia[k] = [])).push(e); });
+  const nomeMes = mes.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  let celulas = '';
+  for (let i = 0; i < dias; i++) { const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), k = isoLocal(d);
+    celulas += `<div class="sk-dia ${d.getMonth() !== m ? 'fora' : ''} ${k === hojeISO() ? 'hoje' : ''}"><span>${d.getDate()}</span>${(porDia[k] || []).map(e => `<em title="${esc(e.titulo)}">${esc(hora(new Date(e.inicio)))} ${esc(e.titulo)}</em>`).join('')}</div>`; }
+  const futuros = K.eventos.filter(e => fimEvento(e) > new Date());
+  EVS = K.eventos;
+  return `<div class="sk-card sk-cal"><div class="sk-cal-cab"><button class="sk-btn" data-act="sk-mes" data-d="0">Hoje</button><div><button class="sk-ac" data-act="sk-mes" data-d="-1" aria-label="Mês anterior">‹</button><b>${esc(nomeMes)}</b><button class="sk-ac" data-act="sk-mes" data-d="1" aria-label="Próximo mês">›</button></div><span></span></div>
+      <div class="sk-semana">${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(x => `<b>${x}</b>`).join('')}</div><div class="sk-mes">${celulas}</div></div>
+    <h4 class="sk-sub">Próximos encontros</h4>${futuros.length ? futuros.map(e => `<div class="sk-card sk-ev"><div><b>${esc(e.titulo)}</b><small>${esc(quandoEvento(e))}</small>${e.descricao ? `<p>${esc(e.descricao)}</p>` : ''}</div>
+      <div class="sk-ev-bt">${urlSegura(e.sala_url) ? `<a class="sk-btn primario" href="${esc(urlSegura(e.sala_url))}" target="_blank" rel="noopener noreferrer">Entrar na sala</a>` : ''}${urlSegura(e.grupo_url) ? `<a class="sk-btn" href="${esc(urlSegura(e.grupo_url))}" target="_blank" rel="noopener noreferrer">Grupo do WhatsApp</a>` : ''}<a class="sk-btn" href="${esc(linkGoogle(e))}" target="_blank" rel="noopener noreferrer">Google Agenda</a></div></div>`).join('') : '<div class="sk-card sk-vazio">Nenhum encontro marcado no momento. Quando houver, aparece aqui e no topo da comunidade.</div>'}`;
+}
+ACT['sk-mes'] = el => { const d = Number(el.dataset.d), hoje = new Date(); K.mes = d ? new Date(K.mes.getFullYear(), K.mes.getMonth() + d, 1) : new Date(hoje.getFullYear(), hoje.getMonth(), 1); $('#sk-principal').innerHTML = comCalendario(K.ctx); };
+function comMembrosHtml() {
+  const f = K.membrosFiltro, l = K.membros.filter(m => f === 'online' ? online(m) : f === 'equipe' ? m.equipe : true)
+    .sort((a, b) => (b.equipe - a.equipe) || (online(b) - online(a)) || (b.pontos - a.pontos) || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const chips = [['todos', `Todos ${K.membros.length}`], ['online', `Online ${K.membros.filter(online).length}`], ['equipe', `Equipe ${K.membros.filter(m => m.equipe).length}`]];
+  return `<div class="sk-chips" style="margin-bottom:12px">${chips.map(([k, n]) => `<button class="sk-chip ${f === k ? 'ativa' : ''}" data-act="sk-membros" data-f="${k}">${n}</button>`).join('')}</div>
+    <div class="sk-card sk-membros">${l.length ? l.map(m => `<div class="sk-membro">${comAvatar(m, 52)}<div><b>${esc(m.nome)}</b>${m.equipe ? '<span class="sk-eq">Equipe</span>' : ''}${m.bio ? `<p>${esc(m.bio)}</p>` : ''}
+      <small>${online(m) ? '<i class="sk-on"></i> Online agora' : m.visto_em ? 'Visto ' + esc(tempoRel(m.visto_em)) : 'Ainda não entrou na comunidade'} · Na comunidade desde ${esc(fmtData(isoLocal(new Date(m.desde))))}</small></div></div>`).join('') : '<p class="sk-vazio">Ninguém online agora.</p>'}</div>`;
+}
+ACT['sk-membros'] = el => { K.membrosFiltro = el.dataset.f; $('#sk-principal').innerHTML = comMembrosHtml(); };
+function comRankings() {
+  const eu = K.porId[S.user.id] || { perfil_id: S.user.id, nome: (S.perfil && S.perfil.nome) || 'Eu', equipe: S.admin, pontos: 0 };
+  const niv = nivelDe(eu.pontos), falta = niv < COM_NIVEIS.length ? COM_NIVEIS[niv] - eu.pontos : 0, alunos = K.membros.filter(m => !m.equipe);
+  const coluna = (titulo, campo) => { const l = alunos.filter(m => m[campo] > 0).sort((a, b) => b[campo] - a[campo]).slice(0, 10);
+    return `<div class="sk-card sk-rank"><h4>${titulo}</h4>${l.length ? l.map((m, i) => `<div class="sk-rank-l"><span class="sk-pos p${i + 1}">${i + 1}</span>${comAvatar(m, 32)}<span class="sk-rank-n">${esc(m.nome)}</span><b>${campo === 'pontos' ? m[campo] : '+' + m[campo]}</b></div>`).join('') : '<p class="sk-mini">Ninguém pontuou ainda neste período.</p>'}</div>`; };
+  return `<div class="sk-card sk-eu"><div class="sk-eu-q">${comAvatar(eu, 96)}<h3>${esc(eu.nome)}</h3><b>Nível ${niv}</b><small>${falta ? `${falta} ${falta === 1 ? 'ponto' : 'pontos'} para o nível ${niv + 1}` : 'Nível máximo'}</small></div>
+      <div class="sk-niveis">${COM_NIVEIS.map((p, i) => { const n = alunos.filter(m => nivelDe(m.pontos) === i + 1).length, pct = alunos.length ? Math.round(n / alunos.length * 100) : 0;
+        return `<div class="sk-nv ${i + 1 === niv ? 'atual' : ''} ${i + 1 > niv ? 'fechado' : ''}"><i>${i + 1 > niv ? '🔒' : i + 1}</i><div><b>Nível ${i + 1}</b><small>${p} ${p === 1 ? 'ponto' : 'pontos'} · ${pct}% dos membros</small></div></div>`; }).join('')}</div></div>
+    <p class="sk-mini" style="margin:4px 2px 12px">Cada curtida que outra pessoa dá no seu post ou comentário vale 1 ponto.</p>
+    <div class="sk-rankings">${coluna('Últimos 7 dias', 'pontos_7')}${coluna('Últimos 30 dias', 'pontos_30')}${coluna('Desde o começo', 'pontos')}</div>`;
+}
+const comSobre = mod => `<div class="sk-card sk-sobre">${urlSegura(mod && mod.capa_url) ? `<img class="sk-capa" src="${esc(urlSegura(mod.capa_url))}" alt="Demanda Start">` : ''}
+  <div class="sk-sobre-c"><h2>Demanda Start</h2><p>${esc(COM_SOBRE)}</p>
+    <h4>Como aproveitar</h4><ol><li>Siga as aulas na ordem, módulo por módulo, na <b>Sala de aula</b>.</li><li>Colocou em prática? Conte em <b>🏆 Vitórias</b> o que você fez e o que aconteceu.</li><li>Travou numa aula? Pergunte no chat embaixo da própria aula. Dúvida geral vai em <b>🙋 Dúvidas</b>.</li></ol>
+    <h4>Combinados</h4><ul><li>Respeito sempre. Aqui ninguém nasceu sabendo.</li><li>Sem propaganda nem venda para os colegas.</li><li>O que é contado aqui fica aqui.</li></ul></div></div>`;
+
+/* ---------- a tela ---------- */
+function comPoll() {
+  if (K.timer) clearInterval(K.timer);
+  let voltas = 0;
+  K.timer = setInterval(async () => {
+    if (!$('#sk-raiz')) { clearInterval(K.timer); K.timer = null; return; }
+    if (document.hidden || $('#sk-novo') || ($('#sk-resp') && $('#sk-resp').value.trim()) || !$('#sk-lista')) return;
+    try { if (++voltas % 3 === 0) { rpc('cli_com_presenca').catch(() => {}); await comCarregarMembros(); } await comAtualizar(); } catch (e) { console.warn('comunidade', e); }
+  }, 30000);
+}
+async function vComunidade(ctx) {
+  if (ctx.modo !== 'admin' && !ehAluno(ctx)) { history.replaceState(null, '', lnk(ctx, 'inicio')); return vInicio({ ...ctx, tela: 'inicio', args: [] }); }   // só aluno e equipe
+  K.ctx = ctx;
+  const [a0, a1] = ctx.args;
+  const aba = COM_ABAS.some(x => x[0] === a0) ? a0 : '';
+  const [{ mod }, evs, perfil] = await Promise.all([startModulo(ctx),
+    q(sb.from('cli_eventos').select('*').gte('inicio', new Date(Date.now() - 62 * 864e5).toISOString()).order('inicio')), perfilAlvo(ctx),
+    ctx.modo === 'preview' ? null : rpc('cli_com_presenca').catch(() => {})]);
+  K.eventos = evs.filter(e => vePublico(e, 'aluno'));
+  K.aulas = {}; (mod ? mod.aulas : []).forEach((a, i) => { K.aulas[a.id] = { n: i + 1, titulo: a.titulo }; });
+  await comCarregarMembros();
+  let corpo, lado = false;
+  if (aba === 'aulas') corpo = comSalaDeAula(ctx, mod, await progressoMapa(perfil));
+  else if (aba === 'calendario') corpo = comCalendario(ctx);
+  else if (aba === 'membros') { corpo = comMembrosHtml(); lado = true; }
+  else if (aba === 'rankings') corpo = comRankings();
+  else if (aba === 'sobre') { corpo = comSobre(mod); lado = true; }
+  else { await comCarregarPosts(); corpo = comFeed(ctx); lado = true; }
+  const html = `<div class="sk" id="sk-raiz">
+    <header class="sk-topo"><div class="sk-topo-l"><span class="sk-logo">D1</span><b>Demanda Start</b>${aba ? '' : `<label class="sk-busca">${skIc('busca', 17)}<input type="search" id="sk-busca" placeholder="Pesquisar" value="${esc(K.busca)}" aria-label="Pesquisar na comunidade"></label>`}</div>
+      <nav class="sk-abas" aria-label="Seções da comunidade">${COM_ABAS.map(([k, n]) => `<a class="${k === aba ? 'ativa' : ''}" href="${comLink(ctx, k)}" ${k === aba ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header>
+    <div class="sk-grade ${lado ? '' : 'larga'}"><section id="sk-principal">${corpo}</section>${lado ? comLateral(ctx, mod) : ''}</div></div>`;
+  return { kicker: ctx.modo === 'admin' ? 'Admin' : 'Demanda Start', titulo: 'Comunidade', refrescavel: false, html,
+    depois: async () => {
+      if (!aba) { comPoll(); if (a0 === 'post' && Number(a1)) await comAbrirPost(Number(a1)); else if (a0 === 'novo') comNovo(COM_CATS[a1] ? a1 : 'geral'); }
+    } };
+}
+
+/* ---------- início do aluno: primeiros passos + o que está rolando ---------- */
+async function extrasInicioAluno(ctx) {
+  try {
+    const perfil = await perfilAlvo(ctx); if (!perfil) return '';
+    const [posts, ult, meuPerfil, prog, leads, deps] = await Promise.all([
+      q(sb.from('cli_com_msgs').select('id').eq('perfil_id', perfil).eq('curso', COM_CURSO).is('pai_id', null).limit(1)),
+      q(sb.from('cli_com_msgs').select('*').eq('curso', COM_CURSO).is('pai_id', null).is('aula_id', null).order('fixado', { ascending: false }).order('created_at', { ascending: false }).limit(3)),
+      comCarregarMembros().then(() => K.porId[perfil]),
+      progressoMapa(perfil),
+      q(sb.from('cli_leads').select('id').eq('cliente_id', ctx.clienteId).limit(1)),
+      q(sb.from('cli_depoimentos').select('id').eq('perfil_id', perfil).limit(1))]);
+    const passos = [
+      ['Assista à primeira aula', Object.values(prog).some(p => p.assistida_em), lnk(ctx, 'start')],
+      ['Apresente-se na comunidade', posts.length > 0, lnk(ctx, 'comunidade/novo/apresente')],
+      ['Coloque sua foto no perfil', !!(meuPerfil && meuPerfil.foto), lnk(ctx, 'comunidade')],
+      ['Faça o primeiro lead cair no seu CRM', leads.length > 0, lnk(ctx, 'formulario')],
+      ['Conte um resultado e ganhe 1 h individual', deps.length > 0, lnk(ctx, 'start/depoimentos')]];
+    const feitos = passos.filter(p => p[1]).length;
+    const primeiros = feitos === passos.length ? '' : `<div class="card"><h2>Seus primeiros passos</h2><p class="desc">${feitos} de ${passos.length} concluídos</p>
+      <div class="bar" style="margin-bottom:8px"><i style="width:${feitos / passos.length * 100}%"></i></div>
+      ${passos.map(([n, ok, href]) => `<a class="sk-passo ${ok ? 'ok' : ''}" href="${href}"><i>${ok ? '✓' : ''}</i><span>${n}</span>${ok ? '' : '<b>→</b>'}</a>`).join('')}</div>`;
+    const rolando = `<div class="card"><h2>Agora na comunidade</h2><p class="desc">O que a turma está conversando</p>
+      ${ult.length ? ult.map(m => `<a class="sk-mini-post" href="${lnk(ctx, 'comunidade/post/' + m.id)}">${comAvatar(m, 36)}<div><b>${esc(m.titulo || m.corpo.slice(0, 70))}</b><small>${esc(m.autor_nome)} · ${esc(tempoRel(m.created_at))}</small></div></a>`).join('') : '<p class="sk-mini">Ainda não há posts.</p>'}
+      <a class="btn" style="margin-top:10px" href="${lnk(ctx, 'comunidade')}">Abrir a comunidade</a></div>`;
+    return `<div class="sk sk-inicio">${primeiros}${rolando}</div>`;
+  } catch (e) { console.warn('início do aluno', e); return ''; }
+}
+
+/* ---------- sino ---------- */
+async function notifsComunidade(out) {
+  const desde = new Date(Date.now() - 14 * 864e5).toISOString();
+  const msgs = await q(sb.from('cli_com_msgs').select('id,pai_id,aula_id,perfil_id,autor_nome,autor_equipe,titulo,corpo,fixado,categoria,curso,created_at').gte('created_at', desde).order('created_at', { ascending: false }).limit(120));
+  const paisIds = [...new Set(msgs.map(m => m.pai_id).filter(Boolean))];
+  const pais = paisIds.length ? await q(sb.from('cli_com_msgs').select('id,aula_id,perfil_id,titulo,corpo,curso').in('id', paisIds)) : [];
+  const porId = {}; pais.forEach(p => { porId[p.id] = p; });
+  const meusTopicos = new Set(msgs.filter(m => m.perfil_id === S.user.id && m.pai_id).map(m => m.pai_id));
+  const base = S.admin ? '#/admin/comunidade/post/' : '#/comunidade/post/';
+  msgs.filter(m => m.perfil_id !== S.user.id).forEach(m => {
+    const pai = m.pai_id ? porId[m.pai_id] : null, topo = pai || m;
+    if (topo.curso !== COM_CURSO || (m.pai_id && !pai)) return;
+    const nome = m.autor_nome, sobre = (topo.titulo || topo.corpo || '').slice(0, 70);
+    let titulo = null;
+    if (pai) { if (pai.perfil_id === S.user.id) titulo = `${nome} respondeu ${pai.aula_id ? 'sua dúvida' : 'seu post'}`; else if (S.admin) titulo = `${nome} comentou na comunidade`; else if (meusTopicos.has(pai.id)) titulo = `${nome} também comentou`; }
+    else if (S.admin) titulo = m.aula_id ? `${nome} fez uma pergunta numa aula` : `${nome} publicou na comunidade`;
+    else if (!m.aula_id && m.autor_equipe && (m.categoria === 'avisos' || m.fixado)) titulo = 'Aviso novo na comunidade';
+    if (titulo) out.push({ chave: `com-${m.id}`, sec: 'Comunidade', titulo, desc: sobre, quando: new Date(m.created_at), href: base + topo.id });
+  });
 }
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
    ===================================================================== */
-const VIEWS_CLIENTE = { inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario, start: vStart };
-const VIEWS_ADMIN = { dashboard: vDashboard, aprovacoes: vAprovacoes, post: vPostAdmin, 'post-novo': vPostNovoAdmin, 'post-editar': vPostEditarAdmin, mentorados: vMentorados, mentorado: vMentorado, modelos: vModelos, modelo: vModelo, lancamento: vLancamento, config: vConfig, aulas: vAdminAulas, eventos: vAdminEventos, indicacoes: vAdminIndicacoes, start: vStart };
+const VIEWS_CLIENTE = { inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario, start: vStart, comunidade: vComunidade };
+const VIEWS_ADMIN = { dashboard: vDashboard, aprovacoes: vAprovacoes, post: vPostAdmin, 'post-novo': vPostNovoAdmin, 'post-editar': vPostEditarAdmin, mentorados: vMentorados, mentorado: vMentorado, modelos: vModelos, modelo: vModelo, lancamento: vLancamento, config: vConfig, aulas: vAdminAulas, eventos: vAdminEventos, indicacoes: vAdminIndicacoes, start: vStart, comunidade: vComunidade };
 boot();
 
 </script>
