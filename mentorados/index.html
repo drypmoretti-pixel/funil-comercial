@@ -967,16 +967,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
   .pi .lado{width:100%;flex-direction:row;align-items:center;flex-wrap:wrap;padding-left:32px;gap:8px}
 }
 /* v9: CRM, formulário e dashboard (kanban no mesmo desenho do CRM do painel) */
-.crm-barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.crm-barra input{flex:1;min-width:200px}
-.crm-quadro{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
-.crm-col{background:var(--field-bg);border:1px solid var(--border);border-radius:10px;padding:8px;width:210px;min-height:220px;flex-shrink:0}
-.crm-col.sobre{outline:2px dashed var(--accent);outline-offset:-2px}
-.crm-col-cab{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;font-weight:700;margin-bottom:6px}
-.crm-card{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin-bottom:6px;cursor:pointer;box-shadow:var(--sombra-1);overflow-wrap:anywhere}
-.crm-nome{font-weight:600;font-size:.78rem;line-height:1.3}.crm-info{font-size:.7rem;color:var(--text-secondary);margin-top:2px}
-.crm-tag{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.64rem;font-weight:700;border-radius:5px;padding:1px 6px;background:var(--accent-wash);color:var(--on-wash)}
-.crm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--warning)}
-.crm-dot.atrasada{background:var(--critical)}.crm-dot.hoje{background:var(--good)}.crm-dot.futura{background:transparent;border:1.5px solid var(--muted)}
+.crm-info{font-size:.7rem;color:var(--text-secondary);margin-top:2px}
 .crm-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .crm-resp{font-size:.82rem;margin:6px 0 14px}.crm-resp dt{color:var(--muted)}.crm-resp dd{margin:0 0 6px;overflow-wrap:anywhere}
 .crm-hist{font-size:.8rem;margin-top:5px}.crm-passos{padding-left:18px;font-size:.88rem;line-height:1.8}
@@ -1298,14 +1289,97 @@ body.sk-travado{overflow:hidden}
 @media (max-width:640px){.dsh{padding:12px}.dsh-painel{padding:14px}.dsh-btn{margin-left:0}}
 
 /* ---------- CRM do aluno: o quadro escuro com tags coloridas da proposta ---------- */
-:root[data-produto="start"] .crm-quadro{background:#101216;border-radius:16px;padding:10px}
-:root[data-produto="start"] .crm-col{background:#1a1d23;border:1px solid rgba(255,255,255,.09);color:#eaf1ff}
-:root[data-produto="start"] .crm-col-cab,:root[data-produto="start"] .crm-col-cab .muted{color:#eaf1ff}
-:root[data-produto="start"] .crm-col.sobre{border-color:#4d9bff}
-:root[data-produto="start"] .crm-card{background:#22262e;border:1px solid rgba(255,255,255,.09);color:#fff}
-:root[data-produto="start"] .crm-card .crm-nome{color:#fff}
-:root[data-produto="start"] .crm-col .crm-info{color:#9aa4b8}
-:root[data-produto="start"] .crm-tag{background:hsl(var(--h,215) 72% 62%);color:#0b0d12;border:0;border-radius:99px;font-weight:800;padding:2px 9px;display:inline-block}
+/* ---------- barra lateral estreita (só ícones), como no painel ---------- */
+@media (min-width:781px){
+  :root{--sidebar-w:60px}
+  .sidebar{padding:12px 6px}
+  .sidebar .marca{justify-content:center;padding:0 0 14px}
+  .sidebar .marca img{width:34px;height:34px}
+  .sidebar .marca div,.sidebar .rodape{display:none}
+  .sidebar .nav-item{justify-content:center;padding:12px 0;gap:0}
+  .sidebar .nav-item > span:not(.cont){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sidebar .nav-item svg{width:21px;height:21px}
+  .sidebar .nav-item .cont{position:absolute;top:2px;right:2px;margin:0;min-width:17px;height:17px;font-size:.6rem}
+}
+#view.largo{max-width:1760px}
+#view.medio{max-width:1360px}
+/* ---------- CRM no molde do painel ---------- */
+.crm-faixa{background:none;padding:0;margin-bottom:16px}.crm-faixa:empty{display:none}
+.crm-faixa .dsh-painel{margin-bottom:0;background-color:#101216;padding:14px 16px 16px}.crm-faixa .fn-cel{min-height:150px}
+@media (max-width:780px){.crm-faixa{display:none}}
+.crm-caixa{padding:16px}
+.crm-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.crm-cab > div{display:flex;gap:8px;flex-wrap:wrap}
+.crm-cfg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-1);color:var(--accent-deep);border-radius:8px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+.crm-acao{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.crm-caixa select,.crm-caixa #crm-busca{width:auto;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--field-bg);color:var(--text-primary);font-size:.82rem}
+.crm-acao select{font-weight:700;min-width:200px}
+.crm-filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.crm-caixa #crm-busca{width:250px;max-width:100%}
+.crm-badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--good);color:#fff;font-size:.68rem;font-weight:800;line-height:1.6;text-align:center}.crm-badge.tem{background:var(--critical)}
+.ativ-legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:.7rem;color:var(--text-secondary);margin:2px 0 8px}.ativ-legenda > span{display:inline-flex;align-items:center}
+.ativ-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;border:1.5px solid transparent;flex-shrink:0;background:var(--warning)}
+.ativ-dot.atrasada{background:var(--critical)}.ativ-dot.hoje{background:var(--good)}.ativ-dot.futura{background:transparent;border-color:var(--muted)}
+.crm-dica{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:.76rem;color:var(--muted)}
+.crm-setas{display:flex;gap:6px;flex-shrink:0}.crm-setas button{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);font-size:1.1rem;cursor:pointer}
+.crm-quadro{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;align-items:stretch;min-height:max(460px,calc(100vh - 290px))}
+.crm-col{background:var(--field-bg);border:1px solid var(--border);border-radius:10px;padding:8px;flex:1 0 210px;max-width:250px}
+.crm-col.sobre{outline:2px dashed var(--accent);outline-offset:-2px}
+.crm-col-cab{display:flex;justify-content:space-between;gap:6px;font-size:.8rem;font-weight:800;margin-bottom:8px}
+.crm-soma{font-size:.7rem;color:var(--text-secondary);margin:-4px 0 8px}
+.crm-card{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:6px;cursor:grab;box-shadow:var(--sombra-1);overflow-wrap:anywhere}
+.crm-card:hover{border-color:var(--accent)}
+.tags-row{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:5px}
+.tag-chip{font-size:.64rem;font-weight:800;line-height:1.7;padding:0 8px;border-radius:99px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crm-nome{font-weight:700;font-size:.8rem;line-height:1.35}
+.crm-mais{width:100%;border:1px dashed var(--border);background:none;border-radius:8px;padding:7px;font-size:.76rem;font-weight:800;color:var(--accent-deep);cursor:pointer}.crm-mais:hover{background:var(--surface-1)}
+.pill-c{display:inline-block;font-size:.64rem;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--field-bg);border:1px solid var(--border);color:var(--text-secondary)}
+.pill-c.ganho,.pill-c.realizada{color:var(--good);border-color:var(--good)}.pill-c.perdido,.pill-c.noshow{color:var(--critical);border-color:var(--critical)}.pill-c.agendada{color:var(--accent-deep);border-color:var(--accent)}
+.score-badge{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:.66rem;font-weight:800;line-height:1.75;padding:0 7px 0 6px;border-radius:5px;border:1px solid var(--border);font-variant-numeric:tabular-nums}
+.score-meter{display:inline-flex;align-items:flex-end;gap:1.5px;height:9px}.score-meter i{width:2.5px;border-radius:1px;background:currentColor;opacity:.26}
+.score-meter i:nth-child(1){height:4px}.score-meter i:nth-child(2){height:6.5px}.score-meter i:nth-child(3){height:9px}.score-meter i.on{opacity:1}
+.score-badge.quente{color:var(--good);border-color:var(--good)}.score-badge.morno{color:var(--warning-text,#9a6b00);border-color:var(--warning)}
+.score-badge.frio{color:var(--text-secondary);background:var(--field-bg)}.score-badge.sem-dado{color:var(--muted);border-style:dashed}
+.score-badge.grande{font-size:.74rem;padding:2px 10px 2px 8px}
+/* ficha do lead: duas colunas */
+.modal.largo.crm-ficha{max-width:1200px}
+.cf-desfecho{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-bottom:12px}
+.btn.cf-ganho{background:var(--good);border-color:transparent;color:#fff}.btn.cf-perdido{background:var(--critical);border-color:transparent;color:#fff}
+#crm-motivo{margin-bottom:14px}
+.cf-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.cf-grade.so-um{grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){.cf-grade{grid-template-columns:minmax(0,1fr)}}
+.cf-grade h3{margin:6px 0 8px}
+.crm-ficha textarea,.crm-ficha input:not([type=color]):not([type=checkbox]),.crm-ficha select{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--field-bg);color:var(--text-primary);font-size:.88rem}
+.modal.largo.crm-ficha{display:flex;flex-direction:column;max-height:90vh}
+.crm-ficha .modal-head{flex-shrink:0}.crm-ficha .modal-body{overflow-y:auto;min-height:0;padding-bottom:0}
+.cf-zap{margin-bottom:12px}
+.cf-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cf-tag{border:2px solid transparent;border-radius:99px;background:none;padding:0;opacity:.4;cursor:pointer;line-height:1}.cf-tag.on{opacity:1;border-color:var(--text-primary)}
+.score-painel{border:1px solid var(--border);border-radius:12px;padding:13px 15px 12px;background:var(--surface-1);margin-bottom:14px}
+.score-painel-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.score-rotulo{font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.score-numero{font-size:2.1rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}.score-numero em{font-style:normal;font-size:.78rem;font-weight:600;color:var(--muted);margin-left:2px}
+.score-track{position:relative;height:5px;border-radius:99px;background:var(--grid);margin:12px 0 5px;overflow:hidden}.score-track > b{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--muted)}
+.score-track > i{position:absolute;top:0;bottom:0;width:1px;background:var(--surface-1)}.score-painel.quente .score-track > b{background:var(--good)}.score-painel.morno .score-track > b{background:var(--warning)}
+.score-escala{display:flex;justify-content:space-between;font-size:.59rem;color:var(--muted);text-transform:uppercase}
+.score-itens{margin-top:11px;border-top:1px solid var(--grid);padding-top:7px}
+.score-linha{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:.76rem;padding:3px 0}.score-linha em{font-style:normal;color:var(--muted);margin-right:5px}.score-linha b{flex:0 0 auto}
+.score-linha.neg b{color:var(--critical)}.score-linha.zero,.score-linha.zero b{color:var(--muted);font-weight:500}
+.cf-bloco{border-top:1px solid var(--grid);padding-top:12px;margin-top:14px}.cf-bloco .lbl{margin-top:8px}.cf-bloco > .btn{margin-top:10px}
+.cf-vazio{font-size:.82rem;color:var(--muted);padding:6px 0}.cf-feitas{margin-top:8px}
+.ativ-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--grid)}
+.ativ-check{flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:5px;cursor:pointer;border:1.5px solid var(--border);background:var(--surface-1);display:flex;align-items:center;justify-content:center;color:transparent;font-size:.7rem;font-weight:900;padding:0}
+.ativ-check:hover{border-color:var(--good);color:var(--good)}.ativ-check.fixo{border-style:dashed;cursor:default}.ativ-item.feita .ativ-check{background:var(--good);border-color:var(--good);color:#fff}
+.ativ-corpo{flex:1;min-width:0}.cf-abre{border:0;background:none;text-align:left;cursor:pointer;padding:0;display:block}
+.ativ-titulo{display:block;font-size:.84rem;font-weight:700}.ativ-item.feita .ativ-titulo{text-decoration:line-through;color:var(--muted);font-weight:500}
+.ativ-quando{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--text-secondary);margin-top:2px}.ativ-quando.atrasada{color:var(--critical);font-weight:700}.ativ-quando.hoje{color:var(--good);font-weight:700}
+.ativ-tipo{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ativ-lixo{flex:0 0 auto;border:0;background:none;color:var(--muted);cursor:pointer;padding:0 4px}.ativ-lixo:hover{color:var(--critical)}
+.cf-atalhos{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cf-atalhos button{border:1px dashed var(--border);background:none;border-radius:99px;padding:3px 11px;font-size:.72rem;font-weight:700;cursor:pointer}
+.cf-linha{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.cf-linha > div{flex:1;min-width:108px}
+.cf-reuniao{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.84rem;margin-bottom:8px}
+.cf-hist{max-height:220px;overflow-y:auto;margin-top:8px}
+.cf-rodape{display:flex;gap:8px;align-items:center;border-top:1px solid var(--grid);margin-top:16px;padding:12px 0;position:sticky;bottom:0;background:var(--plane)}.cf-rodape > span{flex:1}
+.cf-lista{border:1px solid var(--border);border-radius:8px;padding:4px 10px;background:var(--field-bg);max-height:240px;overflow-y:auto;margin-bottom:12px}
+.cf-cfg{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
+@media (max-width:780px){.crm-filtros select,.crm-acao select{flex:1 1 45%;min-width:0;width:auto}.crm-caixa #crm-busca{width:100%}}
 </style>
 </head>
 <body>
@@ -1567,7 +1641,7 @@ async function ocupado(el, fn) { if (el) el.disabled = true; try { return await 
 /* ---------- modal ---------- */
 function abrirModal(titulo, html, largo) {
   $('#modal-titulo').textContent = titulo; $('#modal-body').innerHTML = html;
-  $('#modal').classList.toggle('largo', !!largo); $('#modal-bg').classList.add('aberto');
+  $('#modal').className = largo ? 'modal largo' : 'modal'; $('#modal-bg').classList.add('aberto');
 }
 function fecharModal() { $('#modal-bg').classList.remove('aberto'); $('#modal-body').innerHTML = ''; }
 ACT['modal-fechar'] = fecharModal;
@@ -1603,7 +1677,7 @@ function montarNav(ctx) {
   const ativa = ctx.modo === 'admin' ? (ADMIN_ATIVA[ctx.tela] || ctx.tela) : (ehAluno(ctx) && ctx.tela === 'aulas') ? 'start' : ctx.tela;
   $('#nav').innerHTML = itens.map(([id, nome]) => {
     const cont = id === 'aprovacoes' ? S.contAguardando : (id === 'indicacoes' && ctx.modo === 'admin') ? S.contIndicacoes : (id === 'posts' && ctx.modo === 'cliente') ? S.contPosts : 0;
-    return `${id === 'config' ? '<div class="nav-sep"></div>' : ''}<button class="nav-item ${id === ativa ? 'ativo' : ''}" data-act="nav" data-to="${id}" ${id === ativa ? 'aria-current="page"' : ''}>${svg(id)}<span>${esc(nome)}</span><span class="cont" style="${cont ? 'display:inline-flex' : ''}">${cont || ''}</span></button>`;
+    return `${id === 'config' ? '<div class="nav-sep"></div>' : ''}<button class="nav-item ${id === ativa ? 'ativo' : ''}" data-act="nav" data-to="${id}" title="${esc(nome)}" ${id === ativa ? 'aria-current="page"' : ''}>${svg(id)}<span>${esc(nome)}</span><span class="cont" style="${cont ? 'display:inline-flex' : ''}">${cont || ''}</span></button>`;
   }).join('');
   const start = ctx.modo !== 'admin' && ehAluno(ctx);   // cor do produto
   if (start) document.documentElement.setAttribute('data-produto', 'start'); else document.documentElement.removeAttribute('data-produto');
@@ -1629,13 +1703,15 @@ async function render(opt = {}) {
   if (ctx.modo === 'preview') {
     const c = await getCliente(ctx.clienteId);
     faixa.hidden = false;
-    faixa.innerHTML = `<span>Você está vendo o portal como <b>${esc(c ? c.nome : 'mentorado')}</b>. Modo somente leitura: nada aqui altera os dados dele.</span><a class="btn btn-sm" href="#/admin/mentorado/${ctx.clienteId}">Voltar ao admin</a>`;
+    faixa.innerHTML = `<span>Você está vendo o portal como <b>${esc(c ? c.nome : 'mentorado')}</b>. ${ctx.tela === 'crm' ? 'No CRM, o que você criar ou mudar <b>vale de verdade</b> para ele.' : 'Modo somente leitura: nada aqui altera os dados dele.'}</span><a class="btn btn-sm" href="#/admin/mentorado/${ctx.clienteId}">Voltar ao admin</a>`;
   } else faixa.hidden = true;
 
   const tabela = ctx.modo === 'admin' ? VIEWS_ADMIN : VIEWS_CLIENTE;
   const fn = Object.hasOwn(tabela, ctx.tela) && (ctx.modo === 'admin' || !ehAluno(ctx) || TELAS_ALUNO.includes(ctx.tela)) ? tabela[ctx.tela] : null;   // aluno só abre início/aulas/eventos
   if (!fn) { ir(ctx.modo === 'admin' ? 'admin/dashboard' : (ctx.base ? ctx.base + '/' : '') + 'inicio'); return; }
   const view = $('#view');
+  view.classList.toggle('largo', ctx.tela === 'crm');
+  view.classList.toggle('medio', ctx.tela === 'comunidade');
   if (!silencioso) view.innerHTML = '<div class="vazio">carregando…</div>';
   try {
     const r = await fn(ctx);
@@ -4991,108 +5067,7 @@ function crmTrava() { if (crmSoLeitura()) { toast('Modo somente leitura.', true)
 const crmSemAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function crmZap(t) { let d = String(t || '').replace(/\D/g, ''); if (!d) return ''; if (!String(t).trim().startsWith('+') && (d.length === 10 || d.length === 11)) d = '55' + d; return 'https://wa.me/' + d; }
 
-/* ---------- kanban ---------- */
-function crmBola(l) {
-  const [cls, tit] = !l.proxima_data ? ['sem', 'Sem próximo passo marcado'] : l.proxima_data < hojeISO() ? ['atrasada', 'Atrasado'] : l.proxima_data === hojeISO() ? ['hoje', 'Para hoje'] : ['futura', 'Agendado'];
-  return `<span class="crm-dot ${cls}" title="${tit}"></span>`;
-}
-const crmMatiz = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };   // cor da tag da isca
-function crmCartaoLead(l) {
-  const l2 = [l.cargo, l.telefone].filter(Boolean).join(' · '), l3 = [l.empresa, Number(l.valor) ? crmRS(l.valor) : ''].filter(Boolean).join(' · ');
-  return `<div class="crm-card" draggable="${!crmSoLeitura()}" data-lead="${l.id}" data-act="crm-abrir" tabindex="0" role="button">
-    ${l.origem ? `<span class="crm-tag" style="--h:${crmMatiz(l.origem)}">${esc(l.origem)}</span>` : ''}
-    <div class="crm-nome">${l.status === 'aberto' ? crmBola(l) : ''}${esc(l.nome)}</div>
-    ${l2 ? `<div class="crm-info">${esc(l2)}</div>` : ''}${l3 ? `<div class="crm-info">${esc(l3)}</div>` : ''}</div>`;
-}
-function crmQuadro() {
-  const termo = crmSemAcento(CRM.busca);
-  const vis = CRM.leads.filter(l => (CRM.ver === 'perdido' ? l.status === 'perdido' : l.status !== 'perdido') && (!termo || crmSemAcento([l.nome, l.email, l.telefone, l.cargo, l.empresa, l.origem].join(' ')).includes(termo)));
-  return CRM_ETAPAS.map(([id, nome]) => {
-    const col = vis.filter(l => l.estagio === id), soma = col.reduce((s, l) => s + Number(l.valor || 0), 0);
-    return `<div class="crm-col" data-estagio="${id}"><div class="crm-col-cab"><span>${nome}</span><span class="muted">${col.length}</span></div>${soma ? `<div class="crm-info">${crmRS(soma)}</div>` : ''}${col.slice(0, 150).map(crmCartaoLead).join('')}${col.length > 150 ? `<div class="crm-info">+ ${col.length - 150}: use a busca</div>` : ''}</div>`;
-  }).join('');
-}
-function crmRedesenhar() { const e = $('#crm-quadro'); if (!e) return; const x = e.scrollLeft; e.innerHTML = crmQuadro(); e.scrollLeft = x; }
-async function vCrm(ctx) {
-  CRM.ctx = ctx; CRM.leads = await crmLer(ctx);
-  const vazio = !CRM.leads.length ? `<div class="card"><h2>Nenhum lead ainda</h2><p class="desc">Conecte o seu formulário e cada resposta cai aqui sozinha. Também dá pra criar na mão.</p><a class="btn btn-primary btn-sm" href="${lnk(ctx, 'formulario')}">Conectar formulário</a></div>` : '';
-  return { kicker: 'Seus leads', titulo: 'CRM', refrescavel: false, html: `${vazio}
-    <div class="crm-barra"><input type="text" id="crm-busca" placeholder="Buscar nome, e-mail, telefone, empresa…" value="${esc(CRM.busca)}">
-      <button class="chip-btn ${CRM.ver === 'aberto' ? 'ativo' : ''}" data-act="crm-ver" data-v="aberto">Funil</button><button class="chip-btn ${CRM.ver === 'perdido' ? 'ativo' : ''}" data-act="crm-ver" data-v="perdido">Perdidos</button>
-      <button class="btn btn-sm" data-act="recarregar">Atualizar</button>
-      <button class="btn btn-sm" data-act="crm-rolar" data-d="-1" aria-label="Rolar para a esquerda">‹</button><button class="btn btn-sm" data-act="crm-rolar" data-d="1" aria-label="Rolar para a direita">›</button>
-      ${ctx.modo === 'preview' ? '' : '<button class="btn btn-sm btn-primary" data-act="crm-novo">+ Novo lead</button>'}</div>
-    <div class="crm-quadro" id="crm-quadro">${crmQuadro()}</div>
-    <p class="muted crm-info">Bolinha: vermelho atrasado · verde para hoje · contorno agendado · amarelo sem próximo passo.</p>` };
-}
-document.addEventListener('input', ev => { if (ev.target.id === 'crm-busca') { CRM.busca = ev.target.value; crmRedesenhar(); } });
-ACT['crm-ver'] = el => { CRM.ver = el.dataset.v; $$('[data-act="crm-ver"]').forEach(b => b.classList.toggle('ativo', b === el)); crmRedesenhar(); };
-ACT['crm-rolar'] = el => $('#crm-quadro').scrollBy({ left: 440 * Number(el.dataset.d), behavior: 'smooth' });
-document.addEventListener('dragstart', ev => { const c = ev.target.closest && ev.target.closest('.crm-card'); if (c) ev.dataTransfer.setData('text/lead', c.dataset.lead); });
-document.addEventListener('dragover', ev => { const c = ev.target.closest && ev.target.closest('.crm-col'); if (c && ev.dataTransfer.types.includes('text/lead')) { ev.preventDefault(); c.classList.add('sobre'); } });
-document.addEventListener('dragleave', ev => { const c = ev.target.closest && ev.target.closest('.crm-col'); if (c && !c.contains(ev.relatedTarget)) c.classList.remove('sobre'); });
-document.addEventListener('drop', ev => {
-  const col = ev.target.closest && ev.target.closest('.crm-col'); const id = col && Number(ev.dataTransfer.getData('text/lead'));
-  if (!id) return;
-  ev.preventDefault(); col.classList.remove('sobre');
-  const l = CRM.leads.find(x => x.id === id);
-  if (!l || l.estagio === col.dataset.estagio || crmTrava()) return;
-  crmGravar(l, { estagio: col.dataset.estagio }, `Etapa: ${crmNomeEtapa(l.estagio)} → ${crmNomeEtapa(col.dataset.estagio)}`).catch(erroAcao);
-});
-const crmNomeEtapa = id => (CRM_ETAPAS.find(e => e[0] === id) || [id, id])[1];
-async function crmGravar(l, patch, nota) {
-  if (nota) patch.historico = [...(l.historico || []), { em: new Date().toISOString(), texto: nota }].slice(-100);
-  const novo = await q(sb.from('cli_leads').update(patch).eq('id', l.id).select().single());
-  Object.assign(l, novo); crmRedesenhar();
-}
-
-/* ---------- ficha do lead ---------- */
-function crmFicha(l) {
-  const n = !l.id, v = k => esc(l[k] == null ? '' : l[k]);
-  const campo = (k, rot, extra = '') => `<div class="campo"><label class="lbl" for="cl-${k}">${rot}</label><input id="cl-${k}" name="${k}" value="${v(k)}" ${extra}></div>`;
-  const respostas = Object.entries(l.campos || {});
-  abrirModal(n ? 'Novo lead' : l.nome, `<form data-sub="crm-salvar" data-id="${l.id || ''}">
-    <div class="grid2">${campo('nome', 'Nome', 'required maxlength="200"')}${campo('empresa', 'Empresa')}${campo('email', 'E-mail', 'type="email"')}${campo('telefone', 'WhatsApp / telefone')}${campo('cargo', 'Cargo')}${campo('origem', 'Origem')}
-      <div class="campo"><label class="lbl" for="cl-estagio">Etapa</label><select id="cl-estagio" name="estagio">${CRM_ETAPAS.map(([id, nm]) => `<option value="${id}" ${l.estagio === id ? 'selected' : ''}>${nm}</option>`).join('')}</select></div>
-      ${campo('valor', 'Valor (R$)', 'type="number" min="0" step="0.01"')}${campo('proximo_passo', 'Próximo passo')}${campo('proxima_data', 'Quando', 'type="date"')}</div>
-    <div class="campo"><label class="lbl" for="cl-nota">Anotação</label><textarea id="cl-nota" name="nota" rows="2" placeholder="O que rolou nesse contato?"></textarea></div>
-    <div class="crm-acoes"><button class="btn btn-primary" type="submit">Salvar</button>
-      ${crmZap(l.telefone) ? `<a class="btn" target="_blank" rel="noopener" href="${esc(crmZap(l.telefone))}">Abrir WhatsApp</a>` : ''}
-      ${n ? '' : l.status === 'aberto' ? `<button type="button" class="btn" data-act="crm-ganho" data-id="${l.id}">Ganho</button><button type="button" class="btn btn-danger" data-act="crm-perder" data-id="${l.id}">Perdido</button>` : `<button type="button" class="btn" data-act="crm-reabrir" data-id="${l.id}">Reabrir (${l.status}${l.motivo_perda ? ': ' + esc(l.motivo_perda) : ''})</button>`}
-      ${!n && ehAluno(CRM.ctx) && l.reuniao_em && !l.realizada_em ? `<button type="button" class="btn" data-act="crm-noshow" data-id="${l.id}">${l.no_show_em ? 'Desfazer no-show' : 'Não compareceu (no-show)'}</button>` : ''}
-      ${n ? '' : `<button type="button" class="btn-link" data-act="crm-excluir" data-id="${l.id}">excluir</button>`}</div>
-    <div id="crm-motivo" hidden><label class="lbl">Por que perdeu?</label><div class="chips-filtro">${CRM_MOTIVOS.map(m => `<button type="button" class="chip-btn" data-act="crm-motivo" data-id="${l.id}" data-m="${m}">${m}</button>`).join('')}</div></div></form>
-    ${respostas.length ? `<h3>Respostas do formulário</h3><dl class="crm-resp">${respostas.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}
-    ${(l.historico || []).length ? `<h3>Histórico</h3>${[...l.historico].reverse().map(h => `<div class="crm-hist"><span class="muted">${esc(fmtQuando(h.em))}</span> ${esc(h.texto)}</div>`).join('')}` : ''}`, true);
-}
-const crmDe = el => CRM.leads.find(l => l.id === Number(el.dataset.id || el.dataset.lead));
-ACT['crm-abrir'] = el => { const l = crmDe(el); if (l) crmFicha(l); };
-document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('crm-card')) ev.target.click(); });
-ACT['crm-novo'] = () => crmFicha({ estagio: 'novo', origem: 'Manual', status: 'aberto' });
-SUB['crm-salvar'] = async f => {
-  if (crmTrava()) return;
-  const d = Object.fromEntries(new FormData(f)); const nota = (d.nota || '').trim(); delete d.nota;
-  Object.keys(d).forEach(k => { d[k] = String(d[k]).trim() || null; });
-  if (d.email) d.email = d.email.toLowerCase();
-  if (!d.nome) { toast('Preencha o nome.', true); return; }
-  await ocupado(f.querySelector('[type=submit]'), async () => {
-    const l = CRM.leads.find(x => x.id === Number(f.dataset.id));
-    if (l) await crmGravar(l, d, nota || (d.estagio !== l.estagio ? `Etapa: ${crmNomeEtapa(l.estagio)} → ${crmNomeEtapa(d.estagio)}` : ''));
-    else { CRM.leads.unshift(await q(sb.from('cli_leads').insert({ ...d, cliente_id: crmCli(CRM.ctx), historico: [{ em: new Date().toISOString(), texto: nota || 'Criado manualmente' }] }).select().single())); crmRedesenhar(); }
-    fecharModal(); toast('Salvo.');
-  });
-};
-async function crmDesfecho(el, patch, nota) { if (crmTrava()) return; await crmGravar(crmDe(el), patch, nota); fecharModal(); toast('Salvo.'); }
-ACT['crm-ganho'] = el => { const v = $('#cl-valor').value; return crmDesfecho(el, { status: 'ganho', ...(v ? { valor: v } : {}) }, 'Marcado como ganho'); };
-ACT['crm-noshow'] = el => { const l = crmDe(el); return crmDesfecho(el, { no_show_em: l.no_show_em ? null : new Date().toISOString() }, l.no_show_em ? 'No-show desfeito' : 'Não compareceu à reunião'); };
-ACT['crm-perder'] = () => { $('#crm-motivo').hidden = false; };
-ACT['crm-motivo'] = el => crmDesfecho(el, { status: 'perdido', motivo_perda: el.dataset.m }, 'Perdido: ' + el.dataset.m);
-ACT['crm-reabrir'] = el => crmDesfecho(el, { status: 'aberto', motivo_perda: null }, 'Reaberto');
-ACT['crm-excluir'] = async el => {
-  if (crmTrava() || !confirm('Excluir este lead de vez?')) return;
-  const id = Number(el.dataset.id); await q(sb.from('cli_leads').delete().eq('id', id));
-  CRM.leads = CRM.leads.filter(l => l.id !== id); fecharModal(); crmRedesenhar();
-};
+/* kanban e ficha: agora em 19_crm.js */
 
 /* ---------- formulário (webhook) ---------- */
 const crmUrlHook = t => `${SUPABASE_URL}/functions/v1/cli-lead-webhook?t=${t}`;
@@ -5968,6 +5943,501 @@ SUB['dsh-metas'] = async () => {
   if (error) throw error;
   fecharModal(); toast('Metas salvas.'); await render({ silencioso: true });
 };
+/* =====================================================================
+   CRM no molde do CRM do painel (painel/index.html): score, etiquetas, filtros, atividades,
+   ficha em duas colunas e a faixa "Funil do mês" (para o aluno).
+   Pesos do score, leitura das anotações e tipos de atividade são cópia literal do painel
+   (gerado por script; ajuste de regra lá deve ser repetido aqui).
+   ===================================================================== */
+const ATIV_TIPOS = [
+  { chave: 'follow_up', nome: 'Follow up' },
+  { chave: 'ligacao',   nome: 'Ligação' },
+  { chave: 'whatsapp',  nome: 'WhatsApp' },
+  { chave: 'email',     nome: 'E-mail' },
+  { chave: 'reuniao',   nome: 'Reunião' },
+];
+const SCORE_PESOS = {
+  // 25 pts — é o decisor? (campo "Seu Cargo" do formulário)
+  cargo: [
+    { re: /ceo|fundador|empres[áa]ri|s[óo]ci|owner/, pts: 25, label: 'CEO / Fundador' },
+    { re: /diretor/,                                 pts: 20, label: 'Diretor' },
+    { re: /head|gerente|coordenador/,                pts: 12, label: 'Head / Gerente' },
+    { re: /analista|consultor/,                      pts: 4,  label: 'Analista / Consultor' },
+    { re: /dev|desenvolvedor|program/,               pts: 2,  label: 'Dev' },
+    { re: /estagi/,                                  pts: 0,  label: 'Estagiário' },
+  ],
+  // 25 pts — a dor dele é a que o Método resolve? O campo `dor` guarda DUAS perguntas diferentes:
+  // a dor comercial (formulários novos) e o momento com IA (4 formulários antigos). Trata as duas.
+  dor: [
+    { re: /comercial fica parado/,        pts: 25, label: 'Comercial parado esperando lead' },
+    { re: /escolhendo qual empresa/,      pts: 25, label: 'Já está escolhendo quem contratar' },
+    { re: /pago caro por lead/,           pts: 20, label: 'Paga caro por lead sem perfil' },
+    { re: /buscando contratar/,           pts: 20, label: 'Buscando contratar solução' },
+    { re: /previsibilidade/,              pts: 16, label: 'Mês bom e mês ruim, sem previsibilidade' },
+    { re: /busca de solu/,                pts: 14, label: 'Quer solução, não sabe por onde começar' },
+    { re: /depender de indica|gerar demanda/, pts: 12, label: 'Não sabe gerar demanda sozinho' },
+    { re: /apenas estudando|estudando sobre/, pts: 4, label: 'Só estudando IA' },
+  ],
+  // 20 pts — de onde vem o cliente dele hoje (o canal é o mais fraco dos três, por isso pesa menos)
+  canal: [
+    { re: /indica[çc][ãa]o|boca a boca/,       pts: 20, label: 'Vive de indicação / boca a boca' },
+    { re: /tr[áa]fego pago/,                   pts: 16, label: 'Já investe em tráfego pago' },
+    { re: /n[ãa]o tenho um canal|consistente/, pts: 12, label: 'Sem canal consistente' },
+    { re: /prospec/,                           pts: 8,  label: 'Já faz prospecção ativa' },
+    { re: /org[âa]nico/,                       pts: 6,  label: 'Já faz conteúdo no LinkedIn' },
+  ],
+};
+const ANOTACAO_SINAIS = {
+  pos: [
+    ['pediu proposta', /pediu (a |uma )?(proposta|orcamento|valores?|preco|contrato)|mandar proposta|enviar proposta|quer (a )?proposta/],
+    ['reunião marcada', /reuniao (marcada|agendada|confirmada)|call (marcada|agendada)|agendou|marcou (a )?(reuniao|call)/],
+    ['interesse claro', /interessad[oa]|tem interesse|gostou|quer saber mais|curios[oa] com a solucao|quer (conhecer|contratar|fechar|avancar)|vai fechar|topou/],
+    ['é decisor', /\b(e|eh) (o )?(decisor|dono|socio|ceo)|decide (sozinho|ele)|dono da empresa/],
+    ['tem verba', /tem (verba|budget|orcamento)|budget (aprovado|ok|liberado)|cabe no (orcamento|bolso)/],
+    ['dor/urgência', /urgente|urgencia|precisa (muito|urgente)|dor (clara|forte|real)|sofrendo com|prejuizo|perdendo (venda|cliente|lead)|quer resolver (logo|agora)|ja tentou/],
+    ['engajado', /(?<!nao )(?<!nunca )(respondeu|retornou)|engajad[oa]|ligou de volta|pediu (retorno|contato)/],
+    ['indicação', /indicad[oa]|indicacao|veio de indicacao/],
+  ],
+  neg: [
+    ['sem interesse', /sem interesse|nao (tem|tinha) interesse|nao quer|nao (vai|pretende) (contratar|fechar)|desistiu|recusou|disse que nao/],
+    ['sem budget', /sem (verba|budget|orcamento|caixa)|nao tem (verba|budget|orcamento|dinheiro)|fora do orcamento/],
+    ['achou caro', /achou caro|muito caro|esta caro|preco (alto|e (um )?problema)|acima do (orcamento|que)/],
+    ['sem resposta', /nao respondeu|sem resposta|sumiu|visualizou e (nao|sumiu)|ghost|fantasma|nao atende|nao retornou|parou de responder|caixa postal/],
+    ['não é decisor', /nao (e|eh) (o )?decisor|nao decide|precisa (falar|alinhar) com (o )?(socio|chefe|diretor|dono)|so repassa|estagiari[oa]/],
+    ['fora do perfil', /fora do (icp|perfil)|nao (e|eh) (o )?(publico|perfil)|so curiosidade|esta so pesquisando|so pesquisando|vaga de emprego|procurando emprego|aluno|estudante/],
+    ['já tem solução', /ja tem (fornecedor|agencia|solucao|equipe|time interno)|faz (tudo )?internamente|usa (a )?concorrente/],
+    ['contato inválido', /numero (errado|invalido)|email (errado|invalido|devolveu)|bloqueou|telefone (errado|invalido)/],
+  ],
+  timing: /mes que vem|proximo (mes|trimestre|ano)|depois (do|das) (ferias|feriado|carnaval)|volta(r)? (em|a falar)|sem tempo (agora|no momento)|momento (ruim|nao e bom)|retornar (em|dia)|apos (o )?(evento|lancamento)/,
+};
+
+function analisarAnotacoes(sdr, closer) {
+  const norm = t => crmSemAcento(String(t || '')).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const t1 = String(sdr || '').trim(), t2 = String(closer || '').trim();
+  const n1 = norm(t1), n2 = norm(t2);
+  if ((n1 + n2).length < 12) {
+    return { temDado: false, pts: 0, veredito: null, texto: 'Preencha a anotação do SDR e/ou do Closer (basta uma delas) para a análise aparecer aqui.', proximo: null };
+  }
+  const peso = { sdr: 1, closer: 1.5 };   // o closer fala com o lead já qualificado: o que ele escreve pesa mais
+  const achou = { pos: new Map(), neg: new Map() };
+  let pos = 0, neg = 0, timing = false;
+  [[n1, peso.sdr], [n2, peso.closer]].forEach(([txt, p]) => {
+    if (!txt) return;
+    ANOTACAO_SINAIS.pos.forEach(([nome, re]) => { if (re.test(txt)) { pos += p; achou.pos.set(nome, true); } });
+    ANOTACAO_SINAIS.neg.forEach(([nome, re]) => { if (re.test(txt)) { neg += p; achou.neg.set(nome, true); } });
+    if (ANOTACAO_SINAIS.timing.test(txt)) timing = true;
+  });
+  const saldo = pos - neg;
+  const pts = Math.max(-8, Math.min(8, Math.round(saldo * 3)));
+  const veredito = saldo >= 2 ? 'Lead promissor' : saldo > 0 ? 'Lead com bons sinais' : saldo === 0 && !pos ? 'Sem sinal claro ainda'
+    : saldo === 0 ? 'Sinais misturados' : saldo > -2 ? 'Lead com ressalvas' : 'Lead com baixa chance';
+
+  const nomes = m => [...m.keys()];
+  const juntos = n1 + ' ' + n2;
+  let proximo;
+  if (achou.neg.has('contato inválido')) proximo = 'Corrigir o contato (outro telefone/e-mail ou LinkedIn) antes de gastar mais tentativa.';
+  else if (achou.neg.has('sem interesse') || achou.neg.has('fora do perfil')) proximo = 'Encerrar com cordialidade e mover para Perdidos com o motivo — insistir aqui custa tempo que rende mais em outro lead.';
+  else if (achou.pos.has('pediu proposta')) proximo = 'Enviar a proposta ainda hoje, com prazo de resposta combinado, e já deixar o retorno agendado.';
+  else if (achou.pos.has('reunião marcada')) proximo = 'Confirmar a reunião na véspera e abrir a call com o que a SDR registrou (dor e contexto), sem refazer as perguntas.';
+  else if (achou.neg.has('achou caro') || achou.neg.has('sem budget')) proximo = 'Voltar ao valor antes do preço: mostrar o custo de continuar como está e oferecer a opção mais enxuta.';
+  else if (achou.neg.has('não é decisor')) proximo = 'Pedir para incluir o decisor numa conversa curta — ou entregar um resumo de uma página que a pessoa consiga repassar.';
+  else if (achou.neg.has('já tem solução')) proximo = 'Abordar pelo que a solução atual não resolve (pergunta de diagnóstico), sem atacar o fornecedor dele.';
+  else if (timing) proximo = 'Marcar o follow-up na data combinada e deixar registrado no card (atividade com data), para não depender de memória.';
+  else if (achou.neg.has('sem resposta')) proximo = 'Mudar de canal (ligação ou WhatsApp) com uma mensagem curta; sem retorno em 7 dias, mover para Frio.';
+  else if (achou.pos.size) proximo = 'Avançar: marcar a conversa e definir uma atividade com data para o próximo contato.';
+  else proximo = 'Registrar mais contexto (dor, decisor, prazo, orçamento) — com pouco escrito não dá para recomendar abordagem.';
+
+  const quem = t1 && t2 ? 'SDR e Closer' : t1 ? 'só o SDR' : 'só o Closer';
+  const faltou = !t1 ? ' O SDR ainda não anotou nada.' : !t2 ? ' O Closer ainda não anotou nada.' : '';
+  const cort = t => { const f = t.replace(/\s+/g, ' ').split(/(?<=[.!?])\s/)[0]; return f.length > 140 ? f.slice(0, 137).trim() + '…' : f; };
+  const linhas = [
+    `${veredito} (${pts > 0 ? '+' : ''}${pts} no score) — baseado em ${quem}.${faltou}`,
+    t1 ? `SDR: ${cort(t1)}` : '',
+    t2 ? `Closer: ${cort(t2)}` : '',
+    achou.pos.size ? `A favor: ${nomes(achou.pos).join(', ')}.` : '',
+    achou.neg.size ? `Contra: ${nomes(achou.neg).join(', ')}.` : '',
+    timing ? 'Timing: o lead sinalizou que não é o momento — combinar uma data de retorno.' : '',
+    `Próximo passo: ${proximo}`,
+  ].filter(Boolean);
+  return { temDado: true, pts, veredito, texto: linhas.join('\n'), proximo };
+}
+const CRM_CORES = ['#7c5cff', '#e879a6', '#3987e5', '#ee6a36', '#eda100', '#4a3aa7', '#898781', '#1baf7a', '#e34948', '#2a78d6'];
+const SCORE_META = { quente: [3, 'Quente'], morno: [2, 'Morno'], frio: [1, 'Frio'], 'sem-dado': [0, 'Sem dados'] };
+const CRMX = { cfg: { tags: [], campos: [] }, tag: '', score: '', ativ: '', ordem: 'recentes', sel: new Set(), metas: null };
+const crmCor = s => CRM_CORES[[...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % CRM_CORES.length];
+const crmCorTexto = hex => { const n = parseInt(String(hex).slice(1), 16); return (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 140 ? '#14161a' : '#fff'; };
+const crmCorSegura = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#898781';
+const crmChip = t => `<span class="tag-chip" style="background:${crmCorSegura(t.cor)};color:${crmCorTexto(crmCorSegura(t.cor))}">${esc(t.nome)}</span>`;
+const crmNomeEtapa = id => (CRM_ETAPAS.find(e => e[0] === id) || [id, id])[1];
+const crmEtapaN = id => CRM_ETAPAS.findIndex(e => e[0] === id);
+
+function crmTagsDoLead(l) {
+  const isca = l.origem && !/^(manual|teste)$/i.test(l.origem) ? [{ id: 'o', nome: l.origem, cor: crmCor(l.origem) }] : [];
+  return isca.concat((l.tags || []).map(id => CRMX.cfg.tags.find(t => t.id === id)).filter(Boolean));
+}
+
+/* ---------- lead score (mesmas regras do painel) ---------- */
+function crmScore(l) {
+  const campos = Object.entries(l.campos || {});
+  const achar = re => (campos.find(([k]) => re.test(crmSemAcento(k))) || [, ''])[1];
+  const casar = (regras, valor) => { const alvo = crmSemAcento(valor || ''); return !alvo || alvo === 'nao informado' || alvo === 'n/a' ? null : regras.find(r => r.re.test(alvo)) || null; };
+  const grupos = [['Cargo', SCORE_PESOS.cargo, l.cargo || achar(/cargo|profiss/), 25],
+    ['Dor', SCORE_PESOS.dor, achar(/\bdor\b|desafio|dificuldade|momento/), 25],
+    ['Canal', SCORE_PESOS.canal, achar(/canal|aquisi|de onde|como .*cliente/), 20]];
+  const itens = []; let total = 0, ganhos = 0, possiveis = 0, cobertura = 0;
+  grupos.forEach(([grupo, regras, valor, teto]) => {
+    const a = casar(regras, valor);
+    if (!a) { itens.push({ label: `${grupo}: sem essa informação`, pts: null, detalhe: 'não conta' }); return; }
+    cobertura++; possiveis += teto; ganhos += a.pts;
+    itens.push({ label: `${grupo}: ${a.label}`, pts: null, detalhe: `${a.pts} de ${teto}` });
+  });
+  const confianca = [0, 0.72, 0.88, 1][cobertura];
+  total = possiveis ? Math.round(70 * (ganhos / possiveis) * confianca) : 0;
+  if (cobertura) itens.push({ label: `Perfil: ${ganhos} de ${possiveis} pontos possíveis` + (cobertura < 3 ? ` · ${cobertura} de 3 perguntas respondidas (vale ${Math.round(confianca * 100)}%)` : ' · as 3 perguntas respondidas'), pts: total });
+  const email = String(l.email || '').trim().toLowerCase();
+  const iscas = email ? new Set(CRM.leads.filter(x => String(x.email || '').toLowerCase() === email && x.origem && !/^(manual|teste)$/i.test(x.origem)).map(x => x.origem)).size : 0;
+  let comp = 0;
+  if (iscas >= 2) { comp += iscas >= 3 ? 25 : 20; itens.push({ label: `Baixou ${iscas} materiais`, pts: iscas >= 3 ? 25 : 20 }); }
+  if (crmTagsDoLead(l).some(t => t.id !== 'o' && /^\s*quente\b/i.test(t.nome))) { comp += 5; itens.push({ label: 'Marcado como lead quente', pts: 5 }); }
+  total += Math.min(comp, 30);
+  const an = analisarAnotacoes(l.anotacao_sdr, l.anotacao_closer);
+  if (an.temDado) { total += an.pts; itens.push(an.pts ? { label: `Análise da IA: ${an.veredito}`, pts: an.pts } : { label: `Análise da IA: ${an.veredito}`, pts: null, detalhe: 'neutro (0)' }); }
+  const h = l.historico || [], ref = (h.length && h[h.length - 1].em) || l.created_at;
+  const dias = ref ? Math.floor((Date.now() - new Date(ref).getTime()) / 86400000) : 0;
+  if (dias > 21 && l.status === 'aberto') { const d = Math.min(Math.ceil((dias - 21) / 7), 20); total -= d; itens.push({ label: `Parado há ${dias} dias`, pts: -d }); }
+  total = Math.max(0, Math.min(100, total));
+  const semDado = !cobertura;
+  return { total, itens, semDado, faixa: semDado ? 'sem-dado' : total >= 70 ? 'quente' : total >= 45 ? 'morno' : 'frio' };
+}
+function crmSelo(s, grande) {
+  const [nivel, rot] = SCORE_META[s.faixa];
+  return `<span class="score-badge ${s.faixa}${grande ? ' grande' : ''}" title="Lead score: ${rot}"><span class="score-meter">${[1, 2, 3].map(n => `<i class="${n <= nivel ? 'on' : ''}"></i>`).join('')}</span>${s.faixa === 'sem-dado' ? 'sem dados' : s.total}</span>`;
+}
+
+/* ---------- atividades ---------- */
+// lead antigo (só "próximo passo"/"quando") aparece como uma atividade, até ser gravado no formato novo
+function crmAtividades(l) {
+  if ((l.atividades || []).length) return l.atividades;
+  return l.proxima_data ? [{ id: 1, titulo: l.proximo_passo || 'Próximo passo', tipo: 'follow_up', data: l.proxima_data }] : [];
+}
+const crmQuando = a => a.data + (a.hora || '23:59');
+const crmAbertas = l => crmAtividades(l).filter(a => !a.feita_em).sort((x, y) => crmQuando(x).localeCompare(crmQuando(y)));
+const crmVencida = a => { const h = hojeISO(); return a.data < h || (a.data === h && !!a.hora && a.hora < new Date().toTimeString().slice(0, 5)); };
+function crmEstado(l) {
+  const ab = crmAbertas(l);
+  if (!ab.length) return ['sem', 'Sem atividade marcada: defina o próximo passo'];
+  const venc = ab.find(crmVencida), alvo = venc || ab[0];
+  const est = venc ? 'atrasada' : alvo.data === hojeISO() ? 'hoje' : 'futura';
+  return [est, `${{ atrasada: 'Atrasada', hoje: 'Para hoje', futura: 'Agendada' }[est]}: ${alvo.titulo} (${crmDia(alvo)})`];
+}
+const crmBola = l => { const [e, t] = crmEstado(l); return `<span class="ativ-dot ${e}" title="${esc(t)}"></span>`; };
+function crmDia(a) {
+  const d = a.data === hojeISO() ? 'hoje' : a.data === addDias(hojeISO(), 1) ? 'amanhã' : a.data.slice(8, 10) + '/' + a.data.slice(5, 7);
+  return d + (a.hora ? ' às ' + a.hora.slice(0, 5) : '');
+}
+const crmReuniaoHoje = l => !!l.reuniao_em && !l.realizada_em && !l.no_show_em && isoLocal(new Date(l.reuniao_em)) === hojeISO();
+const crmDoDia = l => l.status === 'aberto' && (crmAbertas(l).some(a => a.data <= hojeISO()) || crmReuniaoHoje(l));
+
+/* ---------- quadro ---------- */
+function crmCartaoLead(l) {
+  const s = crmScore(l);
+  const chips = (s.semDado ? '' : crmSelo(s)) + crmTagsDoLead(l).map(crmChip).join('');
+  const pill = l.status === 'ganho' ? '<span class="pill-c ganho">ganho</span>' : l.status === 'perdido' ? '<span class="pill-c perdido">perdido</span>' : '';
+  const l2 = [l.cargo, l.telefone].filter(Boolean).join(' · '), l3 = [l.empresa, Number(l.valor) ? crmRS(l.valor) : ''].filter(Boolean).join(' · ');
+  return `<div class="crm-card" draggable="true" data-lead="${l.id}" data-act="crm-abrir" tabindex="0" role="button">
+    ${chips ? `<div class="tags-row">${chips}</div>` : ''}
+    <div class="crm-nome">${l.status === 'aberto' ? crmBola(l) : ''}${esc(l.nome)} ${pill}</div>
+    ${l2 ? `<div class="crm-info">${esc(l2)}</div>` : ''}${l3 ? `<div class="crm-info">${esc(l3)}</div>` : ''}</div>`;
+}
+function crmFiltrando() { return !!(CRM.busca || CRMX.tag || CRMX.score || CRMX.ativ); }
+function crmVisiveis() {
+  const termo = crmSemAcento(CRM.busca);
+  const lista = CRM.leads.filter(l => {
+    if (CRM.ver === 'aberto' ? l.status === 'perdido' : l.status !== CRM.ver) return false;
+    if (termo && !crmSemAcento([l.nome, l.email, l.telefone, l.cargo, l.empresa, l.origem].join(' ')).includes(termo)) return false;
+    if (CRMX.tag && !(CRMX.tag.startsWith('o:') ? l.origem === CRMX.tag.slice(2) : (l.tags || []).includes(Number(CRMX.tag.slice(2))))) return false;
+    if (CRMX.score && crmScore(l).faixa !== CRMX.score) return false;
+    if (CRMX.ativ === 'dia') return crmDoDia(l);
+    if (CRMX.ativ) return l.status === 'aberto' && crmEstado(l)[0] === CRMX.ativ;
+    return true;
+  });
+  return CRMX.ordem === 'score' ? lista.sort((a, b) => crmScore(b).total - crmScore(a).total) : lista.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+}
+function crmQuadro() {
+  const vis = crmVisiveis();
+  return CRM_ETAPAS.map(([id, nome]) => {
+    const col = vis.filter(l => l.estagio === id), soma = col.reduce((s, l) => s + Number(l.valor || 0), 0);
+    return `<div class="crm-col" data-estagio="${id}"><div class="crm-col-cab"><span>${nome}</span><span class="muted">${col.length}</span></div>${soma ? `<div class="crm-soma">${crmRS(soma)}</div>` : ''}${col.slice(0, 150).map(crmCartaoLead).join('')}${col.length > 150 ? `<div class="crm-info">+ ${col.length - 150}: use a busca</div>` : ''}${CRM.ver === 'aberto' ? `<button class="crm-mais" data-act="crm-novo" data-e="${id}">+ card</button>` : ''}</div>`;
+  }).join('');
+}
+function crmFaixa() {
+  if (!CRMX.metas) return '';
+  const h = new Date(), mes = h.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  DSH.metas = CRMX.metas; DSH.mes = new Date(h.getFullYear(), h.getMonth(), 1);
+  return `<section class="dsh-painel fn-painel"><div class="fn-topo"><span class="dsh-selo">Funil do mês</span><span class="fn-mes">${esc(mes)}</span></div><div class="fn-grade">${dshCartoes(dshNumeros())}</div></section>`;
+}
+function crmOpcoesTag() {
+  const iscas = [...new Set(CRM.leads.map(l => l.origem).filter(o => o && !/^(manual|teste)$/i.test(o)))].sort();
+  const op = (v, n) => `<option value="${esc(v)}" ${CRMX.tag === v ? 'selected' : ''}>${esc(n)}</option>`;
+  return op('', 'Todas as tags') + iscas.map(o => op('o:' + o, o)).join('') + CRMX.cfg.tags.map(t => op('t:' + t.id, t.nome)).join('');
+}
+function crmRedesenhar() {
+  const e = $('#crm-quadro'); if (!e) return;
+  const x = e.scrollLeft; e.innerHTML = crmQuadro(); e.scrollLeft = x;
+  const n = CRM.leads.filter(crmDoDia).length, b = $('#crm-dia-n'); if (b) { b.textContent = n || '✓'; b.classList.toggle('tem', !!n); }
+  const c = $('#crm-contagem'); if (c) c.textContent = crmFiltrando() ? `${crmVisiveis().length} de ${CRM.leads.length} cards` : '';
+  const lp = $('#crm-limpar'); if (lp) lp.hidden = !crmFiltrando();
+  const sel = $('#crm-f-tag'); if (sel) sel.innerHTML = crmOpcoesTag();
+  const f = $('#crm-faixa'); if (f) f.innerHTML = crmFaixa();
+}
+async function vCrm(ctx) {
+  CRM.ctx = ctx;
+  const aluno = ehAluno(ctx);
+  const [leads, cfg, metas] = await Promise.all([crmLer(ctx), q(sb.from('cli_crm_config').select('*').eq('cliente_id', ctx.clienteId)),
+    aluno ? q(sb.from('cli_crm_metas').select('*').eq('cliente_id', ctx.clienteId)) : Promise.resolve(null)]);
+  CRM.leads = leads; CRMX.cfg = cfg[0] || { tags: [], campos: [] }; CRMX.metas = aluno ? metas[0] || DSH_METAS : null;
+  const sel = (id, atual, ops) => `<select id="${id}">${ops.map(([v, n]) => `<option value="${v}" ${v === atual ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  const engr = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>';
+  return { kicker: 'Seus leads', titulo: 'CRM', refrescavel: false, depois: crmRedesenhar, html: `
+    ${aluno ? '<div class="dsh crm-faixa" id="crm-faixa"></div>' : ''}
+    <section class="card crm-caixa">
+      <div class="crm-cab"><h2>CRM</h2><div>
+        <button class="crm-cfg" data-act="crm-campos">${engr} Campos personalizados</button><button class="crm-cfg" data-act="crm-tags">${engr} Tags</button></div></div>
+      <div class="crm-acao">${sel('crm-funil', CRM.ver, [['aberto', 'Funil de vendas'], ['ganho', 'Ganhos'], ['perdido', 'Perdidos']])}
+        <button class="btn btn-primary" data-act="crm-novo">+ Novo lead</button>
+        <button class="btn" data-act="crm-dia"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.3 2.3 4.7-4.8"/></svg> Atividades do dia <span class="crm-badge" id="crm-dia-n">✓</span></button></div>
+      <div class="crm-filtros"><input type="text" id="crm-busca" placeholder="Buscar por nome, e-mail ou telefone..." value="${esc(CRM.busca)}" autocomplete="off">
+        <select id="crm-f-tag">${crmOpcoesTag()}</select>
+        ${sel('crm-f-score', CRMX.score, [['', 'Qualquer score'], ['quente', 'Quente · 70+'], ['morno', 'Morno · 45–69'], ['frio', 'Frio · abaixo de 45'], ['sem-dado', 'Sem dados do formulário']])}
+        ${sel('crm-f-ativ', CRMX.ativ, [['', 'Qualquer atividade'], ['dia', 'Atividades do dia (hoje + atrasadas)'], ['atrasada', 'Atrasada'], ['hoje', 'Para hoje'], ['futura', 'Agendada pra frente'], ['sem', 'Sem atividade']])}
+        ${sel('crm-ordem', CRMX.ordem, [['recentes', 'Mais recentes primeiro'], ['score', 'Maior score primeiro']])}
+        <button class="btn-link" id="crm-limpar" data-act="crm-limpar" hidden>limpar</button><span class="muted crm-info" id="crm-contagem"></span></div>
+      <div class="ativ-legenda"><span><span class="ativ-dot atrasada"></span>atividade atrasada</span><span><span class="ativ-dot hoje"></span>para hoje</span><span><span class="ativ-dot futura"></span>agendada pra frente</span><span><span class="ativ-dot sem"></span>sem atividade marcada</span></div>
+      <div class="crm-dica"><p>${CRM.leads.length ? 'Arraste pra mudar o estágio · clique pra ver detalhes.' : `Nenhum lead ainda. Clique em <b>+ Novo lead</b> ou <a href="${lnk(ctx, 'formulario')}">conecte o seu formulário</a>.`}</p>
+        <div class="crm-setas"><button data-act="crm-rolar" data-d="-1" aria-label="Ver colunas anteriores">‹</button><button data-act="crm-rolar" data-d="1" aria-label="Ver próximas colunas">›</button></div></div>
+      <div class="crm-quadro" id="crm-quadro">${crmQuadro()}</div>
+    </section>` };
+}
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'crm-busca') { CRM.busca = ev.target.value; crmRedesenhar(); }
+  if (ev.target.id === 'cf-anotacao_sdr' || ev.target.id === 'cf-anotacao_closer') $('#cf-analise').value = analisarAnotacoes($('#cf-anotacao_sdr').value, $('#cf-anotacao_closer').value).texto;
+});
+document.addEventListener('change', ev => {
+  const chave = { 'crm-f-tag': 'tag', 'crm-f-score': 'score', 'crm-f-ativ': 'ativ', 'crm-ordem': 'ordem' }[ev.target.id];
+  if (chave) { CRMX[chave] = ev.target.value; crmRedesenhar(); }
+  if (ev.target.id === 'crm-funil') { CRM.ver = ev.target.value; crmRedesenhar(); }
+});
+ACT['crm-limpar'] = () => { CRM.busca = ''; CRMX.tag = CRMX.score = CRMX.ativ = ''; ['crm-busca', 'crm-f-score', 'crm-f-ativ'].forEach(id => { $('#' + id).value = ''; }); crmRedesenhar(); };
+ACT['crm-rolar'] = el => $('#crm-quadro').scrollBy({ left: 440 * Number(el.dataset.d), behavior: 'smooth' });
+document.addEventListener('dragstart', ev => { const c = ev.target.closest && ev.target.closest('.crm-card'); if (c) ev.dataTransfer.setData('text/lead', c.dataset.lead); });
+document.addEventListener('dragover', ev => { const c = ev.target.closest && ev.target.closest('.crm-col'); if (c && ev.dataTransfer.types.includes('text/lead')) { ev.preventDefault(); c.classList.add('sobre'); } });
+document.addEventListener('dragleave', ev => { const c = ev.target.closest && ev.target.closest('.crm-col'); if (c && !c.contains(ev.relatedTarget)) c.classList.remove('sobre'); });
+document.addEventListener('drop', ev => {
+  const col = ev.target.closest && ev.target.closest('.crm-col'); const id = col && Number(ev.dataTransfer.getData('text/lead'));
+  if (!id) return;
+  ev.preventDefault(); col.classList.remove('sobre');
+  const l = CRM.leads.find(x => x.id === id);
+  if (!l || l.estagio === col.dataset.estagio) return;
+  crmGravar(l, { estagio: col.dataset.estagio }, `Etapa: ${crmNomeEtapa(l.estagio)} → ${crmNomeEtapa(col.dataset.estagio)}`).catch(erroAcao);
+});
+async function crmGravar(l, patch, nota) {
+  if (nota) patch.historico = [...(l.historico || []), { em: new Date().toISOString(), texto: nota }].slice(-100);
+  const novo = await q(sb.from('cli_leads').update(patch).eq('id', l.id).select().single());
+  Object.assign(l, novo); crmRedesenhar();
+}
+// grava a lista de atividades e mantém "próximo passo"/"quando" espelhando a próxima aberta
+function crmGravarAtividades(l, lista, nota) {
+  const prox = lista.filter(a => !a.feita_em).sort((x, y) => crmQuando(x).localeCompare(crmQuando(y)))[0];
+  return crmGravar(l, { atividades: lista.slice(-60), proxima_data: prox ? prox.data : null, proximo_passo: prox ? prox.titulo : null }, nota);
+}
+
+/* ---------- ficha do lead ---------- */
+const crmDe = el => CRM.leads.find(l => l.id === Number(el.dataset.id || el.dataset.lead));
+const crmAberto = () => CRM.leads.find(l => l.id === Number(($('#crm-form') || { dataset: {} }).dataset.id));
+function crmTagsFicha(lead) {
+  const isca = lead.origem && !/^(manual|teste)$/i.test(lead.origem) ? crmChip({ nome: lead.origem, cor: crmCor(lead.origem) }) : '';
+  return isca + (CRMX.cfg.tags.length ? CRMX.cfg.tags.map(t => `<button type="button" class="cf-tag${CRMX.sel.has(t.id) ? ' on' : ''}" data-act="crm-tag-lead" data-t="${t.id}">${crmChip(t)}</button>`).join('')
+    : '<span class="crm-info">Crie etiquetas no botão “Tags” do CRM.</span>');
+}
+function crmFicha(l) {
+  const n = !l.id, v = k => esc(l[k] == null ? '' : l[k]);
+  CRMX.sel = new Set(l.tags || []);
+  const campo = (k, rot, extra = '') => `<div class="campo"><label class="lbl" for="cf-${k}">${rot}</label><input id="cf-${k}" name="${k}" value="${v(k)}" ${extra}></div>`;
+  const area = (k, rot, ph) => `<div class="campo"><label class="lbl" for="cf-${k}">${rot}</label><textarea id="cf-${k}" name="${k}" rows="${k === 'observacao' ? 2 : 3}" placeholder="${ph}">${v(k)}</textarea></div>`;
+  const extra = c => {
+    const x = esc((l.extras || {})[c.id] || ''), a = `id="cf-x${c.id}" name="x_${c.id}"`;
+    return `<div class="campo"><label class="lbl" for="cf-x${c.id}">${esc(c.nome)}</label>${c.tipo === 'lista'
+      ? `<select ${a}><option value="">—</option>${(c.opcoes || []).map(o => `<option ${String((l.extras || {})[c.id]) === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : `<input ${a} type="${{ numero: 'number', data: 'date' }[c.tipo] || 'text'}" value="${x}">`}</div>`;
+  };
+  const respostas = Object.entries(l.campos || {});
+  abrirModal(n ? 'Novo lead' : l.nome, `
+    ${n ? '' : `<div class="cf-desfecho">${l.status === 'aberto'
+      ? `<button type="button" class="btn cf-ganho" data-act="crm-ganho" data-id="${l.id}">Ganho</button><button type="button" class="btn cf-perdido" data-act="crm-perder">Perdido</button>`
+      : `<span class="pill-c ${l.status}">${l.status}${l.motivo_perda ? ': ' + esc(l.motivo_perda) : ''}</span><button type="button" class="btn" data-act="crm-reabrir" data-id="${l.id}">Reabrir</button>`}</div>
+    <div id="crm-motivo" hidden><label class="lbl">Por que perdeu?</label><div class="chips-filtro">${CRM_MOTIVOS.map(m => `<button type="button" class="chip-btn" data-act="crm-motivo" data-id="${l.id}" data-m="${m}">${m}</button>`).join('')}</div></div>`}
+    <div class="cf-grade${n ? ' so-um' : ''}">
+    <form id="crm-form" data-sub="crm-salvar" data-id="${l.id || ''}">
+      ${campo('nome', 'Nome', 'required maxlength="200"')}
+      <div class="grid2">${campo('valor', 'Valor (R$)', 'type="number" min="0" step="0.01"')}
+        <div class="campo"><label class="lbl" for="cf-estagio">Estágio</label><select id="cf-estagio" name="estagio">${CRM_ETAPAS.map(([id, nm]) => `<option value="${id}" ${l.estagio === id ? 'selected' : ''}>${nm}</option>`).join('')}</select></div></div>
+      <h3>Pessoa</h3>
+      <div class="grid2">${campo('telefone', 'Telefone / WhatsApp')}${campo('email', 'E-mail', 'type="email"')}${campo('empresa', 'Empresa')}${campo('cargo', 'Cargo')}${campo('origem', 'Origem (isca)')}</div>
+      ${crmZap(l.telefone) ? `<a class="btn btn-sm cf-zap" target="_blank" rel="noopener" href="${esc(crmZap(l.telefone))}">Abrir WhatsApp</a>` : ''}
+      <div class="campo"><label class="lbl">Tags</label><div class="cf-tags" id="cf-tags">${crmTagsFicha(l)}</div></div>
+      ${CRMX.cfg.campos.length ? `<h3>Campos personalizados</h3>${CRMX.cfg.campos.map(extra).join('')}` : ''}
+      ${area('observacao', 'Observação', '')}
+      <h3>Anotações</h3>
+      ${area('anotacao_sdr', 'Anotações SDR', 'O que rolou na prospecção...')}
+      ${area('anotacao_closer', 'Anotação Closer', 'O que rolou na reunião...')}
+      <div class="campo"><label class="lbl" for="cf-analise">Análise da IA</label><textarea id="cf-analise" rows="5" readonly>${esc(analisarAnotacoes(l.anotacao_sdr, l.anotacao_closer).texto)}</textarea><p class="crm-info">Gerada na hora a partir das anotações. Entra no score, de −8 a +8.</p></div>
+      ${respostas.length ? `<h3>Respostas do formulário</h3><dl class="crm-resp">${respostas.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}
+    </form>
+    ${n ? '' : '<div id="cf-dir"></div>'}
+    </div>
+    <div class="cf-rodape">${n ? '' : `<button type="button" class="btn cf-perdido" data-act="crm-excluir" data-id="${l.id}">Excluir</button>`}<span></span>
+      <button type="button" class="btn" data-act="modal-fechar">Cancelar</button><button type="submit" form="crm-form" class="btn btn-primary">Salvar</button></div>`, true);
+  $('#modal').classList.add('crm-ficha');
+  if (!n) crmPintarDireita(l);
+}
+function crmPintarDireita(l) {
+  const box = $('#cf-dir'); if (!box) return;
+  const s = crmScore(l);
+  const linhas = s.itens.map(i => {
+    const [rot, ...resto] = i.label.split(': '), texto = resto.length ? `<em>${esc(rot)}</em>${esc(resto.join(': '))}` : esc(i.label);
+    if (i.pts == null) return `<div class="score-linha zero"><span>${texto}</span><b>${esc(i.detalhe || '')}</b></div>`;
+    return `<div class="score-linha ${i.pts < 0 ? 'neg' : ''}"><span>${texto}</span><b>${i.pts > 0 ? '+' : '−'}${Math.abs(i.pts)}</b></div>`;
+  }).join('');
+  const todas = crmAtividades(l), abertas = crmAbertas(l), feitas = todas.filter(a => a.feita_em).slice(-6).reverse();
+  const tipo = k => (ATIV_TIPOS.find(t => t.chave === k) || { nome: k }).nome;
+  const item = a => `<div class="ativ-item${a.feita_em ? ' feita' : ''}"><button type="button" class="ativ-check" data-act="crm-ativ-feita" data-a="${a.id}" title="${a.feita_em ? 'Reabrir' : 'Marcar como feita'}">✓</button>
+    <div class="ativ-corpo"><div class="ativ-titulo">${esc(a.titulo)}</div><div class="ativ-quando ${a.feita_em ? '' : crmVencida(a) ? 'atrasada' : a.data === hojeISO() ? 'hoje' : ''}"><span class="ativ-tipo">${esc(tipo(a.tipo))}</span>${esc(crmDia(a))}</div></div>
+    <button type="button" class="ativ-lixo" data-act="crm-ativ-tirar" data-a="${a.id}" title="Excluir atividade">✕</button></div>`;
+  const reuniao = l.reuniao_em ? new Date(l.reuniao_em) : null;
+  const sit = l.realizada_em ? ['realizada', 'Realizada'] : l.no_show_em ? ['noshow', 'No-show'] : ['agendada', 'Agendada'];
+  box.innerHTML = `
+    <div class="score-painel ${s.faixa}"><div class="score-painel-topo"><div><div class="score-rotulo">Lead score</div><div class="score-numero">${s.semDado ? '—' : s.total}${s.semDado ? '' : '<em>/100</em>'}</div></div>${crmSelo(s, true)}</div>
+      <div class="score-track"><b style="width:${s.semDado ? 0 : s.total}%"></b><i style="left:45%"></i><i style="left:70%"></i></div>
+      <div class="score-escala"><span>Frio</span><span>Morno 45</span><span>Quente 70</span></div><div class="score-itens">${linhas}</div></div>
+    <div class="cf-bloco"><h3>Atividades</h3><p class="crm-info">O próximo passo deste lead. É isso que pinta a bolinha do cartão no quadro.</p>
+      ${abertas.length ? abertas.map(item).join('') : '<p class="cf-vazio">Nenhuma atividade marcada. O lead fica com a bolinha amarela até você definir o próximo passo.</p>'}
+      ${feitas.length ? '<div class="ativ-tipo cf-feitas">Já feitas</div>' + feitas.map(item).join('') : ''}
+      <label class="lbl" for="av-titulo">O que precisa ser feito</label><input id="av-titulo" placeholder="Ex.: fazer follow up da proposta" autocomplete="off">
+      <div class="cf-atalhos">${[[0, 'hoje'], [1, 'amanhã'], [3, 'em 3 dias'], [7, 'em 1 semana']].map(([d, n]) => `<button type="button" data-act="crm-ativ-data" data-d="${d}">${n}</button>`).join('')}</div>
+      <div class="cf-linha"><div><label class="lbl" for="av-tipo">Tipo</label><select id="av-tipo">${ATIV_TIPOS.map(t => `<option value="${t.chave}">${t.nome}</option>`).join('')}</select></div>
+        <div><label class="lbl" for="av-data">Data</label><input type="date" id="av-data" value="${hojeISO()}"></div><div><label class="lbl" for="av-hora">Hora</label><input type="time" id="av-hora"></div></div>
+      <button type="button" class="btn btn-primary btn-sm" data-act="crm-ativ-criar">Criar atividade</button></div>
+    <div class="cf-bloco"><h3>Reuniões deste lead</h3>
+      ${reuniao ? `<div class="cf-reuniao"><span class="pill-c ${sit[0]}">${sit[1]}</span><span>${pad(reuniao.getDate())}/${pad(reuniao.getMonth() + 1)} às ${pad(reuniao.getHours())}:${pad(reuniao.getMinutes())}</span>
+        ${l.realizada_em ? '' : `<button type="button" class="btn btn-sm" data-act="crm-aconteceu">Aconteceu</button><button type="button" class="btn btn-sm" data-act="crm-noshow" data-id="${l.id}">${l.no_show_em ? 'Desfazer no-show' : 'Não compareceu (no-show)'}</button>`}</div>` : '<p class="cf-vazio">Nenhuma reunião marcada.</p>'}
+      <div class="cf-linha"><div><label class="lbl" for="rn-data">Data</label><input type="date" id="rn-data"></div><div><label class="lbl" for="rn-hora">Hora</label><input type="time" id="rn-hora"></div><button type="button" class="btn btn-sm" data-act="crm-agendar">Agendar reunião</button></div>
+      <p class="crm-info">Conta no Funil do mês e nas reuniões do Dashboard.</p></div>
+    <div class="cf-bloco"><h3>Histórico</h3><div class="cf-linha"><div><input id="hi-texto" placeholder="Adicionar uma nota..."></div><button type="button" class="btn btn-sm" data-act="crm-nota">Adicionar</button></div>
+      <div class="cf-hist">${[...(l.historico || [])].reverse().map(h => `<div class="crm-hist"><span class="muted">${esc(fmtQuando(h.em))}</span> ${esc(h.texto)}</div>`).join('')}</div></div>`;
+}
+ACT['crm-abrir'] = el => { const l = crmDe(el); if (l) crmFicha(l); };
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter' || !ev.target.classList) return;
+  if (ev.target.classList.contains('crm-card')) ev.target.click();
+  if (ev.target.id === 'av-titulo') { ev.preventDefault(); $('[data-act="crm-ativ-criar"]').click(); }
+  if (ev.target.id === 'hi-texto') { ev.preventDefault(); $('[data-act="crm-nota"]').click(); }
+});
+ACT['crm-novo'] = el => crmFicha({ estagio: (el && el.dataset.e) || 'novo', origem: 'Manual', status: 'aberto' });
+ACT['crm-tag-lead'] = el => { const id = Number(el.dataset.t); if (!CRMX.sel.delete(id)) CRMX.sel.add(id); el.classList.toggle('on', CRMX.sel.has(id)); };
+SUB['crm-salvar'] = async f => {
+  const d = {}, extras = {};
+  new FormData(f).forEach((v, k) => { const x = String(v).trim(); if (k.startsWith('x_')) { if (x) extras[k.slice(2)] = x; } else d[k] = x || null; });
+  if (d.email) d.email = d.email.toLowerCase();
+  if (!d.nome) { toast('Preencha o nome.', true); return; }
+  d.tags = [...CRMX.sel]; d.extras = extras;
+  await ocupado($('[type=submit][form="crm-form"]'), async () => {
+    const l = CRM.leads.find(x => x.id === Number(f.dataset.id));
+    if (l) await crmGravar(l, d, d.estagio !== l.estagio ? `Etapa: ${crmNomeEtapa(l.estagio)} → ${crmNomeEtapa(d.estagio)}` : '');
+    else { CRM.leads.unshift(await q(sb.from('cli_leads').insert({ ...d, cliente_id: crmCli(CRM.ctx), historico: [{ em: new Date().toISOString(), texto: 'Criado manualmente' }] }).select().single())); crmRedesenhar(); }
+    fecharModal(); toast('Salvo.');
+  });
+};
+async function crmDesfecho(el, patch, nota) { await crmGravar(crmDe(el), patch, nota); fecharModal(); toast('Salvo.'); }
+ACT['crm-ganho'] = el => { const v = $('#cf-valor').value; return crmDesfecho(el, { status: 'ganho', ...(v ? { valor: v } : {}) }, 'Marcado como ganho'); };
+ACT['crm-perder'] = () => { $('#crm-motivo').hidden = false; };
+ACT['crm-motivo'] = el => crmDesfecho(el, { status: 'perdido', motivo_perda: el.dataset.m }, 'Perdido: ' + el.dataset.m);
+ACT['crm-reabrir'] = el => crmDesfecho(el, { status: 'aberto', motivo_perda: null }, 'Reaberto');
+ACT['crm-excluir'] = async el => {
+  if (!confirm('Excluir este lead de vez?')) return;
+  const id = Number(el.dataset.id); await q(sb.from('cli_leads').delete().eq('id', id));
+  CRM.leads = CRM.leads.filter(l => l.id !== id); fecharModal(); crmRedesenhar();
+};
+// ações da coluna da direita gravam na hora e só redesenham ela (o que está digitado à esquerda fica)
+async function crmNaFicha(fn) { const l = crmAberto(); if (!l) return; await fn(l); crmPintarDireita(l); }
+ACT['crm-ativ-data'] = el => { $('#av-data').value = addDias(hojeISO(), Number(el.dataset.d)); };
+ACT['crm-ativ-criar'] = el => crmNaFicha(async l => {
+  const titulo = $('#av-titulo').value.trim(), data = $('#av-data').value;
+  if (!titulo || !data) { toast('Escreva o que fazer e a data.', true); return; }
+  await ocupado(el, () => crmGravarAtividades(l, [...crmAtividades(l), { id: Date.now(), titulo: titulo.slice(0, 200), tipo: $('#av-tipo').value, data, hora: $('#av-hora').value || null }]));
+});
+ACT['crm-ativ-feita'] = el => crmNaFicha(l => {
+  const id = Number(el.dataset.a), a = crmAtividades(l).find(x => x.id === id);
+  return crmGravarAtividades(l, crmAtividades(l).map(x => x.id === id ? { ...x, feita_em: x.feita_em ? null : new Date().toISOString() } : x), a && !a.feita_em ? 'Feito: ' + a.titulo : '');
+});
+ACT['crm-ativ-tirar'] = el => crmNaFicha(l => crmGravarAtividades(l, crmAtividades(l).filter(x => x.id !== Number(el.dataset.a))));
+ACT['crm-nota'] = () => crmNaFicha(async l => { const t = $('#hi-texto').value.trim(); if (t) await crmGravar(l, {}, t.slice(0, 500)); });
+ACT['crm-agendar'] = () => crmNaFicha(async l => {
+  const data = $('#rn-data').value, hora = $('#rn-hora').value;
+  if (!data || !hora) { toast('Escolha a data e a hora da reunião.', true); return; }
+  const antes = crmEtapaN(l.estagio) < crmEtapaN('agendada');
+  await crmGravar(l, { reuniao_em: new Date(data + 'T' + hora).toISOString(), realizada_em: null, no_show_em: null, ...(antes ? { estagio: 'agendada' } : {}) }, `Reunião marcada para ${data.slice(8, 10)}/${data.slice(5, 7)} às ${hora}`);
+  $('#cf-estagio').value = l.estagio;
+});
+ACT['crm-aconteceu'] = () => crmNaFicha(async l => {
+  const antes = crmEtapaN(l.estagio) < crmEtapaN('realizada');
+  await crmGravar(l, { realizada_em: new Date().toISOString(), no_show_em: null, ...(antes ? { estagio: 'realizada' } : {}) }, 'Reunião realizada');
+  $('#cf-estagio').value = l.estagio;
+});
+ACT['crm-noshow'] = () => crmNaFicha(l => crmGravar(l, { no_show_em: l.no_show_em ? null : new Date().toISOString() }, l.no_show_em ? 'No-show desfeito' : 'Não compareceu à reunião'));
+
+/* ---------- atividades do dia ---------- */
+function crmDiaLista() {
+  const linhas = [];
+  CRM.leads.filter(l => l.status === 'aberto').forEach(l => {
+    crmAbertas(l).filter(a => a.data <= hojeISO()).forEach(a => linhas.push({ l, a }));
+    if (crmReuniaoHoje(l)) linhas.push({ l, r: new Date(l.reuniao_em) });
+  });
+  return linhas.length ? linhas.map(({ l, a, r }) => `<div class="ativ-item">
+    ${a ? `<button type="button" class="ativ-check" data-act="crm-dia-feita" data-id="${l.id}" data-a="${a.id}" title="Marcar como feita">✓</button>` : '<span class="ativ-check fixo"></span>'}
+    <button type="button" class="ativ-corpo cf-abre" data-act="crm-abrir" data-id="${l.id}"><span class="ativ-titulo">${esc(a ? a.titulo : 'Reunião')}</span>
+      <span class="ativ-quando ${a && crmVencida(a) ? 'atrasada' : 'hoje'}">${esc(l.nome)} · ${a ? esc(crmDia(a)) : `hoje às ${pad(r.getHours())}:${pad(r.getMinutes())}`}</span></button></div>`).join('')
+    : '<p class="cf-vazio">Nada marcado para hoje e nada atrasado. 🎉</p>';
+}
+ACT['crm-dia'] = () => abrirModal('Atividades do dia', `<div id="crm-dia-lista">${crmDiaLista()}</div>`);
+ACT['crm-dia-feita'] = async el => {
+  const l = crmDe(el), id = Number(el.dataset.a), a = crmAtividades(l).find(x => x.id === id);
+  await crmGravarAtividades(l, crmAtividades(l).map(x => x.id === id ? { ...x, feita_em: new Date().toISOString() } : x), a ? 'Feito: ' + a.titulo : '');
+  $('#crm-dia-lista').innerHTML = crmDiaLista();
+};
+
+/* ---------- tags e campos personalizados ---------- */
+async function crmGravarCfg(patch) {
+  const novo = { tags: CRMX.cfg.tags || [], campos: CRMX.cfg.campos || [], ...patch };
+  const { error } = await sb.from('cli_crm_config').upsert({ cliente_id: crmCli(CRM.ctx), tags: novo.tags, campos: novo.campos }, { onConflict: 'cliente_id' });
+  if (error) throw error;
+  CRMX.cfg = novo; crmRedesenhar();
+}
+const crmLinhaCfg = (rot, act, id) => `<div class="cf-cfg">${rot}<button type="button" class="ativ-lixo" data-act="${act}" data-id="${id}" title="Excluir">✕</button></div>`;
+ACT['crm-tags'] = () => abrirModal('Tags', `<div class="cf-lista">${CRMX.cfg.tags.map(t => crmLinhaCfg(crmChip(t), 'crm-tag-tirar', t.id)).join('') || '<p class="cf-vazio">Nenhuma tag criada. A isca de origem já aparece sozinha no cartão.</p>'}</div>
+  <form data-sub="crm-tag-nova"><div class="grid2"><div class="campo"><label class="lbl" for="tg-nome">Nome da tag</label><input id="tg-nome" required maxlength="40"></div><div class="campo"><label class="lbl" for="tg-cor">Cor</label><input type="color" id="tg-cor" value="#2a78d6"></div></div><button class="btn btn-primary" type="submit">+ Criar tag</button></form>`);
+SUB['crm-tag-nova'] = async () => { const nome = $('#tg-nome').value.trim(); if (!nome) return; await crmGravarCfg({ tags: [...CRMX.cfg.tags, { id: Date.now(), nome, cor: $('#tg-cor').value }] }); ACT['crm-tags'](); };
+ACT['crm-tag-tirar'] = async el => { await crmGravarCfg({ tags: CRMX.cfg.tags.filter(t => t.id !== Number(el.dataset.id)) }); ACT['crm-tags'](); };
+ACT['crm-campos'] = () => abrirModal('Campos personalizados', `<div class="cf-lista">${CRMX.cfg.campos.map(c => crmLinhaCfg(`<span>${esc(c.nome)} <small class="muted">${esc(c.tipo)}</small></span>`, 'crm-campo-tirar', c.id)).join('') || '<p class="cf-vazio">Nenhum campo criado.</p>'}</div>
+  <form data-sub="crm-campo-novo"><div class="grid2"><div class="campo"><label class="lbl" for="cp-nome">Nome do campo</label><input id="cp-nome" required maxlength="60"></div>
+    <div class="campo"><label class="lbl" for="cp-tipo">Tipo</label><select id="cp-tipo"><option value="texto">Texto</option><option value="numero">Número</option><option value="data">Data</option><option value="lista">Lista de opções</option></select></div></div>
+    <div class="campo"><label class="lbl" for="cp-opcoes">Opções da lista (separadas por vírgula)</label><input id="cp-opcoes" placeholder="Opção 1, Opção 2"></div><button class="btn btn-primary" type="submit">+ Criar campo</button></form>`);
+SUB['crm-campo-novo'] = async () => {
+  const nome = $('#cp-nome').value.trim(), tipo = $('#cp-tipo').value; if (!nome) return;
+  const opcoes = $('#cp-opcoes').value.split(',').map(x => x.trim()).filter(Boolean);
+  if (tipo === 'lista' && !opcoes.length) { toast('Escreva as opções da lista.', true); return; }
+  await crmGravarCfg({ campos: [...CRMX.cfg.campos, { id: Date.now(), nome, tipo, opcoes }] }); ACT['crm-campos']();
+};
+ACT['crm-campo-tirar'] = async el => { await crmGravarCfg({ campos: CRMX.cfg.campos.filter(c => c.id !== Number(el.dataset.id)) }); ACT['crm-campos'](); };
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
