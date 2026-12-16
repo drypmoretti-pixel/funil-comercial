@@ -835,6 +835,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 @media (max-width:1100px){.cine-aula-grid{grid-template-columns:1fr}.cine-eps{max-height:none}}
 @media (max-width:780px){
   .nav-item[data-to="tutorial"],.nav-item[data-to="calendario"],.nav-item[data-to="eventos"],.nav-item[data-to="modelos"],.nav-item[data-to="metricas"],.nav-item[data-to="formulario"]{display:none}
+  .sidebar nav{overflow-x:auto;scrollbar-width:none}
   .menu-movel:not([hidden]){display:block}
   .cine{border-radius:16px}.cine-hero{min-height:300px;padding:24px 18px 20px}.cine-row-cab{padding:0 18px}.cine-trilho{padding:6px 18px 12px;grid-auto-columns:72%;scroll-padding:0 18px}
   .cine-setas{display:none}.cine-curso{width:100%}.cine-aula{padding:14px 12px 18px}
@@ -1678,6 +1679,9 @@ const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alu
 const tipoDe = c => (c && TIPOS[c.tipo] ? c.tipo : 'mentorado');
 const tipoDoCtx = ctx => ctx.modo === 'admin' ? null : tipoDe((S.clientes || []).find(c => c.id === ctx.clienteId));
 const ehAluno = ctx => tipoDoCtx(ctx) === 'aluno';
+const temStart = c => !!c && (c.tipo === 'aluno' || !!c.demanda_start);   // aluno, ou mentorado/cliente que também comprou o Demanda Start
+const ctxTemStart = ctx => ctx.modo !== 'admin' && temStart((S.clientes || []).find(c => c.id === ctx.clienteId));
+const NAV_COM_START = [NAV_CLIENTE[0], ...NAV_ALUNO.slice(1, 3), ...NAV_CLIENTE.slice(1)];
 const NAV_ADMIN = [['dashboard', 'Dashboard'], ['aprovacoes', 'Aprovações'], ['mentorados', 'Pessoas'], ['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['start', 'Demanda Start'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['modelos', 'Modelos de plano'], ['config', 'Configurações']];
 const ADMIN_ATIVA = { post: 'aprovacoes', mentorado: 'mentorados', modelo: 'modelos', lancamento: 'config' };
 
@@ -1693,7 +1697,7 @@ const lnk = (ctx, x) => '#/' + (ctx.base ? ctx.base + '/' : '') + x;
 const lnkPost = (ctx, id) => ctx.modo === 'admin' ? `#/admin/post/${id}` : lnk(ctx, `posts/${id}`);
 
 function montarNav(ctx) {
-  const itens = ctx.modo === 'admin' ? NAV_ADMIN : ehAluno(ctx) ? NAV_ALUNO : NAV_CLIENTE;
+  const itens = ctx.modo === 'admin' ? NAV_ADMIN : ehAluno(ctx) ? NAV_ALUNO : ctxTemStart(ctx) ? NAV_COM_START : NAV_CLIENTE;
   const ativa = ctx.modo === 'admin' ? (ADMIN_ATIVA[ctx.tela] || ctx.tela) : (ehAluno(ctx) && ctx.tela === 'aulas') ? 'start' : ctx.tela;
   $('#nav').innerHTML = itens.map(([id, nome]) => {
     const cont = id === 'aprovacoes' ? S.contAguardando : (id === 'indicacoes' && ctx.modo === 'admin') ? S.contIndicacoes : (id === 'posts' && ctx.modo === 'cliente') ? S.contPosts : 0;
@@ -1886,7 +1890,7 @@ async function carregarNotifs() {
       else { await notifsEventosAulas(lista); if (!aluno) await notifsIndicacaoCliente(lista, S.perfil.cliente_id); }
     } catch (e) { console.warn('notifs (aulas/eventos/indicações)', e); } })(),
     (async () => { try {
-      if (S.admin || aluno) await notifsComunidade(lista);
+      if (S.admin || temStart((S.clientes || []).find(c => c.id === S.perfil.cliente_id))) await notifsComunidade(lista);
     } catch (e) { console.warn('notifs (comunidade)', e); } })(),
     (async () => { try {
       const l = await paginado(() => sb.from('cli_notif_lidas').select('chave').eq('perfil_id', S.user.id).order('chave'));
@@ -3591,6 +3595,7 @@ const formDados = (cli, metas = true) => `<div class="card"><h2>${metas ? 'Dados
       ${seletorTipo('ec-tipo', tipoDe(cli))}<div class="campo"><label class="lbl" for="ec-nome">Nome</label><input type="text" id="ec-nome" required value="${esc(cli.nome)}"></div><div class="campo"><label class="lbl" for="ec-empresa">Empresa</label><input type="text" id="ec-empresa" value="${esc(cli.empresa || '')}"></div>
       <div class="campo"><label class="lbl" for="ec-nivel">Nível / plano</label><input type="text" id="ec-nivel" value="${esc(cli.nivel || '')}"></div>
       <div class="campo"><label class="lbl" for="ec-status">Status</label><select id="ec-status">${['ativo', 'pausado', 'encerrado'].map(s => `<option value="${s}" ${cli.status === s ? 'selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}</select></div>
+      ${tipoDe(cli) === 'aluno' ? '' : `<div class="campo"><span class="lbl">Demanda Start</span><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="ec-start" ${cli.demanda_start ? 'checked' : ''}> Liberar as abas Demanda Start e Comunidade</label></div>`}
       ${metas ? `<div class="campo"><label class="lbl" for="ec-meta">Posts por semana</label><input type="number" id="ec-meta" min="1" max="7" value="${cli.meta_semanal || 4}"></div><div class="campo"><label class="lbl" for="ec-con">Conexões por dia</label><input type="number" id="ec-con" min="0" value="${cli.meta_conexoes || 5}"></div>
       <div class="campo"><label class="lbl" for="ec-cmin">Comentários por dia (mín)</label><input type="number" id="ec-cmin" min="0" value="${cli.meta_comentarios_min || 5}"></div><div class="campo"><label class="lbl" for="ec-cmax">Comentários por dia (máx)</label><input type="number" id="ec-cmax" min="0" value="${cli.meta_comentarios_max || 10}"></div>` : ''}</div>
       <button class="btn btn-primary btn-sm" type="submit">Salvar</button></form></div>
@@ -3621,6 +3626,7 @@ async function visaoConteudo(cli) {
 }
 SUB['mentorado-editar'] = async () => {
   const d = { nome: $('#ec-nome').value.trim(), empresa: $('#ec-empresa').value.trim() || null, nivel: $('#ec-nivel').value.trim() || null, status: $('#ec-status').value, tipo: $('#ec-tipo').value };
+  if ($('#ec-start')) d.demanda_start = $('#ec-start').checked;
   if ($('#ec-meta')) Object.assign(d, { meta_semanal: parseInt($('#ec-meta').value) || 4, meta_conexoes: parseInt($('#ec-con').value) || 5, meta_comentarios_min: parseInt($('#ec-cmin').value) || 5, meta_comentarios_max: parseInt($('#ec-cmax').value) || 10 });   // aluno não tem metas
   const { error } = await sb.from('cli_clientes').update(d).eq('id', S.ctx.clienteId);
   if (error) throw error; await clientes(true); toast('Salvo.'); await render();
@@ -4401,6 +4407,8 @@ function carregarYT() {
 /* ---------- dados ---------- */
 const PUBLICO_PADRAO = ['mentorado', 'cliente'];   // quem vê um módulo/evento novo (o aluno só vê o que for marcado pra ele)
 const vePublico = (x, tipo) => (x.tipos || PUBLICO_PADRAO).includes(tipo);
+// quem comprou o Demanda Start também vê o que é marcado para aluno
+const vePessoa = (x, ctx) => vePublico(x, tipoDoCtx(ctx)) || (ctxTemStart(ctx) && vePublico(x, 'aluno'));
 // `tipo`: no "ver como" do admin o RLS libera tudo, então filtra aqui pelo tipo da pessoa que está sendo vista
 async function carregarBiblioteca(tipo) {
   const [modulos0, aulas] = await Promise.all([
@@ -4516,7 +4524,9 @@ function tickAula(t, tocando, rate, dur) {
 }
 async function vAula(ctx, id) {
   pararAula(false);
-  const [bib, perfil] = await Promise.all([carregarBiblioteca(tipoDoCtx(ctx)), perfilAlvo(ctx)]);
+  const [tudo, perfil] = await Promise.all([carregarBiblioteca(), perfilAlvo(ctx)]);
+  const modulos = ctx.modo === 'admin' ? tudo.modulos : tudo.modulos.filter(m => vePessoa(m, ctx));
+  const bib = { modulos, aulas: modulos.flatMap(m => m.aulas) };
   const a = bib.aulas.find(x => x.id === id); if (!a) throw new Error('Aula não encontrada.');
   const prog = await progressoMapa(perfil), p = prog[a.id], mod = bib.modulos.find(m => m.id === a.modulo_id), i = mod.aulas.indexOf(a);
   const prox = bib.aulas[bib.aulas.indexOf(a) + 1] || null, v = videoInfo(a.video_url);
@@ -4606,7 +4616,7 @@ const emBreve = e => { const ms = new Date(e.inicio) - Date.now(); return ms > 0
 ACT['ev-ics'] = el => { const e = EVS.find(x => x.id === Number(el.dataset.id)); if (e) baixarBlob(`${e.titulo}.ics`, new Blob([icsEvento(e)], { type: 'text/calendar;charset=utf-8' })); };
 const gravacaoHref = (ctx, e) => e.aula_id ? lnk(ctx, 'aulas/' + e.aula_id) : urlSegura(e.gravacao_url);
 async function vEventos(ctx) {
-  EVS = (await q(sb.from('cli_eventos').select('*').order('inicio'))).filter(e => vePublico(e, tipoDoCtx(ctx)));
+  EVS = (await q(sb.from('cli_eventos').select('*').order('inicio'))).filter(e => vePessoa(e, ctx));
   const agora = new Date(), vivo = EVS.filter(e => new Date(e.inicio) <= agora && fimEvento(e) > agora);
   const prox = EVS.filter(e => new Date(e.inicio) > agora), pass = EVS.filter(e => fimEvento(e) <= agora).reverse();
   const top = vivo[0] || prox[0];
@@ -4642,7 +4652,7 @@ async function cardsInicioExtras(ctx) {
   try {
     const agora = new Date(), desde = new Date(agora.getTime() - 24 * 36e5).toISOString();
     const [evs0, perfil] = await Promise.all([q(sb.from('cli_eventos').select('*').gte('inicio', desde).order('inicio').limit(30)), perfilAlvo(ctx)]);
-    const evs = evs0.filter(e => vePublico(e, tipoDoCtx(ctx))).slice(0, 10);
+    const evs = evs0.filter(e => vePessoa(e, ctx)).slice(0, 10);
     let html = '';
     const e = evs.find(x => fimEvento(x) > agora);
     if (e && new Date(e.inicio) - agora < 14 * 864e5) {
@@ -4705,7 +4715,7 @@ async function vAdminAulas() {
   const ids = new Set(alvos.map(a => a.perfil)), vistas = prog.filter(p => ids.has(p.perfil_id));
   const pub = bib.aulas.filter(a => a.publicado && (bib.modulos.find(m => m.id === a.modulo_id) || {}).publicado);
   // cada pessoa só é medida nas aulas que o tipo dela enxerga (aluno não "deve" aula de mentorado e vice-versa)
-  const modDe = a => bib.modulos.find(m => m.id === a.modulo_id), ve = (x, a) => vePublico(modDe(a), tipoDe(x.cli));
+  const modDe = a => bib.modulos.find(m => m.id === a.modulo_id), ve = (x, a) => vePublico(modDe(a), tipoDe(x.cli)) || (temStart(x.cli) && vePublico(modDe(a), 'aluno'));
   const alvosDe = a => alvos.filter(x => ve(x, a)), pubDe = x => pub.filter(a => ve(x, a));
   const feitas = x => vistas.filter(v => v.perfil_id === x.perfil && pubDe(x).some(a => a.id === v.aula_id)).length;
   const quem = a => { const al = new Set(alvosDe(a).map(x => x.perfil)); return vistas.filter(v => v.aula_id === a.id && al.has(v.perfil_id)).length; };
@@ -5198,7 +5208,7 @@ const textoCom = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u
 
 /* ---------- dados ---------- */
 async function startModulo(ctx) {
-  const bib = await carregarBiblioteca(tipoDoCtx(ctx));
+  const bib = await carregarBiblioteca(ctxTemStart(ctx) ? 'aluno' : tipoDoCtx(ctx));
   return { bib, mod: bib.modulos.find(m => m.slug === START_SLUG) || null };
 }
 // filtro: {t:'feed'} | {t:'duvidas'} | {t:'aula', id}
@@ -5802,7 +5812,7 @@ function comPoll() {
   }, 30000);
 }
 async function vComunidade(ctx) {
-  if (ctx.modo !== 'admin' && !ehAluno(ctx)) { history.replaceState(null, '', lnk(ctx, 'inicio')); return vInicio({ ...ctx, tela: 'inicio', args: [] }); }   // só aluno e equipe
+  if (ctx.modo !== 'admin' && !ctxTemStart(ctx)) { history.replaceState(null, '', lnk(ctx, 'inicio')); return vInicio({ ...ctx, tela: 'inicio', args: [] }); }   // só aluno e equipe
   K.ctx = ctx;
   const [a0, a1] = ctx.args;
   const aba = COM_ABAS.some(x => x[0] === a0) ? a0 : '';
