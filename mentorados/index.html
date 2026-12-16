@@ -1584,6 +1584,7 @@ const ICO = {
   mentorados: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
   modelos: '<rect x="8" y="2" width="13" height="16" rx="2"/><path d="M4 6v14a2 2 0 0 0 2 2h11"/>',
   seta: '<path d="M9 18l6-6-6-6"/>',
+  mentoria: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
   cima: '<path d="M18 15l-6-6-6 6"/>',
   baixo: '<path d="M6 9l6 6 6-6"/>',
   editar: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -1678,10 +1679,17 @@ const TELAS_ALUNO = [...NAV_ALUNO.map(x => x[0]), 'aulas'];   // 'aulas' = o pla
 const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alunos', 'Aluno', 'curso'], cliente: ['Clientes', 'Cliente', 'serviço'] };   // [plural, singular, o que comprou]
 const tipoDe = c => (c && TIPOS[c.tipo] ? c.tipo : 'mentorado');
 const tipoDoCtx = ctx => ctx.modo === 'admin' ? null : tipoDe((S.clientes || []).find(c => c.id === ctx.clienteId));
-const ehAluno = ctx => tipoDoCtx(ctx) === 'aluno';
+// "portal do aluno": sempre para o aluno; para o mentorado que comprou o Start, enquanto ele está dentro do curso (S.modoStart)
+const ehAluno = ctx => tipoDoCtx(ctx) === 'aluno' || (ctxTemStart(ctx) && S.modoStart === ctx.clienteId);
+const TELAS_MENTORIA = ['plano', 'posts', 'calendario', 'drive', 'tutorial', 'indicacoes'];   // abrir uma delas sai do modo Start
+function modoStart(clienteId) {
+  S.modoStart = clienteId;
+  try { if (clienteId) sessionStorage.setItem('di-modo-start', clienteId); else sessionStorage.removeItem('di-modo-start'); } catch (e) { /* sem armazenamento: vale só até recarregar */ }
+}
 const temStart = c => !!c && (c.tipo === 'aluno' || !!c.demanda_start);   // aluno, ou mentorado/cliente que também comprou o Demanda Start
 const ctxTemStart = ctx => ctx.modo !== 'admin' && temStart((S.clientes || []).find(c => c.id === ctx.clienteId));
-const NAV_COM_START = [NAV_CLIENTE[0], ...NAV_ALUNO.slice(1, 3), ...NAV_CLIENTE.slice(1)];
+const NAV_COM_START = [NAV_CLIENTE[0], NAV_ALUNO[1], ...NAV_CLIENTE.slice(1)];   // menu da mentoria: só a porta de entrada do curso
+const NAV_DENTRO_START = [...NAV_ALUNO, ['mentoria', 'Voltar à mentoria']];
 const NAV_ADMIN = [['dashboard', 'Dashboard'], ['aprovacoes', 'Aprovações'], ['mentorados', 'Pessoas'], ['aulas', 'Aulas'], ['comunidade', 'Comunidade'], ['start', 'Demanda Start'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['modelos', 'Modelos de plano'], ['config', 'Configurações']];
 const ADMIN_ATIVA = { post: 'aprovacoes', mentorado: 'mentorados', modelo: 'modelos', lancamento: 'config' };
 
@@ -1697,7 +1705,7 @@ const lnk = (ctx, x) => '#/' + (ctx.base ? ctx.base + '/' : '') + x;
 const lnkPost = (ctx, id) => ctx.modo === 'admin' ? `#/admin/post/${id}` : lnk(ctx, `posts/${id}`);
 
 function montarNav(ctx) {
-  const itens = ctx.modo === 'admin' ? NAV_ADMIN : ehAluno(ctx) ? NAV_ALUNO : ctxTemStart(ctx) ? NAV_COM_START : NAV_CLIENTE;
+  const itens = ctx.modo === 'admin' ? NAV_ADMIN : ehAluno(ctx) ? (tipoDoCtx(ctx) === 'aluno' ? NAV_ALUNO : NAV_DENTRO_START) : ctxTemStart(ctx) ? NAV_COM_START : NAV_CLIENTE;
   const ativa = ctx.modo === 'admin' ? (ADMIN_ATIVA[ctx.tela] || ctx.tela) : (ehAluno(ctx) && ctx.tela === 'aulas') ? 'start' : ctx.tela;
   $('#nav').innerHTML = itens.map(([id, nome]) => {
     const cont = id === 'aprovacoes' ? S.contAguardando : (id === 'indicacoes' && ctx.modo === 'admin') ? S.contIndicacoes : (id === 'posts' && ctx.modo === 'cliente') ? S.contPosts : 0;
@@ -1710,7 +1718,8 @@ function montarNav(ctx) {
 }
 ACT['ir-menu'] = el => { $('#user-menu').classList.remove('aberto'); ir((S.ctx && S.ctx.base ? S.ctx.base + '/' : '') + el.dataset.to); };
 ACT['nav'] = el => {
-  const c = S.ctx; const to = el.dataset.to;
+  const c = S.ctx; let to = el.dataset.to;
+  if (to === 'mentoria') { modoStart(null); to = 'inicio'; }
   ir(c.modo === 'admin' ? `admin/${to}` : (c.base ? c.base + '/' : '') + to);
 };
 
@@ -1722,6 +1731,11 @@ async function render(opt = {}) {
   const ctx = resolverCtx(rota());
   if (!ctx) { ir(S.admin ? 'admin/dashboard' : 'inicio'); return; }
   S.ctx = ctx;
+  if (S.modoStart === undefined) { try { S.modoStart = Number(sessionStorage.getItem('di-modo-start')) || null; } catch (e) { S.modoStart = null; } }
+  if (ctx.modo !== 'admin') {
+    if (ctx.tela === 'start' || ctx.tela === 'comunidade') modoStart(ctx.clienteId);
+    else if (TELAS_MENTORIA.includes(ctx.tela) || (ctx.tela === 'aulas' && !ctx.args[0])) modoStart(null);
+  }
   montarNav(ctx);
   const faixa = $('#banner-preview');
   if (ctx.modo === 'preview') {
@@ -2166,7 +2180,7 @@ function semanaHtml(mapa, cli, hoje) {
 async function vInicio(ctx) {
   const cli = await getCliente(ctx.clienteId);
   if (!cli) throw new Error('Mentorado não encontrado.');
-  if (tipoDe(cli) === 'aluno') return vInicioAluno(ctx, cli);
+  if (ehAluno(ctx)) return vInicioAluno(ctx, cli);
   const ro = ctx.modo === 'preview', hoje = hojeISO();
   const [prog, ativ, posts, planos, pend] = await Promise.all([
     q(sb.from('cli_progresso').select('*').eq('cliente_id', cli.id)),
@@ -4408,7 +4422,7 @@ function carregarYT() {
 const PUBLICO_PADRAO = ['mentorado', 'cliente'];   // quem vê um módulo/evento novo (o aluno só vê o que for marcado pra ele)
 const vePublico = (x, tipo) => (x.tipos || PUBLICO_PADRAO).includes(tipo);
 // quem comprou o Demanda Start também vê o que é marcado para aluno
-const vePessoa = (x, ctx) => vePublico(x, tipoDoCtx(ctx)) || (ctxTemStart(ctx) && vePublico(x, 'aluno'));
+const vePessoa = (x, ctx) => ehAluno(ctx) ? vePublico(x, 'aluno') : vePublico(x, tipoDoCtx(ctx)) || (ctxTemStart(ctx) && vePublico(x, 'aluno'));
 // `tipo`: no "ver como" do admin o RLS libera tudo, então filtra aqui pelo tipo da pessoa que está sendo vista
 async function carregarBiblioteca(tipo) {
   const [modulos0, aulas] = await Promise.all([
@@ -4530,6 +4544,7 @@ async function vAula(ctx, id) {
   const a = bib.aulas.find(x => x.id === id); if (!a) throw new Error('Aula não encontrada.');
   const prog = await progressoMapa(perfil), p = prog[a.id], mod = bib.modulos.find(m => m.id === a.modulo_id), i = mod.aulas.indexOf(a);
   const prox = bib.aulas[bib.aulas.indexOf(a) + 1] || null, v = videoInfo(a.video_url);
+  if (ctxTemStart(ctx)) { modoStart(mod.slug ? ctx.clienteId : null); montarNav(ctx); }
   Object.assign(AT, { aulaId: a.id, grava: ctx.modo === 'cliente', rastreia: v.tipo === 'youtube' || v.tipo === 'mp4', acum: p ? p.assistido_seg : 0, ultimo: null,
     pos: p ? p.posicao_seg : 0, dur: (p && p.duracao_seg) || a.duracao_seg || 0, concluida: !!(p && p.assistida_em), concluidaEm: p && p.assistida_em, salvarT: Date.now(), pintT: 0 });
   const inicio = p && !p.assistida_em && p.posicao_seg > 5 && (!AT.dur || p.posicao_seg < AT.dur - 15) ? p.posicao_seg : 0;
