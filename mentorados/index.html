@@ -644,6 +644,13 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .tour2-avisos div{background:var(--surface-2);border:1px solid var(--grid);border-radius:10px;padding:7px 10px;font-size:.8rem;line-height:1.35}
 .tour2-avisos b{display:block;color:var(--text-primary)}.tour2-avisos span{color:var(--text-secondary)}
 .tour2-nota{font-size:.78rem;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.tour2-capa{display:block;width:100%;border-radius:12px;margin-top:12px}
+.ap-passos{display:flex;gap:6px;margin-bottom:14px}.ap-passos i{flex:1;height:4px;border-radius:99px;background:var(--grid)}.ap-passos i.on{background:var(--accent)}
+.ap-foto{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;padding:6px 0 2px}
+.ap-foto span{width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:2.4rem;background:var(--accent-wash);border:2px dashed var(--accent);margin-bottom:6px}
+.ap-foto span img{width:100%;height:100%;object-fit:cover}.ap-foto small{color:var(--muted)}
+.ap-ex{background:var(--accent-wash);border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:.82rem;line-height:1.55;color:var(--text-secondary)}.ap-ex b{color:var(--text-primary)}.ap-ex p{margin:4px 0 0}
+.ap-rod{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .tour2-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
 .tour2-pular{border:0;background:none;color:var(--muted);font-size:.8rem;padding:4px}.tour2-pular:hover{color:var(--text-primary);text-decoration:underline}
 
@@ -1741,7 +1748,7 @@ async function render(opt = {}) {
   if (ctx.modo === 'preview') {
     const c = await getCliente(ctx.clienteId);
     faixa.hidden = false;
-    faixa.innerHTML = `<span>Você está vendo o portal como <b>${esc(c ? c.nome : 'mentorado')}</b>. ${ctx.tela === 'crm' ? 'No CRM, o que você criar ou mudar <b>vale de verdade</b> para ele.' : 'Modo somente leitura: nada aqui altera os dados dele.'}</span><a class="btn btn-sm" href="#/admin/mentorado/${ctx.clienteId}">Voltar ao admin</a>`;
+    faixa.innerHTML = `<span>Você está vendo o portal como <b>${esc(c ? c.nome : 'mentorado')}</b>. ${ctx.tela === 'crm' ? 'No CRM, o que você criar ou mudar <b>vale de verdade</b> para ele.' : 'Modo somente leitura: nada aqui altera os dados dele.'}</span>${ehAluno(ctx) ? '<button class="btn btn-sm" data-act="tour-abrir">Ver o tour dele</button>' : ''}<a class="btn btn-sm" href="#/admin/mentorado/${ctx.clienteId}">Voltar ao admin</a>`;
   } else faixa.hidden = true;
 
   const tabela = ctx.modo === 'admin' ? VIEWS_ADMIN : VIEWS_CLIENTE;
@@ -1761,6 +1768,7 @@ async function render(opt = {}) {
     S.refrescavel = r.refrescavel !== false;
     if (r.depois) await r.depois();
     window.scrollTo(0, silencioso ? y : 0);
+    setTimeout(() => talvezTourStart(ctx).catch(e => console.warn('tour start', e)), 0);
   } catch (e) {
     if (tk !== S.tk) return;
     console.error(e);
@@ -1879,7 +1887,7 @@ async function iniciar() {
   $('#menu-tour').hidden = S.admin; $('#menu-tutorial').hidden = S.admin; $$('.menu-movel').forEach(b => { b.hidden = S.admin; });
   if (!S.admin) await clientes();                                  // precisa do tipo (aluno x mentorado) antes de montar o menu
   const aluno = !S.admin && tipoDe((S.clientes || []).find(c => c.id === perfil.cliente_id)) === 'aluno';
-  if (aluno) { $('#menu-tour').hidden = true; $('#menu-tutorial').hidden = true; $$('.menu-movel').forEach(b => { b.hidden = true; }); }
+  if (aluno) { $('#menu-tutorial').hidden = true; $$('.menu-movel').forEach(b => { b.hidden = true; }); }
   $('#carregando').style.display = 'none'; $('#app').style.display = 'flex';
   if (!location.hash) history.replaceState(null, '', S.admin ? '#/admin/dashboard' : '#/inicio');   // replaceState não dispara hashchange (evita render duplicado)
   const pNotifs = carregarNotifs().catch(e => console.warn('notifs', e));   // mentorado: o sino carrega em paralelo, a tela não espera por ele
@@ -1887,7 +1895,7 @@ async function iniciar() {
   await render();
   await pNotifs;
   assinarRealtime();
-  if (!S.admin && !aluno) { await verificarTour(); await avisoCRM().catch(e => console.warn('aviso', e)); await lembreteChecklist(); }
+  if (!S.admin && !aluno && !ehAluno(S.ctx)) { await verificarTour(); if (!ehAluno(S.ctx)) { await avisoCRM().catch(e => console.warn('aviso', e)); await lembreteChecklist(); } }
 }
 
 /* ---------- sino (notificações computadas ao vivo; só o "lida" é gravado) ---------- */
@@ -4237,17 +4245,18 @@ function tourAjustarModo() {   // cliente do modo equipe não escreve: tira o pa
   const v = TOUR_PASSOS.find(p => p.rota === 'posts' && p.centro);
   if (v) { v.titulo = 'O vai e volta da aprovação'; v.texto = '**1.** A equipe prepara o post e envia aqui.\n**2.** Você lê, aprova ou pede ajuste, com comentário.\n**3.** Aprovado, o portal te dá o atalho: copiar o texto, baixar a imagem, abrir o LinkedIn.\n**4.** Só **depois de publicar** você cola o link aqui.'; }
 }
-async function tour2Abrir(i = 0) {
-  tourAjustarModo(); fechaPopsTour(); const t = $('#tour2'); t.hidden = false; TOUR.on = true; document.body.classList.add('tour2-on');
+async function tour2Abrir(i = 0, def) {
+  if (!def) { tourAjustarModo(); def = { passos: TOUR_PASSOS, versao: NOVIDADES.versao, video: true, fim: () => { if (location.hash !== '#/inicio') ir('inicio'); toast('Tour concluído. Primeira missão: o checklist de hoje.'); } }; }
+  TOUR.def = def; fechaPopsTour(); const t = $('#tour2'); t.hidden = false; TOUR.on = true; document.body.classList.add('tour2-on');
   await tour2Passo(i);
 }
 async function tour2Passo(i) {
-  i = Math.max(0, Math.min(TOUR_PASSOS.length - 1, i)); const id = ++TOUR.rid; TOUR.i = i; const p = TOUR_PASSOS[i];
+  i = Math.max(0, Math.min(TOUR.def.passos.length - 1, i)); const id = ++TOUR.rid; TOUR.i = i; const p = TOUR.def.passos[i];
   fechaPopsTour();
-  const navega = p.rota && location.hash !== '#/' + p.rota;
+  const destino = '#/' + (S.ctx && S.ctx.base ? S.ctx.base + '/' : '') + p.rota, navega = p.rota && location.hash !== destino;
   if (navega) {   // mostra o passo novo JÁ (centralizado, botão travado) enquanto a tela carrega, pra ninguém clicar no cartão velho
     TOUR.carregando = true; desenhaCard(p, i, true); posicionaTour(null, { centro: true });
-    const antes = S.tk; location.hash = '#/' + p.rota; await esperarRenderTour(antes); await esperar(150);
+    const antes = S.tk; location.hash = destino; await esperarRenderTour(antes); await esperar(150);
   }
   if (id !== TOUR.rid) return;
   if (p.abre === 'sino') $('#notif-panel').classList.add('aberto');
@@ -4257,13 +4266,13 @@ async function tour2Passo(i) {
   desenhaCard(p, i); posicionaTour(el, p); TOUR.carregando = false;
 }
 function desenhaCard(p, i, carregando = false) {
-  const n = TOUR_PASSOS.length;
+  const n = TOUR.def.passos.length;
   $('#tour2-card').innerHTML = `<div class="tour2-topo"><span class="tour2-cont">Passo ${i + 1} de ${n}</span><button class="tour2-x" data-act="tour2-pular" aria-label="Fechar o tour">✕</button></div>
     <div class="tour2-barra"><i style="width:${(i + 1) / n * 100}%"></i></div>
     <h3 class="tour2-tit">${esc(p.titulo)}</h3><div class="tour2-txt">${tourTxt(p.texto)}</div>${p.extra || ''}
     <div class="tour2-rodape">${i === 0 ? '<span></span>' : '<button class="btn btn-sm" data-act="tour2-volta">Voltar</button>'}
-      <div class="row" style="gap:10px">${p.final ? '<button class="btn btn-sm" data-act="tour2-video">Ver o vídeo</button>' : '<button class="tour2-pular" data-act="tour2-pular">pular o tour</button>'}
-      <button class="btn btn-primary btn-sm" data-act="${p.final ? 'tour2-fim' : 'tour2-prox'}" id="tour2-ok" ${carregando ? 'disabled' : ''}>${p.final ? 'Começar' : i === 0 ? 'Bora' : 'Próximo'}</button></div></div>`;
+      <div class="row" style="gap:10px">${!p.final ? '<button class="tour2-pular" data-act="tour2-pular">pular o tour</button>' : TOUR.def.video ? '<button class="btn btn-sm" data-act="tour2-video">Ver o vídeo</button>' : '<button class="tour2-pular" data-act="tour2-pular">agora não</button>'}
+      <button class="btn btn-primary btn-sm" data-act="${p.final ? 'tour2-fim' : 'tour2-prox'}" id="tour2-ok" ${carregando ? 'disabled' : ''}>${p.final ? p.botao || 'Começar' : i === 0 ? 'Bora' : 'Próximo'}</button></div></div>`;
   const c = $('#tour2-card'); c.classList.remove('entra'); void c.offsetWidth; c.classList.add('entra'); $('#tour2-ok').focus({ preventScroll: true });
 }
 function posicionaTour(el, p) {
@@ -4292,26 +4301,27 @@ function posicionaTour(el, p) {
 }
 async function tour2Fechar(gravar = true) {
   TOUR.rid++; TOUR.on = false; $('#tour2').hidden = true; document.body.classList.remove('tour2-on'); fechaPopsTour();
-  if (gravar && S.user) { try { await sb.from('cli_novidades_vistas').upsert({ perfil_id: S.user.id, versao: NOVIDADES.versao }, { onConflict: 'perfil_id,versao' }); } catch (e) { /* tudo bem */ } }
+  if (gravar && S.user && (!S.ctx || S.ctx.modo === 'cliente')) { try { await sb.from('cli_novidades_vistas').upsert({ perfil_id: S.user.id, versao: TOUR.def.versao }, { onConflict: 'perfil_id,versao' }); } catch (e) { /* tudo bem */ } }
 }
 ACT['tour2-prox'] = () => { if (!TOUR.carregando) tour2Passo(TOUR.i + 1); };
 ACT['tour2-volta'] = () => { if (!TOUR.carregando) tour2Passo(TOUR.i - 1); };
 ACT['tour2-pular'] = () => tour2Fechar(true);
-ACT['tour2-fim'] = async () => { await tour2Fechar(true); if (location.hash !== '#/inicio') ir('inicio'); toast('Tour concluído. Primeira missão: o checklist de hoje.'); };
+ACT['tour2-fim'] = async () => { const fim = TOUR.def.fim; await tour2Fechar(true); fim(); };
 ACT['tour2-video'] = async () => { await tour2Fechar(true); ir('tutorial'); };
-ACT['tour-abrir'] = () => { $('#user-menu').classList.remove('aberto'); tour2Abrir(0); };
+ACT['tour-abrir'] = () => { $('#user-menu').classList.remove('aberto'); tour2Abrir(0, S.ctx && ehAluno(S.ctx) ? (S.ctx.tela === 'comunidade' ? tourComDef() : tourStartDef()) : undefined); };
 ACT['ir-tutorial'] = () => { $('#user-menu').classList.remove('aberto'); ir('tutorial'); };
 document.addEventListener('keydown', ev => {
   if (!TOUR.on) return;
-  if (ev.key === 'ArrowRight' || ev.key === 'Enter') { ev.preventDefault(); if (TOUR_PASSOS[TOUR.i].final) ACT['tour2-fim'](); else ACT['tour2-prox'](); }
+  if (ev.key === 'ArrowRight' || ev.key === 'Enter') { ev.preventDefault(); if (TOUR.def.passos[TOUR.i].final) ACT['tour2-fim'](); else ACT['tour2-prox'](); }
   if (ev.key === 'ArrowLeft') ACT['tour2-volta']();
   if (ev.key === 'Escape') tour2Fechar(true);
 }, true);
-window.addEventListener('resize', debounce(() => { if (TOUR.on) { const p = TOUR_PASSOS[TOUR.i]; posicionaTour(p.centro ? null : achaAlvo(p.alvo), p); } }, 120));
+window.addEventListener('resize', debounce(() => { if (TOUR.on) { const p = TOUR.def.passos[TOUR.i]; posicionaTour(p.centro ? null : achaAlvo(p.alvo), p); } }, 120));
 async function verificarTour() {
   let vistas = [];
   try { vistas = await q(sb.from('cli_novidades_vistas').select('versao,vista_em').eq('perfil_id', S.user.id).order('vista_em')); } catch (e) { return; }
   S.tourVistoEm = vistas[0] ? vistas[0].vista_em : null;
+  if (S.ctx && ehAluno(S.ctx)) return;   // já entrou no Demanda Start: o tour da mentoria fica para depois
   if (!vistas.some(v => v.versao === NOVIDADES.versao)) await tour2Abrir(0);
 }
 
@@ -5849,7 +5859,7 @@ async function vComunidade(ctx) {
     <div class="sk-grade ${lado ? '' : 'larga'}"><section id="sk-principal">${corpo}</section>${lado ? comLateral(ctx, mod) : ''}</div></div>`;
   return { kicker: ctx.modo === 'admin' ? 'Admin' : 'Demanda Start', titulo: 'Comunidade', refrescavel: false, html,
     depois: async () => {
-      if (!aba) { comPoll(); if (a0 === 'post' && Number(a1)) await comAbrirPost(Number(a1)); else if (a0 === 'novo') comNovo(COM_CATS[a1] ? a1 : 'geral'); }
+      if (!aba) { comPoll(); if (a0 === 'post' && Number(a1)) await comAbrirPost(Number(a1)); else if (a0 === 'novo') comNovo(COM_CATS[a1] ? a1 : 'geral'); else if (a0 === 'apresentar') { history.replaceState(null, '', comLink(ctx)); await abrirApresentacao(); } }
     } };
 }
 
@@ -5866,7 +5876,7 @@ async function extrasInicioAluno(ctx) {
       q(sb.from('cli_depoimentos').select('id').eq('perfil_id', perfil).limit(1))]);
     const passos = [
       ['Assista à primeira aula', Object.values(prog).some(p => p.assistida_em), lnk(ctx, 'start')],
-      ['Faça seu primeiro post na comunidade', posts.length > 0, lnk(ctx, 'comunidade/novo')],
+      ['Se apresente na comunidade', posts.length > 0, lnk(ctx, 'comunidade/apresentar')],
       ['Coloque sua foto no perfil', !!(meuPerfil && meuPerfil.foto), lnk(ctx, 'comunidade')],
       ['Faça o primeiro lead cair no seu CRM', leads.length > 0, lnk(ctx, 'formulario')],
       ['Conte um resultado e ganhe 1 h individual', deps.length > 0, lnk(ctx, 'start/depoimentos')]];
@@ -6483,6 +6493,105 @@ SUB['crm-campo-novo'] = async () => {
   await crmGravarCfg({ campos: [...CRMX.cfg.campos, { id: Date.now(), nome, tipo, opcoes }] }); ACT['crm-campos']();
 };
 ACT['crm-campo-tirar'] = async el => { await crmGravarCfg({ campos: CRMX.cfg.campos.filter(c => c.id !== Number(el.dataset.id)) }); ACT['crm-campos'](); };
+/* =====================================================================
+   DEMANDA START: boas-vindas + tour do portal, tour da comunidade e "se apresente" (foto + apresentação guiada).
+   Usa o motor do 12_tour.js. Vale para o aluno e para o mentorado que comprou o Start.
+   Abre sozinho na 1ª vez (cli_novidades_vistas). Mudou os passos e quer mostrar de novo a todos? Troque a versão.
+   ===================================================================== */
+const TOUR_START = 'tour-start-1', TOUR_COM = 'tour-com-1';
+const pessoaDoCtx = () => (S.clientes || []).find(c => c.id === (S.ctx && S.ctx.clienteId)) || {};
+const nomeCurto = () => { const n = primeiroNome(pessoaDoCtx().nome || (S.perfil && S.perfil.nome) || ''); return n ? n[0].toUpperCase() + n.slice(1) : ''; };
+const itemMenu = id => `#nav .nav-item[data-to="${id}"]`;
+
+function tourStartDef() {
+  const mentorado = tipoDoCtx(S.ctx) !== 'aluno';
+  const passos = [
+    { rota: 'inicio', centro: true, titulo: `${nomeCurto()}, que bom ter você no Demanda Start!`, texto: 'Você acabou de dar o **primeiro passo**: aprender a criar agentes e fechar os seus primeiros clientes.\nEm 1 minuto eu te mostro onde fica cada coisa. Bora?',
+      extra: '<img class="tour2-capa" src="start/capa-start.jpg" alt="Demanda Start">' },
+    { rota: 'inicio', alvo: '#nav', lado: 'direita', titulo: 'O seu menu', texto: 'Aulas, comunidade, CRM, dashboard, formulário e encontros. Tudo a um toque.' },
+    { rota: 'start', alvo: '.st-barra', lado: 'baixo', titulo: 'O seu progresso', texto: 'Aqui você vê quantas aulas já fez. O botão sempre leva para **a próxima**, então é só apertar e seguir.' },
+    { rota: 'start', alvo: '.st-blocos .cine-row', lado: 'cima', titulo: 'As aulas, em ordem', texto: 'Comece pelo Módulo 1 e siga a sequência. O portal lembra **onde você parou**.\nTravou? Pergunte no **chat embaixo da própria aula**.' },
+    { rota: 'start', alvo: '.st-abas', lado: 'baixo', titulo: 'Depoimentos valem 1 hora comigo', texto: 'Teve resultado? Conte na aba **Depoimentos** e ganhe **1 hora individual**.' },
+    { rota: 'inicio', alvo: '.hero', lado: 'baixo', titulo: 'O seu ponto de partida', texto: 'O Início mostra a próxima aula e, logo abaixo, os seus **primeiros passos**. Vá marcando um por um.' },
+    { rota: 'formulario', alvo: itemMenu('formulario'), lado: 'direita', titulo: 'Formulário: a porta de entrada', texto: 'Conecte o formulário que você já usa. Quem preencher vira **lead no seu CRM**, sozinho.' },
+    { rota: 'crm', alvo: itemMenu('crm'), lado: 'direita', titulo: 'CRM: ninguém fica esquecido', texto: 'Cada lead é um cartão. Arraste conforme a conversa anda: contato, reunião, venda.' },
+    { rota: 'metricas', alvo: itemMenu('metricas'), lado: 'direita', titulo: 'Dashboard: os seus números', texto: 'Leads, reuniões e vendas do mês, com a sua meta do lado. Dá para ajustar a meta.' },
+    { rota: 'eventos', alvo: itemMenu('eventos'), lado: 'direita', titulo: 'Encontros ao vivo', texto: 'Data, contagem regressiva, link da sala e a gravação depois.' },
+  ];
+  if (mentorado) passos.push({ rota: 'inicio', alvo: itemMenu('mentoria'), lado: 'direita', titulo: 'E a sua mentoria?', texto: 'Continua toda lá. Toque em **Voltar à mentoria** para ver o seu plano e os seus posts.' });
+  passos.push({ rota: 'inicio', centro: true, final: true, botao: 'Ir para a comunidade', titulo: 'Falta conhecer a turma', texto: 'Curso bom se faz junto. Vamos até a **comunidade** para você colocar a sua foto e se apresentar.' });
+  return { passos, versao: TOUR_START, fim: () => ir((S.ctx.base ? S.ctx.base + '/' : '') + 'comunidade') };
+}
+
+function tourComDef() {
+  return { versao: TOUR_COM, fim: () => abrirApresentacao(), passos: [
+    { rota: 'comunidade', centro: true, titulo: 'Esta é a sua turma', texto: 'Aqui você tira dúvida, conta vitória e pede opinião. Quem participa **aprende mais rápido** (e aparece mais).' },
+    { rota: 'comunidade', alvo: '.sk-abas', lado: 'baixo', titulo: 'O que tem aqui', texto: '**Calendário** dos encontros, **Membros** da turma, **Rankings** e os combinados em **Sobre**.' },
+    { rota: 'comunidade', alvo: '.sk-filtros', lado: 'baixo', titulo: 'Ache rápido', texto: 'Avisos da equipe, dúvidas das aulas e conversa geral, cada um no seu filtro.' },
+    { rota: 'comunidade', alvo: '.sk-escrever', lado: 'baixo', titulo: 'Escreva algo', texto: 'Um toque para publicar, com imagem ou vídeo se quiser.' },
+    { rota: 'comunidade', alvo: '.sk-rank', lado: 'esquerda', titulo: 'O ranking', texto: 'Cada curtida que você recebe vale **1 ponto**. Ajude a turma e suba de nível.' },
+    { rota: 'comunidade', centro: true, final: true, botao: 'Montar minha apresentação', titulo: 'Agora é a sua vez', texto: 'Uma **foto** e **4 respostas curtas**. Eu monto a sua apresentação para a turma.' },
+  ] };
+}
+
+/* ---------- abre sozinho na primeira vez ---------- */
+async function talvezTourStart(ctx) {
+  if (ctx.modo !== 'cliente' || !ehAluno(ctx) || ['aulas', 'start/depoimentos'].includes(ctx.tela) || TOUR.on) return;
+  if (!S.vistas) { try { S.vistas = new Set((await q(sb.from('cli_novidades_vistas').select('versao').eq('perfil_id', S.user.id))).map(v => v.versao)); } catch (e) { return; } }
+  if (TOUR.on || S.ctx !== ctx || $('#modal-bg').classList.contains('aberto') || $('#tour').classList.contains('aberto') || $('.sk-jan')) return;
+  if (!S.vistas.has(TOUR_START)) { S.vistas.add(TOUR_START); await tour2Abrir(0, tourStartDef()); }
+  else if (ctx.tela === 'comunidade' && !ctx.args[0] && !S.vistas.has(TOUR_COM)) { S.vistas.add(TOUR_COM); await tour2Abrir(0, tourComDef()); }
+}
+
+/* ---------- "se apresente": 1) foto  2) quatro perguntas viram um post ---------- */
+const APRESENTA = [
+  ['quem', 'Quem você é', 'Sou a Marina, contadora há 8 anos, de Curitiba.'],
+  ['faz', 'O que você faz', 'Organizo o financeiro de pequenas empresas.'],
+  ['vende', 'Para quem você vende', 'Donos de clínicas com 5 a 20 funcionários.'],
+  ['curio', 'Uma curiosidade sobre você', 'Já corri uma meia maratona sem treinar. Não recomendo.'],
+];
+const textoApresentacao = v => [v.quem, v.faz && `💼 O que eu faço: ${v.faz}`, v.vende && `🎯 Para quem eu vendo: ${v.vende}`, v.curio && `✨ Uma curiosidade: ${v.curio}`].filter(Boolean).join('\n\n');
+const lerApresentacao = () => Object.fromEntries(APRESENTA.map(([k]) => [k, $('#ap-' + k).value.trim()]));
+const passoApresenta = n => `<div class="ap-passos"><i class="on"></i><i class="${n > 1 ? 'on' : ''}"></i></div>`;
+
+async function abrirApresentacao() {
+  if (!K.porId[S.user.id]) await comCarregarMembros();
+  const eu = K.porId[S.user.id] || {}, foto = eu.foto && comUrl(eu.foto);
+  abrirModal('Passo 1 de 2 · A sua foto', `${passoApresenta(1)}<form data-sub="ap-foto">
+    <label class="ap-foto"><span id="ap-prev">${foto ? `<img src="${esc(foto)}" alt="Sua foto">` : '📷'}</span><b>${foto ? 'Trocar a foto' : 'Escolher a minha foto'}</b><small>De rosto, com boa luz. É assim que a turma vai te reconhecer.</small><input type="file" id="ap-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+    <div class="ap-rod"><button class="btn" type="button" data-act="ap-texto">Pular a foto</button><button class="btn btn-primary" type="submit">Continuar</button></div></form>`);
+  $('#ap-file').addEventListener('change', ev => { const f = ev.target.files[0]; if (f) $('#ap-prev').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Sua foto">`; });
+}
+SUB['ap-foto'] = async () => {
+  const f = $('#ap-file').files[0];
+  if (f) {
+    if (!podeEscrever(S.ctx) || S.ctx.modo !== 'cliente') { toast('No modo de visualização a foto não é salva.'); return apresentaTexto(); }
+    const eu = K.porId[S.user.id] || {}, foto = await comEnviarImagem(await comReduzir(f, 320, true));
+    await rpc('cli_com_perfil_salvar', { p_foto: foto, p_bio: eu.bio || '' });
+    if (eu.foto) await sb.storage.from(COM_BUCKET).remove([eu.foto]);
+    await comCarregarMembros(); toast('Foto salva. Ficou ótima.');
+  }
+  apresentaTexto();
+};
+function apresentaTexto() {
+  abrirModal('Passo 2 de 2 · Se apresente', `${passoApresenta(2)}
+    <div class="ap-ex"><b>Exemplo (copie o jeito, não o texto)</b><p>${esc(textoApresentacao(Object.fromEntries(APRESENTA.map(([k, , ex]) => [k, ex])))).replace(/\n\n/g, '<br>')}</p></div>
+    <form data-sub="ap-publicar">${APRESENTA.map(([k, n, ex]) => `<div class="campo"><label class="lbl" for="ap-${k}">${n}</label><input type="text" id="ap-${k}" maxlength="300" placeholder="Ex.: ${esc(ex)}" autocomplete="off" ${k === 'curio' ? '' : 'required'}></div>`).join('')}
+    <div class="ap-rod"><button class="btn" type="button" data-act="modal-fechar">Depois eu faço</button><button class="btn btn-primary" type="submit">Publicar na comunidade</button></div></form>`);
+  $('#ap-quem').focus();
+}
+ACT['ap-texto'] = apresentaTexto;
+SUB['ap-publicar'] = async () => {
+  const v = lerApresentacao();
+  if (!v.quem || !v.faz || !v.vende) { toast('Responda as três primeiras para publicar.', true); return; }
+  if (S.ctx.modo !== 'cliente') { toast('No modo de visualização não dá para publicar.'); fecharModal(); return; }
+  await rpc('cli_com_publicar', { p_titulo: `Oi, eu sou ${nomeCurto()}! 👋`, p_corpo: textoApresentacao(v), p_categoria: 'geral', p_imagens: [], p_video: null, p_curso: COM_CURSO });
+  const eu = K.porId[S.user.id] || {};
+  if (!eu.bio) await rpc('cli_com_perfil_salvar', { p_foto: null, p_bio: v.faz.slice(0, 160) });
+  fecharModal(); toast('Apresentação publicada. Bem-vindo à turma!');
+  K.filtro = 'todos'; K.ordem = 'recentes';
+  ir('comunidade'); 
+};
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
