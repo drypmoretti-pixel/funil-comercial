@@ -169,5 +169,11 @@
   "subtitulo": "Responda em 1 minuto e libere o material.",
   "isca": "plano-comercial-2027",
   "material": "https://demandainfinita.com/plano-comercial-2027/"
+ },
+ "aula": {
+  "titulo": "Aula: leads qualificados no LinkedIn com Claude Skills",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "aula-claude-skills-linkedin",
+  "material": "https://demandainfinita.com/aula/"
  }
 }
