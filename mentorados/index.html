@@ -4300,8 +4300,10 @@ function posicionaTour(el, p) {
   card.style.left = alvoPos.l + 'px'; card.style.top = alvoPos.t + 'px'; card.style.width = w + 'px';
 }
 async function tour2Fechar(gravar = true) {
+  const extra = TOUR.def.tambem && TOUR.i >= TOUR.def.tambem.desde ? TOUR.def.tambem.versao : null;
   TOUR.rid++; TOUR.on = false; $('#tour2').hidden = true; document.body.classList.remove('tour2-on'); fechaPopsTour();
-  if (gravar && S.user && (!S.ctx || S.ctx.modo === 'cliente')) { try { await sb.from('cli_novidades_vistas').upsert({ perfil_id: S.user.id, versao: TOUR.def.versao }, { onConflict: 'perfil_id,versao' }); } catch (e) { /* tudo bem */ } }
+  if (gravar && S.user && (!S.ctx || S.ctx.modo === 'cliente')) { try { await sb.from('cli_novidades_vistas').upsert({ perfil_id: S.user.id, versao: TOUR.def.versao }, { onConflict: 'perfil_id,versao' });
+    if (extra) { if (S.vistas) S.vistas.add(extra); await sb.from('cli_novidades_vistas').upsert({ perfil_id: S.user.id, versao: extra }, { onConflict: 'perfil_id,versao' }); } } catch (e) { /* tudo bem */ } }
 }
 ACT['tour2-prox'] = () => { if (!TOUR.carregando) tour2Passo(TOUR.i + 1); };
 ACT['tour2-volta'] = () => { if (!TOUR.carregando) tour2Passo(TOUR.i - 1); };
@@ -6498,7 +6500,7 @@ ACT['crm-campo-tirar'] = async el => { await crmGravarCfg({ campos: CRMX.cfg.cam
    Usa o motor do 12_tour.js. Vale para o aluno e para o mentorado que comprou o Start.
    Abre sozinho na 1ª vez (cli_novidades_vistas). Mudou os passos e quer mostrar de novo a todos? Troque a versão.
    ===================================================================== */
-const TOUR_START = 'tour-start-1', TOUR_COM = 'tour-com-1';
+const TOUR_START = 'tour-start-2', TOUR_COM = 'tour-com-1';
 const pessoaDoCtx = () => (S.clientes || []).find(c => c.id === (S.ctx && S.ctx.clienteId)) || {};
 const nomeCurto = () => { const n = primeiroNome(pessoaDoCtx().nome || (S.perfil && S.perfil.nome) || ''); return n ? n[0].toUpperCase() + n.slice(1) : ''; };
 const itemMenu = id => `#nav .nav-item[data-to="${id}"]`;
@@ -6519,8 +6521,9 @@ function tourStartDef() {
     { rota: 'eventos', alvo: itemMenu('eventos'), lado: 'direita', titulo: 'Encontros ao vivo', texto: 'Data, contagem regressiva, link da sala e a gravação depois.' },
   ];
   if (mentorado) passos.push({ rota: 'inicio', alvo: itemMenu('mentoria'), lado: 'direita', titulo: 'E a sua mentoria?', texto: 'Continua toda lá. Toque em **Voltar à mentoria** para ver o seu plano e os seus posts.' });
-  passos.push({ rota: 'inicio', centro: true, final: true, botao: 'Ir para a comunidade', titulo: 'Falta conhecer a turma', texto: 'Curso bom se faz junto. Vamos até a **comunidade** para você colocar a sua foto e se apresentar.' });
-  return { passos, versao: TOUR_START, fim: () => ir((S.ctx.base ? S.ctx.base + '/' : '') + 'comunidade') };
+  const desde = passos.length;   // daqui em diante é a comunidade: quem chega aqui não precisa do tour separado
+  passos.push(...tourComDef().passos);
+  return { passos, versao: TOUR_START, tambem: { versao: TOUR_COM, desde }, fim: () => abrirApresentacao() };
 }
 
 function tourComDef() {
@@ -6556,7 +6559,7 @@ const passoApresenta = n => `<div class="ap-passos"><i class="on"></i><i class="
 
 async function abrirApresentacao() {
   if (!K.porId[S.user.id]) await comCarregarMembros();
-  const eu = K.porId[S.user.id] || {}, foto = eu.foto && comUrl(eu.foto);
+  const eu = K.porId[S.user.id] || {}, foto = S.ctx.modo === 'cliente' && eu.foto && comUrl(eu.foto);   // no "ver como" não mostra a foto do admin
   abrirModal('Passo 1 de 2 · A sua foto', `${passoApresenta(1)}<form data-sub="ap-foto">
     <label class="ap-foto"><span id="ap-prev">${foto ? `<img src="${esc(foto)}" alt="Sua foto">` : '📷'}</span><b>${foto ? 'Trocar a foto' : 'Escolher a minha foto'}</b><small>De rosto, com boa luz. É assim que a turma vai te reconhecer.</small><input type="file" id="ap-file" accept="image/jpeg,image/png,image/webp" hidden></label>
     <div class="ap-rod"><button class="btn" type="button" data-act="ap-texto">Pular a foto</button><button class="btn btn-primary" type="submit">Continuar</button></div></form>`);
