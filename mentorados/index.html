@@ -1394,6 +1394,8 @@ body.sk-travado{overflow:hidden}
 .cf-lista{border:1px solid var(--border);border-radius:8px;padding:4px 10px;background:var(--field-bg);max-height:240px;overflow-y:auto;margin-bottom:12px}
 .cf-cfg{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
 @media (max-width:780px){.crm-filtros select,.crm-acao select{flex:1 1 45%;min-width:0;width:auto}.crm-caixa #crm-busca{width:100%}}
+.enc-grade{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.enc-bar{height:8px;border-radius:99px;background:var(--accent-wash);overflow:hidden;margin-top:8px}.enc-bar i{display:block;height:100%;background:var(--accent)}
 </style>
 </head>
 <body>
@@ -1581,6 +1583,7 @@ async function paginado(montar, tam = 1000) {
 
 /* ---------- ícones ---------- */
 const ICO = {
+  encontro: '<path d="M15 10l5-3v10l-5-3"/><rect x="2" y="6" width="13" height="12" rx="2"/>',
   inicio: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
   plano: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
   posts: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -1681,7 +1684,7 @@ const ir = caminho => { const alvo = '#/' + caminho; if (location.hash === alvo)
 window.addEventListener('hashchange', () => render());
 
 const NAV_CLIENTE = [['inicio', 'Início'], ['plano', 'Plano de ação'], ['posts', 'Posts'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['calendario', 'Calendário'], ['drive', 'Drive'], ['tutorial', 'Como funciona']];
-const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['comunidade', 'Comunidade'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: aulas, encontros e o próprio CRM
+const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['comunidade', 'Comunidade'], ['encontro', 'Encontro com o Igor'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: aulas, encontros e o próprio CRM
 const TELAS_ALUNO = [...NAV_ALUNO.map(x => x[0]), 'aulas'];   // 'aulas' = o player de dentro do curso (fora do menu)
 const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alunos', 'Aluno', 'curso'], cliente: ['Clientes', 'Cliente', 'serviço'] };   // [plural, singular, o que comprou]
 const tipoDe = c => (c && TIPOS[c.tipo] ? c.tipo : 'mentorado');
@@ -1740,7 +1743,7 @@ async function render(opt = {}) {
   S.ctx = ctx;
   if (S.modoStart === undefined) { try { S.modoStart = Number(sessionStorage.getItem('di-modo-start')) || null; } catch (e) { S.modoStart = null; } }
   if (ctx.modo !== 'admin') {
-    if (ctx.tela === 'start' || ctx.tela === 'comunidade') modoStart(ctx.clienteId);
+    if (ctx.tela === 'start' || ctx.tela === 'comunidade' || (ctx.tela === 'encontro' && ctxTemStart(ctx))) modoStart(ctx.clienteId);
     else if (TELAS_MENTORIA.includes(ctx.tela) || (ctx.tela === 'aulas' && !ctx.args[0])) modoStart(null);
   }
   montarNav(ctx);
@@ -1905,7 +1908,7 @@ async function carregarNotifs() {
   const aluno = !S.admin && tipoDe((S.clientes || []).find(c => c.id === S.perfil.cliente_id)) === 'aluno';
   await Promise.all([                                           // três grupos independentes: juntos custam o tempo do mais lento, não a soma
     (async () => { try {
-      if (S.admin) await notifsAdmin(lista); else if (!aluno) await notifsCliente(lista, S.perfil.cliente_id);
+      if (S.admin) await Promise.all([notifsAdmin(lista), notifsStartAdmin(lista).catch(e => console.warn('notifs start', e))]); else if (!aluno) await notifsCliente(lista, S.perfil.cliente_id);
     } catch (e) { console.warn('notifs', e); } })(),
     (async () => { try {
       if (S.admin) { const cls = await clientes(); await notifsIndicacaoAdmin(lista, id => (cls.find(c => c.id === id) || {}).nome || 'Mentorado'); }
@@ -3482,11 +3485,13 @@ async function vDashboard() {
   const dist = S.etapas.map(et => ({ et, n: ativos.filter(c => etapaAtualDe(c.id, prog).id === et.id).length })), maxD = Math.max(1, ...dist.map(d => d.n));
   const rank = ativosLogin.map(c => ({ c, n: ativ7.filter(a => a.cliente_id === c.id && statusAtividade(a, c) === 'completo').length })).sort((a, b) => b.n - a.n);
   const nomeDe = id => (cls.find(c => c.id === id) || {}).nome || 'Mentorado';
+  const parados = await cardParados();
   return { kicker: 'Visão geral', titulo: 'Dashboard',
     html: `<div class="card ${aguard.length ? 'destaque' : ''}"><div class="row-between"><div><h2>Aguardando sua aprovação</h2><p class="desc" style="margin:2px 0 0">Do mais antigo pro mais novo.</p></div>
         ${aguard.length ? `<a class="btn btn-primary btn-sm" href="#/admin/post/${aguard[0].id}">Revisar o primeiro</a>` : ''}</div>
       ${aguard.length ? aguard.slice(0, 6).map(p => `<a class="item-lista clicavel" style="text-decoration:none;color:inherit" href="#/admin/post/${p.id}"><div class="txt">${esc(p.titulo || 'Sem título')}<small>${esc(nomeDe(p.cliente_id))}${p.versao > 1 ? ' · versão ' + p.versao : ''} · enviado ${esc(tempoAtras(p.enviado_em))}</small></div>${chipSt('aguardando')}</a>`).join('') + (aguard.length > 6 ? `<div style="margin-top:8px"><a class="btn-link" href="#/admin/aprovacoes">ver as ${aguard.length} da fila</a></div>` : '')
         : '<div class="vazio" style="padding:12px 0">Nenhum post esperando você.</div>'}</div>
+      ${parados}
       <div class="tiles"><div class="tile"><div class="v">${ativos.length}</div><div class="l">${ativos.some(c => c.tipo === 'cliente') ? 'mentorados e clientes ativos' : 'mentorados ativos'}</div></div>${alunosAtivos ? `<a class="tile" href="#/admin/mentorados/aluno" style="text-decoration:none;color:inherit"><div class="v">${alunosAtivos}</div><div class="l">alunos ativos</div></a>` : ''}
       <div class="tile"><div class="v" style="color:var(--accent-deep)">${ok}</div><div class="l">em dia hoje</div></div>
       <div class="tile"><div class="v" style="color:var(--warning-text)">${parc}</div><div class="l">parcial hoje</div></div>
@@ -4702,6 +4707,7 @@ async function cardsInicioExtras(ctx) {
 /* ---------- Início do ALUNO (curso): só progresso, próxima aula e próximo encontro ---------- */
 async function vInicioAluno(ctx, cli) {
   const [bib, perfil, extras, turma] = await Promise.all([carregarBiblioteca('aluno'), perfilAlvo(ctx), cardsInicioExtras(ctx), extrasInicioAluno(ctx)]);
+  const encontros = await encontrosDe(cli.id).catch(() => []);
   const prog = await progressoMapa(perfil), aulas = bib.modulos.filter(m => m.publicado).flatMap(m => m.aulas.filter(a => a.publicado));
   const feita = a => !!(prog[a.id] && prog[a.id].assistida_em), n = aulas.filter(feita).length, pct = aulas.length ? Math.round(n / aulas.length * 100) : 0;
   const prox = aulas.find(a => !feita(a)), md = prox ? bib.modulos.find(m => m.id === prox.modulo_id) : null;
@@ -4712,7 +4718,7 @@ async function vInicioAluno(ctx, cli) {
     html: `<div class="hero"><div class="kicker">Curso Demanda Infinita</div><h2>${esc(manchete[0])}</h2><p>${esc(manchete[1])}</p>
       <div class="hero-metrics"><div><b>${pct}<small>%</small></b><span>do curso assistido</span><div class="bar"><i style="width:${pct}%"></i></div></div>
         <div><b>${n}<small>/${aulas.length}</small></b><span>aulas assistidas</span></div></div>
-      ${aulas.length ? `<div style="margin-top:16px"><a class="btn btn-primary" href="${lnk(ctx, prox ? 'aulas/' + prox.id : 'aulas')}">${n ? 'Continuar o curso' : 'Começar o curso'}</a></div>` : ''}</div>${turma}${extras}` };
+      ${aulas.length ? `<div style="margin-top:16px"><a class="btn btn-primary" href="${lnk(ctx, prox ? 'aulas/' + prox.id : 'aulas')}">${n ? 'Continuar o curso' : 'Começar o curso'}</a></div>` : ''}</div>${cardsRitmo(ctx, aulas, prog, encontros)}${turma}${extras}` };
 }
 
 /* ---------- sino: eventos e aulas novas ---------- */
@@ -5434,7 +5440,8 @@ async function vStart(ctx) {
       <h3 class="dp-tit">${adm ? `Depoimentos recebidos (${lista.length})` : 'Seus depoimentos enviados'}</h3>
       <div id="dp-lista">${lista.length ? lista.map(item).join('') : `<div class="sc-vazio">${adm ? 'Nenhum depoimento recebido ainda.' : 'Você ainda não enviou nenhum depoimento.'}</div>`}</div></div>`;
   }
-  return { kicker: adm ? 'Admin' : 'Curso', titulo: 'Demanda Start', refrescavel: false, html: `<div class="cine start">${topo}<div class="st-corpo">${corpo}</div></div>`, depois };
+  const parados = adm ? await cardParados() : '';
+  return { kicker: adm ? 'Admin' : 'Curso', titulo: 'Demanda Start', refrescavel: false, html: `<div class="cine start">${topo}<div class="st-corpo">${corpo}</div></div>${parados}`, depois };
 }
 
 /* ---------- chat embaixo da aula (chamado por vAula) ---------- */
@@ -6595,11 +6602,118 @@ SUB['ap-publicar'] = async () => {
   K.filtro = 'todos'; K.ordem = 'recentes';
   ir('comunidade'); 
 };
+/* =====================================================================
+   ENCONTRO COM O IGOR (2 por aluno, função start-encontro + tabela cli_encontros),
+   meta da semana no Início e a lista de alunos parados do admin
+   ===================================================================== */
+const ENC = { dias: null, dia: null, hora: null, lista: [] };
+const ENC_TOTAL = 2;
+const quandoEnc = iso => new Date(iso).toLocaleString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+const horaEnc = iso => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+async function fnEncontro(corpo) {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/start-encontro`, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${session.access_token}` }, body: JSON.stringify(corpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || 'A agenda não respondeu.');
+  return j;
+}
+const encontrosDe = clienteId => q(sb.from('cli_encontros').select('*').eq('cliente_id', clienteId).eq('status', 'marcado').order('inicio'));
+
+async function vEncontro(ctx) {
+  const escreve = ctx.modo === 'cliente';
+  const lista = escreve ? (await fnEncontro({ acao: 'estado' })).encontros : await encontrosDe(ctx.clienteId);
+  ENC.lista = lista; ENC.dias = null; ENC.dia = null; ENC.hora = null;
+  const restam = Math.max(0, ENC_TOTAL - lista.length), agora = Date.now();
+  const cartoes = lista.map((e, i) => {
+    const passou = Date.parse(e.inicio) + 45 * 6e4 < agora, podeCancelar = escreve && Date.parse(e.inicio) - agora > 12 * 36e5;
+    return `<div class="card ${passou ? '' : 'destaque'}"><div class="row-between"><div><div class="kicker">Encontro ${i + 1} de ${ENC_TOTAL}${passou ? ' · já aconteceu' : ''}</div><h2 style="margin-top:4px">${esc(quandoEnc(e.inicio))}</h2></div>
+      <div class="row">${!passou && urlSegura(e.link) ? `<a class="btn btn-primary btn-sm" href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">Entrar na sala</a>` : ''}${podeCancelar ? `<button class="btn btn-sm" data-act="enc-cancelar" data-id="${e.id}">Cancelar</button>` : ''}</div></div></div>`;
+  }).join('');
+  const marcar = !restam ? `<div class="card"><h2>Você já usou os seus ${ENC_TOTAL} encontros</h2><p class="desc">Dúvidas continuam na Comunidade e embaixo de cada aula.</p></div>`
+    : !escreve ? `<div class="card"><p class="desc">No modo de visualização não dá para marcar. Restam ${restam}.</p></div>`
+    : `<div class="card"><h2>Marcar um encontro</h2><p class="desc">45 minutos, só você e o Igor, pelo Google Meet. Restam <b>${restam}</b> de ${ENC_TOTAL}. Para cancelar, avise com 12 horas de antecedência.</p><div id="enc-agenda"><div class="vazio">carregando os horários…</div></div></div>`;
+  return { kicker: 'Demanda Start', titulo: 'Encontro com o Igor', refrescavel: false, html: cartoes + marcar, depois: restam && escreve ? encHorarios : null };
+}
+async function encHorarios() {
+  const alvo = $('#enc-agenda'); if (!alvo) return;
+  try { ENC.dias = (await fnEncontro({ acao: 'horarios' })).dias; } catch (e) { alvo.innerHTML = `<div class="vazio">${esc(msgErro(e))}</div>`; return; }
+  ENC.dia = Object.keys(ENC.dias).sort()[0] || null;
+  encDesenhar();
+}
+function encDesenhar() {
+  const alvo = $('#enc-agenda'); if (!alvo) return;
+  if (!ENC.dia) { alvo.innerHTML = '<div class="vazio">Sem horários livres nos próximos 30 dias. Volte em alguns dias.</div>'; return; }
+  const email = $('#enc-email') ? $('#enc-email').value : /@mentorados\.demandainfinita\.com$/.test(S.user.email) ? '' : S.user.email;
+  const fone = $('#enc-fone') ? $('#enc-fone').value : '';
+  alvo.innerHTML = `<div class="kicker">Dia</div><div class="enc-grade">${Object.keys(ENC.dias).sort().map(d => `<button class="btn btn-sm ${d === ENC.dia ? 'btn-primary' : ''}" data-act="enc-dia" data-dia="${d}">${esc(fmtDiaSem(d))}</button>`).join('')}</div>
+    <div class="kicker" style="margin-top:16px">Horário de Brasília</div><div class="enc-grade">${ENC.dias[ENC.dia].map(h => `<button class="btn btn-sm ${h === ENC.hora ? 'btn-primary' : ''}" data-act="enc-hora" data-hora="${esc(h)}">${esc(horaEnc(h))}</button>`).join('')}</div>
+    ${ENC.hora ? `<form data-sub="enc-marcar" style="margin-top:18px"><div class="campo"><label class="lbl" for="enc-email">Seu e-mail (o convite chega nele)</label><input type="email" id="enc-email" required value="${esc(email)}"></div>
+      <div class="campo"><label class="lbl" for="enc-fone">Seu WhatsApp com DDD</label><input type="tel" id="enc-fone" required value="${esc(fone)}" placeholder="11 99999-9999"></div>
+      <button class="btn btn-primary" type="submit">Confirmar ${esc(quandoEnc(ENC.hora))}</button></form>` : ''}`;
+}
+ACT['enc-dia'] = el => { ENC.dia = el.dataset.dia; ENC.hora = null; encDesenhar(); };
+ACT['enc-hora'] = el => { ENC.hora = el.dataset.hora; encDesenhar(); };
+SUB['enc-marcar'] = async () => {
+  try { await fnEncontro({ acao: 'marcar', inicio: ENC.hora, email: $('#enc-email').value, telefone: $('#enc-fone').value }); toast('Encontro marcado. O convite vai para o seu e-mail.'); render(); }
+  catch (e) { erroAcao(e); ENC.hora = null; encHorarios(); }
+};
+ACT['enc-cancelar'] = el => ocupado(el, async () => {
+  if (!confirm('Cancelar este encontro?')) return;
+  await fnEncontro({ acao: 'cancelar', id: Number(el.dataset.id) }); toast('Encontro cancelado.'); render();
+});
+
+/* ---------- Início: retomar, meta da semana e encontros ---------- */
+const META_SEMANA = 3;
+function cardsRitmo(ctx, aulas, prog, encontros) {
+  const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7);   // segunda-feira
+  const naSemana = aulas.filter(a => prog[a.id] && prog[a.id].assistida_em && new Date(prog[a.id].assistida_em) >= d).length;
+  const faltam = aulas.filter(a => !(prog[a.id] && prog[a.id].assistida_em)), meta = Math.min(META_SEMANA, naSemana + faltam.length);
+  const parada = faltam.filter(a => prog[a.id] && prog[a.id].posicao_seg > 5).sort((a, b) => String(prog[b.id].atualizado_em).localeCompare(String(prog[a.id].atualizado_em)))[0];
+  const min = s => `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
+  const retomar = parada ? `<div class="card destaque"><div class="row-between"><div><div class="kicker">Você parou aqui</div><h2 style="margin-top:4px">${esc(parada.titulo)}</h2><p class="desc" style="margin:2px 0 0">no minuto ${min(prog[parada.id].posicao_seg)}</p></div>
+    <a class="btn btn-primary" href="${lnk(ctx, 'aulas/' + parada.id)}">Continuar de onde parei</a></div></div>` : '';
+  const semana = meta ? `<div class="card"><div class="row-between"><h2>Meta da semana</h2><b class="mono">${Math.min(naSemana, meta)}/${meta}</b></div><div class="bar enc-bar"><i style="width:${Math.min(100, Math.round(naSemana / meta * 100))}%"></i></div>
+    <p class="desc" style="margin:8px 0 0">${naSemana >= meta ? 'Meta batida. O que você assistir a mais é vantagem.' : `Assista ${meta} ${meta === 1 ? 'aula' : 'aulas'} até domingo.`}</p>
+    ${naSemana >= meta ? '' : faltam.slice(0, meta - naSemana).map(a => `<a class="item-lista clicavel" style="text-decoration:none;color:inherit" href="${lnk(ctx, 'aulas/' + a.id)}"><div class="txt">${esc(a.titulo)}</div><span class="chip neutro">assistir</span></a>`).join('')}</div>` : '';
+  const prox = encontros.find(e => Date.parse(e.inicio) + 45 * 6e4 > Date.now()), restam = ENC_TOTAL - encontros.length;
+  const enc = prox || restam > 0 ? `<div class="card"><div class="row-between"><div><h2>Encontro com o Igor</h2><p class="desc" style="margin:2px 0 0">${prox ? `Marcado para ${esc(quandoEnc(prox.inicio))}.` : `Você tem ${restam} ${restam === 1 ? 'encontro individual' : 'encontros individuais'} para marcar.`}</p></div>
+    <a class="btn btn-sm" href="${lnk(ctx, 'encontro')}">${prox ? 'Ver' : 'Marcar'}</a></div></div>` : '';
+  return retomar + semana + enc;
+}
+
+/* ---------- admin: alunos parados (nada é enviado sozinho) ---------- */
+const msgParado = a => a.ultimo == null ? `Oi, ${primeiroNome(a.nome)}! Vi que você ainda não entrou no Demanda Start. Deu tudo certo com o acesso? ${PORTAL_URL}`
+  : `Oi, ${primeiroNome(a.nome)}! Como está indo no Demanda Start? Travou em alguma coisa? Me fala que eu te ajudo.`;
+let PARADOS = [];
+async function cardParados() {
+  PARADOS = await rpc('cli_start_parados', {}).catch(e => { console.warn('parados', e); return []; });
+  if (!PARADOS.length) return '';
+  return `<div class="card alerta" id="parados"><h2>Alunos parados no Start (${PARADOS.length})</h2><p class="desc">Sem atividade há 2 dias ou mais, ou sem nenhuma aula concluída. Nada é enviado sozinho.</p>${PARADOS.map((a, i) =>
+    `<div class="item-lista"><div class="txt"><a href="#/admin/mentorado/${a.cliente_id}">${esc(a.nome)}</a><small>${a.ultimo ? 'última atividade ' + esc(tempoAtras(a.ultimo)) : 'nunca entrou'} · ${a.aulas_vistas} ${a.aulas_vistas === 1 ? 'aula concluída' : 'aulas concluídas'}</small></div>
+    ${a.telefone ? `<a class="btn btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${a.telefone.length <= 11 ? '55' : ''}${esc(a.telefone)}?text=${encodeURIComponent(msgParado(a))}">WhatsApp</a>` : `<button class="btn btn-sm" data-act="parado-copiar" data-i="${i}">Copiar mensagem</button>`}</div>`).join('')}</div>`;
+}
+ACT['parado-copiar'] = async el => { await navigator.clipboard.writeText(msgParado(PARADOS[Number(el.dataset.i)])); toast('Mensagem copiada.'); };
+
+/* ---------- sino do admin: pergunta sem resposta, encontro marcado, alunos parados ---------- */
+async function notifsStartAdmin(out) {
+  const tops = await q(sb.from('cli_com_msgs').select('id,autor_nome,titulo,corpo,categoria,curso,created_at').is('pai_id', null).eq('autor_equipe', false).eq('curso', COM_CURSO).order('created_at', { ascending: false }).limit(100));
+  if (tops.length) {
+    const resp = await q(sb.from('cli_com_msgs').select('pai_id').in('pai_id', tops.map(t => t.id)).eq('autor_equipe', true).limit(1000));
+    const sem = tops.filter(t => !['apresente', 'vitorias'].includes(t.categoria) && !resp.some(r => r.pai_id === t.id));
+    sem.slice(0, 5).forEach(t => out.push({ chave: `semresp-${t.id}-${hojeISO()}`, sec: 'Pendências', titulo: `${t.autor_nome} está sem resposta`, desc: (t.titulo || t.corpo || '').slice(0, 70), quando: new Date(t.created_at), href: `#/admin/comunidade/post/${t.id}` }));
+  }
+  const cls = await clientes();
+  const enc = await q(sb.from('cli_encontros').select('id,cliente_id,inicio,criado_em').eq('status', 'marcado').gte('inicio', new Date().toISOString()).order('inicio'));
+  enc.forEach(e => out.push({ chave: `encontro-${e.id}`, sec: 'Eventos', titulo: `${(cls.find(c => c.id === e.cliente_id) || {}).nome || 'Aluno'} marcou um encontro`, desc: quandoEnc(e.inicio), quando: new Date(e.criado_em), href: `#/admin/mentorado/${e.cliente_id}` }));
+  const par = await rpc('cli_start_parados', {});
+  if (par.length) out.push({ chave: `parados-start-${hojeISO()}`, sec: 'Pendências', titulo: `${par.length} ${par.length === 1 ? 'aluno parado' : 'alunos parados'} no Start`, desc: par.slice(0, 3).map(a => primeiroNome(a.nome)).join(', ') + (par.length > 3 ? '…' : ''), quando: new Date(), href: '#/admin/start' });
+}
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
    ===================================================================== */
-const VIEWS_CLIENTE = { inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario, start: vStart, comunidade: vComunidade };
+const VIEWS_CLIENTE = { encontro: vEncontro, inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario, start: vStart, comunidade: vComunidade };
 const VIEWS_ADMIN = { dashboard: vDashboard, aprovacoes: vAprovacoes, post: vPostAdmin, 'post-novo': vPostNovoAdmin, 'post-editar': vPostEditarAdmin, mentorados: vMentorados, mentorado: vMentorado, modelos: vModelos, modelo: vModelo, lancamento: vLancamento, config: vConfig, aulas: vAdminAulas, eventos: vAdminEventos, indicacoes: vAdminIndicacoes, start: vStart, comunidade: vComunidade };
 boot();
 
