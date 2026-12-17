@@ -6632,9 +6632,8 @@ async function vEncontro(ctx) {
       <div class="row">${!passou && urlSegura(e.link) ? `<a class="btn btn-primary btn-sm" href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">Entrar na sala</a>` : ''}${podeCancelar ? `<button class="btn btn-sm" data-act="enc-cancelar" data-id="${e.id}">Cancelar</button>` : ''}</div></div></div>`;
   }).join('');
   const marcar = !restam ? `<div class="card"><h2>Você já usou os seus ${ENC_TOTAL} encontros</h2><p class="desc">Dúvidas continuam na Comunidade e embaixo de cada aula.</p></div>`
-    : !escreve ? `<div class="card"><p class="desc">No modo de visualização não dá para marcar. Restam ${restam}.</p></div>`
-    : `<div class="card"><h2>Marcar um encontro</h2><p class="desc">45 minutos, só você e o Igor, pelo Google Meet. Restam <b>${restam}</b> de ${ENC_TOTAL}. Para cancelar, avise com 12 horas de antecedência.</p><div id="enc-agenda"><div class="vazio">carregando os horários…</div></div></div>`;
-  return { kicker: 'Demanda Start', titulo: 'Encontro com o Igor', refrescavel: false, html: cartoes + marcar, depois: restam && escreve ? encHorarios : null };
+        : `<div class="card"><h2>Marcar um encontro</h2><p class="desc">45 minutos, só você e o Igor, pelo Google Meet. Restam <b>${restam}</b> de ${ENC_TOTAL}. Para cancelar, avise com 12 horas de antecedência.</p><div id="enc-agenda"><div class="vazio">carregando os horários…</div></div></div>`;
+  return { kicker: 'Demanda Start', titulo: 'Encontro com o Igor', refrescavel: false, html: cartoes + marcar, depois: restam ? encHorarios : null };
 }
 async function encHorarios() {
   const alvo = $('#enc-agenda'); if (!alvo) return;
@@ -6651,7 +6650,7 @@ function encDesenhar() {
     <div class="kicker" style="margin-top:16px">Horário de Brasília</div><div class="enc-grade">${ENC.dias[ENC.dia].map(h => `<button class="btn btn-sm ${h === ENC.hora ? 'btn-primary' : ''}" data-act="enc-hora" data-hora="${esc(h)}">${esc(horaEnc(h))}</button>`).join('')}</div>
     ${ENC.hora ? `<form data-sub="enc-marcar" style="margin-top:18px"><div class="campo"><label class="lbl" for="enc-email">Seu e-mail (o convite chega nele)</label><input type="email" id="enc-email" required value="${esc(email)}"></div>
       <div class="campo"><label class="lbl" for="enc-fone">Seu WhatsApp com DDD</label><input type="tel" id="enc-fone" required value="${esc(fone)}" placeholder="11 99999-9999"></div>
-      <button class="btn btn-primary" type="submit">Confirmar ${esc(quandoEnc(ENC.hora))}</button></form>` : ''}`;
+      <button class="btn btn-primary" type="submit" ${S.ctx.modo === 'preview' ? 'disabled' : ''}>Confirmar ${esc(quandoEnc(ENC.hora))}</button>${S.ctx.modo === 'preview' ? '<p class="hint">Visualização: o botão fica travado para você.</p>' : ''}</form>` : ''}`;
 }
 ACT['enc-dia'] = el => { ENC.dia = el.dataset.dia; ENC.hora = null; encDesenhar(); };
 ACT['enc-hora'] = el => { ENC.hora = el.dataset.hora; encDesenhar(); };
@@ -6776,23 +6775,24 @@ Inventar informação sobre mim. Pedir senha ou chave no chat. Enviar ou publica
 ` },
 };
 const agPedido = (a, f) => `Crie o arquivo ~/.claude/skills/${a.skill}/SKILL.md com exatamente o conteúdo que está entre as linhas ~~~. Depois use essa skill e me faça a primeira pergunta.\n\n~~~\n${a.corpo(f)}~~~\n`;
-let AG = {};
+let AG = {}, AG_TESTE = null;   // no "ver como" o admin preenche para testar: fica só na tela
 async function vAgentes(ctx) {
   const r = await q(sb.from('cli_agente_fichas').select('dados').eq('cliente_id', ctx.clienteId).limit(1));
-  AG = (r[0] && r[0].dados) || {};
-  const pronta = !!(AG.publico && AG.dor && AG.resultado), escreve = ctx.modo === 'cliente';
+  AG = (ctx.modo === 'preview' && AG_TESTE) || (r[0] && r[0].dados) || {};
+  const pronta = !!(AG.publico && AG.dor && AG.resultado), teste = ctx.modo === 'preview';
   const cartoes = Object.entries(AGENTES).map(([id, a]) => `<div class="card"><div class="row" style="gap:10px;align-items:center">${svg(a.icone, 22)}<h2 style="margin:0">${a.titulo}</h2></div><p class="desc">${a.texto}</p>
     ${pronta ? `<div class="enc-grade"><button class="btn btn-primary btn-sm" data-act="ag-copiar" data-id="${id}">${svg('clip', 15)} Copiar meu agente</button><button class="btn btn-sm" data-act="ag-baixar" data-id="${id}">${svg('baixar', 15)} Baixar SKILL.md</button></div>
       <p class="hint" style="margin-top:10px">Abra o Claude Code, cole e envie. Nas próximas vezes, é só digitar <b>${a.chama}</b>.</p>` : '<p class="hint">Preencha a sua ficha abaixo para liberar.</p>'}</div>`).join('');
   const form = `<div class="card"><h2>A sua ficha</h2><p class="desc">Responda do seu jeito. Os dois agentes usam estas respostas e continuam a conversa a partir delas.</p>
     ${pronta ? `<div class="card destaque"><div class="kicker">Sua frase até agora</div><p style="margin:6px 0 0"><b>${esc(agFrase(AG))}</b></p></div>` : ''}
-    ${escreve ? `<form data-sub="ag-salvar">${AG_CAMPOS.map(([k, rot, ex, l]) => `<div class="campo"><label class="lbl" for="ag-${k}">${rot}</label>${l > 1 ? `<textarea id="ag-${k}" rows="${l}" maxlength="1500" placeholder="${esc(ex)}">${esc(AG[k] || '')}</textarea>` : `<input type="text" id="ag-${k}" maxlength="200" placeholder="${esc(ex)}" value="${esc(AG[k] || '')}">`}</div>`).join('')}
-      <button class="btn btn-primary" type="submit">Salvar ficha</button></form>` : '<p class="hint">No modo de visualização não dá para preencher.</p>'}</div>`;
+    ${teste ? '<p class="hint">Visualização: preencha para testar. Nada é gravado no cadastro do aluno.</p>' : ''}<form data-sub="ag-salvar">${AG_CAMPOS.map(([k, rot, ex, l]) => `<div class="campo"><label class="lbl" for="ag-${k}">${rot}</label>${l > 1 ? `<textarea id="ag-${k}" rows="${l}" maxlength="1500" placeholder="${esc(ex)}">${esc(AG[k] || '')}</textarea>` : `<input type="text" id="ag-${k}" maxlength="200" placeholder="${esc(ex)}" value="${esc(AG[k] || '')}">`}</div>`).join('')}
+      <button class="btn btn-primary" type="submit">${teste ? 'Testar com estas respostas' : 'Salvar ficha'}</button></form></div>`;
   return { kicker: 'Demanda Start', titulo: 'Agentes', refrescavel: false, html: (pronta ? cartoes + form : form + cartoes) };
 }
 SUB['ag-salvar'] = async () => {
   const dados = {}; AG_CAMPOS.forEach(([k]) => { dados[k] = $('#ag-' + k).value.trim(); });
   if (!dados.publico || !dados.dor || !dados.resultado) { toast('Preencha pelo menos quem você ajuda, o problema e o resultado.', true); return; }
+  if (S.ctx.modo === 'preview') { AG_TESTE = dados; toast('Só nesta visualização: nada foi gravado.'); await render(); window.scrollTo(0, 0); return; }
   const { error } = await sb.from('cli_agente_fichas').upsert({ cliente_id: S.ctx.clienteId, dados, atualizado_em: new Date().toISOString() }, { onConflict: 'cliente_id' });
   if (error) throw error;
   toast('Ficha salva. Seus agentes estão prontos.'); await render(); window.scrollTo(0, 0);
