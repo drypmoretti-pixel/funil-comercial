@@ -1396,6 +1396,9 @@ body.sk-travado{overflow:hidden}
 @media (max-width:780px){.crm-filtros select,.crm-acao select{flex:1 1 45%;min-width:0;width:auto}.crm-caixa #crm-busca{width:100%}}
 .enc-grade{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .enc-bar{height:8px;border-radius:99px;background:var(--accent-wash);overflow:hidden;margin-top:8px}.enc-bar i{display:block;height:100%;background:var(--accent)}
+.av-fund{position:relative;display:inline-flex;flex:0 0 auto}
+.sk-av .coroa,.av-fund .coroa{position:absolute;left:50%;bottom:calc(100% - 7px);transform:translateX(-50%);width:62%;max-width:44px;min-width:18px;line-height:0;pointer-events:auto;z-index:2}
+.coroa svg{width:100%;height:auto;fill:#F2B705;stroke:#8A5A00;stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 </style>
 </head>
 <body>
@@ -5232,7 +5235,8 @@ function tempoRel(iso) {
 }
 const iniciaisDe = n => { const p = String(n || '?').replace(/\./g, '').trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
 const corAvatar = n => { let h = 0; for (const c of String(n || '')) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 52% 40%)`; };
-const avatarCom = m => K.porId[m.perfil_id] && K.porId[m.perfil_id].foto && comUrl(K.porId[m.perfil_id].foto)
+const avatarCom = m => coroaDe(m.perfil_id) ? `<span class="av-fund">${avatarSemCoroa(m)}${coroaDe(m.perfil_id)}</span>` : avatarSemCoroa(m);
+const avatarSemCoroa = m => K.porId[m.perfil_id] && K.porId[m.perfil_id].foto && comUrl(K.porId[m.perfil_id].foto)
   ? `<span class="sc-av"><img src="${esc(comUrl(K.porId[m.perfil_id].foto))}" alt="" loading="lazy"></span>`
   : m.autor_equipe
   ? `<span class="sc-av equipe"><img src="start/igor.jpg" alt="" loading="lazy"></span>`
@@ -5449,7 +5453,7 @@ async function vStart(ctx) {
 function chatAulaHtml(ctx, a) {
   const escreve = podeEscrever(ctx);
   return `<section class="sc-chat x-feed" aria-label="Dúvidas desta aula"><div class="x-cab"><h2>Dúvidas desta aula</h2><small>Pergunte aqui. O Igor e a equipe respondem.</small></div>
-    ${escreve ? `<div class="x-comp sc-comp" data-aula="${a.id}"><span class="x-comp-av">${avatarCom({ autor_nome: (S.perfil && S.perfil.nome) || 'Eu', autor_equipe: S.admin })}</span><div class="x-comp-c"><textarea class="sc-in sc-b" rows="2" maxlength="4000" placeholder="Qual é a sua dúvida sobre esta aula?" aria-label="Sua dúvida"></textarea><div class="x-comp-r"><small>Diga em que parte do vídeo travou, se puder.</small><button class="sc-enviar" data-act="com-postar">Enviar</button></div></div></div>`
+    ${escreve ? `<div class="x-comp sc-comp" data-aula="${a.id}"><span class="x-comp-av">${avatarCom({ perfil_id: S.user.id, autor_nome: (S.perfil && S.perfil.nome) || 'Eu', autor_equipe: S.admin })}</span><div class="x-comp-c"><textarea class="sc-in sc-b" rows="2" maxlength="4000" placeholder="Qual é a sua dúvida sobre esta aula?" aria-label="Sua dúvida"></textarea><div class="x-comp-r"><small>Diga em que parte do vídeo travou, se puder.</small><button class="sc-enviar" data-act="com-postar">Enviar</button></div></div></div>`
       : `<div class="sc-aviso">Você está no modo de visualização.</div>`}
     <div id="sc-lista" class="sc-lista"><div class="sc-vazio">carregando…</div></div></section>`;
 }
@@ -5490,14 +5494,17 @@ async function comAssinar(caminhos) {
 async function comCarregarMembros() {
   K.membros = await rpc('cli_com_membros', { p_curso: COM_CURSO }) || [];
   K.porId = {}; K.membros.forEach(m => { K.porId[m.perfil_id] = m; });
+  K.fund = new Set(await rpc('cli_com_fundadores', {}).catch(() => []));
   await comAssinar(K.membros.map(m => m.foto));
 }
+// coroa dourada dos membros fundadores (fica em cima do círculo)
+const coroaDe = perfilId => K.fund && K.fund.has(perfilId) ? '<i class="coroa" title="Membro fundador" aria-label="Membro fundador"><svg viewBox="0 0 24 18"><path d="M2 5l5 4 5-8 5 8 5-4-2 12H4z"/></svg></i>' : '';
 // avatar com o selo do nível. `m` = {perfil_id, autor_nome|nome, autor_equipe|equipe}
 function comAvatar(m, tam = 40, semNivel) {
   const p = K.porId[m.perfil_id], nome = (p && p.nome) || m.autor_nome || m.nome || '?', equipe = m.autor_equipe || m.equipe;
   const foto = p && p.foto ? comUrl(p.foto) : equipe ? 'start/igor.jpg' : '';
   const dentro = foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : esc(iniciaisDe(nome));
-  return `<span class="sk-av" style="--t:${tam}px;background:${corAvatar(nome)}">${dentro}${semNivel ? '' : `<i class="sk-niv" title="Nível ${nivelDe(p && p.pontos)}">${nivelDe(p && p.pontos)}</i>`}</span>`;
+  return `<span class="sk-av" style="--t:${tam}px;background:${corAvatar(nome)}">${dentro}${semNivel ? '' : `<i class="sk-niv" title="Nível ${nivelDe(p && p.pontos)}">${nivelDe(p && p.pontos)}</i>`}${coroaDe(m.perfil_id)}</span>`;
 }
 
 /* ---------- posts ---------- */
