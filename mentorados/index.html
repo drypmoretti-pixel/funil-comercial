@@ -1584,6 +1584,7 @@ async function paginado(montar, tam = 1000) {
 /* ---------- ícones ---------- */
 const ICO = {
   encontro: '<path d="M15 10l5-3v10l-5-3"/><rect x="2" y="6" width="13" height="12" rx="2"/>',
+  agentes: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v2M15 13v2"/><circle cx="12" cy="3" r="1"/>',
   inicio: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
   plano: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
   posts: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -1684,7 +1685,7 @@ const ir = caminho => { const alvo = '#/' + caminho; if (location.hash === alvo)
 window.addEventListener('hashchange', () => render());
 
 const NAV_CLIENTE = [['inicio', 'Início'], ['plano', 'Plano de ação'], ['posts', 'Posts'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['aulas', 'Aulas'], ['eventos', 'Eventos'], ['indicacoes', 'Indicações'], ['calendario', 'Calendário'], ['drive', 'Drive'], ['tutorial', 'Como funciona']];
-const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['comunidade', 'Comunidade'], ['encontro', 'Encontro com o Igor'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: aulas, encontros e o próprio CRM
+const NAV_ALUNO = [['inicio', 'Início'], ['start', 'Demanda Start'], ['comunidade', 'Comunidade'], ['agentes', 'Agentes'], ['encontro', 'Encontro com o Igor'], ['crm', 'CRM'], ['metricas', 'Dashboard'], ['formulario', 'Formulário'], ['eventos', 'Eventos']];                  // aluno = comprou o curso: aulas, encontros e o próprio CRM
 const TELAS_ALUNO = [...NAV_ALUNO.map(x => x[0]), 'aulas'];   // 'aulas' = o player de dentro do curso (fora do menu)
 const TIPOS = { mentorado: ['Mentorados', 'Mentorado', 'mentoria'], aluno: ['Alunos', 'Aluno', 'curso'], cliente: ['Clientes', 'Cliente', 'serviço'] };   // [plural, singular, o que comprou]
 const tipoDe = c => (c && TIPOS[c.tipo] ? c.tipo : 'mentorado');
@@ -1743,7 +1744,7 @@ async function render(opt = {}) {
   S.ctx = ctx;
   if (S.modoStart === undefined) { try { S.modoStart = Number(sessionStorage.getItem('di-modo-start')) || null; } catch (e) { S.modoStart = null; } }
   if (ctx.modo !== 'admin') {
-    if (ctx.tela === 'start' || ctx.tela === 'comunidade' || (ctx.tela === 'encontro' && ctxTemStart(ctx))) modoStart(ctx.clienteId);
+    if (ctx.tela === 'start' || ctx.tela === 'comunidade' || (['encontro', 'agentes'].includes(ctx.tela) && ctxTemStart(ctx))) modoStart(ctx.clienteId);
     else if (TELAS_MENTORIA.includes(ctx.tela) || (ctx.tela === 'aulas' && !ctx.args[0])) modoStart(null);
   }
   montarNav(ctx);
@@ -6709,11 +6710,103 @@ async function notifsStartAdmin(out) {
   const par = await rpc('cli_start_parados', {});
   if (par.length) out.push({ chave: `parados-start-${hojeISO()}`, sec: 'Pendências', titulo: `${par.length} ${par.length === 1 ? 'aluno parado' : 'alunos parados'} no Start`, desc: par.slice(0, 3).map(a => primeiroNome(a.nome)).join(', ') + (par.length > 3 ? '…' : ''), quando: new Date(), href: '#/admin/start' });
 }
+/* =====================================================================
+   AGENTES: o aluno preenche a ficha e leva o agente pronto para o Claude dele
+   (não há IA no portal nem custo por uso). Ficha em cli_agente_fichas.
+   ===================================================================== */
+const AG_CAMPOS = [
+  ['nome', 'Seu nome e o do seu negócio', 'Ana Souza, Studio Souza', 1],
+  ['hoje', 'O que você faz hoje e há quanto tempo', 'Sou social media há 3 anos, atendo comércios do bairro', 3],
+  ['publico', 'Eu ajudo… (quem)', 'donos de clínica de estética', 1],
+  ['dor', '…que… (o problema, nas palavras do cliente)', 'vivem com a agenda vazia no meio da semana', 2],
+  ['resultado', '…a… (o que muda para ele)', 'encher a agenda sem depender de indicação', 2],
+  ['como', '…com… (como você entrega)', 'um atendente de IA no WhatsApp e acompanhamento semanal', 2],
+  ['provas', 'O que prova que você sabe fazer', 'Casos, números, experiência. Se ainda não tem, escreva "ainda não tenho".', 3],
+  ['tarefas', 'Que tarefas você repete toda semana (uma por linha)', 'Montar proposta\nResponder cliente\nEscrever post', 4],
+];
+const agFrase = f => `Eu ajudo ${f.publico || '________'} que ${f.dor || '________'} a ${f.resultado || '________'}, com ${f.como || '________'}.`;
+const agDados = f => AG_CAMPOS.map(([k, r]) => `- ${r.replace(/…/g, '').trim() || k}: ${(f[k] || 'não informado').replace(/\n/g, '; ')}`).join('\n');
+const AGENTES = {
+  posicionamento: { titulo: 'Agente de Posicionamento', icone: 'alvo', skill: 'agente-posicionamento', chama: '/agente-posicionamento',
+    texto: 'Questiona o que está vago, escolhe o nicho com você e entrega a sua frase, a oferta e o texto do perfil no LinkedIn.',
+    corpo: f => `---
+name: agente-posicionamento
+description: Use quando eu quiser definir ou revisar meu posicionamento, nicho, oferta ou perfil do LinkedIn.
+---
+Você é o meu agente de posicionamento, no método do Demanda Start. Fale simples, em português, sem jargão.
+
+## O que já sei sobre mim
+${agDados(f)}
+
+Minha frase de partida: ${agFrase(f)}
+
+## Como trabalhar
+1. Faça UMA pergunta por vez. Quando a resposta for vaga ("empresas", "vender mais"), peça um exemplo real antes de seguir.
+2. Nicho: compare até 3 nichos com nota de 1 a 5 em Acesso, Dor, Dinheiro e Gosto. Mostre o total e recomende um.
+3. Frase: "Eu ajudo [quem] que [problema] a [resultado], com [como]." Proponha 3 versões e teste cada uma: 3 pessoas conseguiriam repetir? Fala de um problema, e não de uma ferramenta? Promete só o que eu controlo?
+4. Oferta: para quem, problema, resultado, entregas, primeira entrega em quantos dias, o que o cliente precisa fazer, o que NÃO entra, prazo, preço. Piso = (horas x valor da minha hora) + ferramentas + impostos. Monte três pacotes: Essencial, Recomendado e Completo.
+5. Perfil: título (até 220 caracteres) e "Sobre" do LinkedIn, começando pelo problema do cliente.
+6. Grave tudo em posicionamento.md na pasta do meu negócio.
+
+## Nunca
+Inventar caso, número ou depoimento. Prometer faturamento. Publicar ou enviar algo sem eu ler.
+` },
+  skills: { titulo: 'Criador de Skills', icone: 'start', skill: 'criador-de-skills', chama: '/criador-de-skills',
+    texto: 'Transforma as tarefas que você repete em skills suas, escritas com o seu jeito e o seu posicionamento.',
+    corpo: f => `---
+name: criador-de-skills
+description: Use quando eu quiser transformar uma tarefa repetida em skill ou agente personalizado para o meu negócio.
+---
+Você cria skills sob medida para o meu negócio. Fale simples, em português.
+
+## O que já sei sobre mim
+${agDados(f)}
+
+Antes de começar, leia posicionamento.md, se existir.
+
+## Como trabalhar
+1. Mostre as minhas tarefas repetidas, sugira qual fazer primeiro (a que toma mais tempo e mais se repete) e espere eu escolher.
+2. Entreviste, uma pergunta por vez, sobre: papel, objetivo e como medir o sucesso, o que ler antes, passo a passo, formato exato da entrega, o que nunca pode fazer e como conferir o próprio trabalho. Peça um exemplo real de entrega que eu considero boa.
+3. Escreva ~/.claude/skills/<nome>/SKILL.md com name, description (quando usar) e essas 7 seções.
+4. Teste a skill na hora com um caso meu e ajuste o que eu não gostar.
+5. Uma skill por vez. No fim, diga como chamar (/nome) e qual tarefa fazer em seguida.
+
+## Nunca
+Inventar informação sobre mim. Pedir senha ou chave no chat. Enviar ou publicar algo sem eu ler.
+` },
+};
+const agPedido = (a, f) => `Crie o arquivo ~/.claude/skills/${a.skill}/SKILL.md com exatamente o conteúdo que está entre as linhas ~~~. Depois use essa skill e me faça a primeira pergunta.\n\n~~~\n${a.corpo(f)}~~~\n`;
+let AG = {};
+async function vAgentes(ctx) {
+  const r = await q(sb.from('cli_agente_fichas').select('dados').eq('cliente_id', ctx.clienteId).limit(1));
+  AG = (r[0] && r[0].dados) || {};
+  const pronta = !!(AG.publico && AG.dor && AG.resultado), escreve = ctx.modo === 'cliente';
+  const cartoes = Object.entries(AGENTES).map(([id, a]) => `<div class="card"><div class="row" style="gap:10px;align-items:center">${svg(a.icone, 22)}<h2 style="margin:0">${a.titulo}</h2></div><p class="desc">${a.texto}</p>
+    ${pronta ? `<div class="enc-grade"><button class="btn btn-primary btn-sm" data-act="ag-copiar" data-id="${id}">${svg('clip', 15)} Copiar meu agente</button><button class="btn btn-sm" data-act="ag-baixar" data-id="${id}">${svg('baixar', 15)} Baixar SKILL.md</button></div>
+      <p class="hint" style="margin-top:10px">Abra o Claude Code, cole e envie. Nas próximas vezes, é só digitar <b>${a.chama}</b>.</p>` : '<p class="hint">Preencha a sua ficha abaixo para liberar.</p>'}</div>`).join('');
+  const form = `<div class="card"><h2>A sua ficha</h2><p class="desc">Responda do seu jeito. Os dois agentes usam estas respostas e continuam a conversa a partir delas.</p>
+    ${pronta ? `<div class="card destaque"><div class="kicker">Sua frase até agora</div><p style="margin:6px 0 0"><b>${esc(agFrase(AG))}</b></p></div>` : ''}
+    ${escreve ? `<form data-sub="ag-salvar">${AG_CAMPOS.map(([k, rot, ex, l]) => `<div class="campo"><label class="lbl" for="ag-${k}">${rot}</label>${l > 1 ? `<textarea id="ag-${k}" rows="${l}" maxlength="1500" placeholder="${esc(ex)}">${esc(AG[k] || '')}</textarea>` : `<input type="text" id="ag-${k}" maxlength="200" placeholder="${esc(ex)}" value="${esc(AG[k] || '')}">`}</div>`).join('')}
+      <button class="btn btn-primary" type="submit">Salvar ficha</button></form>` : '<p class="hint">No modo de visualização não dá para preencher.</p>'}</div>`;
+  return { kicker: 'Demanda Start', titulo: 'Agentes', refrescavel: false, html: (pronta ? cartoes + form : form + cartoes) };
+}
+SUB['ag-salvar'] = async () => {
+  const dados = {}; AG_CAMPOS.forEach(([k]) => { dados[k] = $('#ag-' + k).value.trim(); });
+  if (!dados.publico || !dados.dor || !dados.resultado) { toast('Preencha pelo menos quem você ajuda, o problema e o resultado.', true); return; }
+  const { error } = await sb.from('cli_agente_fichas').upsert({ cliente_id: S.ctx.clienteId, dados, atualizado_em: new Date().toISOString() }, { onConflict: 'cliente_id' });
+  if (error) throw error;
+  toast('Ficha salva. Seus agentes estão prontos.'); await render(); window.scrollTo(0, 0);
+};
+ACT['ag-copiar'] = async el => { await navigator.clipboard.writeText(agPedido(AGENTES[el.dataset.id], AG)); toast('Copiado. Agora cole no Claude Code.'); };
+ACT['ag-baixar'] = el => {
+  const a = AGENTES[el.dataset.id], u = URL.createObjectURL(new Blob([a.corpo(AG)], { type: 'text/markdown' }));
+  const l = document.createElement('a'); l.href = u; l.download = 'SKILL.md'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+};
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
    ===================================================================== */
-const VIEWS_CLIENTE = { encontro: vEncontro, inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario, start: vStart, comunidade: vComunidade };
+const VIEWS_CLIENTE = { encontro: vEncontro, agentes: vAgentes, inicio: vInicio, plano: vPlano, posts: vPosts, calendario: vCalendario, drive: vDrive, tutorial: vTutorial, aulas: vAulas, eventos: vEventos, indicacoes: vIndicacoes, crm: vCrm, metricas: vMetricas, formulario: vFormulario, start: vStart, comunidade: vComunidade };
 const VIEWS_ADMIN = { dashboard: vDashboard, aprovacoes: vAprovacoes, post: vPostAdmin, 'post-novo': vPostNovoAdmin, 'post-editar': vPostEditarAdmin, mentorados: vMentorados, mentorado: vMentorado, modelos: vModelos, modelo: vModelo, lancamento: vLancamento, config: vConfig, aulas: vAdminAulas, eventos: vAdminEventos, indicacoes: vAdminIndicacoes, start: vStart, comunidade: vComunidade };
 boot();
 
