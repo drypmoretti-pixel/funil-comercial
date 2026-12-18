@@ -1222,35 +1222,38 @@ body.sk-travado{overflow:hidden}
 .sk-passo span{flex:1}.sk-passo b{color:var(--sk-azul-tx)}
 .sk-mini-post{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--grid);text-decoration:none}.sk-mini-post>div{min-width:0}.sk-mini-post b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sk-mini-post small{color:var(--muted);font-size:.74rem}
 
-/* chat da comunidade */
-.ch{display:grid;grid-template-columns:290px minmax(0,1fr);height:min(680px,calc(100vh - 300px));min-height:400px;overflow:hidden;margin-bottom:0}
-.ch-lado{border-right:1px solid var(--line);padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
-.ch-lado h5{margin:12px 6px 4px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.ch-lado .sk-btn.cheio{margin-top:10px}
-.ch-conv{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--text-primary)}
-.ch-conv:hover{background:var(--field-bg)}.ch-conv.ativa{background:var(--sk-wash)}
-.ch-cv-t{min-width:0;flex:1;display:flex;flex-direction:column}.ch-cv-t b{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-cv-t small{color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch-n-b{font-style:normal;background:var(--sk-azul);color:#fff;border-radius:99px;font-size:.7rem;font-weight:700;padding:2px 7px;min-width:20px;text-align:center}
-.ch-sala{display:flex;flex-direction:column;min-width:0;min-height:0}
-.ch-cab{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.ch-cab div{display:flex;flex-direction:column}.ch-cab small{color:var(--muted);font-size:.78rem}
-.ch-volta{display:none;font-size:1.6rem;line-height:1;text-decoration:none;color:var(--text-primary)}
-.ch-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:2px;background:var(--surface-2,transparent)}
-.ch-vazio{margin:auto;color:var(--muted);text-align:center;max-width:300px;font-size:.9rem}
+/* chat estilo Skool */
+.ch-painel{width:380px;padding:0;overflow:hidden}
+.ch-busca{padding:12px 14px;border-bottom:1px solid var(--line)}.ch-busca input{width:100%;box-sizing:border-box;border:0;background:var(--field-bg);color:var(--text-primary);border-radius:12px;padding:11px 14px;font:inherit;font-size:.92rem}
+.ch-lista{overflow-y:auto;max-height:min(60vh,520px)}
+.ch-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;color:var(--text-primary);padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--grid)}
+.ch-it:hover{background:var(--field-bg)}
+.ch-it-t{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}.ch-it-t b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-it-t b em{font-style:normal;font-weight:400;color:var(--muted);font-size:.8rem}
+.ch-it-t small{color:var(--muted);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-it.nova .ch-it-t small{color:var(--text-primary);font-weight:600}
+.ch-ponto{width:10px;height:10px;border-radius:50%;background:var(--sk-azul);flex:none}
+.ch-vazio-l{padding:22px 18px;color:var(--muted);font-size:.88rem;text-align:center;margin:0}
+.ch-av{display:inline-flex;flex:none}
+.ch-pop-bg{position:fixed;inset:0;z-index:160;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:14px}
+.ch-caixa{background:var(--surface-1);border-radius:16px;width:100%;max-width:640px;height:min(640px,88vh);display:flex;flex-direction:column;box-shadow:var(--sombra-3);overflow:hidden}
+.ch-cab{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}.ch-cab div{display:flex;flex-direction:column;flex:1;min-width:0}.ch-cab b{font-size:1rem}.ch-cab small{color:var(--muted);font-size:.82rem}
+.ch-fechar{border:0;background:transparent;color:var(--muted);font-size:1.9rem;line-height:1;cursor:pointer;padding:0 4px}.ch-fechar:hover{color:var(--text-primary)}
+.ch-msgs{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.ch-intro{margin:auto;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.5}.ch-intro p{margin:12px 0 0}
+.ch-par{display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.3rem}
 .ch-dia{text-align:center;margin:12px 0 8px}.ch-dia span{background:var(--field-bg);color:var(--muted);font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:99px}
-.ch-m{display:flex;gap:9px;align-items:flex-end;margin-top:8px;max-width:78%}.ch-m.junto{margin-top:2px}.ch-m.meu{align-self:flex-end;flex-direction:row-reverse}
-.ch-av{width:34px;flex:none;display:inline-flex}.ch-conv .ch-av{width:38px}
-.ch-b{position:relative;background:var(--field-bg);border-radius:14px;padding:7px 12px 5px;min-width:70px}.ch-m.meu .ch-b{background:var(--sk-azul);color:#fff}
+.ch-m{display:flex;gap:8px;align-items:flex-end;margin-top:8px;max-width:80%}.ch-m.junto{margin-top:2px}.ch-m.meu{align-self:flex-end;flex-direction:row-reverse}
+.ch-av.sm{width:32px}
+.ch-b{position:relative;background:var(--field-bg);border-radius:16px;padding:8px 13px 5px;min-width:70px}.ch-m.meu .ch-b{background:var(--sk-azul);color:#fff}
 .ch-n{font-size:.76rem;margin-bottom:1px;display:flex;gap:6px;align-items:center}
-.ch-b p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem;line-height:1.4}
+.ch-b p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem;line-height:1.4}
 .ch-b small{display:block;text-align:right;font-size:.68rem;opacity:.65;margin-top:1px}
 .ch-x{position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:var(--surface-1);color:var(--muted);cursor:pointer;font-size:.9rem;line-height:1;display:none;padding:0}
 .ch-m:hover .ch-x,.ch-x:focus{display:block}
-.ch-form{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;border-top:1px solid var(--line)}
-.ch-form textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--field-bg);color:var(--text-primary);border-radius:12px;padding:10px 12px;font:inherit;font-size:.92rem;min-height:44px;height:44px;max-height:140px;box-sizing:border-box}
-.ch-pessoas{max-height:55vh;overflow-y:auto}.sk-busca-i{border:1px solid var(--line);background:var(--field-bg);color:var(--text-primary);border-radius:10px;padding:10px 12px;font:inherit}
+.ch-form{display:flex;gap:10px;align-items:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
+.ch-form textarea{flex:1;resize:none;border:0;background:transparent;color:var(--text-primary);padding:10px 4px;font:inherit;font-size:.95rem;min-height:44px;height:44px;max-height:130px;box-sizing:border-box;outline:none}
 .ch-msg-bt{float:right;padding:6px 12px;font-size:.78rem}
-@media (max-width:760px){.ch{grid-template-columns:minmax(0,1fr);height:calc(100vh - 330px);min-height:360px}.ch-m{max-width:90%}.ch-x{display:block}
-  .ch.na-sala .ch-lado{display:none}.ch:not(.na-sala) .ch-sala{display:none}.ch.na-sala .ch-volta{display:block}}
+@media (max-width:760px){.ch-painel{position:fixed;top:64px;left:10px;right:10px;width:auto}.ch-pop-bg{padding:0}.ch-caixa{max-width:none;height:100%;border-radius:0}.ch-m{max-width:90%}.ch-x{display:block}}
 @media (max-width:1000px){.sk-grade{grid-template-columns:minmax(0,1fr)}.sk-lado{position:static}.sk-rankings{grid-template-columns:1fr}.sk-niveis{grid-template-columns:repeat(2,1fr)}.sk-eu{grid-template-columns:1fr}}
 @media (max-width:640px){
   .sk-topo-l{flex-wrap:wrap;padding:12px 12px 4px}.sk-busca{max-width:none;flex-basis:100%}
@@ -1502,6 +1505,12 @@ body.sk-travado{overflow:hidden}
       <div class="titulo"><div class="kicker" id="top-kicker"></div><h1 id="top-titulo"></h1></div>
       <div class="dir">
         <button type="button" class="tema-btn " data-act="tema-alternar" aria-label="Alternar entre tema claro e escuro" title="Tema claro / escuro"><svg class="t-claro" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="t-escuro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <div class="notif-wrap" id="ch-wrap" hidden>
+          <button class="notif-bell" id="ch-bell" data-act="ch-toggle" aria-label="Conversas" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg><span class="notif-badge" id="ch-badge"></span></button>
+          <div class="notif-panel ch-painel sk" id="ch-painel"><div class="notif-head"><b style="font-size:.95rem">Conversas</b></div>
+            <div class="ch-busca"><input type="search" id="ch-achar" placeholder="Pesquisar usuários" aria-label="Pesquisar usuários" autocomplete="off"></div>
+            <div class="ch-lista" id="ch-lista"></div></div>
+        </div>
         <div class="notif-wrap">
           <button class="notif-bell" id="notif-bell" data-act="notif-toggle" aria-label="Notificações" aria-haspopup="true">
             <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
@@ -5505,7 +5514,7 @@ const COM_CURSO = 'demanda-start';
 const COM_BUCKET = 'cli-comunidade';
 const COM_CATS = { geral: ['💬', 'Discussão geral'], avisos: ['📢', 'Avisos'] };
 const COM_NIVEIS = [0, 5, 20, 65, 155, 515, 2015, 8015, 33015];
-const COM_ABAS = [['', 'Comunidade'], ['chat', 'Chat'], ['calendario', 'Calendário'], ['membros', 'Membros'], ['rankings', 'Rankings'], ['sobre', 'Sobre']];
+const COM_ABAS = [['', 'Comunidade'], ['calendario', 'Calendário'], ['membros', 'Membros'], ['rankings', 'Rankings'], ['sobre', 'Sobre']];
 const COM_SOBRE = 'O primeiro passo da Demanda Infinita: aprenda a criar agentes e fechar seus primeiros clientes.';
 const K = { ctx: null, d: null, membros: [], porId: {}, urls: {}, aulas: {}, filtro: 'todos', ordem: 'recentes', busca: '', mostrar: 20, aberto: null, timer: null, novo: null, membrosFiltro: 'todos', mes: null, eventos: [] };
 
@@ -5895,7 +5904,6 @@ async function vComunidade(ctx) {
   await comCarregarMembros();
   let corpo, lado = false;
   if (aba === 'calendario') corpo = comCalendario(ctx);
-  else if (aba === 'chat') corpo = await chAbrir(ctx, a1);
   else if (aba === 'membros') { corpo = comMembrosHtml(); lado = true; }
   else if (aba === 'rankings') corpo = comRankings();
   else if (aba === 'sobre') { corpo = comSobre(mod); lado = true; }
@@ -5906,7 +5914,6 @@ async function vComunidade(ctx) {
     <div class="sk-grade ${lado ? '' : 'larga'}"><section id="sk-principal">${corpo}</section>${lado ? comLateral(ctx, mod) : ''}</div></div>`;
   return { kicker: ctx.modo === 'admin' ? 'Admin' : 'Demanda Start', titulo: 'Comunidade', refrescavel: false, html,
     depois: async () => {
-      if (aba === 'chat') await chDepois();
       if (!aba) { comPoll(); if (a0 === 'post' && Number(a1)) await comAbrirPost(Number(a1)); else if (a0 === 'novo') comNovo(COM_CATS[a1] ? a1 : 'geral'); else if (a0 === 'apresentar') { history.replaceState(null, '', comLink(ctx)); await abrirApresentacao(); } }
     } };
 }
@@ -6841,85 +6848,131 @@ ACT['ag-baixar'] = el => {
   const l = document.createElement('a'); l.href = u; l.download = 'SKILL.md'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
 };
 /* =====================================================================
-   CHAT da comunidade (aba Chat em #/comunidade/chat[/ID_DA_PESSOA])
+   CHAT estilo Skool: ícone de balão na barra de cima → lista "Conversas" → janela (pop-up) da conversa.
    - Sala geral (todos os alunos + equipe) e conversa 1 a 1 (sala 'dm:<idA>:<idB>', ids em ordem).
-   - Tudo pelas RPCs cli_chat_* (sem leitura direta da tabela). Atualiza a cada 4 s com a aba aberta (sem depender do realtime).
+   - Tudo pelas RPCs cli_chat_* (sem leitura direta da tabela). Janela aberta: atualiza a cada 4 s. Fechada: confere a cada 25 s só pra acender o contador.
+   - Funciona em qualquer tela do portal; some sozinho para quem não tem acesso (RPC devolve 42501).
    ===================================================================== */
-const CH = { sala: 'geral', msgs: [], ultimo: 0, conv: [], timer: null, busy: false, outro: null };
+const CH = { sala: null, outro: null, msgs: [], ultimo: 0, conv: [], timer: null, bg: null, busy: false, sem: false, painel: false, de_novo: false, membrosEm: 0 };
 const salaDm = (a, b) => 'dm:' + [String(a).toLowerCase(), String(b).toLowerCase()].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0)).join(':');
 const chOutroDe = sala => sala === 'geral' ? null : sala.split(':').slice(1).find(x => x !== S.user.id);
-function chNomeSala() {
-  if (CH.sala === 'geral') return ['Sala geral', 'Todos os alunos e a equipe'];
-  const m = K.porId[CH.outro], c = CH.conv.find(x => x.sala === CH.sala);
-  return [(m && m.nome) || (c && c.outro_nome) || 'Conversa', m && m.equipe ? 'Equipe' : 'Conversa privada'];
-}
-function chHora(iso) { const d = new Date(iso); return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+const CH_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+function chHora(iso) { return new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
 function chDia(iso) {
   const d = new Date(iso), h = new Date(), ontem = new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1);
   if (d.toDateString() === h.toDateString()) return 'Hoje';
   if (d.toDateString() === ontem.toDateString()) return 'Ontem';
   return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
 }
+const chTotalNaoLidas = () => CH.conv.reduce((n, c) => n + (c.sala === CH.sala && $('#ch-pop') ? 0 : c.nao_lidas), 0);
+function chBadge() { const b = $('#ch-badge'); if (!b) return; const n = chTotalNaoLidas(); b.textContent = n > 99 ? '99+' : n; b.style.display = n ? 'flex' : 'none'; }
+async function chMembros(forcar) {
+  if (!forcar && K.membros.length && Date.now() - CH.membrosEm < 60000) return;
+  await comCarregarMembros(); CH.membrosEm = Date.now();
+}
+async function chCarregarConversas() {
+  try { CH.conv = await rpc('cli_chat_conversas', {}) || []; }
+  catch (e) { if (e && e.code === '42501') { CH.sem = true; const b = $('#ch-wrap'); if (b) b.hidden = true; } else console.warn('chat', e); }
+  chBadge(); if (CH.painel) chPainelLista();
+}
+/* ---------- lista "Conversas" ---------- */
+function chItem(href, quem, titulo, sub, quando, naoLida) {
+  return `<button type="button" class="ch-it ${naoLida ? 'nova' : ''}" data-act="${href}"><span class="ch-av">${quem}</span><span class="ch-it-t"><b>${esc(titulo)}${quando ? ` <em>· ${esc(quando)}</em>` : ''}</b><small>${esc(sub)}</small></span>${naoLida ? `<i class="ch-ponto" aria-label="${naoLida} não lidas"></i>` : ''}</button>`;
+}
+const chIconeGeral = '<span class="sk-av" style="--t:44px;background:var(--sk-azul)">#</span>';
+function chPainelLista() {
+  const alvo = $('#ch-lista'); if (!alvo) return;
+  const termo = ($('#ch-achar') && $('#ch-achar').value || '').trim().toLowerCase();
+  const mem = id => K.porId[id], quem = c => comAvatar({ perfil_id: c.outro_id, nome: c.outro_nome, equipe: c.outro_equipe }, 44, true);
+  const quando = c => c.ultima_em ? tempoRel(c.ultima_em).replace('há ', '') : '';
+  const geral = CH.conv.find(c => c.sala === 'geral');
+  let h = '';
+  if (!termo || 'sala geral'.includes(termo)) h += chItem('ch-abrir" data-sala="geral', chIconeGeral, 'Sala geral', (geral && geral.ultima) || 'Todos os alunos e a equipe', geral && quando(geral), geral ? geral.nao_lidas : 0);
+  const dms = CH.conv.filter(c => c.sala !== 'geral' && (!termo || c.outro_nome.toLowerCase().includes(termo)));
+  h += dms.map(c => chItem('ch-abrir" data-outro="' + c.outro_id, quem(c), c.outro_nome, c.ultima || '', quando(c), c.nao_lidas)).join('');
+  if (termo) {
+    const jaTem = new Set(dms.map(c => c.outro_id));
+    const novos = K.membros.filter(m => m.perfil_id !== S.user.id && !jaTem.has(m.perfil_id) && m.nome.toLowerCase().includes(termo)).slice(0, 20);
+    h += novos.map(m => chItem('ch-abrir" data-outro="' + m.perfil_id, comAvatar(m, 44, true), m.nome, m.equipe ? 'Equipe' : 'Iniciar conversa', '', 0)).join('');
+    if (!dms.length && !novos.length && !'sala geral'.includes(termo)) h = '<p class="ch-vazio-l">Ninguém encontrado.</p>';
+  } else if (!dms.length) h += '<p class="ch-vazio-l">Procure uma pessoa acima para começar uma conversa privada.</p>';
+  alvo.innerHTML = h;
+}
+async function chTogglePainel() {
+  const p = $('#ch-painel'); if (!p) return;
+  CH.painel = !CH.painel; p.classList.toggle('aberto', CH.painel);
+  if (CH.painel) { $('#notif-panel').classList.remove('aberto'); $('#user-menu').classList.remove('aberto'); $('#ch-achar').value = ''; chPainelLista(); await Promise.all([chMembros(), chCarregarConversas()]); chPainelLista(); if (matchMedia('(min-width:700px)').matches) $('#ch-achar').focus(); }
+}
+ACT['ch-toggle'] = () => chTogglePainel();
+ACT['ch-abrir'] = el => { CH.painel = false; $('#ch-painel').classList.remove('aberto'); return chAbrirJanela(el.dataset.outro || null); };
+document.addEventListener('click', ev => { if (CH.painel && !ev.target.closest('#ch-wrap')) { CH.painel = false; const p = $('#ch-painel'); if (p) p.classList.remove('aberto'); } });
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'ch-achar') chPainelLista();
+  if (ev.target.id === 'ch-txt') { ev.target.style.height = 'auto'; ev.target.style.height = Math.min(ev.target.scrollHeight, 130) + 'px'; }
+});
+/* ---------- a janela da conversa ---------- */
 function chMsgHtml(m, ant) {
   const meu = m.perfil_id === S.user.id, junto = ant && ant.perfil_id === m.perfil_id && new Date(m.created_at) - new Date(ant.created_at) < 5 * 60000 && chDia(ant.created_at) === chDia(m.created_at);
   const dia = !ant || chDia(ant.created_at) !== chDia(m.created_at) ? `<div class="ch-dia"><span>${esc(chDia(m.created_at))}</span></div>` : '';
   const apagar = meu || S.admin ? `<button class="ch-x" data-act="ch-apagar" data-id="${m.id}" title="Apagar" aria-label="Apagar mensagem">×</button>` : '';
-  return `${dia}<div class="ch-m ${meu ? 'meu' : ''} ${junto ? 'junto' : ''}" data-id="${m.id}">${meu ? '' : `<span class="ch-av">${junto ? '' : comAvatar(m, 34, true)}</span>`}
-    <div class="ch-b">${junto || meu ? '' : `<div class="ch-n"><b>${esc(m.autor_nome)}</b>${m.autor_equipe ? '<span class="sk-eq">Equipe</span>' : ''}</div>`}<p>${esc(m.corpo)}</p><small>${esc(chHora(m.created_at))}</small>${apagar}</div></div>`;
+  return `${dia}<div class="ch-m ${meu ? 'meu' : ''} ${junto ? 'junto' : ''}" data-id="${m.id}">${meu ? '' : `<span class="ch-av sm">${junto ? '' : comAvatar(m, 32, true)}</span>`}
+    <div class="ch-b">${junto || meu || CH.sala !== 'geral' ? '' : `<div class="ch-n"><b>${esc(m.autor_nome)}</b>${m.autor_equipe ? '<span class="sk-eq">Equipe</span>' : ''}</div>`}<p>${esc(m.corpo)}</p><small>${esc(chHora(m.created_at))}</small>${apagar}</div></div>`;
 }
-function chListaHtml() {
-  if (!CH.msgs.length) return `<div class="ch-vazio">${CH.sala === 'geral' ? 'Ninguém falou por aqui ainda. Manda um oi para a turma.' : 'Comece a conversa. Só vocês dois veem estas mensagens.'}</div>`;
-  return CH.msgs.map((m, i) => chMsgHtml(m, CH.msgs[i - 1])).join('');
+function chIntroHtml() {
+  if (CH.sala === 'geral') return '<div class="ch-intro"><span class="sk-av" style="--t:64px;background:var(--sk-azul)">#</span><p>Esta é a sala de todo mundo.<br>Mande um oi para a turma!</p></div>';
+  const o = K.porId[CH.outro] || { perfil_id: CH.outro, nome: '?' }, eu = K.porId[S.user.id] || { perfil_id: S.user.id, nome: (S.perfil && S.perfil.nome) || 'Eu', equipe: S.admin };
+  return `<div class="ch-intro"><div class="ch-par">${comAvatar(eu, 64, true)}<span>⇄</span>${comAvatar(o, 64, true)}</div><p>Você e ${esc(o.nome)} fazem parte do Demanda Start.<br><b>Você está prestes a quebrar o gelo!</b></p></div>`;
 }
-function chLateralHtml() {
-  const ctx = K.ctx, item = (sala, titulo, sub, quem, n, href, ativo) => `<a class="ch-conv ${ativo ? 'ativa' : ''}" href="${href}"><span class="ch-av">${quem}</span><span class="ch-cv-t"><b>${esc(titulo)}</b><small>${esc(sub)}</small></span>${n ? `<i class="ch-n-b">${n > 99 ? '99+' : n}</i>` : ''}</a>`;
-  const geral = CH.conv.find(c => c.sala === 'geral') || { ultima: '', nao_lidas: 0 };
-  const dms = CH.conv.filter(c => c.sala !== 'geral');
-  const nomeAvatar = c => comAvatar({ perfil_id: c.outro_id, nome: c.outro_nome, equipe: c.outro_equipe }, 38, true);
-  return `${item('geral', 'Sala geral', geral.ultima || 'Todos os alunos e a equipe', '<span class="sk-av" style="--t:38px;background:var(--sk-azul)">#</span>', CH.sala === 'geral' ? 0 : geral.nao_lidas, comLink(ctx, 'chat'), CH.sala === 'geral')}
-    <h5>Conversas privadas</h5>
-    ${dms.map(c => item(c.sala, c.outro_nome, c.ultima || '', nomeAvatar(c), CH.sala === c.sala ? 0 : c.nao_lidas, comLink(ctx, 'chat/' + c.outro_id), CH.sala === c.sala)).join('') || '<p class="sk-mini">Você ainda não tem conversas privadas.</p>'}
-    <button class="sk-btn cheio" data-act="ch-nova">Nova conversa</button>`;
+const chListaHtml = () => CH.msgs.length ? CH.msgs.map((m, i) => chMsgHtml(m, CH.msgs[i - 1])).join('') : chIntroHtml();
+function chStatus() {
+  if (CH.sala === 'geral') return 'Todos os alunos e a equipe';
+  const m = K.porId[CH.outro]; if (!m) return '';
+  return m.equipe ? 'Equipe' : online(m) ? 'Online agora' : m.visto_em ? 'ativo ' + tempoRel(m.visto_em) : '';
 }
-function chTela(ctx) {
-  const [tit, sub] = chNomeSala(), pode = podeEscrever(ctx);
-  return `<div class="sk-card ch ${/\/chat\/lista$/.test(location.hash) ? '' : 'na-sala'}" id="ch-raiz"><aside class="ch-lado" id="ch-lado">${chLateralHtml()}</aside>
-    <section class="ch-sala"><header class="ch-cab"><a class="ch-volta" href="${comLink(ctx, 'chat/lista')}" aria-label="Voltar às conversas">‹</a><div><b id="ch-tit">${esc(tit)}</b><small id="ch-sub">${esc(sub)}</small></div></header>
-      <div class="ch-msgs" id="ch-msgs" role="log" aria-live="polite">${chListaHtml()}</div>
-      ${pode ? `<form class="ch-form" data-sub="ch-enviar"><textarea id="ch-txt" rows="1" maxlength="1000" placeholder="Escreva uma mensagem" aria-label="Mensagem"></textarea><button class="sk-btn primario" type="submit">Enviar</button></form>` : '<div class="ch-form"><small class="sk-mini">Modo de visualização: aqui não dá para enviar.</small></div>'}</section></div>`;
+function chJanelaHtml() {
+  const geral = CH.sala === 'geral', o = K.porId[CH.outro], c = CH.conv.find(x => x.sala === CH.sala);
+  const nome = geral ? 'Sala geral' : (o && o.nome) || (c && c.outro_nome) || 'Conversa';
+  const av = geral ? '<span class="sk-av" style="--t:44px;background:var(--sk-azul)">#</span>' : comAvatar(o || { perfil_id: CH.outro, nome, equipe: c && c.outro_equipe }, 44, true);
+  const pode = podeEscrever(S.ctx || { modo: S.admin ? 'admin' : 'cliente' });
+  return `<div class="ch-caixa" role="dialog" aria-modal="true" aria-label="Conversa com ${esc(nome)}"><header class="ch-cab"><span class="ch-av">${av}</span><div><b>${esc(nome)}</b><small id="ch-sub">${esc(chStatus())}</small></div><button class="ch-fechar" data-act="ch-fechar" aria-label="Fechar">×</button></header>
+    <div class="ch-msgs" id="ch-msgs" role="log" aria-live="polite">${chListaHtml()}</div>
+    ${pode ? `<form class="ch-form" data-sub="ch-enviar"><textarea id="ch-txt" rows="1" maxlength="1000" placeholder="Enviar mensagem para ${esc(geral ? 'a turma' : nome.split(' ')[0])}" aria-label="Mensagem"></textarea><button class="sk-btn primario" type="submit">Enviar</button></form>` : '<div class="ch-form"><small class="sk-mini">Modo de visualização: aqui não dá para enviar.</small></div>'}</div>`;
 }
 function chRolar(forcar) { const l = $('#ch-msgs'); if (!l) return; if (forcar || l.scrollHeight - l.scrollTop - l.clientHeight < 140) l.scrollTop = l.scrollHeight; }
-async function chCarregarConversas() { CH.conv = await rpc('cli_chat_conversas', {}).catch(() => CH.conv) || []; }
+async function chAbrirJanela(outro) {
+  CH.outro = /^[0-9a-f-]{36}$/i.test(outro || '') && outro.toLowerCase() !== S.user.id ? outro.toLowerCase() : null;
+  CH.sala = CH.outro ? salaDm(S.user.id, CH.outro) : 'geral'; CH.msgs = []; CH.ultimo = 0;
+  await chMembros();
+  let j = $('#ch-pop'); if (j) j.remove();
+  j = document.createElement('div'); j.id = 'ch-pop'; j.className = 'sk ch-pop-bg'; j.innerHTML = chJanelaHtml(); document.body.appendChild(j);
+  j.addEventListener('mousedown', ev => { if (ev.target === j) chFechar(); });
+  await chBuscar(true); chPoll();
+  const t = $('#ch-txt'); if (t && matchMedia('(min-width:700px)').matches) t.focus();
+}
+function chFechar() { const j = $('#ch-pop'); if (j) j.remove(); CH.sala = null; if (CH.timer) { clearInterval(CH.timer); CH.timer = null; } chCarregarConversas(); }
+ACT['ch-fechar'] = chFechar;
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && $('#ch-pop')) chFechar();
+  if (ev.target.id === 'ch-txt' && ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); const f = ev.target.closest('form'); if (f) f.requestSubmit(); }
+});
 async function chBuscar(inicial) {
   if (CH.busy) { if (!inicial) CH.de_novo = true; return; } CH.busy = true; CH.de_novo = false;
   try {
-    const sala = CH.sala, novas = await rpc('cli_chat_listar', { p_sala: sala, p_depois: inicial ? 0 : CH.ultimo });
+    const sala = CH.sala; if (!sala) return;
+    const novas = await rpc('cli_chat_listar', { p_sala: sala, p_depois: inicial ? 0 : CH.ultimo });
     if (sala !== CH.sala || !$('#ch-msgs')) return;
     const tinha = CH.msgs.length;
-    if (inicial) CH.msgs = novas; else CH.msgs = CH.msgs.concat(novas.filter(n => !CH.msgs.some(x => x.id === n.id)));
+    CH.msgs = inicial ? novas : CH.msgs.concat(novas.filter(n => !CH.msgs.some(x => x.id === n.id)));
     CH.ultimo = CH.msgs.length ? CH.msgs[CH.msgs.length - 1].id : 0;
     if (inicial || CH.msgs.length !== tinha) { $('#ch-msgs').innerHTML = chListaHtml(); chRolar(inicial || novas.some(n => n.perfil_id === S.user.id)); }
-    if (novas.length || inicial) { rpc('cli_chat_lido', { p_sala: sala }).catch(() => {}); }
-    await chCarregarConversas(); const l = $('#ch-lado'); if (l) l.innerHTML = chLateralHtml();
+    if (novas.length || inicial) rpc('cli_chat_lido', { p_sala: sala }).then(() => chCarregarConversas()).catch(() => {});
   } finally { CH.busy = false; if (CH.de_novo && $('#ch-msgs')) { CH.de_novo = false; setTimeout(() => chBuscar(false).catch(() => {}), 0); } }
 }
 function chPoll() {
   if (CH.timer) clearInterval(CH.timer);
-  CH.timer = setInterval(() => {
-    if (!$('#ch-raiz')) { clearInterval(CH.timer); CH.timer = null; return; }
-    if (document.hidden) return;
-    chBuscar(false).catch(e => console.warn('chat', e));
-  }, 4000);
+  CH.timer = setInterval(() => { if (!$('#ch-pop')) { clearInterval(CH.timer); CH.timer = null; return; } if (!document.hidden) chBuscar(false).catch(e => console.warn('chat', e)); }, 4000);
 }
-async function chAbrir(ctx, alvo) {
-  CH.outro = /^[0-9a-f-]{36}$/i.test(alvo || '') && alvo !== S.user.id ? alvo.toLowerCase() : null;
-  CH.sala = CH.outro ? salaDm(S.user.id, CH.outro) : 'geral';
-  CH.msgs = []; CH.ultimo = 0;
-  await chCarregarConversas();
-  return chTela(ctx);
-}
-async function chDepois() { await chBuscar(true); chPoll(); const t = $('#ch-txt'); if (t && matchMedia('(min-width:700px)').matches) t.focus(); }
-SUB['ch-enviar'] = async f => {
+SUB['ch-enviar'] = async () => {
   const t = $('#ch-txt'), corpo = t.value.trim(); if (!corpo) return;
   await rpc('cli_chat_enviar', { p_sala: CH.sala, p_corpo: corpo }); t.value = ''; t.style.height = '';
   await chBuscar(false); chRolar(true); t.focus();
@@ -6929,20 +6982,17 @@ ACT['ch-apagar'] = async el => {
   await rpc('cli_chat_apagar', { p_id: Number(el.dataset.id) }); CH.msgs = CH.msgs.filter(m => m.id !== Number(el.dataset.id));
   $('#ch-msgs').innerHTML = chListaHtml();
 };
-ACT['ch-nova'] = () => {
-  const gente = K.membros.filter(m => m.perfil_id !== S.user.id).sort((a, b) => (b.equipe - a.equipe) || a.nome.localeCompare(b.nome, 'pt-BR'));
-  abrirModal('Nova conversa', `<input type="search" id="ch-achar" class="sk-busca-i" placeholder="Buscar pessoa" aria-label="Buscar pessoa" style="width:100%;margin-bottom:10px">
-    <div class="ch-pessoas" id="ch-pessoas">${gente.map(m => `<a class="ch-conv" href="${comLink(K.ctx, 'chat/' + m.perfil_id)}" data-nome="${esc(m.nome.toLowerCase())}" data-act="ch-fechar-modal"><span class="ch-av">${comAvatar(m, 38, true)}</span><span class="ch-cv-t"><b>${esc(m.nome)}</b><small>${m.equipe ? 'Equipe' : online(m) ? 'Online agora' : ''}</small></span></a>`).join('') || '<p class="sk-mini">Ainda não há outros membros.</p>'}</div>`);
-};
-ACT['ch-fechar-modal'] = () => fecharModal();
-ACT['ch-msg'] = el => { location.hash = comLink(K.ctx, 'chat/' + el.dataset.id); };
-document.addEventListener('input', ev => {
-  if (ev.target.id === 'ch-achar') { const b = ev.target.value.trim().toLowerCase(); $$('#ch-pessoas [data-nome]').forEach(a => { a.style.display = a.dataset.nome.includes(b) ? '' : 'none'; }); }
-  if (ev.target.id === 'ch-txt') { ev.target.style.height = 'auto'; ev.target.style.height = Math.min(ev.target.scrollHeight, 140) + 'px'; }
-});
-document.addEventListener('keydown', ev => {
-  if (ev.target.id === 'ch-txt' && ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); const f = ev.target.closest('form'); if (f) f.requestSubmit(); }
-});
+ACT['ch-msg'] = el => chAbrirJanela(el.dataset.id);   // botão "Mensagem" na aba Membros
+/* ---------- partida: espera o login, mostra o balão e confere as não lidas ---------- */
+(function chIniciar() {
+  const espera = setInterval(async () => {
+    if (!S.perfil || !$('#ch-wrap')) return;
+    clearInterval(espera);
+    await chCarregarConversas(); if (CH.sem) return;
+    $('#ch-wrap').hidden = false; chBadge();
+    CH.bg = setInterval(() => { if (!document.hidden && !CH.sem && !$('#ch-pop')) chCarregarConversas(); }, 25000);
+  }, 1200);
+})();
 
 /* =====================================================================
    REGISTRO DE TELAS + partida (sempre o último arquivo)
