@@ -1233,7 +1233,8 @@ body.sk-travado{overflow:hidden}
 .ch-it.nova .ch-it-t small{color:var(--text-primary);font-weight:600}
 .ch-ponto{width:10px;height:10px;border-radius:50%;background:var(--sk-azul);flex:none}
 .ch-vazio-l{padding:22px 18px;color:var(--muted);font-size:.88rem;text-align:center;margin:0}
-.ch-av{display:inline-flex;flex:none}
+.ch-av{display:inline-flex;flex:none}.ch-avw{position:relative;display:inline-flex}
+.ch-on{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid var(--surface-1);box-sizing:border-box;z-index:2}
 .ch-pop-bg{position:fixed;inset:0;z-index:160;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:14px}
 .ch-caixa{background:var(--surface-1);border-radius:16px;width:100%;max-width:640px;height:min(640px,88vh);display:flex;flex-direction:column;box-shadow:var(--sombra-3);overflow:hidden}
 .ch-cab{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}.ch-cab div{display:flex;flex-direction:column;flex:1;min-width:0}.ch-cab b{font-size:1rem}.ch-cab small{color:var(--muted);font-size:.82rem}
@@ -5861,7 +5862,7 @@ function comMembrosHtml() {
     .sort((a, b) => (b.equipe - a.equipe) || (online(b) - online(a)) || (b.pontos - a.pontos) || a.nome.localeCompare(b.nome, 'pt-BR'));
   const chips = [['todos', `Todos ${K.membros.length}`], ['online', `Online ${K.membros.filter(online).length}`], ['equipe', `Equipe ${K.membros.filter(m => m.equipe).length}`]];
   return `<div class="sk-chips" style="margin-bottom:12px">${chips.map(([k, n]) => `<button class="sk-chip ${f === k ? 'ativa' : ''}" data-act="sk-membros" data-f="${k}">${n}</button>`).join('')}</div>
-    <div class="sk-card sk-membros">${l.length ? l.map(m => `<div class="sk-membro">${comAvatar(m, 52)}<div><b>${esc(m.nome)}</b>${m.equipe ? '<span class="sk-eq">Equipe</span>' : ''}${m.bio ? `<p>${esc(m.bio)}</p>` : ''}
+    <div class="sk-card sk-membros">${l.length ? l.map(m => `<div class="sk-membro">${chAv(m, 52, false)}<div><b>${esc(m.nome)}</b>${m.equipe ? '<span class="sk-eq">Equipe</span>' : ''}${m.bio ? `<p>${esc(m.bio)}</p>` : ''}
       ${m.perfil_id !== S.user.id ? `<button class="sk-btn ch-msg-bt" data-act="ch-msg" data-id="${m.perfil_id}">Mensagem</button>` : ''}<small>${online(m) ? '<i class="sk-on"></i> Online agora' : m.visto_em ? 'Visto ' + esc(tempoRel(m.visto_em)) : 'Ainda não entrou na comunidade'} · Na comunidade desde ${esc(fmtData(isoLocal(new Date(m.desde))))}</small></div></div>`).join('') : '<p class="sk-vazio">Ninguém online agora.</p>'}</div>`;
 }
 ACT['sk-membros'] = el => { K.membrosFiltro = el.dataset.f; $('#sk-principal').innerHTML = comMembrosHtml(); };
@@ -6856,6 +6857,8 @@ ACT['ag-baixar'] = el => {
 const CH = { sala: null, outro: null, msgs: [], ultimo: 0, conv: [], timer: null, bg: null, busy: false, sem: false, painel: false, de_novo: false, membrosEm: 0 };
 const salaDm = (a, b) => 'dm:' + [String(a).toLowerCase(), String(b).toLowerCase()].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0)).join(':');
 const chOutroDe = sala => sala === 'geral' ? null : sala.split(':').slice(1).find(x => x !== S.user.id);
+// avatar com a bolinha verde de "online" (visto nos últimos 5 min; o portal avisa a presença a cada 2 min)
+const chAv = (m, t, semNivel = true) => `<span class="ch-avw">${comAvatar(m, t, semNivel)}${m.perfil_id && online(K.porId[m.perfil_id]) ? '<i class="ch-on" title="Online agora" aria-label="Online agora"></i>' : ''}</span>`;
 const CH_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>';
 function chHora(iso) { return new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
 function chDia(iso) {
@@ -6883,7 +6886,7 @@ const chIconeGeral = '<span class="sk-av" style="--t:44px;background:var(--sk-az
 function chPainelLista() {
   const alvo = $('#ch-lista'); if (!alvo) return;
   const termo = ($('#ch-achar') && $('#ch-achar').value || '').trim().toLowerCase();
-  const mem = id => K.porId[id], quem = c => comAvatar({ perfil_id: c.outro_id, nome: c.outro_nome, equipe: c.outro_equipe }, 44, true);
+  const mem = id => K.porId[id], quem = c => chAv({ perfil_id: c.outro_id, nome: c.outro_nome, equipe: c.outro_equipe }, 44);
   const quando = c => c.ultima_em ? tempoRel(c.ultima_em).replace('há ', '') : '';
   const geral = CH.conv.find(c => c.sala === 'geral');
   let h = '';
@@ -6893,7 +6896,7 @@ function chPainelLista() {
   if (termo) {
     const jaTem = new Set(dms.map(c => c.outro_id));
     const novos = K.membros.filter(m => m.perfil_id !== S.user.id && !jaTem.has(m.perfil_id) && m.nome.toLowerCase().includes(termo)).slice(0, 20);
-    h += novos.map(m => chItem('ch-abrir" data-outro="' + m.perfil_id, comAvatar(m, 44, true), m.nome, m.equipe ? 'Equipe' : 'Iniciar conversa', '', 0)).join('');
+    h += novos.map(m => chItem('ch-abrir" data-outro="' + m.perfil_id, chAv(m, 44), m.nome, m.equipe ? 'Equipe' : 'Iniciar conversa', '', 0)).join('');
     if (!dms.length && !novos.length && !'sala geral'.includes(termo)) h = '<p class="ch-vazio-l">Ninguém encontrado.</p>';
   } else if (!dms.length) h += '<p class="ch-vazio-l">Procure uma pessoa acima para começar uma conversa privada.</p>';
   alvo.innerHTML = h;
@@ -6932,9 +6935,9 @@ function chStatus() {
 function chJanelaHtml() {
   const geral = CH.sala === 'geral', o = K.porId[CH.outro], c = CH.conv.find(x => x.sala === CH.sala);
   const nome = geral ? 'Sala geral' : (o && o.nome) || (c && c.outro_nome) || 'Conversa';
-  const av = geral ? '<span class="sk-av" style="--t:44px;background:var(--sk-azul)">#</span>' : comAvatar(o || { perfil_id: CH.outro, nome, equipe: c && c.outro_equipe }, 44, true);
+  const av = geral ? '<span class="sk-av" style="--t:44px;background:var(--sk-azul)">#</span>' : chAv(o || { perfil_id: CH.outro, nome, equipe: c && c.outro_equipe }, 44);
   const pode = podeEscrever(S.ctx || { modo: S.admin ? 'admin' : 'cliente' });
-  return `<div class="ch-caixa" role="dialog" aria-modal="true" aria-label="Conversa com ${esc(nome)}"><header class="ch-cab"><span class="ch-av">${av}</span><div><b>${esc(nome)}</b><small id="ch-sub">${esc(chStatus())}</small></div><button class="ch-fechar" data-act="ch-fechar" aria-label="Fechar">×</button></header>
+  return `<div class="ch-caixa" role="dialog" aria-modal="true" aria-label="Conversa com ${esc(nome)}"><header class="ch-cab"><span class="ch-av" id="ch-cab-av">${av}</span><div><b>${esc(nome)}</b><small id="ch-sub">${esc(chStatus())}</small></div><button class="ch-fechar" data-act="ch-fechar" aria-label="Fechar">×</button></header>
     <div class="ch-msgs" id="ch-msgs" role="log" aria-live="polite">${chListaHtml()}</div>
     ${pode ? `<form class="ch-form" data-sub="ch-enviar"><textarea id="ch-txt" rows="1" maxlength="1000" placeholder="Enviar mensagem para ${esc(geral ? 'a turma' : nome.split(' ')[0])}" aria-label="Mensagem"></textarea><button class="sk-btn primario" type="submit">Enviar</button></form>` : '<div class="ch-form"><small class="sk-mini">Modo de visualização: aqui não dá para enviar.</small></div>'}</div>`;
 }
@@ -6970,7 +6973,13 @@ async function chBuscar(inicial) {
 }
 function chPoll() {
   if (CH.timer) clearInterval(CH.timer);
-  CH.timer = setInterval(() => { if (!$('#ch-pop')) { clearInterval(CH.timer); CH.timer = null; return; } if (!document.hidden) chBuscar(false).catch(e => console.warn('chat', e)); }, 4000);
+  let volta = 0;
+  CH.timer = setInterval(async () => {
+    if (!$('#ch-pop')) { clearInterval(CH.timer); CH.timer = null; return; }
+    if (document.hidden) return;
+    chBuscar(false).catch(e => console.warn('chat', e));
+    if (++volta % 8 === 0 && CH.outro) { await chMembros(true).catch(() => {}); const m = K.porId[CH.outro], a = $('#ch-cab-av'), t = $('#ch-sub'); if (m && a && t) { a.innerHTML = chAv(m, 44); t.textContent = chStatus(); } }
+  }, 4000);
 }
 SUB['ch-enviar'] = async () => {
   const t = $('#ch-txt'), corpo = t.value.trim(); if (!corpo) return;
@@ -6990,6 +6999,8 @@ ACT['ch-msg'] = el => chAbrirJanela(el.dataset.id);   // botão "Mensagem" na ab
     clearInterval(espera);
     await chCarregarConversas(); if (CH.sem) return;
     $('#ch-wrap').hidden = false; chBadge();
+    const batida = () => { if (!document.hidden && S.ctx && S.ctx.modo !== 'preview') rpc('cli_com_presenca').catch(() => {}); };   // presença em qualquer tela: é ela que acende a bolinha verde
+    batida(); setInterval(batida, 120000); document.addEventListener('visibilitychange', batida);
     CH.bg = setInterval(() => { if (!document.hidden && !CH.sem && !$('#ch-pop')) chCarregarConversas(); }, 25000);
   }, 1200);
 })();
