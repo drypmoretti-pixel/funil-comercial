@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter · Criei um CRM com Claude Que Dá pra Vender por R$ 5.000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#121A15; --line:#24332A; --ink:#F4F2EC; --dim:#8FA397;
+  --green:#12B85E; --green2:#0B7A3F; --amber:#F2B544; --blue:#6FB7FF; --pink:#FF7EB6; --violet:#B79CFF;
+  --fs:46px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* barra */
+#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(11,15,13,.94);border-bottom:1px solid var(--line);transition:opacity .3s}
+body.playing #bar{opacity:.08}
+body.playing #bar:hover{opacity:1}
+#bar .ttl{font-weight:800;font-size:15px;margin-right:auto}
+#bar .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;background:var(--bg2);white-space:nowrap}
+.btn:hover{border-color:var(--green)}
+.btn.on{background:var(--green2);border-color:var(--green)}
+#play{background:var(--green);color:#06120B;font-weight:800;border-color:var(--green);min-width:96px}
+.val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);min-width:58px;text-align:center}
+
+/* trilho de capítulos */
+#rail{position:fixed;left:0;top:64px;bottom:0;width:250px;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);
+  background:var(--bg);z-index:10;transition:transform .3s}
+body.playing #rail,body.norail #rail{transform:translateX(-100%)}
+#rail a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#rail a:hover{background:var(--bg2)}
+#rail a.cur{background:var(--bg2);box-shadow:inset 3px 0 0 var(--green)}
+#rail a span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+#rail .tot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+
+/* texto */
+#stage{padding:42vh 24px 70vh 274px;transition:padding .3s}
+body.playing #stage,body.norail #stage{padding-left:24px}
+#txt{max-width:1120px;margin:0 auto}
+body.mirror #txt{transform:scaleX(-1)}
+.blk{margin-bottom:12vh}
+.bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:2px solid var(--green);padding-top:18px;margin-bottom:28px}
+.bh .n{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:20px;font-weight:700}
+.bh h2{font-size:calc(var(--fs)*.62);font-weight:800;letter-spacing:-.5px}
+.bh .tm{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--dim);margin-left:auto}
+.goal{font-size:16px;color:var(--dim);margin:-14px 0 26px;font-style:italic}
+.say{font-size:var(--fs);line-height:1.42;font-weight:600;margin-bottom:.75em;letter-spacing:-.2px}
+.say em{font-style:normal;color:var(--green)}
+.say .p{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.4em;color:var(--amber);vertical-align:middle;
+  border:1px solid var(--amber);border-radius:6px;padding:0 6px;margin:0 4px}
+
+/* marcações */
+.cue{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;margin:0 0 22px;padding:12px 16px;border-radius:12px;
+  background:var(--bg2);border-left:4px solid var(--c,#666)}
+.cue b{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;padding-top:3px;color:var(--c);min-width:84px}
+.cue .src{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.cue .src a{color:var(--dim)}
+.cue .big{display:block;font-size:24px;font-weight:800;color:var(--ink)}
+.cue.tela{--c:var(--green)} .cue.dado{--c:var(--amber)} .cue.broll{--c:var(--blue)}
+.cue.lt{--c:var(--pink)} .cue.corte{--c:var(--violet)} .cue.cap{--c:#fff}
+body.nocues .cue{display:none}
+
+/* linha de leitura */
+#guide{position:fixed;left:0;right:0;top:38vh;height:calc(var(--fs)*1.5);pointer-events:none;z-index:5;
+  border-top:1px solid rgba(18,184,94,.35);border-bottom:1px solid rgba(18,184,94,.35);background:rgba(18,184,94,.05)}
+#guide:before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left-color:var(--green)}
+body.noguide #guide{display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--green);z-index:30;width:0}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:30vh;font-weight:800;color:var(--green);
+  background:rgba(11,15,13,.7);z-index:40}
+
+/* pacote */
+#pack{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.86);display:none;overflow:auto;padding:40px 16px}
+#pack.open{display:block}
+#pack .box{max-width:980px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
+#pack h3{font-size:22px;margin:30px 0 12px;color:var(--green)}
+#pack h3:first-of-type{margin-top:6px}
+#pack p,#pack li{font-size:16px;line-height:1.55;color:var(--ink)}
+#pack ol,#pack ul{padding-left:22px}
+#pack li{margin-bottom:6px}
+#pack .muted{color:var(--dim);font-size:14px}
+#pack pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+#pack table{width:100%;border-collapse:collapse;font-size:14px}
+#pack td,#pack th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+#pack th{color:var(--dim);font-weight:600}
+#pack a{color:var(--blue)}
+.hdr{display:flex;align-items:center;gap:12px}
+.hdr h2{font-size:26px;margin-right:auto}
+.copy{font-size:13px}
+.warn{border:1px solid var(--amber);background:rgba(242,181,68,.08);border-radius:12px;padding:14px 16px;margin-top:10px}
+
+@media (max-width:900px){
+  #rail{display:none} #stage{padding-left:16px;padding-right:16px}
+  :root{--fs:30px}
+  .cue{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="ttl">Criei um CRM com Claude Que Dá pra Vender por R$ 5.000<small id="dur"></small></div>
+  <button class="btn" id="play">▶ Rolar</button>
+  <button class="btn" id="slow" title="Mais devagar (↓)">−</button><span class="val" id="spd"></span><button class="btn" id="fast" title="Mais rápido (↑)">+</button>
+  <button class="btn" id="fmin" title="Fonte menor (-)">A−</button><span class="val" id="fsz"></span><button class="btn" id="fmax" title="Fonte maior (=)">A+</button>
+  <button class="btn on" id="tcues" title="Marcações de tela (C)">Marcações</button>
+  <button class="btn" id="tmir" title="Espelhar (M)">Espelho</button>
+  <button class="btn" id="trail" title="Capítulos (L)">Capítulos</button>
+  <button class="btn" id="tpack" title="Pacote de publicação (P)">Pacote</button>
+</div>
+
+<nav id="rail"></nav>
+<div id="guide"></div>
+<main id="stage"><div id="txt"></div></main>
+<div id="prog"></div>
+<div id="count"></div>
+
+<div id="pack"><div class="box">
+  <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
+
+  <h3>Títulos (escolha 1)</h3><ol><li>Criei um CRM com Claude Que Dá pra Vender por R$ 5.000  ← aprovado</li><li>Fiz +50 Projetos de IA: Venda Este CRM por R$ 5.000 (alternativa A/B)</li><li>Como Vender um CRM Feito com Claude por R$ 5.000 em 2027 (alternativa)</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><table id="fontes" style="display:none"></table><div class="warn"><b>Antes de gravar:</b> <b>Ganchos de abertura (escolha 1):</b> (A, recomendado) o kanban real andando + cartão Pix R$ 5.000 + “Esse é o CRM que roda o meu comercial. Eu criei com o Claude”; (B) “Sete em cada dez pequenas empresas ainda vendem sem CRM. Isso é um mercado de cinco mil reais por cliente”; (C) “Tem um erro que transforma um projeto de cinco mil em quatro meses de trabalho de graça. E ele acontece antes da primeira tela”. <b>Thumb:</b> a 5C (“VENDA ISSO” + Claude + Pix R$ 5.000 + kanban) bate com a abertura; a frase “venda isso” está no segundo 6. <b>Antes de gravar:</b> dizer se você já vendeu um CRM e por quanto (hoje a fala diz “dá pra vender”); quanto tempo levou a 1ª versão do seu painel; o prazo real de entrega (semanas e de cada uma das 3 partes); a garantia que você oferece de verdade; gravar a tela do painel com nomes, telefones e valores <b>borrados</b> (dados reais de leads); a conta dos 100 leads, a garantia e a cena dos pedidos extras são <b>exemplo</b> (selo na tela); o caso do cliente da consultoria é citado sem nome da empresa; confirmar valor, link e lista da Start e o link da playlist; seguir a regra de não falar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
+  <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
+</div></div>
+
+<script>
+const D = {};
+
+const R = [
+ {
+  "cap": "Prova e promessa",
+  "goal": "Prova antes de 5 s: o kanban real do painel do Igor + cartão Pix R$ 5.000 e a frase da thumb (“VENDA ISSO”). Autoridade real (+50 projetos, +30 mil leads). Promessa em 1 frase. Open loop: o erro que transforma o projeto de R$ 5 mil em meses de trabalho de graça.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "PAINEL REAL NA TELA · o kanban do seu CRM, cartões andando de coluna (nomes e telefones borrados) · entra o cartão Pix “VOCÊ RECEBEU R$ 5.000” · carimbo “VENDA ISSO”, igual à thumb"
+   ],
+   [
+    "s",
+    "Esse é o CRM que roda o meu comercial. Eu criei <em>com o Claude</em>. E um sistema desses dá pra vender por <em>cinco mil reais</em>. <span class=\"fill\">[CONFIRMAR: você já vendeu um CRM assim? Por quanto? Se sim, trocar por “e eu já vendi um desses por …”; se não, manter “dá pra vender”]</span>"
+   ],
+   [
+    "s",
+    "Se você quer ganhar dinheiro com IA: <em>venda isso</em>."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, corte seco"
+   ],
+   [
+    "s",
+    "Eu já entreguei mais de 50 projetos de IA, e uma IA de atendimento que eu montei já respondeu <em>mais de 30 mil leads</em>. Então isso aqui não é teoria."
+   ],
+   [
+    "s",
+    "Neste vídeo você vai ver por que uma empresa paga cinco mil num CRM, o que ele precisa ter, como vender e como entregar."
+   ],
+   [
+    "s",
+    "E no fim, o erro que faz esse projeto de cinco mil virar <em>meses de trabalho de graça</em>. Ele acontece antes do Claude construir a primeira tela."
+   ]
+  ]
+ },
+ {
+  "cap": "Por que a empresa paga R$ 5 mil",
+  "goal": "A dor que o dono reconhece (lead na planilha e no WhatsApp do vendedor, vendedor esquece, dono não sabe o número), analogia do balde furado, dado TIC Empresas 2025 e a conta feita pelo cliente (exemplo rotulado).",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · POR QUE A EMPRESA PAGA R$ 5 MIL"
+   ],
+   [
+    "s",
+    "Entra numa empresa pequena e pergunta: <em>onde ficam os seus leads?</em> A resposta é sempre parecida. Uma parte numa planilha, outra no WhatsApp de cada vendedor, outra na cabeça do dono."
+   ],
+   [
+    "s",
+    "Aí o vendedor esquece de voltar pra alguém. Ou sai da empresa e leva os contatos no celular. E o dono não sabe quantos leads entraram no mês."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · balde sendo enchido por uma torneira escrita “ANÚNCIO / INDICAÇÃO” e vazando por furos: “ESQUECEU DE VOLTAR” · “FICOU NO CELULAR DO VENDEDOR” · “NINGUÉM VIU”"
+   ],
+   [
+    "s",
+    "É um <em>balde furado</em>. A empresa paga anúncio, pede indicação, enche o balde, e o lead vaza pelos furos sem ninguém ver."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE FONTE · “Só 29% das pequenas empresas usaram software de CRM em 2025” · rodapé: Cetic.br/NIC.br, TIC Empresas 2025 · empresas com 10 a 49 pessoas"
+   ],
+   [
+    "s",
+    "E isso não é exceção. A pesquisa <em>TIC Empresas</em>, do Cetic, mostrou que em 2025 só <em>vinte e nove por cento</em> das pequenas empresas usaram um sistema de CRM. Ou seja, umas sete em cada dez ainda tocam venda sem um."
+   ],
+   [
+    "c",
+    "tela",
+    "A CONTA NA TELA, pelo cliente, linha por linha: 100 LEADS/MÊS · 20 FICAM SEM RETORNO · SE 1 EM CADA 10 FECHASSE = 2 VENDAS · TICKET R$ 4.000 = R$ 8.000/MÊS VAZANDO · do lado, pequeno: CRM R$ 5.000 · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Agora a conta, e quem faz é o cliente. Digamos: cem leads por mês, vinte ficam sem retorno. Se só dois desses fechassem, com ticket de quatro mil, são <em>oito mil reais por mês</em> vazando do balde."
+   ],
+   [
+    "s",
+    "Do lado de oito mil todo mês, cinco mil <em>uma vez</em> não é caro. É tapar o furo."
+   ]
+  ]
+ },
+ {
+  "cap": "Por que agora dá pra fazer",
+  "goal": "O Claude constrói o sistema, você vende o resultado. Analogia do arquiteto e da obra, sem técnica. Prova vivida em campo amarelo (tempo da 1ª versão). Dado Sebrae Serviço 2025 sobre o pouco uso de CRM.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · plano mais aberto, tom de conversa"
+   ],
+   [
+    "s",
+    "Até pouco tempo, sistema sob medida era projeto de meses, com equipe de programador."
+   ],
+   [
+    "s",
+    "Hoje quem constrói é o <em>Claude</em>. E o seu papel muda: você não vende código. Você vende <em>o furo tapado</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · planta de uma casa sendo desenhada (“VOCÊ · ARQUITETO”) e a obra subindo sozinha ao lado (“CLAUDE · A OBRA”) · a família entra na casa pronta"
+   ],
+   [
+    "s",
+    "Pensa num <em>arquiteto</em>. Ele não assenta tijolo. Ele entende como a família vive, desenha a casa e acompanha a obra. Você é o arquiteto: entende como aquela empresa vende. O Claude é a obra."
+   ],
+   [
+    "s",
+    "Foi assim que eu fiz o meu. <span class=\"fill\">[CONFIRMAR: quanto tempo levou a primeira versão do seu painel e como foi, em 1 frase]</span> E depois eu fiz um pra um cliente da minha consultoria, partindo da mesma base."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE FONTE · “CRM teve peso de só 6% entre as ferramentas dos pequenos negócios de serviço (2% no Sudeste)” · rodapé: Sebrae, Pesquisa Serviço 2025 · +1.300 negócios"
+   ],
+   [
+    "s",
+    "E o espaço está aberto: numa pesquisa do <em>Sebrae</em> de 2025 com pequenos negócios de serviço, o CRM teve peso de só <em>seis por cento</em> entre as ferramentas."
+   ]
+  ]
+ },
+ {
+  "cap": "O que o cliente enxerga",
+  "goal": "Quatro peças que o cliente vê (funil, lembretes, WhatsApp ligado, painel do dono), com o painel real na tela e as integrações reais do Igor (Cal.com no CRM, contrato por link). Analogia terno de loja × alfaiate. Dado Sebrae 82% WhatsApp. Dica: comece pelo painel do dono.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · O QUE O CLIENTE ENXERGA · 4 PEÇAS"
+   ],
+   [
+    "c",
+    "tela",
+    "PAINEL REAL · 4 itens acendendo, cada um com o recorte da tela correspondente: FUNIL · LEMBRETES · WHATSAPP LIGADO · PAINEL DO DONO (dados borrados)"
+   ],
+   [
+    "s",
+    "O cliente não quer saber como foi feito. Ele enxerga <em>quatro coisas</em>."
+   ],
+   [
+    "s",
+    "<em>Um: o funil.</em> Cada lead é um cartão que anda de coluna, de “chegou” até “fechou”."
+   ],
+   [
+    "s",
+    "<em>Dois: os lembretes.</em> O sistema avisa quem precisa ser chamado hoje. O vendedor não depende da memória."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE FONTE · “82% dos pequenos negócios usam o WhatsApp como principal ferramenta de comunicação e vendas” · rodapé: Sebrae, 12º Pulso dos Pequenos Negócios, abr/2026"
+   ],
+   [
+    "s",
+    "<em>Três: o WhatsApp ligado.</em> Segundo o <em>Sebrae</em>, oitenta e dois por cento dos pequenos negócios vendem principalmente pelo WhatsApp. Então a conversa tem que aparecer dentro do cartão. No meu, a reunião marcada na agenda <em>cai sozinha</em> no CRM, e o contrato sai por link."
+   ],
+   [
+    "s",
+    "<em>Quatro: o painel do dono.</em> Quantos leads entraram, quantos viraram reunião, quanto vendeu. Sem precisar perguntar pra ninguém."
+   ],
+   [
+    "s",
+    "CRM de prateleira é <em>terno de loja</em>: serve mais ou menos. O sob medida é o <em>alfaiate</em>: tem as etapas que aquela empresa usa de verdade."
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · comece pelo painel do dono"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> na demonstração, começa pelo <em>painel do dono</em>. Quem assina é o dono. E o dono quer ver o número."
+   ]
+  ]
+ },
+ {
+  "cap": "Virada e like",
+  "goal": "Reinício de atenção na metade, like e inscrição com motivo, reforço do open loop do erro.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · plano mais próximo, zoom lento"
+   ],
+   [
+    "s",
+    "Você já sabe o que vender. Agora vem a parte que coloca os cinco mil na sua conta: <em>como vender</em> e <em>como entregar</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · botão de LIKE pulsando e INSCREVER-SE virando “Inscrito” · discreto, 3 s"
+   ],
+   [
+    "s",
+    "Rapidinho: se está valendo, deixa o <em>like</em> e <em>se inscreve</em>. É o que faz esse vídeo chegar em mais gente que quer viver de IA."
+   ],
+   [
+    "s",
+    "E segura aí, que o erro dos meses de graça vem logo depois da entrega."
+   ]
+  ]
+ },
+ {
+  "cap": "Como vender · SPIN, oferta e garantia",
+  "goal": "Demanda pelo conteúdo (nunca fez prospecção ativa), SPIN aplicado ao CRM, equação de valor do Hormozi (a demonstração do próprio CRM como prova), garantia (exemplo rotulado), proposta de uma página: implantação R$ 5 mil + mensalidade mínima R$ 1.200 (ponte com o vídeo 4).",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · COMO VENDER · SPIN + OFERTA + GARANTIA"
+   ],
+   [
+    "s",
+    "Eu nunca fiz prospecção ativa. O cliente chega pelo conteúdo no LinkedIn, por um material que fala da dor dele, tipo: “quantos leads você perdeu esse mês sem saber?”. Na reunião eu não convenço. Eu <em>pergunto</em>, no SPIN."
+   ],
+   [
+    "s",
+    "<em>Situação:</em> onde ficam os leads hoje? <em>Problema:</em> o que acontece quando o vendedor esquece, ou sai da empresa? <em>Implicação:</em> quanto isso custa por mês, aquela conta do balde. <em>Necessidade:</em> “se toda segunda você abrisse um painel e visse cada lead, o que mudava?”"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE FONTE · EQUAÇÃO DE VALOR: (RESULTADO × PROBABILIDADE) ÷ (TEMPO × ESFORÇO) · aplicada: VER CADA REAL DO FUNIL · DEMONSTRAÇÃO AO VIVO · ENTREGA EM <span class=\"fill\">[X]</span> SEMANAS · EU IMPORTO A PLANILHA E TREINO O TIME · rodapé: Alex Hormozi, $100M Offers, 2021"
+   ],
+   [
+    "s",
+    "Aí eu monto a oferta com a <em>equação de valor</em> do Alex Hormozi. Resultado: ver cada real do funil. Probabilidade: eu mostro <em>o meu CRM funcionando</em>, ao vivo. Tempo: entrega em <span class=\"fill\">[CONFIRMAR prazo real, ex.: quatro]</span> semanas. Esforço: eu levo a planilha pra dentro e treino o time."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · GARANTIA, exemplo: “Se em 30 dias os leads da planilha não estiverem no sistema e o time usando, eu sigo ajustando sem custo até estar” · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "E garantia no lugar de desconto. Por exemplo: “se em trinta dias o time não estiver usando, eu sigo ajustando <em>sem custo</em> até estar”. <span class=\"fill\">[CONFIRMAR: qual garantia você oferece de verdade]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "PROPOSTA DE UMA PÁGINA · O PROBLEMA (R$ 8.000/mês vazando) · A SOLUÇÃO (3 entregas) · A GARANTIA · O PREÇO: IMPLANTAÇÃO R$ 5.000 + MENSALIDADE A PARTIR DE R$ 1.200"
+   ],
+   [
+    "s",
+    "A proposta cabe em <em>uma página</em>. Implantação de <em>cinco mil</em>, e mensalidade de no mínimo <em>mil e duzentos</em> pra manter, ajustar e evoluir o sistema. A implantação paga o projeto. A mensalidade constrói o seu mês."
+   ]
+  ]
+ },
+ {
+  "cap": "Como entregar sem se afogar",
+  "goal": "Escopo fechado em 3 entregas (prazos em campo amarelo), o que não prometer, e cuidado básico com os dados do cliente (LGPD, sistema na conta da empresa, login por pessoa). Sem passo a passo técnico.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · COMO ENTREGAR · 3 ENTREGAS"
+   ],
+   [
+    "c",
+    "tela",
+    "LINHA DO TEMPO · 3 blocos acendendo: 1 FUNIL + PLANILHA IMPORTADA · 2 LEMBRETES + WHATSAPP · 3 PAINEL DO DONO + TIME TREINADO <span class=\"fill\">[CONFIRMAR prazo de cada entrega]</span>"
+   ],
+   [
+    "s",
+    "Fechou. A entrega vai em <em>três partes</em>, e o cliente vê cada uma funcionando antes da próxima."
+   ],
+   [
+    "s",
+    "<em>Primeira:</em> o funil com os leads da planilha já dentro. <em>Segunda:</em> lembretes e WhatsApp ligados. <em>Terceira:</em> o painel do dono e o time treinado."
+   ],
+   [
+    "s",
+    "E tem coisa que eu <em>não prometo</em>. Não prometo que o CRM vende sozinho: quem vende é o time, o sistema não deixa ninguém ser esquecido. E não prometo nada que não esteja nas três entregas."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE FONTE · 3 CUIDADOS: O SISTEMA FICA NA CONTA DA EMPRESA · CADA PESSOA COM O SEU LOGIN · VOCÊ SÓ ACESSA O QUE PRECISA · rodapé: Lei Geral de Proteção de Dados, Lei 13.709/2018"
+   ],
+   [
+    "s",
+    "E um cuidado: os dados são do cliente, e são protegidos pela <em>LGPD</em>. Então o sistema fica <em>na conta da empresa</em>, cada pessoa tem o seu login, e você só acessa o que precisa pra manter."
+   ]
+  ]
+ },
+ {
+  "cap": "O erro dos meses de graça",
+  "goal": "Fecha o open loop: escopo aberto (“só mais uma coisinha”). Cena hipotética rotulada, analogia da obra sem planta (puxadinho), a frase da “fase dois” e a lista que vira mensalidade ou novo orçamento.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom de alerta"
+   ],
+   [
+    "s",
+    "Agora o erro que eu te prometi. Na reunião, empolgado, você fala: “a gente faz <em>do jeito que você quiser</em>”."
+   ],
+   [
+    "c",
+    "tela",
+    "CENA · mensagens chegando em sequência: “só mais um relatório” · “dá pra ter um app?” · “liga com o nosso sistema financeiro?” · calendário virando: MÊS 2, 3, 4… e o Pix parado em R$ 5.000 · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Aí vem o pedido de um relatório novo. Depois um aplicativo. Depois ligar com o sistema financeiro. Quatro meses depois você ainda está entregando, pelos <em>mesmos cinco mil</em>."
+   ],
+   [
+    "s",
+    "É <em>obra sem planta</em>: cada visita vira um puxadinho, e a casa nunca fica pronta. A culpa não é do cliente. É de quem deixou a planta em branco."
+   ],
+   [
+    "s",
+    "O que resolve: as três entregas vão <em>escritas na proposta</em>. Quando aparece ideia nova, eu digo: “ótima ideia, vou colocar na <em>lista da fase dois</em>”. Essa lista vira mensalidade ou um novo orçamento."
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · toda ideia nova vai pra lista da fase dois"
+   ]
+  ]
+ },
+ {
+  "cap": "Onde o CRM fecha a série",
+  "goal": "Os 5 da série em ordem de simples a valioso, em 1 card e 2 frases (sem recapitular): o CRM é o degrau mais alto e o que junta os outros.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "ESCADA DE 5 DEGRAUS acendendo de baixo pra cima: REATIVAÇÃO · FOLLOW-UP · ATENDIMENTO · COBRANÇA · SISTEMA SOB MEDIDA (CRM) · o último com brilho"
+   ],
+   [
+    "s",
+    "Nessa série eu te mostrei cinco coisas pra vender, da mais simples pra mais valiosa. A reativação é o primeiro degrau. O CRM é o <em>último</em>."
+   ],
+   [
+    "s",
+    "E muitas vezes é ele que segura os outros juntos: <em>os agentes trabalham, o CRM mostra o resultado</em>. Quem vende os dois vira o parceiro da empresa, não só um fornecedor."
+   ]
+  ]
+ },
+ {
+  "cap": "Demanda Start e ponte final",
+  "goal": "Bloco forte da Demanda Start ligado ao vídeo (SPIN, a conta do balde, proposta de uma página, as 3 entregas), R$ 97/mês (≈ R$ 3,23 por dia), conta de valor: 1 mensalidade de R$ 1.200 ÷ R$ 97 ≈ 12 meses de Start. Pitch que gera curiosidade: a cena de abrir a Start e achar tudo pronto pra usar. Último vídeo da série: ponte para a playlist e o link da Start.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom pessoal, sem música por 2 s"
+   ],
+   [
+    "s",
+    "Se você quer vender o seu primeiro CRM, o atalho é <em>não fazer sozinho</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "3 CARDS entrando um a um · NÃO SABE O QUE PROMETER · NÃO SABE QUANTO COBRAR · SEM PRA QUEM PERGUNTAR"
+   ],
+   [
+    "s",
+    "A maioria trava em três lugares: não sabe <em>o que prometer</em>, não sabe <em>quanto cobrar</em>, ou empaca na entrega e <em>não tem pra quem perguntar</em>."
+   ],
+   [
+    "s",
+    "Foi pra isso que eu criei a <em>Demanda Start</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · logo Demanda Start (azul) + 6 itens: COMUNIDADE · AULAS · DIRECIONAMENTO · AGENTES · SKILLS · MATERIAIS <span class=\"fill\">[logo e cores da Start]</span>"
+   ],
+   [
+    "s",
+    "Imagina sair desse vídeo e, em vez de começar do zero, abrir uma pasta com <em>tudo pronto pra usar</em>: as perguntas do SPIN, a conta do balde, o modelo da proposta de uma página. É isso que você encontra lá dentro."
+   ],
+   [
+    "s",
+    "São os <em>agentes</em>, as <em>skills</em> e os <em>materiais</em> que eu uso, <em>aulas</em> de como criar, vender e entregar sistemas e agentes de IA, uma <em>comunidade</em> de gente fazendo a mesma coisa que você, e o meu <em>direcionamento</em> quando você travar. <span class=\"fill\">[CONFIRMAR o que existe hoje na Start]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "CONTA NA TELA · R$ 97/MÊS ≈ R$ 3,23 POR DIA · UMA MENSALIDADE DE CRM: R$ 1.200 ÷ R$ 97 ≈ 12 MESES DE START PAGOS · número 12 em destaque"
+   ],
+   [
+    "s",
+    "São <em>noventa e sete reais por mês</em>, uns três reais por dia. E faz a conta: <em>uma</em> mensalidade de um cliente de CRM, mil e duzentos, paga <em>um ano inteiro</em> de Start. O link está na descrição. <span class=\"fill\">[CONFIRMAR valor, link e se pode cancelar quando quiser]</span>"
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, ritmo mais rápido"
+   ],
+   [
+    "s",
+    "Esse é o último vídeo da série. Se você caiu direto aqui, volta pro começo: no primeiro eu mostro os cinco agentes que mais vendem, e cada vídeo leva pro próximo. A <em>playlist</em> está aqui na tela, e o link da Start, na descrição. Te vejo lá."
+   ],
+   [
+    "c",
+    "tela",
+    "END CARD · playlist da série + vídeo 1 na tela por 15 s · <span class=\"fill\">[link da playlist e do vídeo 1: “Entreguei +50 Projetos de IA: Os 5 Agentes que Mais Vendem”]</span> · <span class=\"fill\">[link da Demanda Start]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "Fontes e referências",
+  "goal": "Não é fala. Dados com fonte para cards na tela e links na descrição. Conferir antes de publicar.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "FONTE · Cetic.br/NIC.br, TIC Empresas 2025 (empresas com 10 ou mais pessoas ocupadas; pergunta B18, uso de software nos últimos 12 meses): 31% do total e 29% das pequenas (10 a 49) usaram pacote de software de CRM em 2025 (eram 25% e 23% em 2024). Não cobre MEI nem empresas com menos de 10 pessoas. https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · Sebrae, Pesquisa Serviço 2025 (out/2025, +1.300 pequenos negócios de serviço): o CRM teve peso de 6% entre as ferramentas usadas (2% no Sudeste). Mede o peso da ferramenta no conjunto, não exatamente a taxa de uso. https://agenciasebrae.com.br/cultura-empreendedora/whatsapp-e-o-principal-meio-de-comunicacao-para-80-dos-negocios-de-servico/"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · Sebrae, 12º Pulso dos Pequenos Negócios (abr/2026, +8.200 empreendedores): cerca de 82% dos MEIs, micro e pequenas empresas dizem que o WhatsApp é a principal ferramenta de comunicação e vendas. https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · Alex Hormozi, $100M Offers (2021): equação de valor = (resultado sonhado × probabilidade percebida) ÷ (tempo de espera × esforço e sacrifício). Modelo mental, não fórmula exata. https://www.supersummary.com/100m-offers/key-takeaways/"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · Lei Geral de Proteção de Dados Pessoais (LGPD), Lei nº 13.709/2018: regras para tratar dados pessoais (nome, telefone, conversas). Não é orientação jurídica; casos específicos pedem um advogado. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+   ]
+  ]
+ }
+];
+
+const WPM = 155;
+const strip = h => h.replace(/<[^>]+>/g,"");
+const words = h => strip(h).trim().split(/\s+/).filter(Boolean).length;
+const fmt = s => { s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+let acc = 0; const starts = [];
+R.forEach(b => { b.w = b.it.filter(i=>i[0]==="s").reduce((a,i)=>a+words(i[1]),0); b.sec = b.w/WPM*60; starts.push(acc); acc += b.sec; });
+const total = acc;
+
+// texto
+const txt = document.getElementById("txt");
+txt.innerHTML = R.map((b,i)=>{
+  const body = b.it.map(it=>{
+    if(it[0]==="s") return `<p class="say">${it[1]}</p>`;
+    if(it[0]==="d"){ const d=D[it[1]]; return `<div class="cue dado"><b>DADO ${it[1]}</b><div><span class="big">${d.big}</span>${d.sub}<span class="src">Fonte: ${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.fonte}</a>`:d.fonte}</span></div></div>`; }
+    const lab = {tela:"TELA",broll:"GRAVAÇÃO",lt:"LEGENDA",corte:"EDIÇÃO",cap:"CAPÍTULO"}[it[1]];
+    return `<div class="cue ${it[1]}"><b>${lab}</b><div>${it[2]}</div></div>`;
+  }).join("");
+  return `<section class="blk" id="b${i}"><div class="bh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${b.cap}</h2><span class="tm">${fmt(starts[i])} · ~${Math.round(b.sec)}s</span></div><p class="goal">${b.goal}</p>${body}</section>`;
+}).join("");
+
+// trilho
+const rail = document.getElementById("rail");
+rail.innerHTML = R.map((b,i)=>`<a href="#b${i}" data-i="${i}"><span>${String(i+1).padStart(2,"0")} · ${fmt(starts[i])}</span>${b.cap}</a>`).join("")
+  + `<div class="tot">Fala total ≈ ${fmt(total)} a ${WPM} palavras/min<br>${R.reduce((a,b)=>a+b.w,0)} palavras</div>`;
+rail.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a)return; e.preventDefault(); goBlock(+a.dataset.i);});
+document.getElementById("dur").textContent = `${R.length} capítulos · fala ≈ ${fmt(total)} · edição final ≈ ${fmt(total*1.08)}`;
+
+// pacote: descrição, fixado, fontes
+const SKILL="https://demandainfinita.com/skill/", CAL="https://cal.com/igor-miguel/demanda-infinita";
+const chapters = R.map((b,i)=>`${i===0?"00:00":fmt(starts[i]).padStart(5,"0")} ${b.cap}`).join("\n");
+const fontes = Object.entries(D).filter(([,d])=>d.url).map(([,d])=>`• ${d.big} — ${d.fonte}: ${d.url}`).join("\n");
+document.getElementById("desc").textContent =
+`Dá pra vender um CRM feito com o Claude por R$ 5.000? Neste vídeo eu mostro o CRM que roda o meu comercial e explico por que uma pequena empresa paga R$ 5 mil por um sistema sob medida (a conta do lead que vaza), o que o cliente enxerga (funil, lembretes, WhatsApp ligado e painel do dono), como vender com SPIN Selling, equação de valor e garantia, como cobrar implantação + mensalidade a partir de R$ 1.200, como entregar em 3 partes sem se afogar e o erro do escopo aberto que vira meses de trabalho de graça.
+
+▶ PLAYLIST DA SÉRIE (comece pelo vídeo 1): [link da playlist]
+▶ VÍDEO 1: Entreguei +50 Projetos de IA: Os 5 Agentes que Mais Vendem → [link do vídeo 1]
+◀ VÍDEO ANTERIOR: Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp → [link do vídeo 4]
+
+📅 Quer isso rodando no seu negócio? https://cal.com/igor-miguel/demanda-infinita
+🚀 DEMANDA START · comunidade com aulas, direcionamento, agentes, skills e materiais para criar, vender e entregar agentes e sistemas de IA · R$ 97/mês → [link da Demanda Start]
+
+#IA #Claude #CRM #AgentesDeIA #VendaConsultiva
+
+📚 FONTES
+• Cetic.br/NIC.br, TIC Empresas 2025 (empresas com 10 ou mais pessoas): 31% do total e 29% das pequenas (10 a 49) usaram software de CRM em 2025 (25% e 23% em 2024). Não cobre MEI nem empresas com menos de 10 pessoas. https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf
+• Sebrae, Pesquisa Serviço 2025 (out/2025, +1.300 pequenos negócios de serviço): CRM com peso de 6% entre as ferramentas usadas (2% no Sudeste); mede o peso da ferramenta, não exatamente a taxa de uso. https://agenciasebrae.com.br/cultura-empreendedora/whatsapp-e-o-principal-meio-de-comunicacao-para-80-dos-negocios-de-servico/
+• Sebrae, 12º Pulso dos Pequenos Negócios (abr/2026, +8.200 empreendedores): cerca de 82% dizem que o WhatsApp é a principal ferramenta de comunicação e vendas. https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/
+• Alex Hormozi, $100M Offers (2021): equação de valor (modelo mental, não fórmula exata). https://www.supersummary.com/100m-offers/key-takeaways/
+• Lei Geral de Proteção de Dados (LGPD), Lei nº 13.709/2018. Não é orientação jurídica. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+
+CAPÍTULOS
+${chapters}`;
+document.getElementById("pin").textContent = `Quer montar o seu com ajuda? demandainfinita.com`;
+const ft = document.getElementById("fontes");
+Object.entries(D).forEach(([k,d])=>{ const tr=document.createElement("tr"); tr.innerHTML=`<td>${k}</td><td><b>${esc(d.big)}</b><br><span class="muted">${esc(d.sub)}</span></td><td>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.fonte)}</a>`:esc(d.fonte)}</td>`; ft.appendChild(tr); });
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500);}).catch(()=>{
+    const r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+}));
+
+// estado
+const store = { get(k,d){ try{const v=localStorage.getItem("tp_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem("tp_"+k,JSON.stringify(v));}catch(e){} } };
+let speed = store.get("speed",60), fs = store.get("fs",innerWidth<900?30:46);
+let playing=false, last=0, carry=0;
+const $ = id=>document.getElementById(id);
+function applyFs(){ document.documentElement.style.setProperty("--fs",fs+"px"); $("fsz").textContent=fs+"px"; store.set("fs",fs); }
+function applySpd(){ $("spd").textContent=speed+" px/s"; store.set("speed",speed); }
+function toggle(cls,btn,key,force){ const on = force!==undefined?force:!document.body.classList.contains(cls); document.body.classList.toggle(cls,on); store.set(key,on); return on; }
+applyFs(); applySpd();
+if(store.get("nocues",false)) { document.body.classList.add("nocues"); }
+if(store.get("mirror",false)) document.body.classList.add("mirror");
+if(store.get("norail",false)) document.body.classList.add("norail");
+const sync=()=>{ $("tcues").classList.toggle("on",!document.body.classList.contains("nocues")); $("tmir").classList.toggle("on",document.body.classList.contains("mirror")); $("trail").classList.toggle("on",!document.body.classList.contains("norail")); };
+sync();
+
+function loop(t){
+  if(!playing) return;
+  const dt = last? (t-last)/1000 : 0; last=t;
+  carry += speed*dt; const px = Math.floor(carry);
+  if(px){ scrollBy(0,px); carry-=px; }
+  if(innerHeight+scrollY >= document.body.scrollHeight-2){ setPlay(false); return; }
+  requestAnimationFrame(loop);
+}
+let counting=false;
+function setPlay(p){
+  if(p && !playing && !counting && store.get("countdown",true)){
+    counting=true; const c=$("count"); let n=3; c.style.display="flex"; c.textContent=n;
+    const iv=setInterval(()=>{ n--; if(n>0){c.textContent=n;} else { clearInterval(iv); c.style.display="none"; counting=false; store.set("countdown",false); setPlay(true); } },700);
+    return;
+  }
+  playing=p; document.body.classList.toggle("playing",p); $("play").textContent=p?"❚❚ Pausar":"▶ Rolar";
+  if(p){ last=0; carry=0; requestAnimationFrame(loop); } else { store.set("countdown",true); }
+}
+function goBlock(i){ i=Math.max(0,Math.min(R.length-1,i)); const el=$("b"+i); const y=el.getBoundingClientRect().top+scrollY-innerHeight*.30; scrollTo({top:y}); }
+function curBlock(){ const line=innerHeight*.40; let c=0; R.forEach((b,i)=>{ if($("b"+i).getBoundingClientRect().top<=line) c=i; }); return c; }
+addEventListener("scroll",()=>{
+  const h=document.body.scrollHeight-innerHeight; $("prog").style.width=(h>0?scrollY/h*100:0)+"%";
+  const c=curBlock(); rail.querySelectorAll("a").forEach((a,i)=>a.classList.toggle("cur",i===c));
+},{passive:true});
+
+$("play").onclick=()=>setPlay(!playing);
+$("fast").onclick=()=>{speed=Math.min(400,speed+10);applySpd();};
+$("slow").onclick=()=>{speed=Math.max(10,speed-10);applySpd();};
+$("fmax").onclick=()=>{fs=Math.min(110,fs+4);applyFs();};
+$("fmin").onclick=()=>{fs=Math.max(20,fs-4);applyFs();};
+$("tcues").onclick=()=>{toggle("nocues",null,"nocues");sync();};
+$("tmir").onclick=()=>{toggle("mirror",null,"mirror");sync();};
+$("trail").onclick=()=>{toggle("norail",null,"norail");sync();};
+$("tpack").onclick=()=>{setPlay(false);$("pack").classList.add("open");};
+$("cpack").onclick=()=>$("pack").classList.remove("open");
+$("pack").addEventListener("click",e=>{ if(e.target.id==="pack") $("pack").classList.remove("open"); });
+
+addEventListener("keydown",e=>{
+  if($("pack").classList.contains("open")){ if(e.key==="Escape"||e.key==="p"||e.key==="P") $("pack").classList.remove("open"); return; }
+  const k=e.key;
+  if(k===" "){ e.preventDefault(); setPlay(!playing); }
+  else if(k==="ArrowUp"){ e.preventDefault(); $("fast").onclick(); }
+  else if(k==="ArrowDown"){ e.preventDefault(); $("slow").onclick(); }
+  else if(k==="="||k==="+"){ $("fmax").onclick(); }
+  else if(k==="-"||k==="_"){ $("fmin").onclick(); }
+  else if(k==="ArrowRight"){ e.preventDefault(); goBlock(curBlock()+1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); goBlock(curBlock()-1); }
+  else if(/^[1-9]$/.test(k)){ goBlock(+k-1); }
+  else if(k==="0"){ goBlock(9); }
+  else if(k==="c"||k==="C"){ $("tcues").onclick(); }
+  else if(k==="m"||k==="M"){ $("tmir").onclick(); }
+  else if(k==="l"||k==="L"){ $("trail").onclick(); }
+  else if(k==="g"||k==="G"){ document.body.classList.toggle("noguide"); }
+  else if(k==="p"||k==="P"){ $("tpack").onclick(); }
+  else if(k==="Home"){ e.preventDefault(); setPlay(false); scrollTo({top:0}); }
+});
+</script>
+</body>
+</html>
