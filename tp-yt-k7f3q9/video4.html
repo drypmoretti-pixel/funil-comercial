@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter · Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#121A15; --line:#24332A; --ink:#F4F2EC; --dim:#8FA397;
+  --green:#12B85E; --green2:#0B7A3F; --amber:#F2B544; --blue:#6FB7FF; --pink:#FF7EB6; --violet:#B79CFF;
+  --fs:46px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* barra */
+#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(11,15,13,.94);border-bottom:1px solid var(--line);transition:opacity .3s}
+body.playing #bar{opacity:.08}
+body.playing #bar:hover{opacity:1}
+#bar .ttl{font-weight:800;font-size:15px;margin-right:auto}
+#bar .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;background:var(--bg2);white-space:nowrap}
+.btn:hover{border-color:var(--green)}
+.btn.on{background:var(--green2);border-color:var(--green)}
+#play{background:var(--green);color:#06120B;font-weight:800;border-color:var(--green);min-width:96px}
+.val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);min-width:58px;text-align:center}
+
+/* trilho de capítulos */
+#rail{position:fixed;left:0;top:64px;bottom:0;width:250px;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);
+  background:var(--bg);z-index:10;transition:transform .3s}
+body.playing #rail,body.norail #rail{transform:translateX(-100%)}
+#rail a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#rail a:hover{background:var(--bg2)}
+#rail a.cur{background:var(--bg2);box-shadow:inset 3px 0 0 var(--green)}
+#rail a span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+#rail .tot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+
+/* texto */
+#stage{padding:42vh 24px 70vh 274px;transition:padding .3s}
+body.playing #stage,body.norail #stage{padding-left:24px}
+#txt{max-width:1120px;margin:0 auto}
+body.mirror #txt{transform:scaleX(-1)}
+.blk{margin-bottom:12vh}
+.bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:2px solid var(--green);padding-top:18px;margin-bottom:28px}
+.bh .n{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:20px;font-weight:700}
+.bh h2{font-size:calc(var(--fs)*.62);font-weight:800;letter-spacing:-.5px}
+.bh .tm{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--dim);margin-left:auto}
+.goal{font-size:16px;color:var(--dim);margin:-14px 0 26px;font-style:italic}
+.say{font-size:var(--fs);line-height:1.42;font-weight:600;margin-bottom:.75em;letter-spacing:-.2px}
+.say em{font-style:normal;color:var(--green)}
+.say .p{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.4em;color:var(--amber);vertical-align:middle;
+  border:1px solid var(--amber);border-radius:6px;padding:0 6px;margin:0 4px}
+
+/* marcações */
+.cue{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;margin:0 0 22px;padding:12px 16px;border-radius:12px;
+  background:var(--bg2);border-left:4px solid var(--c,#666)}
+.cue b{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;padding-top:3px;color:var(--c);min-width:84px}
+.cue .src{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.cue .src a{color:var(--dim)}
+.cue .big{display:block;font-size:24px;font-weight:800;color:var(--ink)}
+.cue.tela{--c:var(--green)} .cue.dado{--c:var(--amber)} .cue.broll{--c:var(--blue)}
+.cue.lt{--c:var(--pink)} .cue.corte{--c:var(--violet)} .cue.cap{--c:#fff}
+body.nocues .cue{display:none}
+
+/* linha de leitura */
+#guide{position:fixed;left:0;right:0;top:38vh;height:calc(var(--fs)*1.5);pointer-events:none;z-index:5;
+  border-top:1px solid rgba(18,184,94,.35);border-bottom:1px solid rgba(18,184,94,.35);background:rgba(18,184,94,.05)}
+#guide:before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left-color:var(--green)}
+body.noguide #guide{display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--green);z-index:30;width:0}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:30vh;font-weight:800;color:var(--green);
+  background:rgba(11,15,13,.7);z-index:40}
+
+/* pacote */
+#pack{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.86);display:none;overflow:auto;padding:40px 16px}
+#pack.open{display:block}
+#pack .box{max-width:980px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
+#pack h3{font-size:22px;margin:30px 0 12px;color:var(--green)}
+#pack h3:first-of-type{margin-top:6px}
+#pack p,#pack li{font-size:16px;line-height:1.55;color:var(--ink)}
+#pack ol,#pack ul{padding-left:22px}
+#pack li{margin-bottom:6px}
+#pack .muted{color:var(--dim);font-size:14px}
+#pack pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+#pack table{width:100%;border-collapse:collapse;font-size:14px}
+#pack td,#pack th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+#pack th{color:var(--dim);font-weight:600}
+#pack a{color:var(--blue)}
+.hdr{display:flex;align-items:center;gap:12px}
+.hdr h2{font-size:26px;margin-right:auto}
+.copy{font-size:13px}
+.warn{border:1px solid var(--amber);background:rgba(242,181,68,.08);border-radius:12px;padding:14px 16px;margin-top:10px}
+
+@media (max-width:900px){
+  #rail{display:none} #stage{padding-left:16px;padding-right:16px}
+  :root{--fs:30px}
+  .cue{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="ttl">Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp<small id="dur"></small></div>
+  <button class="btn" id="play">▶ Rolar</button>
+  <button class="btn" id="slow" title="Mais devagar (↓)">−</button><span class="val" id="spd"></span><button class="btn" id="fast" title="Mais rápido (↑)">+</button>
+  <button class="btn" id="fmin" title="Fonte menor (-)">A−</button><span class="val" id="fsz"></span><button class="btn" id="fmax" title="Fonte maior (=)">A+</button>
+  <button class="btn on" id="tcues" title="Marcações de tela (C)">Marcações</button>
+  <button class="btn" id="tmir" title="Espelhar (M)">Espelho</button>
+  <button class="btn" id="trail" title="Capítulos (L)">Capítulos</button>
+  <button class="btn" id="tpack" title="Pacote de publicação (P)">Pacote</button>
+</div>
+
+<nav id="rail"></nav>
+<div id="guide"></div>
+<main id="stage"><div id="txt"></div></main>
+<div id="prog"></div>
+<div id="count"></div>
+
+<div id="pack"><div class="box">
+  <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
+
+  <h3>Títulos (escolha 1)</h3><ol><li>Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp  ← aprovado</li><li>R$ 4.800/Mês com 4 Clientes de Agente de IA no WhatsApp (alternativa A/B)</li><li>Quanto Cobrar por um Agente de IA no WhatsApp (R$ 1.200/Mês) (alternativa)</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><table id="fontes" style="display:none"></table><div class="warn"><b>Antes de gravar:</b> <b>Ganchos de abertura (escolha 1):</b> (A, recomendado) o cartão “Este mês R$ 4.800” igual à thumb + “Todo mês. Com quatro clientes e uma hora por dia”; (B) “Eu não cobraria menos de mil e duzentos por mês por um agente no WhatsApp. E vou te mostrar a conta”; (C) “Tem um erro que faz o cliente do seu agente de IA cancelar no segundo mês. E ele começa na reunião de venda”. <b>Thumb:</b> a aprovada (Igor, “1 HORA POR DIA”, cartão “Este mês R$ 4.800”) já bate com 4 × R$ 1.200; não precisa trocar o número. <b>Antes de gravar:</b> dizer se os R$ 4.800 e a 1 hora por dia são exemplo ou a sua operação real (hoje o selo diz <b>exemplo</b>); conferir se a divisão da hora em 4 blocos e o tempo do 1º mês batem com a sua rotina; preencher a garantia que você realmente oferece; completar o caso da seguradora em 1 frase; opcional: 1 caso seu de cliente barato que deu trabalho; a conta dos 30 contatos, o relatório e as conversas são <b>exemplo</b> (selo na tela); confirmar valor, link e lista da Start; seguir a regra de não falar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
+  <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
+</div></div>
+
+<script>
+const D = {};
+
+const R = [
+ {
+  "cap": "Prova e promessa",
+  "goal": "Cartão R$ 4.800 (exemplo rotulado, igual à thumb) + 1 hora por dia antes de 5 s. Autoridade real (+50 projetos, +30 mil leads). Promessa em 1 frase. Open loop: o erro que faz o cliente cancelar no 2º mês.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "CARTÃO NA TELA, igual à thumb: “ESTE MÊS · R$ 4.800” montando: 4 CLIENTES × R$ 1.200 = R$ 4.800 · relógio ao lado: “1 HORA POR DIA” · selo “EXEMPLO” <span class=\"fill\">[CONFIRMAR: é exemplo ou é a sua operação hoje? Se for real, trocar o selo por “dado próprio”]</span>"
+   ],
+   [
+    "s",
+    "Quatro mil e oitocentos reais. <em>Todo mês.</em> Com quatro clientes e mais ou menos <em>uma hora por dia</em> de trabalho."
+   ],
+   [
+    "s",
+    "Não é venda de uma vez só. É <em>mensalidade</em>: quatro empresas pagando <em>mil e duzentos por mês</em> por um agente de IA que atende no WhatsApp delas."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, corte seco"
+   ],
+   [
+    "s",
+    "Eu já entreguei mais de 50 projetos de IA, e uma IA de atendimento que eu montei já respondeu <em>mais de 30 mil leads</em>. Então isso aqui não é teoria."
+   ],
+   [
+    "s",
+    "Você vai ver o que o cliente paga todo mês, como chegar nos mil e duzentos sem gaguejar, e como tudo cabe em uma hora por dia."
+   ],
+   [
+    "s",
+    "E no fim, o erro que faz o cliente <em>cancelar no segundo mês</em>. Quase sempre ele começa numa frase que você falou na reunião de venda."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE FONTE · “80% dos problemas comuns de atendimento resolvidos por IA até 2029” · rodapé: Gartner, mar/2025 · selo “previsão”"
+   ],
+   [
+    "s",
+    "E o mercado está indo exatamente pra aí. O <em>Gartner</em> prevê que, até 2029, a IA vai resolver sozinha <em>oitenta por cento</em> dos problemas comuns de atendimento. É uma previsão, mas mostra a direção."
+   ]
+  ]
+ },
+ {
+  "cap": "Por que mensalidade vence projeto",
+  "goal": "Contraste projeto × recorrência com analogia vender a casa × alugar. A conta de R$ 4.800 como piso do mês. Implantação continua existindo. Transição pela pergunta do cliente.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · PROJETO × MENSALIDADE"
+   ],
+   [
+    "s",
+    "Quem começa a vender IA quase sempre vende <em>projeto</em>: monta, recebe, acabou. E no mês seguinte começa do zero, caçando cliente de novo."
+   ],
+   [
+    "c",
+    "tela",
+    "DOIS GRÁFICOS LADO A LADO · PROJETO: picos e vales, volta a zero todo mês · MENSALIDADE: escada subindo, cada degrau = 1 cliente (R$ 1.200 → R$ 2.400 → R$ 3.600 → R$ 4.800) · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Projeto é como <em>vender uma casa</em>: dinheiro bom, uma vez só. Mensalidade é como <em>alugar</em>: todo mês cai, e cada imóvel novo <em>soma</em> com os que você já tem. O quarto cliente não substitui o terceiro. Ele empilha."
+   ],
+   [
+    "s",
+    "Com quatro clientes a mil e duzentos você começa o mês com <em>quatro mil e oitocentos</em> entrando, antes de vender qualquer coisa. E aí você para de aceitar qualquer cliente por desespero."
+   ],
+   [
+    "s",
+    "E não, você não abre mão da implantação. Nos meus projetos ela fica entre <em>cinco e dez mil</em>. A mensalidade é o que vem <em>depois</em>, e é ela que constrói o seu mês."
+   ],
+   [
+    "s",
+    "Só que aí o cliente te pergunta: “mil e duzentos por mês… <em>pelo quê?</em>”. Se você não tiver essa resposta na ponta da língua, ele cancela."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE FONTE · “+5% de retenção = de +25% a +95% de lucro nos casos estudados” · rodapé: Reichheld e Sasser, HBR 1990 · selo “exemplo clássico”"
+   ],
+   [
+    "s",
+    "Isso não é só opinião minha. Um estudo clássico da <em>Harvard Business Review</em>, de 1990, mostrou que reter <em>cinco por cento</em> mais clientes aumentou o lucro das empresas estudadas entre <em>vinte e cinco e noventa e cinco por cento</em>. Cliente que fica vale muito mais."
+   ]
+  ]
+ },
+ {
+  "cap": "O que a mensalidade cobre",
+  "goal": "Quatro entregas concretas que justificam o valor (monitorar, ajustar respostas, relatório mensal, suporte), relatório de exemplo rotulado e analogia do jardineiro.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · O QUE O CLIENTE PAGA TODO MÊS"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · 4 ITENS acendendo: MONITORAR · AJUSTAR RESPOSTAS · RELATÓRIO MENSAL · SUPORTE"
+   ],
+   [
+    "s",
+    "São quatro coisas. <em>Um: monitorar.</em> Eu leio as conversas e vejo onde a IA travou, onde alguém ficou sem resposta."
+   ],
+   [
+    "s",
+    "<em>Dois: ajustar as respostas.</em> Mudou o preço, entrou produto novo, apareceu uma pergunta que ninguém previu: eu atualizo. Agente que ninguém mexe envelhece rápido."
+   ],
+   [
+    "s",
+    "<em>Três: o relatório do mês.</em> Quantas conversas, quantas chegaram fora do horário, quantas passaram pro time. É isso que faz o dono enxergar o valor sem abrir o WhatsApp."
+   ],
+   [
+    "c",
+    "tela",
+    "RELATÓRIO DE UMA PÁGINA NA TELA · CONVERSAS NO MÊS 412 · FORA DO HORÁRIO 37% · PASSADAS PRO TIME 58 · TEMPO DE RESPOSTA: SEGUNDOS · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "<em>Quatro: suporte.</em> Deu problema, ele tem pra quem chamar."
+   ],
+   [
+    "s",
+    "Pensa num <em>jardineiro</em>. Ninguém paga o jardineiro pra plantar uma vez. Paga pra ele voltar toda semana e o jardim continuar bonito. O agente é o jardim. A mensalidade é você voltando."
+   ]
+  ]
+ },
+ {
+  "cap": "Quanto cobrar · a conta da dor",
+  "goal": "Preço pela dor, não pelo custo: perguntas da reunião e a conta feita pelo cliente (leads fora do horário × ticket), exemplo rotulado. Por que R$ 1.200 é o mínimo e R$ 800 é baixo (cliente barato dá trabalho e não valoriza).",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · QUANTO COBRAR · A CONTA DA DOR"
+   ],
+   [
+    "s",
+    "Agora, por que mil e duzentos, e não oitocentos? Porque preço não sai da sua planilha de custo. Sai da <em>dor do cliente</em>."
+   ],
+   [
+    "s",
+    "Na reunião eu pergunto: “quantas mensagens chegam à noite e no fim de semana?”. “Quanto tempo elas esperam?”. E: “quanto vale um cliente pra vocês?”."
+   ],
+   [
+    "c",
+    "tela",
+    "A CONTA NA TELA, pelo cliente, linha por linha: 30 CONTATOS/MÊS FORA DO HORÁRIO · SE 1 EM CADA 10 FECHASSE = 3 VENDAS · TICKET R$ 2.000 = R$ 6.000/MÊS INDO PRO CONCORRENTE · do lado, pequeno: MENSALIDADE R$ 1.200 · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Digamos: trinta pessoas por mês mandam mensagem fora do horário e ninguém responde. Se só <em>três</em> fechassem, com ticket de dois mil, são <em>seis mil reais por mês</em> indo pro concorrente que respondeu primeiro."
+   ],
+   [
+    "s",
+    "Do lado de seis mil, mil e duzentos <em>é barato</em>. E quem fez a conta foi ele, não eu."
+   ],
+   [
+    "c",
+    "lt",
+    "POR QUE NÃO COBRAR R$ 800"
+   ],
+   [
+    "s",
+    "E por que não cobrar barato pra fechar mais fácil? Porque <em>cliente barato é o que mais dá trabalho</em>. Ele não valoriza, chama por qualquer coisa e é o primeiro a cancelar. <span class=\"fill\">[OPCIONAL · 1 frase de um caso seu que confirma isso, sem citar nome]</span>"
+   ],
+   [
+    "s",
+    "Faz a conta do seu lado: quatro clientes a oitocentos são três mil e duzentos, com <em>o mesmo trabalho</em>. Por isso eu recomendo <em>no mínimo mil e duzentos</em>. E quando a dor é maior, cobra mais."
+   ]
+  ]
+ },
+ {
+  "cap": "Virada e like",
+  "goal": "Reinício de atenção na metade, like e inscrição com motivo, reforço do open loop do cancelamento.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · plano mais próximo, zoom lento"
+   ],
+   [
+    "s",
+    "Você já tem o preço. Agora falta o cliente dizer <em>sim</em>, e você saber <em>até onde</em> o agente vai."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · botão de LIKE pulsando e INSCREVER-SE virando “Inscrito” · discreto, 3 s"
+   ],
+   [
+    "s",
+    "Rapidinho: se está valendo, deixa o <em>like</em> e <em>se inscreve</em>. É o que leva esse vídeo pra mais gente que quer viver de agente de IA."
+   ],
+   [
+    "s",
+    "E fica, porque o erro que faz o cliente <em>cancelar no segundo mês</em> vem logo ali."
+   ]
+  ]
+ },
+ {
+  "cap": "Como vender · SPIN e garantia",
+  "goal": "Demanda vem do conteúdo (Igor nunca fez prospecção ativa), reunião consultiva com SPIN aplicado ao atendimento e garantia no lugar de desconto (exemplo rotulado, garantia real em campo amarelo).",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · COMO VENDER · SPIN + GARANTIA"
+   ],
+   [
+    "s",
+    "Eu nunca fiz prospecção ativa. Os clientes chegam pelo conteúdo no LinkedIn, por um material que fala da dor deles. Quando a reunião começa, a pessoa <em>já quer resolver</em>. Eu pergunto, não convenço."
+   ],
+   [
+    "s",
+    "No SPIN fica assim. <em>Situação:</em> como é o atendimento hoje? <em>Problema:</em> o que acontece com a mensagem que chega às dez da noite? <em>Implicação:</em> quanto isso custa por mês, aquela conta. <em>Necessidade:</em> “se toda mensagem fosse respondida em segundos, o que mudava pra você?”"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · GARANTIA, exemplo: “Se em 30 dias o agente não responder [X]% das mensagens fora do horário, você não paga a mensalidade seguinte” · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "E pra tirar o medo do outro lado, <em>garantia</em>. Por exemplo: “se em trinta dias o agente não responder um percentual combinado das mensagens fora do horário, você não paga a mensalidade seguinte”. <span class=\"fill\">[CONFIRMAR: qual garantia você oferece de verdade; trocar o texto se for outra]</span>"
+   ],
+   [
+    "s",
+    "Repara que eu não dou desconto. Desconto diz “isso vale menos”. Garantia diz “<em>eu confio no que eu entrego</em>”."
+   ]
+  ]
+ },
+ {
+  "cap": "Os limites do agente · 4 perguntas",
+  "goal": "Quatro perguntas que definem o que o agente atende e quando passa para humano, conversa de exemplo do desconto, analogia da recepcionista e o caso real da seguradora (em campo amarelo).",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · ATÉ ONDE O AGENTE VAI · 4 PERGUNTAS"
+   ],
+   [
+    "s",
+    "Antes de entregar, eu fecho com o cliente <em>quatro perguntas</em>. São elas que definem até onde a IA vai."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · 4 PERGUNTAS: 1 O QUE ELE RESPONDE SOZINHO? · 2 O QUE ELE NUNCA PROMETE? · 3 QUANDO PASSA PRA UMA PESSOA? · 4 QUEM ATENDE, E EM QUANTO TEMPO?"
+   ],
+   [
+    "s",
+    "<em>Um:</em> o que ele responde sozinho. Horário, endereço, como funciona, faixa de preço, agendamento."
+   ],
+   [
+    "s",
+    "<em>Dois:</em> o que ele <em>nunca</em> promete. Desconto, prazo fora do padrão, qualquer coisa que só o dono pode decidir."
+   ],
+   [
+    "s",
+    "<em>Três:</em> quando ele <em>passa pra uma pessoa</em>. Cliente irritado, pergunta fora do combinado, alguém pronto pra fechar."
+   ],
+   [
+    "s",
+    "<em>Quatro:</em> <em>quem atende</em> quando ele passa, e em quanto tempo. Se a IA passa e ninguém pega, ela fez o trabalho dela e o cliente perdeu do mesmo jeito."
+   ],
+   [
+    "c",
+    "tela",
+    "CONVERSA DE WHATSAPP NA TELA · selo “EXEMPLO” · Lead: “Faz por 500 se eu fechar hoje?” → IA: “Essa condição quem decide é a Ana, do nosso time. Já estou chamando ela aqui, tá? Ela te responde em poucos minutos.”"
+   ],
+   [
+    "s",
+    "Olha: a pessoa pede desconto. A IA não inventa preço. Ela <em>chama uma pessoa</em> e avisa o lead do que vai acontecer."
+   ],
+   [
+    "s",
+    "É a <em>recepcionista boa</em> da clínica: sabe tudo do lugar, mas não dá diagnóstico. Chama o médico. No agente que eu montei pra uma seguradora, foi exatamente assim: <span class=\"fill\">[o que ele resolvia sozinho e o que ia pra pessoa · Igor completa em 1 frase]</span>."
+   ]
+  ]
+ },
+ {
+  "cap": "A rotina de 1 hora por dia",
+  "goal": "Como 4 clientes cabem em ~1 hora por dia, em 4 blocos, sem passo a passo técnico. Divisão em campo amarelo para o Igor confirmar com a operação real.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · 1 HORA POR DIA · 4 BLOCOS"
+   ],
+   [
+    "c",
+    "tela",
+    "RELÓGIO DIVIDIDO EM 4 FATIAS acendendo: 20 MIN LER CONVERSAS · 15 MIN AJUSTAR · 15 MIN FALAR COM OS CLIENTES · 10 MIN ANOTAR PRO RELATÓRIO <span class=\"fill\">[CONFIRMAR: a divisão bate com a sua operação real?]</span>"
+   ],
+   [
+    "s",
+    "E como quatro clientes cabem em uma hora por dia? Eu divido em <em>quatro blocos</em>."
+   ],
+   [
+    "s",
+    "<em>Vinte minutos lendo conversas.</em> Não todas: as que travaram e as que passaram pro time."
+   ],
+   [
+    "s",
+    "<em>Quinze minutos ajustando.</em> A resposta que saiu torta, a pergunta nova que apareceu."
+   ],
+   [
+    "s",
+    "<em>Quinze minutos com os clientes.</em> Tirar dúvida, avisar o que mudou."
+   ],
+   [
+    "s",
+    "<em>Dez minutos anotando</em> o que vai pro relatório. Quando chega o fim do mês, metade já está escrita."
+   ],
+   [
+    "s",
+    "Repara que nenhum bloco é “ficar respondendo lead”. Quem responde é a IA. <em>Você cuida dela.</em> Sendo honesto: o primeiro mês de cada cliente pede mais tempo. Depois, é isso. <span class=\"fill\">[CONFIRMAR com a sua experiência: quanto tempo leva o 1º mês]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "O erro que faz o cliente cancelar",
+  "goal": "Fecha o open loop: prometer que a IA 'faz tudo' sem regra de passagem para humano. Cena hipotética do cancelamento, o que vender no lugar e dica de pôr as 4 perguntas na proposta.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom de alerta"
+   ],
+   [
+    "s",
+    "Agora o erro que eu te prometi. Na reunião, empolgado, você fala: “a IA <em>faz tudo</em>, você nem vai precisar mais de atendente”."
+   ],
+   [
+    "c",
+    "tela",
+    "CENA · celular às 23h, conversa com um cliente irritado e a IA respondendo do jeito dela, ninguém chamado · aparece o carimbo vermelho “CANCELADO” · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Aí, no segundo mês, chega um cliente bravo. A IA responde do jeito dela, ninguém do time é chamado, e o dono lê aquela conversa às onze da noite. <em>Cancelou.</em>"
+   ],
+   [
+    "s",
+    "Prometer que faz tudo é fazer uma <em>dívida</em>. O cliente compra o tudo, e vai te cobrar o tudo. Eu vendo o contrário: a IA responde <em>na hora</em> o que é simples, e passa pra uma pessoa o que é delicado, com <em>regra de passagem</em> escrita e combinada antes."
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · as 4 perguntas vão na proposta"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> coloca as quatro perguntas <em>dentro da proposta</em>. Quando o cliente assina, ele sabe o que a IA faz e o que ela não faz. Ninguém cancela por uma surpresa que estava escrita."
+   ]
+  ]
+ },
+ {
+  "cap": "Demanda Start e ponte",
+  "goal": "Bloco forte da Demanda Start ligado ao vídeo (preço, conta da dor, 4 perguntas, relatório), R$ 50/mês, conta de valor com R$ 1.200 (24 meses). Ponte para o vídeo 5 (CRM de R$ 5.000). Sem recapitular.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom pessoal, sem música por 2 s"
+   ],
+   [
+    "s",
+    "Se você quer chegar nos seus primeiros quatro clientes, o atalho é <em>não fazer sozinho</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "3 CARDS entrando um a um · NÃO SABE QUANTO COBRAR · NÃO SABE CONDUZIR A REUNIÃO · SEM PRA QUEM PERGUNTAR"
+   ],
+   [
+    "s",
+    "A maioria trava em três lugares: não sabe <em>quanto cobrar</em>, não sabe <em>conduzir a reunião</em>, ou empaca na entrega e <em>não tem pra quem perguntar</em>."
+   ],
+   [
+    "s",
+    "Foi pra isso que eu criei a <em>Demanda Start</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · logo Demanda Start (azul) + 6 itens: COMUNIDADE · AULAS · DIRECIONAMENTO · AGENTES · SKILLS · MATERIAIS <span class=\"fill\">[logo e cores da Start]</span>"
+   ],
+   [
+    "s",
+    "Tem <em>comunidade</em> pra te destravar, <em>aulas</em> de como criar, vender e entregar agente de IA, e o meu <em>direcionamento</em> em cada fase. E o que dá pra copiar: os <em>agentes</em>, as <em>skills</em> e os <em>materiais</em>, como as quatro perguntas de limite, a conta da dor e o modelo de relatório do mês. <span class=\"fill\">[CONFIRMAR o que existe hoje na Start]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "CONTA NA TELA · UM CLIENTE · R$ 1.200 / MÊS ÷ R$ 50 = 24 MESES DE START PAGOS · número 24 em destaque"
+   ],
+   [
+    "s",
+    "São <em>cinquenta reais por mês</em>. Um cliente só, a mil e duzentos, paga <em>dois anos</em> de Start. O link está na descrição. <span class=\"fill\">[CONFIRMAR valor, link e se pode cancelar quando quiser]</span>"
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, ritmo mais rápido"
+   ],
+   [
+    "s",
+    "Agente vendido, cliente pagando todo mês. Agora imagina vender, além do agente, um <em>sistema</em> que o cliente abre todo dia. No próximo vídeo eu te mostro o CRM que eu criei com o Claude e que dá pra vender por <em>cinco mil reais</em>. Clica aqui."
+   ],
+   [
+    "c",
+    "tela",
+    "END CARD · vídeo 5 na tela por 15 s · <span class=\"fill\">[link: “Criei um CRM com Claude Que Dá pra Vender por R$ 5.000”]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "Fontes e referências",
+  "goal": "Não é fala. Dados com fonte para cards na tela e links na descrição. Conferir antes de publicar.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "FONTE · Reichheld e Sasser, “Zero Defections”, Harvard Business Review, 1990 (Bain): reter 5% a mais de clientes aumentou o lucro de 25% a 95% nos casos estudados (banco, corretora de seguros, oficina). Exemplo forte, não regra universal. https://media.bain.com/Images/BB_Prescription_cutting_costs.pdf"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · Gartner (mar/2025): PREVISÃO de que a IA agêntica resolverá sozinha 80% dos problemas comuns de atendimento até 2029, com 30% menos custo operacional. É previsão, não resultado medido. https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290"
+   ]
+  ]
+ }
+];
+
+const WPM = 155;
+const strip = h => h.replace(/<[^>]+>/g,"");
+const words = h => strip(h).trim().split(/\s+/).filter(Boolean).length;
+const fmt = s => { s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+let acc = 0; const starts = [];
+R.forEach(b => { b.w = b.it.filter(i=>i[0]==="s").reduce((a,i)=>a+words(i[1]),0); b.sec = b.w/WPM*60; starts.push(acc); acc += b.sec; });
+const total = acc;
+
+// texto
+const txt = document.getElementById("txt");
+txt.innerHTML = R.map((b,i)=>{
+  const body = b.it.map(it=>{
+    if(it[0]==="s") return `<p class="say">${it[1]}</p>`;
+    if(it[0]==="d"){ const d=D[it[1]]; return `<div class="cue dado"><b>DADO ${it[1]}</b><div><span class="big">${d.big}</span>${d.sub}<span class="src">Fonte: ${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.fonte}</a>`:d.fonte}</span></div></div>`; }
+    const lab = {tela:"TELA",broll:"GRAVAÇÃO",lt:"LEGENDA",corte:"EDIÇÃO",cap:"CAPÍTULO"}[it[1]];
+    return `<div class="cue ${it[1]}"><b>${lab}</b><div>${it[2]}</div></div>`;
+  }).join("");
+  return `<section class="blk" id="b${i}"><div class="bh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${b.cap}</h2><span class="tm">${fmt(starts[i])} · ~${Math.round(b.sec)}s</span></div><p class="goal">${b.goal}</p>${body}</section>`;
+}).join("");
+
+// trilho
+const rail = document.getElementById("rail");
+rail.innerHTML = R.map((b,i)=>`<a href="#b${i}" data-i="${i}"><span>${String(i+1).padStart(2,"0")} · ${fmt(starts[i])}</span>${b.cap}</a>`).join("")
+  + `<div class="tot">Fala total ≈ ${fmt(total)} a ${WPM} palavras/min<br>${R.reduce((a,b)=>a+b.w,0)} palavras</div>`;
+rail.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a)return; e.preventDefault(); goBlock(+a.dataset.i);});
+document.getElementById("dur").textContent = `${R.length} capítulos · fala ≈ ${fmt(total)} · edição final ≈ ${fmt(total*1.08)}`;
+
+// pacote: descrição, fixado, fontes
+const SKILL="https://demandainfinita.com/skill/", CAL="https://cal.com/igor-miguel/demanda-infinita";
+const chapters = R.map((b,i)=>`${i===0?"00:00":fmt(starts[i]).padStart(5,"0")} ${b.cap}`).join("\n");
+const fontes = Object.entries(D).filter(([,d])=>d.url).map(([,d])=>`• ${d.big} — ${d.fonte}: ${d.url}`).join("\n");
+document.getElementById("desc").textContent =
+`Quanto cobrar por um agente de IA de atendimento no WhatsApp? Neste vídeo eu mostro por que eu recomendo no mínimo R$ 1.200 por mês, a conta de 4 clientes × R$ 1.200 = R$ 4.800/mês de recorrência, o que a mensalidade cobre (monitorar, ajustar respostas, relatório mensal e suporte), como precificar pela dor do cliente, como vender com SPIN Selling e garantia, as 4 perguntas que definem quando o agente passa para uma pessoa e a rotina de 1 hora por dia.
+
+▶ PRÓXIMO PASSO: Criei um CRM com Claude Que Dá pra Vender por R$ 5.000 → [link do vídeo 5]
+◀ VÍDEO ANTERIOR: O Agente de IA Mais Fácil de Vender em 2027 (Reativação) → [link do vídeo 3]
+
+📅 Quer isso rodando no seu negócio? https://cal.com/igor-miguel/demanda-infinita
+🚀 DEMANDA START · comunidade com aulas, direcionamento, agentes, skills e materiais para criar, vender e entregar agentes de IA · R$ 50/mês → [link da Demanda Start]
+
+#IA #AgentesDeIA #WhatsApp #AtendimentoComIA #VendaConsultiva
+
+📚 FONTES
+• Reichheld e Sasser, “Zero Defections”, Harvard Business Review, 1990 (Bain): reter 5% a mais de clientes aumentou o lucro de 25% a 95% nos casos estudados (banco, corretora de seguros, oficina). Exemplo forte, não regra universal. https://media.bain.com/Images/BB_Prescription_cutting_costs.pdf
+• Gartner (mar/2025): PREVISÃO de que a IA agêntica resolverá sozinha 80% dos problemas comuns de atendimento até 2029, com 30% menos custo operacional. É previsão, não resultado medido. https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290
+
+CAPÍTULOS
+${chapters}`;
+document.getElementById("pin").textContent = `Quer montar o seu com ajuda? demandainfinita.com`;
+const ft = document.getElementById("fontes");
+Object.entries(D).forEach(([k,d])=>{ const tr=document.createElement("tr"); tr.innerHTML=`<td>${k}</td><td><b>${esc(d.big)}</b><br><span class="muted">${esc(d.sub)}</span></td><td>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.fonte)}</a>`:esc(d.fonte)}</td>`; ft.appendChild(tr); });
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500);}).catch(()=>{
+    const r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+}));
+
+// estado
+const store = { get(k,d){ try{const v=localStorage.getItem("tp_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem("tp_"+k,JSON.stringify(v));}catch(e){} } };
+let speed = store.get("speed",60), fs = store.get("fs",innerWidth<900?30:46);
+let playing=false, last=0, carry=0;
+const $ = id=>document.getElementById(id);
+function applyFs(){ document.documentElement.style.setProperty("--fs",fs+"px"); $("fsz").textContent=fs+"px"; store.set("fs",fs); }
+function applySpd(){ $("spd").textContent=speed+" px/s"; store.set("speed",speed); }
+function toggle(cls,btn,key,force){ const on = force!==undefined?force:!document.body.classList.contains(cls); document.body.classList.toggle(cls,on); store.set(key,on); return on; }
+applyFs(); applySpd();
+if(store.get("nocues",false)) { document.body.classList.add("nocues"); }
+if(store.get("mirror",false)) document.body.classList.add("mirror");
+if(store.get("norail",false)) document.body.classList.add("norail");
+const sync=()=>{ $("tcues").classList.toggle("on",!document.body.classList.contains("nocues")); $("tmir").classList.toggle("on",document.body.classList.contains("mirror")); $("trail").classList.toggle("on",!document.body.classList.contains("norail")); };
+sync();
+
+function loop(t){
+  if(!playing) return;
+  const dt = last? (t-last)/1000 : 0; last=t;
+  carry += speed*dt; const px = Math.floor(carry);
+  if(px){ scrollBy(0,px); carry-=px; }
+  if(innerHeight+scrollY >= document.body.scrollHeight-2){ setPlay(false); return; }
+  requestAnimationFrame(loop);
+}
+let counting=false;
+function setPlay(p){
+  if(p && !playing && !counting && store.get("countdown",true)){
+    counting=true; const c=$("count"); let n=3; c.style.display="flex"; c.textContent=n;
+    const iv=setInterval(()=>{ n--; if(n>0){c.textContent=n;} else { clearInterval(iv); c.style.display="none"; counting=false; store.set("countdown",false); setPlay(true); } },700);
+    return;
+  }
+  playing=p; document.body.classList.toggle("playing",p); $("play").textContent=p?"❚❚ Pausar":"▶ Rolar";
+  if(p){ last=0; carry=0; requestAnimationFrame(loop); } else { store.set("countdown",true); }
+}
+function goBlock(i){ i=Math.max(0,Math.min(R.length-1,i)); const el=$("b"+i); const y=el.getBoundingClientRect().top+scrollY-innerHeight*.30; scrollTo({top:y}); }
+function curBlock(){ const line=innerHeight*.40; let c=0; R.forEach((b,i)=>{ if($("b"+i).getBoundingClientRect().top<=line) c=i; }); return c; }
+addEventListener("scroll",()=>{
+  const h=document.body.scrollHeight-innerHeight; $("prog").style.width=(h>0?scrollY/h*100:0)+"%";
+  const c=curBlock(); rail.querySelectorAll("a").forEach((a,i)=>a.classList.toggle("cur",i===c));
+},{passive:true});
+
+$("play").onclick=()=>setPlay(!playing);
+$("fast").onclick=()=>{speed=Math.min(400,speed+10);applySpd();};
+$("slow").onclick=()=>{speed=Math.max(10,speed-10);applySpd();};
+$("fmax").onclick=()=>{fs=Math.min(110,fs+4);applyFs();};
+$("fmin").onclick=()=>{fs=Math.max(20,fs-4);applyFs();};
+$("tcues").onclick=()=>{toggle("nocues",null,"nocues");sync();};
+$("tmir").onclick=()=>{toggle("mirror",null,"mirror");sync();};
+$("trail").onclick=()=>{toggle("norail",null,"norail");sync();};
+$("tpack").onclick=()=>{setPlay(false);$("pack").classList.add("open");};
+$("cpack").onclick=()=>$("pack").classList.remove("open");
+$("pack").addEventListener("click",e=>{ if(e.target.id==="pack") $("pack").classList.remove("open"); });
+
+addEventListener("keydown",e=>{
+  if($("pack").classList.contains("open")){ if(e.key==="Escape"||e.key==="p"||e.key==="P") $("pack").classList.remove("open"); return; }
+  const k=e.key;
+  if(k===" "){ e.preventDefault(); setPlay(!playing); }
+  else if(k==="ArrowUp"){ e.preventDefault(); $("fast").onclick(); }
+  else if(k==="ArrowDown"){ e.preventDefault(); $("slow").onclick(); }
+  else if(k==="="||k==="+"){ $("fmax").onclick(); }
+  else if(k==="-"||k==="_"){ $("fmin").onclick(); }
+  else if(k==="ArrowRight"){ e.preventDefault(); goBlock(curBlock()+1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); goBlock(curBlock()-1); }
+  else if(/^[1-9]$/.test(k)){ goBlock(+k-1); }
+  else if(k==="0"){ goBlock(9); }
+  else if(k==="c"||k==="C"){ $("tcues").onclick(); }
+  else if(k==="m"||k==="M"){ $("tmir").onclick(); }
+  else if(k==="l"||k==="L"){ $("trail").onclick(); }
+  else if(k==="g"||k==="G"){ document.body.classList.toggle("noguide"); }
+  else if(k==="p"||k==="P"){ $("tpack").onclick(); }
+  else if(k==="Home"){ e.preventDefault(); setPlay(false); scrollTo({top:0}); }
+});
+</script>
+</body>
+</html>
