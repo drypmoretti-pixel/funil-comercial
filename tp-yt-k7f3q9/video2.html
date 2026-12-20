@@ -126,7 +126,7 @@ body.noguide #guide{display:none}
 <div id="pack"><div class="box">
   <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
 
-  <h3>Títulos (escolha 1)</h3><ol><li>Se Eu Começasse do Zero em 2027, Venderia IA Assim  ← aprovado</li><li>Fiz +50 Projetos de IA: Como Fechar o 1º Cliente em 2027 (alternativa A/B)</li><li>Como Fechar Seu 1º Cliente de IA em 2027 (Sem Experiência) (alternativa)</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><table id="fontes" style="display:none"></table><div class="warn"><b>Antes de gravar:</b> <b>Ganchos de abertura (escolha 1):</b> (A, recomendado) 5 itens em staccato + “se eu apagasse tudo e começasse do zero”; (B) “O primeiro cliente de IA não é difícil por causa da tecnologia. É por causa disto”; (C) “Sem portfólio, sem cliente, sem seguidor: é assim que eu começaria”. <b>Antes de gravar:</b> preencher os campos amarelos (nichos, tempo de montar o agente, preço do piloto); “se eu começasse do zero” é hipotético: não contar história de primeiro cliente que você não viveu; confirmar valor, link e lista da Start; seguir a regra de não falar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
+  <h3>Títulos (escolha 1)</h3><ol><li>Se Eu Começasse do Zero em 2027, Venderia IA Assim  ← aprovado</li><li>Fiz +50 Projetos de IA: Como Fechar o 1º Cliente em 2027 (alternativa A/B)</li><li>Como Fechar Seu 1º Cliente de IA em 2027 (Sem Experiência) (alternativa)</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><table id="fontes" style="display:none"></table><div class="warn"><b>Antes de gravar:</b> <b>Ganchos de abertura (escolha 1):</b> (A, recomendado) a conta de R$ 50 mil na tela + “o cliente fala o número sozinho”; (B) “Eu nunca fiz prospecção ativa e já entreguei +50 projetos de IA. Esse é o caminho”; (C) “Quase todo mundo vende IA do jeito mais difícil. Sair oferecendo”. <b>Antes de gravar:</b> a conta (ticket R$ 5.000 × 10 oportunidades = R$ 50 mil) é <b>exemplo</b> e a tela precisa dizer “exemplo”; preencher os campos amarelos (nichos, sua opinião/experiência com tráfego pago, tempo até as primeiras reuniões, sua garantia real); “se eu começasse do zero” é hipotético; confirmar valor, link e lista da Start; seguir a regra de não falar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
   <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
 </div></div>
 
@@ -136,16 +136,20 @@ const D = {};
 const R = [
  {
   "cap": "Prova e promessa",
-  "goal": "Prova antes de 5 s, promessa em 1 frase, autoridade em 1 linha e open loop (o passo 3 é o que ninguém faz e é o que fecha). Sem saudação. É um “se eu começasse do zero”: hipotético, nada de história de primeiro cliente que não aconteceu.",
+  "goal": "Prova antes de 5 s: a conta de R$ 50 mil na tela. Promessa: a construção completa do negócio, sem sair vendendo como qualquer um. Open loop: como fazer o próprio cliente dizer o número. Hipotético (“se eu começasse do zero”), sem história de primeiro cliente.",
   "it": [
    [
     "c",
     "tela",
-    "TELA PRETA, 5 itens aparecendo em staccato, 1 por vez, grandes: 1 NICHO · 2 LISTA · 3 DIAGNÓSTICO · 4 PILOTO · 5 PROPOSTA"
+    "CONTA GIGANTE, número por número: TICKET R$ 5.000 × 10 OPORTUNIDADES PERDIDAS = R$ 50.000 POR MÊS · selo pequeno “EXEMPLO”"
    ],
    [
     "s",
-    "Se eu apagasse tudo hoje e começasse do zero em 2027, sem portfólio, sem cliente e sem seguidor, eu fecharia o primeiro cliente de IA com <em>cinco passos</em>."
+    "Cinquenta mil reais por mês. Parados. <em>Dentro de uma empresa que nem sabe que perde esse dinheiro</em>."
+   ],
+   [
+    "s",
+    "E o jeito de vender IA pra essa empresa <em>não é sair oferecendo</em>. É fazer ela mesma chegar nesse número."
    ],
    [
     "c",
@@ -154,162 +158,136 @@ const R = [
    ],
    [
     "s",
-    "Eu já entreguei <em>mais de 50 projetos de IA</em> pra empresas. E o que eu aprendi é que o primeiro cliente <em>não é difícil por causa da tecnologia</em>."
+    "Eu já entreguei <em>mais de 50 projetos de IA</em>, e eu nunca saí ligando pra empresa desconhecida. Se eu começasse do zero em 2027, eu montaria <em>uma construção de seis etapas</em>, do conteúdo até a proposta."
+   ],
+   [
+    "c",
+    "tela",
+    "LINHA DE 6 ETAPAS apagadas: CONTEÚDO → ISCA → REUNIÃO → CONTA → OFERTA → GARANTIA"
    ],
    [
     "s",
-    "Neste vídeo eu te mostro os cinco passos, na ordem, e o <em>passo três</em>, que quase ninguém faz e que é o que fecha a venda."
-   ],
-   [
-    "s",
-    "E no final eu te falo do erro que faria eu <em>perder o cliente</em> mesmo com a IA funcionando. Vamos."
+    "No fim, você vai saber <em>exatamente o que perguntar</em> pro cliente dizer esse número sozinho. E eu te mostro por que prospecção ativa não é o caminho que eu escolheria. Vamos."
    ]
   ]
  },
  {
-  "cap": "Passo 1 · Um agente, um tipo de empresa",
-  "goal": "Foco. Analogia do canivete suíço. Escolher o agente mais fácil (reativação) e um tipo de empresa.",
+  "cap": "Um agente, um tipo de empresa",
+  "goal": "Foco curto (40 s). Canivete suíço. Reativação como primeiro agente.",
   "it": [
    [
     "c",
     "lt",
-    "LEGENDA · PASSO 1 · ESCOLHA UM AGENTE E UM TIPO DE EMPRESA"
+    "LEGENDA · ETAPA 0 · ESCOLHA UM AGENTE E UM TIPO DE EMPRESA"
    ],
    [
     "s",
-    "Passo um: <em>escolhe um agente e um tipo de empresa</em>. Só um."
+    "Antes de tudo: escolhe <em>um agente e um tipo de empresa</em>. Só um."
    ],
    [
     "s",
-    "Quem tenta vender “IA pra qualquer empresa” vira um <em>canivete suíço</em>: faz tudo, e ninguém lembra de você pra nada."
+    "Quem vende “IA pra qualquer um” vira um <em>canivete suíço</em>: faz tudo e ninguém lembra de você pra nada."
    ],
    [
     "c",
     "tela",
-    "ANIMAÇÃO · canivete suíço aberto, com 10 lâminas, esmaecendo; ao lado, uma faca única, nítida, com brilho"
+    "ANIMAÇÃO · canivete suíço com 10 lâminas esmaecendo; uma faca única, nítida, brilhando"
    ],
    [
     "s",
-    "O agente eu começaria pela <em>reativação de leads</em>. É o mais fácil de explicar: “você tem gente parada na sua base, eu faço eles voltarem”."
-   ],
-   [
-    "s",
-    "E o tipo de empresa: um que <em>vive de WhatsApp e de lista de cliente</em>. Clínica, imobiliária, escola, concessionária. <span class=\"fill\">[trocar pelos nichos em que você tem mais experiência]</span>"
-   ],
-   [
-    "c",
-    "lt",
-    "DICA PROFISSIONAL · pense em quem já tem a lista"
-   ],
-   [
-    "s",
-    "<em>Dica profissional:</em> escolhe quem <em>já tem</em> uma base de contatos. Se a empresa não tem lista, não tem o que reativar, e você vai ter que vender outra coisa."
+    "Eu começaria pela <em>reativação de leads</em>, num tipo de empresa que vive de WhatsApp e de lista de cliente: clínica, imobiliária, escola, concessionária. <span class=\"fill\">[trocar pelos nichos em que você tem mais experiência]</span>"
    ]
   ]
  },
  {
-  "cap": "Passo 2 · Lista de 30 empresas",
-  "goal": "Ação concreta, sem sofisticação. Onde achar (Maps, Instagram, LinkedIn, indicação). Analogia do pescador de rede.",
+  "cap": "Como gerar demanda: 3 caminhos",
+  "goal": "Explicar prospecção ativa, tráfego pago e o Método Demanda Infinita (conteúdo + isca de dor), cada um com como funciona, prós e contras, com honestidade: nunca fez prospecção ativa. Veredito dele.",
   "it": [
    [
     "c",
     "lt",
-    "LEGENDA · PASSO 2 · LISTA DE 30 EMPRESAS"
+    "LEGENDA · ETAPA 1 · COMO GERAR DEMANDA · 3 CAMINHOS"
    ],
    [
     "s",
-    "Passo dois: monta uma <em>lista de trinta empresas</em> daquele tipo. Trinta, não trezentas."
+    "Etapa um: <em>de onde vem o cliente</em>? Existem três caminhos, e eu vou ser honesto com os três."
    ],
    [
     "c",
     "tela",
-    "ANIMAÇÃO · mapa de uma cidade com 30 pinos acendendo um a um; planilha simples ao lado com nome, telefone e responsável"
+    "TABELA ANIMADA · 3 colunas: PROSPECÇÃO ATIVA · TRÁFEGO PAGO · CONTEÚDO COM ISCA DE DOR (Método Demanda Infinita®) · linhas: COMO FUNCIONA / PRÓS / CONTRAS · preenche à medida que fala"
    ],
    [
     "s",
-    "Onde achar? <em>Google Maps, Instagram e LinkedIn</em>. E a sua própria rede: pergunta pra quem você conhece quem é dono de uma empresa assim."
+    "<em>Prospecção ativa.</em> Você faz uma lista de empresas e manda mensagem pra quem nunca ouviu falar de você, com follow-up. A vantagem: é barato e você começa hoje. O problema: a <em>taxa de resposta é baixa</em>, tem muita rejeição, e você é um desconhecido pedindo tempo."
    ],
    [
     "s",
-    "Anota o nome da empresa, quem decide e o telefone. Só isso. Em <em>uma tarde</em> a lista está pronta."
-   ],
-   [
-    "c",
-    "lt",
-    "A PRIMEIRA MENSAGEM · pergunta, não oferta"
-   ],
-   [
-    "c",
-    "tela",
-    "CARD COM A MENSAGEM NA TELA, digitando devagar: “Oi, [nome], tudo bem? Sou o Igor e trabalho com IA para [tipo de empresa]. Uma pergunta rápida: quantos orçamentos ficam sem resposta por mês aí? Se esse número incomoda, te mostro em 15 min como resolver.”"
+    "E eu preciso falar uma coisa: eu <em>nunca fiz</em> prospecção ativa. Então eu não vou te vender como o caminho. Só te falo o que ela é."
    ],
    [
     "s",
-    "E a primeira mensagem é uma <em>pergunta</em>, não uma oferta. Algo assim: “Oi, tudo bem? Eu trabalho com IA para empresas como a sua. Uma pergunta rápida: quantos orçamentos ficam sem resposta por mês aí? Se esse número te incomoda, eu te mostro em quinze minutos como resolver.”"
-   ],
-   [
-    "s",
-    "Quem responde uma pergunta fácil, responde a próxima. É o mesmo princípio que o agente usa."
-   ],
-   [
-    "s",
-    "Por que trinta? Porque a conta é honesta: de trinta conversas, normalmente <em>algumas</em> viram reunião, e <em>uma</em> vira cliente. <span class=\"fill\">[OPCIONAL · trocar por uma taxa real sua, se tiver]</span>"
-   ]
-  ]
- },
- {
-  "cap": "Passo 3 · Diagnóstico de 15 minutos",
-  "goal": "O passo que ninguém faz e que fecha. Analogia do médico. 3 perguntas que revelam o número da dor. Fecha o open loop.",
-  "it": [
-   [
-    "c",
-    "lt",
-    "LEGENDA · PASSO 3 · DIAGNÓSTICO DE 15 MINUTOS"
-   ],
-   [
-    "s",
-    "Passo três, o que eu prometi. <em>Antes de oferecer qualquer coisa, faz um diagnóstico</em> de quinze minutos."
-   ],
-   [
-    "s",
-    "Pensa num <em>médico</em>. Ele não te dá o remédio na porta do consultório. Primeiro pergunta onde dói. Quem receita sem examinar perde a confiança, e quem examina fecha."
-   ],
-   [
-    "c",
-    "tela",
-    "ANIMAÇÃO · estetoscópio sobre uma planilha de vendas; três setas de pergunta saindo dela"
-   ],
-   [
-    "s",
-    "São <em>três perguntas</em>. Um: quantos orçamentos você mandou no último mês? Dois: quantos fecharam? Três: <em>o que aconteceu com os outros</em>?"
+    "<em>Tráfego pago.</em> Você paga pra anúncio levar gente até você. A vantagem é <em>escala e previsibilidade</em>: se funciona, você aumenta a verba. O problema: precisa de <em>verba, criativo bom e alguém otimizando</em>, e o lead chega frio. <span class=\"fill\">[sua experiência/opinião com tráfego pago: ex. “entre os dois, eu iria no tráfego”]</span>"
    ],
    [
     "c",
     "corte",
-    "ROSTO · câmera cheia, ritmo mais lento, tom de segredo"
+    "ROSTO · câmera cheia, tom de “agora o meu”"
    ],
    [
     "s",
-    "A terceira é a que vale. Quase sempre a resposta é “ninguém voltou a falar com eles”. E aí o próprio cliente <em>descobre a dor em voz alta</em>."
+    "E o terceiro é o que eu uso: o <em>Método Demanda Infinita</em>. Você produz conteúdo sobre a <em>dor</em> do seu cliente, oferece uma <em>isca</em>, um material útil, e quem comenta já chega com a dor na mão."
    ],
    [
     "s",
-    "Você anota o número. Se ele mandou cinquenta orçamentos e fechou dez, são quarenta pessoas paradas. <em>Esse é o tamanho do problema, e é isso que você vai usar pra cobrar.</em>"
+    "A vantagem: <em>lead quente</em>, autoridade e custo de mídia zero. O contra, sem maquiagem: <em>demora um pouco pra pegar tração</em> e exige constância. <span class=\"fill\">[quanto tempo costuma levar até as primeiras reuniões, na sua experiência]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "A isca de dor",
+  "goal": "Exemplo concreto e copiável de post + isca, ligado ao agente de reativação. Mostra a construção conteúdo → isca → reunião.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · A ISCA DE DOR · exemplo"
+   ],
+   [
+    "s",
+    "Na prática, fica assim. Você posta uma <em>pergunta que dói</em>:"
+   ],
+   [
+    "c",
+    "tela",
+    "POST NA TELA (estilo LinkedIn), digitando: “Seu time manda 50 orçamentos por mês e fecha 10. Você sabe o que aconteceu com os outros 40?” · embaixo: “Comenta REATIVAR que eu te mando o modelo de mensagem.”"
+   ],
+   [
+    "s",
+    "“Seu time manda cinquenta orçamentos por mês e fecha dez. Você sabe o que aconteceu com os outros quarenta?”"
+   ],
+   [
+    "s",
+    "E a isca: “comenta <em>REATIVAR</em> que eu te mando o modelo de mensagem pra chamar quem parou”."
+   ],
+   [
+    "s",
+    "Quem comenta <em>já reconheceu a dor</em>. Você manda o material, puxa uma conversa curta e marca uma reunião. Você não ligou pra ninguém: <em>a pessoa levantou a mão</em>."
    ],
    [
     "c",
     "lt",
-    "DICA PROFISSIONAL · deixe o cliente falar o número"
+    "DICA PROFISSIONAL · a isca resolve uma parte, não tudo"
    ],
    [
     "s",
-    "<em>Dica profissional:</em> quem diz o número é o cliente, não você. Quando ele fala “são quarenta pessoas”, ele já está vendendo o projeto pra ele mesmo."
+    "<em>Dica profissional:</em> a isca entrega uma parte do problema, de graça. A reunião é onde a gente descobre o <em>tamanho</em> dele."
    ]
   ]
  },
  {
   "cap": "Virada e like",
-  "goal": "Reinício de atenção na metade (~4:30), pedido de like e inscrição com motivo, open loop do erro final.",
+  "goal": "Reinício de atenção na metade (~4:30), pedido de like e inscrição com motivo e open loop da reunião.",
   "it": [
    [
     "c",
@@ -318,7 +296,7 @@ const R = [
    ],
    [
     "s",
-    "Até aqui você tem o foco, a lista e o número da dor. Agora vem a parte em que a maioria <em>trava</em>: o que oferecer."
+    "Até aqui você tem foco e demanda. Agora vem a parte em que <em>a venda realmente acontece</em>: a reunião."
    ],
    [
     "c",
@@ -327,97 +305,168 @@ const R = [
    ],
    [
     "s",
-    "Antes de seguir: se o vídeo já está te ajudando, deixa o <em>like</em> e <em>se inscreve</em>. É isso que faz o YouTube mostrar pra mais gente, e eu continuo trazendo aqui como <em>criar, vender e entregar</em> agente de IA."
+    "E antes de seguir: se o vídeo já está te ajudando, deixa o <em>like</em> e <em>se inscreve</em>. É isso que faz o YouTube mostrar pra mais gente, e eu continuo trazendo aqui como <em>criar, vender e entregar</em> agente de IA."
    ],
    [
     "s",
-    "E fica até o fim, porque o <em>erro</em> que eu prometi vem no último passo."
+    "Fica aqui, porque agora eu vou te mostrar a <em>conta na cabeça</em> que eu falei no começo."
    ]
   ]
  },
  {
-  "cap": "Passo 4 · Piloto de 7 dias",
-  "goal": "Tirar o risco do cliente. Analogia do test drive. O piloto é pequeno, com resultado visível, e já é cobrado.",
+  "cap": "A reunião consultiva · SPIN e a conta",
+  "goal": "Coração do vídeo: venda consultiva, não vendedor chato. 4 perguntas SPIN com exemplo real do nicho; a conta de R$ 50 mil feita pelo cliente; pergunta de necessidade de solução. Analogia do espelho.",
   "it": [
    [
     "c",
     "lt",
-    "LEGENDA · PASSO 4 · PROJETO-PILOTO DE 7 DIAS"
+    "LEGENDA · ETAPA 3 · REUNIÃO CONSULTIVA · SPIN SELLING"
    ],
    [
     "s",
-    "Passo quatro: <em>um piloto de sete dias</em>."
+    "Na reunião, eu <em>não vendo</em>. Eu faço perguntas. É o que se chama de <em>venda consultiva</em>."
    ],
    [
     "s",
-    "É o <em>test drive</em>. Ninguém compra um carro sem dirigir, e ninguém compra um agente sem ver ele funcionando com os <em>seus próprios clientes</em>."
+    "Pensa num <em>espelho</em>. O seu trabalho não é convencer o cliente. É segurar o espelho pra ele <em>se ver</em> com o problema, em números."
    ],
    [
     "c",
     "tela",
-    "ANIMAÇÃO · calendário de 7 dias; no dia 1 a lista do cliente entra; no dia 3 o agente começa; no dia 7 aparece um “respostas: N”"
+    "ANIMAÇÃO · espelho com 4 letras acendendo uma por vez: S · P · I · N · “SPIN SELLING”"
    ],
    [
     "s",
-    "A proposta é simples: “eu pego <em>cinquenta contatos</em> da sua base parada e, em uma semana, te mostro quantos voltaram a conversar”."
+    "Eu uso o <em>SPIN Selling</em>: quatro tipos de pergunta. <em>Situação, Problema, Implicação e Necessidade de solução</em>."
    ],
    [
     "s",
-    "Hoje, com IA, esse agente você monta em <em>horas</em>, <span class=\"fill\">[confirmar o tempo real que você leva num agente de reativação]</span>. O risco é baixo pra você e é quase zero pro cliente."
+    "<em>Situação:</em> “como vocês fazem o atendimento e o orçamento hoje?” É só pra entender."
    ],
    [
     "s",
-    "No dia sete você entrega <em>uma página só</em>: quantas pessoas responderam, quantas demonstraram interesse e quantas já podem virar reunião. Simples, com o <em>número do cliente</em> em cima."
+    "<em>Problema:</em> “quantos orçamentos vocês mandam por mês, e quantos fecham?” Aqui aparece a dor: mandam cinquenta, fecham dez."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, pausa de 1 s antes da próxima frase"
+   ],
+   [
+    "s",
+    "<em>Implicação.</em> Essa é a que fecha venda. “E dessas quarenta que não fecharam, quantas eram <em>oportunidades de verdade</em>? Qual é o seu ticket médio?”"
    ],
    [
     "c",
     "tela",
-    "CARD · relatório de 1 página: 50 contatos → respostas → interessados → reuniões · números fictícios, com a marca “EXEMPLO”"
+    "A CONTA SENDO FEITA PELO CLIENTE, linha por linha: TICKET MÉDIO R$ 5.000 · OPORTUNIDADES PERDIDAS 10/MÊS · = R$ 50.000 / MÊS · = R$ 600.000 / ANO · selo “EXEMPLO”"
    ],
    [
     "s",
-    "E o piloto <em>não é de graça</em>. É um valor pequeno, <span class=\"fill\">[seu preço de entrada para o piloto]</span>, porque quem não paga nada também não se compromete."
+    "Se ele fala: ticket médio de cinco mil, e umas <em>dez oportunidades boas</em> por mês que ficam sem retorno, a conta é dele: <em>cinquenta mil reais por mês</em>. Seiscentos mil por ano."
+   ],
+   [
+    "s",
+    "Repara: <em>quem fez a conta foi o cliente</em>, não eu. Eu só perguntei. E nesse momento o silêncio na sala vale ouro."
+   ],
+   [
+    "s",
+    "<em>Necessidade de solução.</em> “Se você recuperasse só <em>a metade</em> disso, o que mudaria pra vocês?” Agora ele está vendendo o projeto <em>pra ele mesmo</em>."
    ],
    [
     "c",
     "lt",
-    "DICA PROFISSIONAL · piloto grátis atrai curioso"
+    "DICA PROFISSIONAL · cale a boca depois da conta"
    ],
    [
     "s",
-    "<em>Dica profissional:</em> piloto grátis atrai <em>curioso</em>. Piloto pago atrai quem tem a dor de verdade."
+    "<em>Dica profissional:</em> depois que o número aparece, <em>fica em silêncio</em>. Quem fala primeiro depois da conta, perde força."
    ]
   ]
  },
  {
-  "cap": "Passo 5 · Proposta e o erro",
-  "goal": "Proposta de uma página, preço pela dor (faixa real do Igor) e o erro final que faz perder o cliente: falar de tecnologia em vez da dor.",
+  "cap": "Oferta: a equação de valor",
+  "goal": "Usar a equação de valor de Alex Hormozi para montar a oferta: aumentar resultado e probabilidade, diminuir tempo e esforço. Faixa real de preço contra o R$ 50 mil.",
   "it": [
    [
     "c",
     "lt",
-    "LEGENDA · PASSO 5 · PROPOSTA DE UMA PÁGINA"
+    "LEGENDA · ETAPA 4 · MONTAR A OFERTA · EQUAÇÃO DE VALOR (Alex Hormozi)"
    ],
    [
     "s",
-    "Passo cinco: depois do piloto, <em>uma proposta de uma página</em>."
+    "Agora, como montar a oferta. Eu gosto muito da <em>equação de valor</em> do Alex Hormozi."
    ],
    [
     "c",
     "tela",
-    "CARD DE PROPOSTA · 3 blocos: O PROBLEMA (o número do cliente) · O RESULTADO DO PILOTO · O PREÇO (implantação + mensalidade)"
+    "EQUAÇÃO NA TELA: VALOR = (RESULTADO SONHADO × PROBABILIDADE DE CONSEGUIR) ÷ (TEMPO × ESFORÇO) · cada termo acende quando falado"
    ],
    [
     "s",
-    "O problema, com o <em>número que o cliente falou</em>. O resultado do piloto. E o preço."
+    "Valor é o <em>resultado que o cliente sonha</em> vezes a <em>chance que ele acha que tem de conseguir</em>, dividido pelo <em>tempo</em> que demora e pelo <em>esforço</em> que dá."
    ],
    [
     "s",
-    "Nos meus projetos, a implantação fica em torno de <em>cinco a dez mil reais</em> e a mensalidade, de <em>mil a três mil por mês</em>. <span class=\"fill\">[OPCIONAL · para o primeiro cliente, mostrar o valor de entrada que você sugeriria]</span>"
+    "Ou seja: pra a sua oferta valer mais, você <em>sobe</em> as duas de cima e <em>baixa</em> as duas de baixo. Aplicando no nosso caso:"
    ],
    [
     "s",
-    "E o preço <em>sempre ancorado na dor</em>: “são quarenta pessoas paradas; se voltar uma venda, a mensalidade já se pagou”."
+    "<em>Resultado:</em> recuperar aquelas quarenta pessoas, não “ter um robô”. <em>Tempo:</em> as primeiras respostas chegam em poucos dias, e é isso que eu prometo, não o resultado final. <em>Esforço:</em> ele só me entrega a lista e o acesso, o resto é comigo."
+   ],
+   [
+    "s",
+    "E a <em>probabilidade</em>, a que mais pesa? Quando você <em>ainda não tem prova</em>, a única forma honesta de subir essa variável não é adjetivo. É <em>garantia</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · GARANTIA NA TELA, exemplo: “Se em 30 dias o agente não trouxer [X] respostas interessadas, você não paga a mensalidade do mês seguinte” · selo “EXEMPLO” "
+   ],
+   [
+    "s",
+    "Uma garantia simples, que <em>tira o risco da mão dele e coloca na sua</em>. Por exemplo: “se em trinta dias o agente não trouxer um número combinado de respostas interessadas, <em>você não paga a mensalidade do mês seguinte</em>”. <span class=\"fill\">[CONFIRMAR: essa é a garantia que você realmente oferece? Se for outra, trocar o texto]</span>"
+   ],
+   [
+    "s",
+    "E como o seu negócio está protegido? Combinando <em>o que conta como resultado</em> antes de começar, e a garantia só vale se ele entregar a lista e o acesso. Garantia boa é <em>clara e mensurável</em>."
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · garantia vende mais que desconto"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> garantia vende mais do que desconto. Desconto diz “vale menos”. Garantia diz “eu confio no que eu entrego”."
+   ],
+   [
+    "s",
+    "E o preço? Nos meus projetos, a implantação fica em torno de <em>cinco a dez mil reais</em> e a mensalidade, de <em>mil a três mil</em>. Perto de <em>cinquenta mil por mês parados</em>, é um preço pequeno. <em>O cliente não paga pelo custo. Paga pelo problema que some.</em>"
+   ]
+  ]
+ },
+ {
+  "cap": "Proposta e o erro",
+  "goal": "Proposta de uma página com o número do cliente e a garantia, e o erro que faz perder o cliente: falar de tecnologia em vez da dor.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · ETAPA 5 · PROPOSTA DE UMA PÁGINA COM GARANTIA"
+   ],
+   [
+    "c",
+    "tela",
+    "PROPOSTA DE UMA PÁGINA · 4 blocos: O PROBLEMA (o número do cliente) · A SOLUÇÃO · A GARANTIA · O PREÇO (implantação + mensalidade)"
+   ],
+   [
+    "s",
+    "Depois da reunião, a proposta é de <em>uma página só</em>: o problema <em>com o número que ele falou</em>, a solução, a garantia e o preço."
+   ],
+   [
+    "s",
+    "Repara que o <em>número dele</em> abre a proposta. Ele não está lendo a minha opinião. Está lendo a <em>conta que ele mesmo fez</em>."
    ],
    [
     "c",
@@ -426,39 +475,90 @@ const R = [
    ],
    [
     "s",
-    "Agora o <em>erro</em> que eu prometi. Quase todo mundo, na hora da proposta, começa a falar de <em>tecnologia</em>: qual modelo, qual ferramenta, como funciona por dentro."
+    "E o <em>erro</em> que faz perder o cliente, mesmo com a IA funcionando: falar de <em>tecnologia</em>. Qual modelo, qual ferramenta. Ele não quer saber. Ele quer saber se as <em>quarenta pessoas vão voltar</em>."
    ],
    [
     "s",
-    "E quando ele falar “está caro”? Você <em>não baixa o preço</em>. Volta pro número dele: “são quarenta pessoas paradas. Quanto vale uma delas voltar?”"
-   ],
-   [
-    "s",
-    "O cliente não quer saber disso. Ele quer saber <em>se as quarenta pessoas vão voltar</em>. Quando você fala de tecnologia, ele fica inseguro. Quando você fala da dor dele, ele fica seguro."
+    "E se ele disser que está caro, você <em>não baixa o preço</em>. Volta pra conta: “quanto vale uma dessas pessoas voltar?”"
    ]
   ]
  },
  {
   "cap": "Demanda Start e ponte",
-  "goal": "Pitch curto da Demanda Start ancorado em “não sabe vender” e “sozinho”, e ponte para o vídeo 3. Sem recapitular.",
+  "goal": "Bloco forte da Demanda Start: abre com 3 dores (conhecimento espalhado, não saber vender, estar sozinho), mostra o que tem dentro ligado ao que o vídeo acabou de ensinar, ancora o valor (R$ 50/mês vs. 1 cliente = 20 meses) e fecha com ponte para o vídeo 3. Sem recapitular o vídeo.",
   "it": [
    [
     "c",
     "corte",
-    "ROSTO · câmera cheia, tom pessoal"
+    "ROSTO · câmera cheia, tom pessoal, sem música por 2 s"
    ],
    [
     "s",
-    "Se você sentiu que falta <em>alguém pra olhar a sua lista, a sua proposta, o seu preço</em> antes de você mandar, foi pra isso que eu montei a <em>Demanda Start</em>."
+    "Agora eu quero falar com quem chegou até aqui. Porque eu sei <em>como é essa fase</em>."
+   ],
+   [
+    "s",
+    "Você vê um vídeo aqui, um post ali, salva um curso, abre outro. O conhecimento está <em>espalhado</em>, e nada disso vira <em>cliente</em>. Passam <em>meses</em>."
    ],
    [
     "c",
     "tela",
-    "CARD · logo Demanda Start + COMUNIDADE · AULAS · DIRECIONAMENTO · AGENTES · SKILLS · MATERIAIS · “R$ 50 / mês” <span class=\"fill\">[CONFIRMAR valor, link e lista do que há hoje]</span>"
+    "3 CARDS entrando um a um · CONHECIMENTO ESPALHADO · NÃO SABE VENDER · SOZINHO"
    ],
    [
     "s",
-    "É uma comunidade com <em>aulas</em> de como criar, vender e entregar agente de IA, o meu <em>direcionamento</em> do próximo passo, os <em>agentes</em>, as <em>skills</em> e os <em>materiais</em> que eu uso. E gente pra te ajudar quando travar. Por <em>cinquenta reais por mês</em>. O link está na descrição."
+    "Ou você até aprende a montar o agente, mas <em>não sabe vender</em>. Não sabe o que perguntar na reunião, como fazer a conta com o cliente, quanto cobrar, como montar a proposta."
+   ],
+   [
+    "s",
+    "E o pior: você está <em>sozinho</em>. Trava, e não tem ninguém pra perguntar. Ninguém pra olhar a sua proposta antes de você mandar."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia · pausa de 1 s"
+   ],
+   [
+    "s",
+    "Foi pra isso que eu criei a <em>Demanda Start</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · logo Demanda Start (azul) + 6 itens entrando em lista, um por vez: COMUNIDADE · AULAS · DIRECIONAMENTO · AGENTES · SKILLS · MATERIAIS <span class=\"fill\">[logo e cores da Start]</span>"
+   ],
+   [
+    "s",
+    "Primeiro, a <em>comunidade</em>. Gente que está fazendo a mesma coisa que você, e <em>pessoas pra te ajudar</em> quando você travar. Você não precisa mais descobrir tudo sozinho."
+   ],
+   [
+    "s",
+    "Depois as <em>aulas</em>: passo a passo de como <em>criar, vender e entregar</em> agente de IA. Não é só a parte técnica. É a parte de venda, que é onde a maioria trava."
+   ],
+   [
+    "s",
+    "Tem o meu <em>direcionamento</em>: em vez de você adivinhar o próximo passo, você sabe <em>o que fazer hoje</em>."
+   ],
+   [
+    "s",
+    "Tem os <em>agentes</em> prontos, as <em>skills</em> pra você colocar pra trabalhar no mesmo dia, e os <em>materiais</em>: as perguntas do SPIN, o modelo da conta com o cliente, a proposta de uma página, os scripts. Tudo que eu mostrei neste vídeo, <em>pronto pra copiar</em>. <span class=\"fill\">[CONFIRMAR a lista exata do que existe hoje na Start]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "CONTA NA TELA · UM CLIENTE · R$ 1.000 / MÊS ÷ R$ 50 = 20 MESES DE START PAGOS · número 20 em destaque"
+   ],
+   [
+    "s",
+    "E tudo isso custa <em>cinquenta reais por mês</em>. Menos que um jantar."
+   ],
+   [
+    "s",
+    "Faz a conta comigo: <em>um único cliente</em> pagando mil reais por mês já cobre a Start por <em>vinte meses</em>. Se a Start te ajudar a fechar <em>um</em>, ela se pagou muitas vezes."
+   ],
+   [
+    "s",
+    "O link está na descrição e no comentário fixado. Entra, olha as aulas, e começa pelo primeiro passo hoje. <span class=\"fill\">[CONFIRMAR valor, link e se pode cancelar quando quiser]</span>"
    ],
    [
     "c",
@@ -467,7 +567,7 @@ const R = [
    ],
    [
     "s",
-    "E se você quer saber <em>qual agente é o mais fácil de vender</em> pra esse primeiro cliente, o próximo vídeo mostra: clica nele aqui."
+    "E se a sua dúvida agora é <em>qual agente é o mais fácil de vender</em> pro primeiro cliente, o próximo vídeo mostra. Clica nele aqui."
    ],
    [
     "c",
@@ -512,7 +612,7 @@ const SKILL="https://demandainfinita.com/skill/", CAL="https://cal.com/igor-migu
 const chapters = R.map((b,i)=>`${i===0?"00:00":fmt(starts[i]).padStart(5,"0")} ${b.cap}`).join("\n");
 const fontes = Object.entries(D).filter(([,d])=>d.url).map(([,d])=>`• ${d.big} — ${d.fonte}: ${d.url}`).join("\n");
 document.getElementById("desc").textContent =
-`Se eu começasse do zero em 2027, sem portfólio e sem cliente, eu fecharia o primeiro cliente de IA com 5 passos: escolher um agente e um nicho, montar uma lista de 30 empresas, fazer o diagnóstico de 15 minutos, rodar um piloto de 7 dias e mandar uma proposta de uma página.
+`Se eu começasse do zero em 2027, sem portfólio e sem cliente, eu venderia IA assim: escolher um agente e um nicho, gerar demanda com conteúdo e isca de dor (Método Demanda Infinita), conduzir a reunião com SPIN Selling, montar a oferta com a equação de valor do Alex Hormozi e fechar com uma proposta de uma página e uma garantia. Também comparo prospecção ativa, tráfego pago e conteúdo, com prós e contras.
 
 ▶ PRÓXIMO PASSO: O Agente de IA Mais Fácil de Vender em 2027 (Reativação) → [link do vídeo 3]
 
@@ -522,7 +622,7 @@ document.getElementById("desc").textContent =
 📅 Quer isso rodando no seu negócio? https://cal.com/igor-miguel/demanda-infinita
 🚀 DEMANDA START · comunidade com aulas, direcionamento, agentes, skills e materiais para criar, vender e entregar agentes de IA · R$ 50/mês → [link da Demanda Start]
 
-#IA #AgentesDeIA #PrimeiroClienteDeIA
+#IA #AgentesDeIA #VendaConsultiva #SPINSelling
 
 CAPÍTULOS
 ${chapters}`;
