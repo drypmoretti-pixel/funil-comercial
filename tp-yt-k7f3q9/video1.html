@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter · 5 Agentes de IA que Mais Vendem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#121A15; --line:#24332A; --ink:#F4F2EC; --dim:#8FA397;
+  --green:#12B85E; --green2:#0B7A3F; --amber:#F2B544; --blue:#6FB7FF; --pink:#FF7EB6; --violet:#B79CFF;
+  --fs:46px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* barra */
+#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(11,15,13,.94);border-bottom:1px solid var(--line);transition:opacity .3s}
+body.playing #bar{opacity:.08}
+body.playing #bar:hover{opacity:1}
+#bar .ttl{font-weight:800;font-size:15px;margin-right:auto}
+#bar .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;background:var(--bg2);white-space:nowrap}
+.btn:hover{border-color:var(--green)}
+.btn.on{background:var(--green2);border-color:var(--green)}
+#play{background:var(--green);color:#06120B;font-weight:800;border-color:var(--green);min-width:96px}
+.val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);min-width:58px;text-align:center}
+
+/* trilho de capítulos */
+#rail{position:fixed;left:0;top:64px;bottom:0;width:250px;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);
+  background:var(--bg);z-index:10;transition:transform .3s}
+body.playing #rail,body.norail #rail{transform:translateX(-100%)}
+#rail a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#rail a:hover{background:var(--bg2)}
+#rail a.cur{background:var(--bg2);box-shadow:inset 3px 0 0 var(--green)}
+#rail a span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+#rail .tot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+
+/* texto */
+#stage{padding:42vh 24px 70vh 274px;transition:padding .3s}
+body.playing #stage,body.norail #stage{padding-left:24px}
+#txt{max-width:1120px;margin:0 auto}
+body.mirror #txt{transform:scaleX(-1)}
+.blk{margin-bottom:12vh}
+.bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:2px solid var(--green);padding-top:18px;margin-bottom:28px}
+.bh .n{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:20px;font-weight:700}
+.bh h2{font-size:calc(var(--fs)*.62);font-weight:800;letter-spacing:-.5px}
+.bh .tm{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--dim);margin-left:auto}
+.goal{font-size:16px;color:var(--dim);margin:-14px 0 26px;font-style:italic}
+.say{font-size:var(--fs);line-height:1.42;font-weight:600;margin-bottom:.75em;letter-spacing:-.2px}
+.say em{font-style:normal;color:var(--green)}
+.say .p{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.4em;color:var(--amber);vertical-align:middle;
+  border:1px solid var(--amber);border-radius:6px;padding:0 6px;margin:0 4px}
+
+/* marcações */
+.cue{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;margin:0 0 22px;padding:12px 16px;border-radius:12px;
+  background:var(--bg2);border-left:4px solid var(--c,#666)}
+.cue b{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;padding-top:3px;color:var(--c);min-width:84px}
+.cue .src{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.cue .src a{color:var(--dim)}
+.cue .big{display:block;font-size:24px;font-weight:800;color:var(--ink)}
+.cue.tela{--c:var(--green)} .cue.dado{--c:var(--amber)} .cue.broll{--c:var(--blue)}
+.cue.lt{--c:var(--pink)} .cue.corte{--c:var(--violet)} .cue.cap{--c:#fff}
+body.nocues .cue{display:none}
+
+/* linha de leitura */
+#guide{position:fixed;left:0;right:0;top:38vh;height:calc(var(--fs)*1.5);pointer-events:none;z-index:5;
+  border-top:1px solid rgba(18,184,94,.35);border-bottom:1px solid rgba(18,184,94,.35);background:rgba(18,184,94,.05)}
+#guide:before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left-color:var(--green)}
+body.noguide #guide{display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--green);z-index:30;width:0}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:30vh;font-weight:800;color:var(--green);
+  background:rgba(11,15,13,.7);z-index:40}
+
+/* pacote */
+#pack{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.86);display:none;overflow:auto;padding:40px 16px}
+#pack.open{display:block}
+#pack .box{max-width:980px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
+#pack h3{font-size:22px;margin:30px 0 12px;color:var(--green)}
+#pack h3:first-of-type{margin-top:6px}
+#pack p,#pack li{font-size:16px;line-height:1.55;color:var(--ink)}
+#pack ol,#pack ul{padding-left:22px}
+#pack li{margin-bottom:6px}
+#pack .muted{color:var(--dim);font-size:14px}
+#pack pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+#pack table{width:100%;border-collapse:collapse;font-size:14px}
+#pack td,#pack th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+#pack th{color:var(--dim);font-weight:600}
+#pack a{color:var(--blue)}
+.hdr{display:flex;align-items:center;gap:12px}
+.hdr h2{font-size:26px;margin-right:auto}
+.copy{font-size:13px}
+.warn{border:1px solid var(--amber);background:rgba(242,181,68,.08);border-radius:12px;padding:14px 16px;margin-top:10px}
+
+@media (max-width:900px){
+  #rail{display:none} #stage{padding-left:16px;padding-right:16px}
+  :root{--fs:30px}
+  .cue{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="ttl">5 Agentes de IA que Mais Vendem<small id="dur"></small></div>
+  <button class="btn" id="play">▶ Rolar</button>
+  <button class="btn" id="slow" title="Mais devagar (↓)">−</button><span class="val" id="spd"></span><button class="btn" id="fast" title="Mais rápido (↑)">+</button>
+  <button class="btn" id="fmin" title="Fonte menor (-)">A−</button><span class="val" id="fsz"></span><button class="btn" id="fmax" title="Fonte maior (=)">A+</button>
+  <button class="btn on" id="tcues" title="Marcações de tela (C)">Marcações</button>
+  <button class="btn" id="tmir" title="Espelhar (M)">Espelho</button>
+  <button class="btn" id="trail" title="Capítulos (L)">Capítulos</button>
+  <button class="btn" id="tpack" title="Pacote de publicação (P)">Pacote</button>
+</div>
+
+<nav id="rail"></nav>
+<div id="guide"></div>
+<main id="stage"><div id="txt"></div></main>
+<div id="prog"></div>
+<div id="count"></div>
+
+<div id="pack"><div class="box">
+  <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
+
+  <h3>Títulos (escolha 1)</h3><ol><li>Entreguei +50 Projetos de IA: Os 5 Agentes que Mais Vendem  ← aprovado</li><li>Ninguém Compra “IA”. Empresas Pagam por Estes 5 Agentes (alternativa para teste A/B)</li><li>Como Ganhar R$ 5.000/Mês Vendendo Agentes de IA (2027) (alternativa)</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><table id="fontes" style="display:none"></table><div class="warn"><b>Antes de gravar:</b> <b>Ganchos de abertura (escolha 1):</b> (A, recomendado) contador de 30 mil leads + “cinco agentes que empresas pagam sem pensar duas vezes”; (B) “Você não precisa saber programar pra vender IA pra empresa. Eu já entreguei mais de 50 projetos”; (C) “Quase todo mundo cobra errado por agente de IA. Esse é o erro.” <b>Antes de gravar:</b> preencher os campos amarelos (só você viveu); conferir o número de notas fiscais (R$ ou quantidade); a isca “AGENTES” só entra se o material existir; não citar nome de empresa/cliente sem autorização; seguir a regra de não falar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
+  <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
+</div></div>
+
+<script>
+const D = {};
+
+const R = [
+ {
+  "cap": "Prova e promessa",
+  "goal": "Prova nos primeiros 5 s (números reais na tela), promessa em 1 frase, autoridade em 1 linha e open loop: o agente nº 5 é o que mais vale e quase ninguém vende. Sem saudação.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "CONTADOR GIGANTE na tela, subindo até 30.000 · “leads respondidos pela IA” · logo seco, fundo escuro, sem rosto"
+   ],
+   [
+    "s",
+    "Uma IA que eu criei já respondeu <em>mais de 30 mil leads</em> de empresa. Outra analisou <span class=\"fill\">[mais de R$ 50 milhões · CONFERIR se é valor em reais]</span> em notas fiscais."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD 2 · “+R$ 50 milhões em notas fiscais analisadas por IA” · número cresce e trava"
+   ],
+   [
+    "s",
+    "E tem <em>cinco</em> agentes de IA que as empresas pagam sem pensar duas vezes."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, corte seco"
+   ],
+   [
+    "s",
+    "Eu já entreguei <em>mais de 50 projetos de IA</em> pra empresas. Neste vídeo eu te mostro os cinco que mais vendem, o que cada um resolve e quanto dá pra cobrar."
+   ],
+   [
+    "c",
+    "tela",
+    "LISTA ANIMADA · 5 ícones apagados em linha, 1 a 5, o 5º com brilho piscando"
+   ],
+   [
+    "s",
+    "O quinto é o que mais vale. E quase ninguém vende, porque acha que é difícil. Esse fica pro final."
+   ],
+   [
+    "s",
+    "E no meio eu te falo do <em>erro de preço</em> que faz o cliente dizer não. Bora."
+   ]
+  ]
+ },
+ {
+  "cap": "Agente 1 · Reativação de leads",
+  "goal": "O mais fácil de vender. Analogia do cofre, dor do cliente, resultado, sem tela técnica.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · 1 · REATIVAÇÃO DE LEADS · “o mais fácil de vender”"
+   ],
+   [
+    "s",
+    "Número um: <em>reativação de leads</em>."
+   ],
+   [
+    "s",
+    "Toda empresa tem uma lista de gente que pediu orçamento, sumiu, e nunca mais ninguém chamou. É um <em>cofre trancado</em> dentro da própria empresa."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · cofre fechado com a luz dourada vazando pelas frestas; planilha de contatos ao lado"
+   ],
+   [
+    "s",
+    "O agente abre esse cofre. Ele chama cada um no WhatsApp, puxa conversa e só passa pro vendedor quem <em>respondeu com interesse</em>."
+   ],
+   [
+    "s",
+    "Pro cliente é dinheiro que ele já tinha pago pra conquistar e tinha esquecido. <span class=\"fill\">[Um caso real: tipo de empresa, tamanho da base e quantas respostas voltaram — preencher]</span>"
+   ],
+   [
+    "s",
+    "Como funciona, sem complicação: o cliente me entrega a lista, a gente define o <em>jeito de falar</em> da empresa, e o agente começa chamando um pouco por dia. Nada de disparo em massa, que é o que derruba o número do WhatsApp."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · lista de contatos → mensagem curta e humana → 3 balões de resposta → “passou pro vendedor” "
+   ],
+   [
+    "s",
+    "O cliente ganha duas coisas: <em>venda que estava perdida</em> e uma lista limpa, porque quem pediu pra sair sai."
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · a primeira mensagem não vende nada"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> a primeira mensagem nunca é uma oferta. É uma pergunta fácil de responder. Quem responde uma pergunta fácil, responde a próxima."
+   ],
+   [
+    "s",
+    "Por isso é o <em>primeiro</em> que eu recomendo vender: a dor é óbvia e a conversa de venda dura cinco minutos."
+   ]
+  ]
+ },
+ {
+  "cap": "Agente 2 · Follow-up",
+  "goal": "Analogia do vendedor que nunca esquece. Dado real do próprio sistema da DI.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · 2 · FOLLOW-UP · “o vendedor que nunca esquece”"
+   ],
+   [
+    "s",
+    "Número dois: <em>follow-up</em>."
+   ],
+   [
+    "s",
+    "A maior parte das vendas morre num detalhe bobo: <em>ninguém voltou a falar com o cliente</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · calendário com lembretes sendo riscados e perdidos; um deles vira um “!” vermelho"
+   ],
+   [
+    "s",
+    "O agente de follow-up é o vendedor que nunca esquece. Ele retoma a conversa no dia certo, com a mensagem certa, e para quando a pessoa pede pra parar."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE DADO · “1 mês · 184 leads abordados · 54 responderam · 5 reuniões marcadas pela IA” · fonte: sistema próprio, 11/11–11/12/2026 <span class=\"fill\">[CONFERIR número atualizado no banco]</span>"
+   ],
+   [
+    "s",
+    "No meu próprio comercial, em um mês, a IA abordou <span class=\"fill\">[184]</span> leads. <span class=\"fill\">[54]</span> responderam, e <span class=\"fill\">[5]</span> viraram reunião marcada. <em>Sem eu ter mandado uma mensagem</em>."
+   ],
+   [
+    "s",
+    "Isso é fácil de explicar pro dono da empresa: “quantos clientes você perdeu por falta de retorno?”"
+   ],
+   [
+    "s",
+    "A diferença pro agente anterior é o <em>tempo</em>. A reativação acorda quem sumiu. O follow-up acompanha quem <em>acabou de pedir orçamento</em>, no ponto em que o interesse ainda está quente."
+   ],
+   [
+    "c",
+    "tela",
+    "LINHA DO TEMPO · dia 0 orçamento → dia 2 mensagem → dia 5 mensagem → dia 9 mensagem → reunião; um “parou” se a pessoa responde"
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · regra de parada"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> o que o cliente mais teme é a IA <em>incomodar</em> alguém. Então eu sempre mostro a <em>regra de parada</em>: se a pessoa responde, a IA para e chama um humano. Isso fecha a venda do projeto."
+   ]
+  ]
+ },
+ {
+  "cap": "Agente 3 · Atendimento",
+  "goal": "O de maior prova do Igor (+30 mil leads). Analogia da recepcionista que nunca dorme.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · 3 · ATENDIMENTO · “a recepção que nunca dorme”"
+   ],
+   [
+    "s",
+    "Número três: <em>atendimento</em>."
+   ],
+   [
+    "s",
+    "É o agente que fica no WhatsApp da empresa respondendo na hora. Pensa numa <em>recepcionista que nunca dorme, nunca tem dia ruim e atende vinte pessoas ao mesmo tempo</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · relógio girando 24 h; várias conversas de WhatsApp sendo respondidas ao mesmo tempo; balão “Já te mando o orçamento!”"
+   ],
+   [
+    "s",
+    "Foi esse que já respondeu <em>mais de 30 mil leads</em>. E eu também montei um pra uma <em>seguradora</em>, <span class=\"fill\">[o que ele resolve lá: dúvida de apólice, 2ª via, abertura de sinistro? — Igor completa]</span>."
+   ],
+   [
+    "s",
+    "O segredo de vender atendimento é dizer isso pro dono: “seu cliente que chega à noite hoje espera até amanhã. Com o agente, ele é atendido <em>agora</em>.”"
+   ],
+   [
+    "s",
+    "E sempre com um jeito de <em>passar pra um humano</em> quando precisa. Isso dá confiança pra quem compra."
+   ],
+   [
+    "s",
+    "Como funciona: a gente ensina o agente com o que a empresa já responde todo dia, as perguntas repetidas, os preços, os prazos. Ele responde só o que sabe. <em>O que não sabe, ele passa adiante</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · pilha de perguntas repetidas entrando num funil; saem respostas prontas; uma pergunta difícil vai pra uma pessoa"
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · comece pelas 20 perguntas mais comuns"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> não tenta ensinar o negócio inteiro de uma vez. Pega as <em>vinte perguntas</em> que a equipe mais responde e começa por elas. Funciona na primeira semana."
+   ]
+  ]
+ },
+ {
+  "cap": "Virada e isca",
+  "goal": "Reinício de atenção na metade (~4:30) com open loop repetido e isca “comenta a palavra”. Ritmo muda: corte pro rosto, tom mais baixo.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · plano mais próximo, zoom lento"
+   ],
+   [
+    "s",
+    "Até aqui foram os três que <em>abrem a porta</em>. Os dois próximos são os que fazem o cliente <em>pagar mais</em> e ficar com você por mais tempo."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · botão de LIKE (polegar) pulsando e botão INSCREVER-SE vermelho virando “Inscrito” · discreto, 3 s"
+   ],
+   [
+    "s",
+    "E antes de seguir: se o vídeo já está te ajudando, deixa o <em>like</em> e <em>se inscreve</em> no canal. É isso que faz o YouTube mostrar este vídeo pra mais gente, e me dá motivo pra continuar trazendo aqui como <em>criar, vender e entregar</em> agente de IA."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · “COMENTA AGENTES” + mapa dos 5 em miniatura <span class=\"fill\">[OPCIONAL · material a criar: mapa dos 5 agentes + o que cada um resolve]</span>"
+   ],
+   [
+    "s",
+    "Se você quer o <em>mapa dos cinco agentes</em> numa página só, comenta <em>AGENTES</em> aqui embaixo que eu te mando. <span class=\"fill\">[OPCIONAL · só se o material existir]</span>"
+   ],
+   [
+    "s",
+    "E guarda o número cinco, que é o mais valioso."
+   ]
+  ]
+ },
+ {
+  "cap": "Agente 4 · Cobrança",
+  "goal": "Você já fez. Analogia do cobrador educado. Honestidade sobre limite.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · 4 · COBRANÇA · “o cobrador educado”"
+   ],
+   [
+    "s",
+    "Número quatro: <em>cobrança</em>."
+   ],
+   [
+    "s",
+    "Ninguém gosta de cobrar. O dono evita, o financeiro enrola, e o dinheiro fica na rua."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · boletos em fila; uma mensagem educada de lembrete chegando; check verde “pago”"
+   ],
+   [
+    "s",
+    "O agente de cobrança lembra no vencimento, manda a segunda via, negocia dentro de uma regra que o cliente define e <em>não perde a paciência</em>."
+   ],
+   [
+    "s",
+    "Esse eu já fiz. <span class=\"fill\">[resultado real: quanto de valor recuperado ou % de redução de atraso — Igor completa; se não tiver número, dizer só o que mudou]</span>"
+   ],
+   [
+    "s",
+    "O argumento de venda é simples: <em>dinheiro que já é do cliente e ainda não entrou</em>."
+   ],
+   [
+    "s",
+    "O cuidado aqui é o <em>tom</em>. Cobrança mal feita queima cliente. Então o agente nasce educado, respeita horário e tem um limite do que pode oferecer de desconto."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · botão de “desconto máximo” travado em 10% pelo dono da empresa <span class=\"fill\">[trocar pelo limite real, se quiser]</span>"
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · quem decide o limite é o cliente"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> o limite de desconto e de parcelamento é <em>do cliente</em>, nunca da IA. Quando o dono vê que está no controle, ele aprova rápido."
+   ]
+  ]
+ },
+ {
+  "cap": "Agente 5 · SaaS",
+  "goal": "Payoff do open loop: o mais valioso. Analogia casa sob medida. Sem jargão, sem tela técnica.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · 5 · SEU PRÓPRIO SISTEMA (SaaS) · “a casa sob medida”"
+   ],
+   [
+    "s",
+    "E agora o <em>número cinco</em>, o que mais vale: criar o <em>sistema da empresa</em>."
+   ],
+   [
+    "s",
+    "Em vez de a empresa alugar um programa que quase serve, você constrói pra ela um <em>sistema do jeito dela</em>. É a diferença entre alugar uma casa pronta e construir uma <em>sob medida</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · casa genérica à esquerda com “quase serve”; casa sob medida à direita com projeto e chaves; seta entre elas"
+   ],
+   [
+    "s",
+    "Pode ser um painel, um CRM, uma área de clientes, uma análise de notas fiscais como a que eu fiz. Hoje, com IA, isso sai em <em>dias</em>, <span class=\"fill\">[confirmar: dias ou semanas no seu caso]</span>, e não em meses."
+   ],
+   [
+    "s",
+    "Por que vale mais? Porque o cliente passa a <em>depender daquele sistema</em>. É a mensalidade mais longa, porque o negócio dele roda em cima."
+   ],
+   [
+    "s",
+    "E quase ninguém vende isso, porque acha que precisa programar. Você não precisa saber construir tudo à mão: precisa <em>entender a dor</em>, e deixar a IA fazer a parte pesada."
+   ],
+   [
+    "s",
+    "Como eu começo? Eu peço pro cliente me <em>mostrar a planilha ou o caderno</em> em que ele toca o negócio hoje. Aquilo é o sistema que ele já usa, só que remendado."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · planilha cheia de abas coloridas virando uma tela limpa de sistema, com menu e botões"
+   ],
+   [
+    "s",
+    "A gente transforma aquilo em um <em>sistema de verdade</em>, com login, painel e as regras dele. Um que só a empresa dele tem."
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · comece por uma tela só"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> entrega <em>uma tela</em> funcionando na primeira semana. O cliente vê, usa, pede ajuste. Sistema entregue de uma vez só, só aparece no fim, e o cliente já esfriou."
+   ]
+  ]
+ },
+ {
+  "cap": "Quanto cobrar",
+  "goal": "Regra de ouro: cobrar pela dor resolvida, não pelo custo. Faixa real do Igor. Exemplo com conta simples e honesta.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom firme"
+   ],
+   [
+    "s",
+    "Agora o <em>erro de preço</em> que eu prometi."
+   ],
+   [
+    "s",
+    "A maioria cobra pelo trabalho que teve. <em>O cliente não paga pelas horas que você levou. Ele paga pelo problema que some.</em>"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE PREÇO · “Implantação: R$ 5 a 10 mil · Mensalidade: R$ 1 a 3 mil” · rodapé: “nos meus projetos, varia com a empresa” "
+   ],
+   [
+    "s",
+    "Nos meus projetos, a implantação fica em torno de <em>cinco a dez mil reais</em>, e a mensalidade, de <em>mil a três mil por mês</em>. Depende da empresa e do tamanho da dor."
+   ],
+   [
+    "s",
+    "Um exemplo só pra você sentir: se o agente recupera <em>uma única venda</em> de dez mil reais, a mensalidade de dois mil já se pagou cinco vezes."
+   ],
+   [
+    "s",
+    "Por isso eu nunca apresento o preço antes de mostrar o <em>tamanho do problema</em>. Primeiro a dor, depois o número."
+   ]
+  ]
+ },
+ {
+  "cap": "Por onde começar e Demanda Start",
+  "goal": "Selo POR ONDE COMEÇAR (sem recapitular) e pitch da Demanda Start ancorado em 3 dores: conhecimento espalhado, não saber vender, estar sozinho. Âncora de valor: 1 cliente paga 20 meses da Start. Fecha com ponte curta pro vídeo 2.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "SELO · “POR ONDE COMEÇAR” · só o agente 1 em destaque, os outros 4 apagados"
+   ],
+   [
+    "s",
+    "Se for começar por um só, começa pela <em>reativação</em>. É o mais fácil de explicar, de fazer e de fechar."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom mais pessoal, sem música por 2 s"
+   ],
+   [
+    "s",
+    "Agora uma coisa honesta. Se você chegou até aqui, é muito provável que você sinta pelo menos <em>uma destas três coisas</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "3 CARDS entrando um a um, enquanto fala · 1 CONHECIMENTO ESPALHADO · 2 NÃO SABE VENDER · 3 SOZINHO"
+   ],
+   [
+    "s",
+    "Primeira: o seu conhecimento está <em>espalhado</em>. Um vídeo aqui, um post ali, um curso pela metade. E nada disso vira um <em>negócio</em>."
+   ],
+   [
+    "s",
+    "Segunda: você até aprende a fazer, mas <em>não sabe vender</em>. Não sabe o que dizer pro dono da empresa, quanto cobrar, como fechar."
+   ],
+   [
+    "s",
+    "E a terceira, a mais pesada: você está <em>sozinho</em>. Quando trava, não tem ninguém pra perguntar. Ninguém pra olhar a sua proposta antes de você mandar."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia · pausa de 1 s"
+   ],
+   [
+    "s",
+    "Foi pra resolver isso que eu montei a <em>Demanda Start</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · logo Demanda Start (azul) + 6 itens entrando em lista: COMUNIDADE · AULAS · DIRECIONAMENTO · AGENTES · SKILLS · MATERIAIS <span class=\"fill\">[logo e cores da Start]</span>"
+   ],
+   [
+    "s",
+    "É uma comunidade onde eu juntei tudo num lugar só. <em>Aulas</em> passo a passo de como criar, vender e entregar agente de IA. <em>Direcionamento meu</em>, pra você saber o próximo passo em vez de ficar adivinhando."
+   ],
+   [
+    "s",
+    "Os <em>agentes</em> prontos que eu uso. As <em>skills</em>, que você coloca pra trabalhar no mesmo dia. E os <em>materiais</em>: scripts de abordagem, modelos de proposta, o que eu uso nos meus projetos. <span class=\"fill\">[CONFIRMAR a lista exata do que há hoje na Start]</span>"
+   ],
+   [
+    "s",
+    "E tem <em>gente dentro da comunidade pra te ajudar</em> quando você travar, que é exatamente o que falta pra quem está começando."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DE PREÇO · “R$ 50 / mês” grande · rodapé: “menos que um jantar” <span class=\"fill\">[CONFIRMAR valor, link e se pode cancelar quando quiser]</span>"
+   ],
+   [
+    "s",
+    "E custa só <em>cinquenta reais por mês</em>."
+   ],
+   [
+    "s",
+    "Pra você ter uma noção: <em>um único cliente</em> pagando mil reais por mês já cobre a Start por <em>vinte meses</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "CONTA NA TELA · R$ 1.000 ÷ R$ 50 = 20 meses · animação simples, número 20 em destaque"
+   ],
+   [
+    "s",
+    "O link está na descrição e no comentário fixado."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, ritmo mais rápido"
+   ],
+   [
+    "s",
+    "E se a sua dúvida agora é <em>como fechar o primeiro cliente</em>, o próximo vídeo responde: como eu começaria do zero em 2027. Clica nele aqui."
+   ],
+   [
+    "c",
+    "tela",
+    "END CARD · vídeo 2 na tela por 15 s · <span class=\"fill\">[link do vídeo-ponte: “Se Eu Começasse do Zero em 2027, Venderia IA Assim”]</span>"
+   ]
+  ]
+ }
+];
+
+const WPM = 155;
+const strip = h => h.replace(/<[^>]+>/g,"");
+const words = h => strip(h).trim().split(/\s+/).filter(Boolean).length;
+const fmt = s => { s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+let acc = 0; const starts = [];
+R.forEach(b => { b.w = b.it.filter(i=>i[0]==="s").reduce((a,i)=>a+words(i[1]),0); b.sec = b.w/WPM*60; starts.push(acc); acc += b.sec; });
+const total = acc;
+
+// texto
+const txt = document.getElementById("txt");
+txt.innerHTML = R.map((b,i)=>{
+  const body = b.it.map(it=>{
+    if(it[0]==="s") return `<p class="say">${it[1]}</p>`;
+    if(it[0]==="d"){ const d=D[it[1]]; return `<div class="cue dado"><b>DADO ${it[1]}</b><div><span class="big">${d.big}</span>${d.sub}<span class="src">Fonte: ${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.fonte}</a>`:d.fonte}</span></div></div>`; }
+    const lab = {tela:"TELA",broll:"GRAVAÇÃO",lt:"LEGENDA",corte:"EDIÇÃO",cap:"CAPÍTULO"}[it[1]];
+    return `<div class="cue ${it[1]}"><b>${lab}</b><div>${it[2]}</div></div>`;
+  }).join("");
+  return `<section class="blk" id="b${i}"><div class="bh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${b.cap}</h2><span class="tm">${fmt(starts[i])} · ~${Math.round(b.sec)}s</span></div><p class="goal">${b.goal}</p>${body}</section>`;
+}).join("");
+
+// trilho
+const rail = document.getElementById("rail");
+rail.innerHTML = R.map((b,i)=>`<a href="#b${i}" data-i="${i}"><span>${String(i+1).padStart(2,"0")} · ${fmt(starts[i])}</span>${b.cap}</a>`).join("")
+  + `<div class="tot">Fala total ≈ ${fmt(total)} a ${WPM} palavras/min<br>${R.reduce((a,b)=>a+b.w,0)} palavras</div>`;
+rail.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a)return; e.preventDefault(); goBlock(+a.dataset.i);});
+document.getElementById("dur").textContent = `${R.length} capítulos · fala ≈ ${fmt(total)} · edição final ≈ ${fmt(total*1.08)}`;
+
+// pacote: descrição, fixado, fontes
+const SKILL="https://demandainfinita.com/skill/", CAL="https://cal.com/igor-miguel/demanda-infinita";
+const chapters = R.map((b,i)=>`${i===0?"00:00":fmt(starts[i]).padStart(5,"0")} ${b.cap}`).join("\n");
+const fontes = Object.entries(D).filter(([,d])=>d.url).map(([,d])=>`• ${d.big} — ${d.fonte}: ${d.url}`).join("\n");
+document.getElementById("desc").textContent =
+`Neste vídeo você vê os 5 agentes de IA que empresas pagam para ter: reativação de leads, follow-up, atendimento, cobrança e um sistema próprio (SaaS), o que cada um resolve e quanto dá pra cobrar.
+
+▶ PRÓXIMO PASSO: Se Eu Começasse do Zero em 2027, Venderia IA Assim → [link do vídeo 2]
+
+⏱ CAPÍTULOS
+0:00 Prova e promessa
+
+📅 Quer isso rodando no seu negócio? https://cal.com/igor-miguel/demanda-infinita
+🚀 DEMANDA START · comunidade com aulas, direcionamento, agentes, skills e materiais para criar, vender e entregar agentes de IA · R$ 50/mês → [link da Demanda Start]
+
+#IA #AgentesDeIA #AutomacaoComIA
+
+CAPÍTULOS
+${chapters}`;
+document.getElementById("pin").textContent = `Quer montar o seu com ajuda? demandainfinita.com`;
+const ft = document.getElementById("fontes");
+Object.entries(D).forEach(([k,d])=>{ const tr=document.createElement("tr"); tr.innerHTML=`<td>${k}</td><td><b>${esc(d.big)}</b><br><span class="muted">${esc(d.sub)}</span></td><td>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.fonte)}</a>`:esc(d.fonte)}</td>`; ft.appendChild(tr); });
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500);}).catch(()=>{
+    const r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+}));
+
+// estado
+const store = { get(k,d){ try{const v=localStorage.getItem("tp_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem("tp_"+k,JSON.stringify(v));}catch(e){} } };
+let speed = store.get("speed",60), fs = store.get("fs",innerWidth<900?30:46);
+let playing=false, last=0, carry=0;
+const $ = id=>document.getElementById(id);
+function applyFs(){ document.documentElement.style.setProperty("--fs",fs+"px"); $("fsz").textContent=fs+"px"; store.set("fs",fs); }
+function applySpd(){ $("spd").textContent=speed+" px/s"; store.set("speed",speed); }
+function toggle(cls,btn,key,force){ const on = force!==undefined?force:!document.body.classList.contains(cls); document.body.classList.toggle(cls,on); store.set(key,on); return on; }
+applyFs(); applySpd();
+if(store.get("nocues",false)) { document.body.classList.add("nocues"); }
+if(store.get("mirror",false)) document.body.classList.add("mirror");
+if(store.get("norail",false)) document.body.classList.add("norail");
+const sync=()=>{ $("tcues").classList.toggle("on",!document.body.classList.contains("nocues")); $("tmir").classList.toggle("on",document.body.classList.contains("mirror")); $("trail").classList.toggle("on",!document.body.classList.contains("norail")); };
+sync();
+
+function loop(t){
+  if(!playing) return;
+  const dt = last? (t-last)/1000 : 0; last=t;
+  carry += speed*dt; const px = Math.floor(carry);
+  if(px){ scrollBy(0,px); carry-=px; }
+  if(innerHeight+scrollY >= document.body.scrollHeight-2){ setPlay(false); return; }
+  requestAnimationFrame(loop);
+}
+let counting=false;
+function setPlay(p){
+  if(p && !playing && !counting && store.get("countdown",true)){
+    counting=true; const c=$("count"); let n=3; c.style.display="flex"; c.textContent=n;
+    const iv=setInterval(()=>{ n--; if(n>0){c.textContent=n;} else { clearInterval(iv); c.style.display="none"; counting=false; store.set("countdown",false); setPlay(true); } },700);
+    return;
+  }
+  playing=p; document.body.classList.toggle("playing",p); $("play").textContent=p?"❚❚ Pausar":"▶ Rolar";
+  if(p){ last=0; carry=0; requestAnimationFrame(loop); } else { store.set("countdown",true); }
+}
+function goBlock(i){ i=Math.max(0,Math.min(R.length-1,i)); const el=$("b"+i); const y=el.getBoundingClientRect().top+scrollY-innerHeight*.30; scrollTo({top:y}); }
+function curBlock(){ const line=innerHeight*.40; let c=0; R.forEach((b,i)=>{ if($("b"+i).getBoundingClientRect().top<=line) c=i; }); return c; }
+addEventListener("scroll",()=>{
+  const h=document.body.scrollHeight-innerHeight; $("prog").style.width=(h>0?scrollY/h*100:0)+"%";
+  const c=curBlock(); rail.querySelectorAll("a").forEach((a,i)=>a.classList.toggle("cur",i===c));
+},{passive:true});
+
+$("play").onclick=()=>setPlay(!playing);
+$("fast").onclick=()=>{speed=Math.min(400,speed+10);applySpd();};
+$("slow").onclick=()=>{speed=Math.max(10,speed-10);applySpd();};
+$("fmax").onclick=()=>{fs=Math.min(110,fs+4);applyFs();};
+$("fmin").onclick=()=>{fs=Math.max(20,fs-4);applyFs();};
+$("tcues").onclick=()=>{toggle("nocues",null,"nocues");sync();};
+$("tmir").onclick=()=>{toggle("mirror",null,"mirror");sync();};
+$("trail").onclick=()=>{toggle("norail",null,"norail");sync();};
+$("tpack").onclick=()=>{setPlay(false);$("pack").classList.add("open");};
+$("cpack").onclick=()=>$("pack").classList.remove("open");
+$("pack").addEventListener("click",e=>{ if(e.target.id==="pack") $("pack").classList.remove("open"); });
+
+addEventListener("keydown",e=>{
+  if($("pack").classList.contains("open")){ if(e.key==="Escape"||e.key==="p"||e.key==="P") $("pack").classList.remove("open"); return; }
+  const k=e.key;
+  if(k===" "){ e.preventDefault(); setPlay(!playing); }
+  else if(k==="ArrowUp"){ e.preventDefault(); $("fast").onclick(); }
+  else if(k==="ArrowDown"){ e.preventDefault(); $("slow").onclick(); }
+  else if(k==="="||k==="+"){ $("fmax").onclick(); }
+  else if(k==="-"||k==="_"){ $("fmin").onclick(); }
+  else if(k==="ArrowRight"){ e.preventDefault(); goBlock(curBlock()+1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); goBlock(curBlock()-1); }
+  else if(/^[1-9]$/.test(k)){ goBlock(+k-1); }
+  else if(k==="0"){ goBlock(9); }
+  else if(k==="c"||k==="C"){ $("tcues").onclick(); }
+  else if(k==="m"||k==="M"){ $("tmir").onclick(); }
+  else if(k==="l"||k==="L"){ $("trail").onclick(); }
+  else if(k==="g"||k==="G"){ document.body.classList.toggle("noguide"); }
+  else if(k==="p"||k==="P"){ $("tpack").onclick(); }
+  else if(k==="Home"){ e.preventDefault(); setPlay(false); scrollTo({top:0}); }
+});
+</script>
+</body>
+</html>
