@@ -126,7 +126,7 @@ body.noguide #guide{display:none}
 <div id="pack"><div class="box">
   <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
 
-  <h3>Títulos (escolha 1)</h3><ol><li>Entreguei +50 Projetos de IA: Os 5 Agentes que Mais Vendem  ← aprovado</li><li>Ninguém Compra “IA”. Empresas Pagam por Estes 5 Agentes (alternativa para teste A/B)</li><li>Como Ganhar R$ 5.000/Mês Vendendo Agentes de IA (2027) (alternativa)</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><table id="fontes" style="display:none"></table><div class="warn"><b>Antes de gravar:</b> <b>Ganchos de abertura (escolha 1):</b> (A, recomendado) contador de 30 mil leads + “cinco agentes que empresas pagam sem pensar duas vezes”; (B) “Você não precisa saber programar pra vender IA pra empresa. Eu já entreguei mais de 50 projetos”; (C) “Quase todo mundo cobra errado por agente de IA. Esse é o erro.” <b>Antes de gravar:</b> preencher os campos amarelos (só você viveu); conferir o número de notas fiscais (R$ ou quantidade); a isca “AGENTES” só entra se o material existir; não citar nome de empresa/cliente sem autorização; seguir a regra de não falar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
+  <h3>Títulos (escolha 1)</h3><ol><li>Entreguei +50 Projetos de IA: Os 5 Agentes que Mais Vendem  ← aprovado</li><li>Ninguém Compra “IA”. Empresas Pagam por Estes 5 Agentes (alternativa para teste A/B)</li><li>Como Ganhar R$ 5.000/Mês Vendendo Agentes de IA (2027) (alternativa)</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><table id="fontes" style="display:none"></table><div class="warn"><b>Antes de gravar:</b> <b>Ganchos de abertura (escolha 1):</b> (A, recomendado) “Nos últimos dois anos eu já implementei mais de 50 projetos de IA. Esses são os cinco que mais vendemos”, direto pro número um; (B) “Você não precisa saber programar pra vender IA pra empresa. Eu já entreguei mais de 50 projetos”; (C) “Quase todo mundo cobra errado por agente de IA. Esse é o erro.” <b>Antes de gravar:</b> preencher os campos amarelos (só você viveu); conferir o número de notas fiscais (R$ ou quantidade); a isca “AGENTES” só entra se o material existir; não citar nome de empresa/cliente sem autorização; seguir a regra de não falar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
   <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
 </div></div>
 
@@ -136,47 +136,33 @@ const D = {};
 const R = [
  {
   "cap": "Prova e promessa",
-  "goal": "Prova nos primeiros 5 s (números reais na tela), promessa em 1 frase, autoridade em 1 linha e open loop: o agente nº 5 é o que mais vale e quase ninguém vende. Sem saudação.",
+  "goal": "Abertura direta, na fala do Igor: autoridade (+50 projetos em 2 anos), promessa em 1 frase (os 5 que mais vendemos, o que resolve, quanto cobrar), tom simples e poderoso, e já parte para o número 1. Sem saudação.",
   "it": [
    [
     "c",
     "tela",
-    "CONTADOR GIGANTE na tela, subindo até 30.000 · “leads respondidos pela IA” · logo seco, fundo escuro, sem rosto"
+    "ROSTO + CARDS NA TELA, um por vez: “+50 PROJETOS DE IA · 2 ANOS” · “+30 MIL LEADS RESPONDIDOS POR IA” · “+R$ 50 MILHÕES EM NOTAS FISCAIS ANALISADAS” <span class=\"fill\">[CONFERIR se são R$ ou quantidade de notas; se não souber, tirar este card]</span>"
    ],
    [
     "s",
-    "Uma IA que eu criei já respondeu <em>mais de 30 mil leads</em> de empresa. Outra analisou <span class=\"fill\">[mais de R$ 50 milhões · CONFERIR se é valor em reais]</span> em notas fiscais."
+    "Nos últimos <em>dois anos</em> eu já implementei <em>mais de 50 projetos de inteligência artificial</em> em empresas."
+   ],
+   [
+    "s",
+    "E neste vídeo eu vou te mostrar <em>os cinco que mais vendemos</em>: o que cada um resolve e quanto dá pra cobrar."
+   ],
+   [
+    "s",
+    "São soluções <em>simples</em>, mas muito <em>poderosas</em>, que podem colocar <em>dinheiro no seu bolso</em>."
    ],
    [
     "c",
     "tela",
-    "CARD 2 · “+R$ 50 milhões em notas fiscais analisadas por IA” · número cresce e trava"
+    "LISTA ANIMADA · 5 ícones em linha, o nº 1 acende"
    ],
    [
     "s",
-    "E tem <em>cinco</em> agentes de IA que as empresas pagam sem pensar duas vezes."
-   ],
-   [
-    "c",
-    "corte",
-    "ROSTO · câmera cheia, corte seco"
-   ],
-   [
-    "s",
-    "Eu já entreguei <em>mais de 50 projetos de IA</em> pra empresas. Neste vídeo eu te mostro os cinco que mais vendem, o que cada um resolve e quanto dá pra cobrar."
-   ],
-   [
-    "c",
-    "tela",
-    "LISTA ANIMADA · 5 ícones apagados em linha, 1 a 5, o 5º com brilho piscando"
-   ],
-   [
-    "s",
-    "O quinto é o que mais vale. E quase ninguém vende, porque acha que é difícil. Esse fica pro final."
-   ],
-   [
-    "s",
-    "E no meio eu te falo do <em>erro de preço</em> que faz o cliente dizer não. Bora."
+    "E no caminho eu também te mostro o <em>erro de preço</em> que faz o cliente dizer não. Vamos pro número um."
    ]
   ]
  },
