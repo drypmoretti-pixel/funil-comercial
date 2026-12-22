@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter · Por Que Seu Primeiro Cliente de IA Vai Te Dar Prejuízo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#121A15; --line:#24332A; --ink:#F4F2EC; --dim:#8FA397;
+  --green:#12B85E; --green2:#0B7A3F; --amber:#F2B544; --blue:#6FB7FF; --pink:#FF7EB6; --violet:#B79CFF;
+  --fs:46px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* barra */
+#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(11,15,13,.94);border-bottom:1px solid var(--line);transition:opacity .3s}
+body.playing #bar{opacity:.08}
+body.playing #bar:hover{opacity:1}
+#bar .ttl{font-weight:800;font-size:15px;margin-right:auto}
+#bar .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;background:var(--bg2);white-space:nowrap}
+.btn:hover{border-color:var(--green)}
+.btn.on{background:var(--green2);border-color:var(--green)}
+#play{background:var(--green);color:#06120B;font-weight:800;border-color:var(--green);min-width:96px}
+.val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);min-width:58px;text-align:center}
+
+/* trilho de capítulos */
+#rail{position:fixed;left:0;top:64px;bottom:0;width:250px;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);
+  background:var(--bg);z-index:10;transition:transform .3s}
+body.playing #rail,body.norail #rail{transform:translateX(-100%)}
+#rail a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#rail a:hover{background:var(--bg2)}
+#rail a.cur{background:var(--bg2);box-shadow:inset 3px 0 0 var(--green)}
+#rail a span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+#rail .tot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+
+/* texto */
+#stage{padding:42vh 24px 70vh 274px;transition:padding .3s}
+body.playing #stage,body.norail #stage{padding-left:24px}
+#txt{max-width:1120px;margin:0 auto}
+body.mirror #txt{transform:scaleX(-1)}
+.blk{margin-bottom:12vh}
+.bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:2px solid var(--green);padding-top:18px;margin-bottom:28px}
+.bh .n{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:20px;font-weight:700}
+.bh h2{font-size:calc(var(--fs)*.62);font-weight:800;letter-spacing:-.5px}
+.bh .tm{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--dim);margin-left:auto}
+.goal{font-size:16px;color:var(--dim);margin:-14px 0 26px;font-style:italic}
+.say{font-size:var(--fs);line-height:1.42;font-weight:600;margin-bottom:.75em;letter-spacing:-.2px}
+.say em{font-style:normal;color:var(--green)}
+.say .p{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.4em;color:var(--amber);vertical-align:middle;
+  border:1px solid var(--amber);border-radius:6px;padding:0 6px;margin:0 4px}
+
+/* marcações */
+.cue{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;margin:0 0 22px;padding:12px 16px;border-radius:12px;
+  background:var(--bg2);border-left:4px solid var(--c,#666)}
+.cue b{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;padding-top:3px;color:var(--c);min-width:84px}
+.cue .src{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.cue .src a{color:var(--dim)}
+.cue .big{display:block;font-size:24px;font-weight:800;color:var(--ink)}
+.cue.tela{--c:var(--green)} .cue.dado{--c:var(--amber)} .cue.broll{--c:var(--blue)}
+.cue.lt{--c:var(--pink)} .cue.corte{--c:var(--violet)} .cue.cap{--c:#fff}
+body.nocues .cue{display:none}
+
+/* linha de leitura */
+#guide{position:fixed;left:0;right:0;top:38vh;height:calc(var(--fs)*1.5);pointer-events:none;z-index:5;
+  border-top:1px solid rgba(18,184,94,.35);border-bottom:1px solid rgba(18,184,94,.35);background:rgba(18,184,94,.05)}
+#guide:before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left-color:var(--green)}
+body.noguide #guide{display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--green);z-index:30;width:0}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:30vh;font-weight:800;color:var(--green);
+  background:rgba(11,15,13,.7);z-index:40}
+
+/* pacote */
+#pack{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.86);display:none;overflow:auto;padding:40px 16px}
+#pack.open{display:block}
+#pack .box{max-width:980px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
+#pack h3{font-size:22px;margin:30px 0 12px;color:var(--green)}
+#pack h3:first-of-type{margin-top:6px}
+#pack p,#pack li{font-size:16px;line-height:1.55;color:var(--ink)}
+#pack ol,#pack ul{padding-left:22px}
+#pack li{margin-bottom:6px}
+#pack .muted{color:var(--dim);font-size:14px}
+#pack pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+#pack table{width:100%;border-collapse:collapse;font-size:14px}
+#pack td,#pack th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+#pack th{color:var(--dim);font-weight:600}
+#pack a{color:var(--blue)}
+.hdr{display:flex;align-items:center;gap:12px}
+.hdr h2{font-size:26px;margin-right:auto}
+.copy{font-size:13px}
+.warn{border:1px solid var(--amber);background:rgba(242,181,68,.08);border-radius:12px;padding:14px 16px;margin-top:10px}
+
+.fill{background:var(--amber);color:#111;border-radius:6px;padding:0 .3em;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.say .fill{font-size:.72em;line-height:1.5}
+.cue b.big b,.cue div b{color:var(--ink)}
+
+@media (max-width:900px){
+  #rail{display:none} #stage{padding-left:16px;padding-right:16px}
+  :root{--fs:30px}
+  .cue{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="ttl">Por Que Seu Primeiro Cliente de IA Vai Te Dar Prejuízo<small id="dur"></small></div>
+  <button class="btn" id="play">▶ Rolar</button>
+  <button class="btn" id="slow" title="Mais devagar (↓)">−</button><span class="val" id="spd"></span><button class="btn" id="fast" title="Mais rápido (↑)">+</button>
+  <button class="btn" id="fmin" title="Fonte menor (-)">A−</button><span class="val" id="fsz"></span><button class="btn" id="fmax" title="Fonte maior (=)">A+</button>
+  <button class="btn on" id="tcues" title="Marcações de tela (C)">Marcações</button>
+  <button class="btn" id="tmir" title="Espelhar (M)">Espelho</button>
+  <button class="btn" id="trail" title="Capítulos (L)">Capítulos</button>
+  <button class="btn" id="tpack" title="Pacote de publicação (P)">Pacote</button>
+</div>
+
+<nav id="rail"></nav>
+<div id="guide"></div>
+<main id="stage"><div id="txt"></div></main>
+<div id="prog"></div>
+<div id="count"></div>
+
+<div id="pack"><div class="box">
+  <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
+
+  <h3>Títulos (escolha 1)</h3><ol><li>Por Que Seu Primeiro Cliente de IA Vai Te Dar Prejuízo (54 car.) ← RECOMENDADO: é o título de trabalho aprovado, tem a palavra de busca “cliente de IA” nas 6 primeiras palavras e abre uma pergunta (curiosidade + medo de perder) sem prometer milagre</li><li>Não Venda Agente de IA Antes de Fazer Esta Conta (48 car.) · teste A/B, linha contrária no molde Liam Ottley (“I Sell AI Systems. Don't Buy Them.”)</li><li>Seu 1º Cliente de IA Vai Te Dar Prejuízo (Faça Esta Conta) (58 car.) · versão com a ação prática no parêntese</li></ol><h3>Ganchos de abertura (escolha 1)</h3><ol><li><b>A (recomendado) · cálculo na tela:</b> card “R$ 75/h → R$ 17,50/h” + “Você cobrou setenta e cinco reais a hora. E recebeu dezessete e cinquenta.” → já pede a conta do preço-hora real antes de 0:15. Funciona sem nenhuma história vivida (selo EXEMPLO).</li><li><b>B · verdade vivida:</b> abre com o seu primeiro projeto que deu prejuízo, <span class="fill">[quanto cobrou, quantas horas, o que aconteceu]</span>, e emenda no “pausa e faz a sua conta”. Só se você quiser contar.</li><li><b>C · contrário:</b> “Eu já entreguei mais de 50 projetos de IA. E se você tá começando, vou te pedir uma coisa estranha: não feche seu primeiro cliente do jeito que você tá pensando em fechar.” + o mesmo card do A.</li></ol><h3>Thumbnails · 3 conceitos (texto ≠ título)</h3><ol><li><b>A (recomendada) · “R$ 17/HORA”</b> · antes/depois: cartão cinza riscado com X vermelho “Cobrei R$ 75/h” → cartão vermelho “Recebi R$ 17/h”, ligados por seta tracejada · você sério, meio irônico, segurando uma calculadora · fundo liso cinza-azulado (não repetir o escritório das outras). Lê em 160 px.</li><li><b>B (A/B) · “PAGUEI PRA TRABALHAR”</b> · notificação de banco realista “Saldo do projeto: −R$ 2.210” no topo + contrato amassado na mão · mão na testa · fundo branco de estúdio, sublinhado vermelho no PAGUEI.</li><li><b>C · “BARATO SAI CARO”</b> · antes/depois em 2 cartões: “R$ 400/mês · ✗ cancelou” (vermelho) × “R$ 1.200/mês · ✓ renovou” (verde) · você apontando pro verde · fundo azul-marinho liso.</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><h3>Ferramenta = material de isca “PISO”</h3><p><b>1. Conta PISO (preço mínimo seguro).</b> Mensal: (horas de acompanhamento/mês × valor da sua hora + ferramentas/mês) × 2. Implantação: horas estimadas × 1,5 × valor da sua hora. Se der menos que R$ 1.200/mês, vale o piso. O preço final sai da dor (conta feita pelo cliente na reunião), nunca abaixo do PISO.</p><p><b>2. Contrato de 1 página · 7 linhas:</b> (1) a dor em reais, com o número do cliente; (2) o que está DENTRO e o que está FORA; (3) critério de aceite + prazo; (4) pagamento (entrada + parcela no aceite, mensalidade com dia fixo) e quem paga as ferramentas (conta do cliente ou teto de uso); (5) limites da IA: o que responde, o que nunca promete, quando passa pra pessoa, quem atende; (6) suporte: canal, horário, prazo de resposta, o que é ajuste × projeto novo, dia do relatório e a métrica combinada; (7) dados (contas no nome do cliente, acesso mínimo, destino dos dados no fim) e garantia. Revisar com advogado.</p><p><b>3. Checklist anti-prejuízo (antes de assinar):</b> fiz a conta PISO? · o cliente fez a conta da dor? · tenho lista DENTRO/FORA? · o aceite tem teste e prazo? · a implantação é cobrada? · respondi as 4 perguntas? · as contas estão no nome do cliente? · suporte tem canal e horário? · a métrica e o dia do relatório estão escritos? · ofereci garantia, não desconto?</p><h3>Campos amarelos pendentes (só você responde)</h3><ol><li>Cap. 2 · (opcional) seu primeiro projeto que deu prejuízo, ou quase: quanto cobrou, quantas horas gastou de verdade, o que mudou depois. Também serve pro gancho B.</li><li>Cap. 3 · a garantia que você oferece hoje (o roteiro usa a do seu vídeo: 30 dias + percentual combinado de respostas fora do horário → não paga a mensalidade seguinte).</li><li>Cap. 4 · você usa entrada + parcela no aceite? Qual é o seu critério de aceite real? (o 50/50 da proposta da construtora foi decisão do assistente, não sua: confirmar). Pode citar a proposta da construtora com prazo de 14 dias?</li><li>Cap. 5 · (opcional) um pedido real de “só mais uma coisinha”, sem nome do cliente.</li><li>Cap. 6 · material da isca “PISO” (calculadora + contrato de 1 página) pronto e entrega funcionando antes de publicar.</li><li>Cap. 7 · (opcional) pode contar o caso da clínica em que a IA afirmou, nos testes, que emitia atestado e que não tinha estacionamento? (fato do projeto cliente clínica, na memória; sem nome da clínica).</li><li>Cap. 8 · cláusula de dados revisada por advogado.</li><li>Cap. 9 · quantas horas por mês você gasta, em média, por cliente (o exemplo usa 5 h/mês com as travas; o vídeo da recorrência fala em 1 hora por dia no total).</li><li>Cap. 12 · itens atuais da Demanda Start, logo/cores, valor R$ 97, link e se cancela quando quiser; se a conta PISO e o contrato entram lá.</li><li>Cap. 12 · link do vídeo-ponte “Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp”.</li></ol><h3>De onde vem cada número seu</h3><table><tr><th>Número / frase</th><th>Origem</th></tr><tr><td>+50 projetos de IA em 2 anos</td><td>suas transcrições: vídeo 3 (0:28), vídeo 5 (1:56), vídeo dos 5 agentes (0:06)</td></tr><tr><td>IA de atendimento com +30 mil leads respondidos</td><td>vídeo 3 (0:33) e vídeo 5 (2:17)</td></tr><tr><td>Implantação de R$ 5 a 10 mil</td><td>vídeo 3 (2:39) e vídeo 2 (10:19)</td></tr><tr><td>Mensalidade mínima R$ 1.200 (“é o que nós cobramos hoje”)</td><td>vídeo dos 5 agentes (19:50) e vídeo 3 (5:14)</td></tr><tr><td>“Quem vai pelo preço vai embora pelo preço” / cliente barato dá mais trabalho</td><td>vídeo 3 (6:47–7:02)</td></tr><tr><td>Garantia ≠ desconto (texto quase literal)</td><td>vídeo 3 (9:47–10:24)</td></tr><tr><td>As 4 perguntas do onboarding e o que a IA nunca promete</td><td>vídeo 3 (10:28–11:51)</td></tr><tr><td>“A IA faz tudo”, construção, processo ruim + IA = ruim</td><td>vídeo 4b (0:40–2:15)</td></tr><tr><td>Conta da empresa do cliente, login e senha (LGPD)</td><td>vídeo 5 (11:01)</td></tr><tr><td>Relatório mensal e os 4 itens da mensalidade</td><td>vídeo 3 (3:40–5:00) e vídeo 4b (0:03)</td></tr><tr><td>Prazo de 14 dias na proposta da construtora</td><td>memória project_proposta_ia_whatsapp_construtora (o R$ 8.250 + R$ 800/mês NÃO foi usado: o R$ 800 fica abaixo do seu piso e confundiria a tese)</td></tr><tr><td>Demanda Start R$ 97/mês; 1 cliente de R$ 1.200 ≈ 12 meses</td><td>memória project_demanda_start_preco_97 + vídeo 4b (5:10)</td></tr><tr><td>Clínica: IA inventou atestado e estacionamento nos testes</td><td>memória projeto_clinica (CONFIRMAR antes de falar)</td></tr><tr><td>Todos os valores do cliente da clínica (R$ 1.500, R$ 400, 20→48 h, −R$ 2.210, R$ 201/h etc.)</td><td>EXEMPLO ilustrativo criado para o vídeo; sempre com selo EXEMPLO na tela</td></tr></table><h3>Fontes externas (cards na tela)</h3><table id="fontes"></table><div class="warn"><b>Antes de gravar:</b> todo número do cliente da clínica é <b>EXEMPLO</b> (selo na tela o tempo todo). Os sites do Gartner, do PMI e do tribunal canadense bloqueiam leitura automática: Gartner (D2, D5) e Air Canada (D3) foram conferidos pelo resumo da busca e por várias reportagens; PMI (D1) pelo comunicado oficial de 2018; LGPD (D4) direto no Planalto. As duas previsões do Gartner são <b>previsões</b>, falar como tal. Não citar “Nexus Mind”. Metas de 24 h: CTR >6,5% · retenção 0:30 >60% · média >42%.</div><h3>Atalhos do teleprompter</h3>
+  <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
+</div></div>
+
+<script>
+const D = {
+ "D1": {
+  "big": "52% dos projetos",
+  "sub": "sofrem com escopo que cresce sem controle (“scope creep”), contra 43% cinco anos antes · pesquisa global com gerentes de projeto",
+  "fonte": "PMI · Pulse of the Profession 2018",
+  "url": "https://www.pmi.org/learning/library/scope-creep-rising-11308"
+ },
+ "D2": {
+  "big": "50% vão desistir de cortar o atendimento humano",
+  "sub": "das empresas que planejavam reduzir muito o time de atendimento por causa da IA, até 2027 · previsão baseada em pesquisa com 163 líderes de atendimento (mar/2025)",
+  "fonte": "Gartner · comunicado de 10/06/2025",
+  "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-10-gartner-predicts-50-percent-of-organizations-will-abandon-plans-to-reduce-customer-service-workforce-due-to-ai"
+ },
+ "D3": {
+  "big": "CA$ 812,02 de condenação",
+  "sub": "o chatbot da Air Canada inventou uma regra de reembolso; o tribunal decidiu que a empresa responde pelo que o chatbot diz (CA$ 650,88 de dano + juros + taxas)",
+  "fonte": "Civil Resolution Tribunal (Colúmbia Britânica) · Moffatt v. Air Canada, 2024 BCCRT 149 · 14/02/2024",
+  "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"
+ },
+ "D4": {
+  "big": "Até 2% do faturamento, limitada a R$ 50 milhões por infração",
+  "sub": "multa simples da LGPD (art. 52, II) · e o operador (quem trata o dado em nome do cliente) responde solidariamente se descumprir a lei ou as instruções do controlador (art. 42, §1º, I)",
+  "fonte": "Lei 13.709/2018 (LGPD) · Planalto",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+ },
+ "D5": {
+  "big": "+40% dos projetos de agentes de IA cancelados até o fim de 2027",
+  "sub": "previsão · motivos: custos crescentes, valor de negócio pouco claro e controle de risco inadequado",
+  "fonte": "Gartner · comunicado de 25/06/2025",
+  "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+ }
+};
+
+const R = [
+ {
+  "cap": "A conta que ninguém faz",
+  "goal": "Cálculo na tela antes de 5 s (selo EXEMPLO, sem passar por história real), 1ª ação prática antes de 15 s (a conta do preço-hora real), autoridade em 1 linha, tese contrária, mapa do vídeo e open loop do buraco 7.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "CARD ANIMADO · selo “EXEMPLO” · linha 1 aparece: “NA SUA CABEÇA: R$ 1.500 ÷ 20 h = <b>R$ 75/h</b>” → um traço vermelho risca → linha 2 cai em vermelho: “NA VIDA REAL: <b>R$ 17,50/h</b>” · som de caixa registradora ao contrário"
+   ],
+   [
+    "s",
+    "Você cobrou <em>setenta e cinco reais</em> a hora. E recebeu <em>dezessete e cinquenta</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · calculadora no centro, 3 campos piscando: “TUDO O QUE ENTROU” − “FERRAMENTAS” ÷ “TODAS AS HORAS (inclusive WhatsApp)” · relógio marcando 23:00 no canto"
+   ],
+   [
+    "s",
+    "Essa é a conta do primeiro cliente de IA de quase todo mundo que tá começando. Pausa o vídeo e faz a sua agora: <em>tudo o que entrou</em>, menos o que você pagou de ferramenta, dividido por <em>todas</em> as horas. Inclusive as de WhatsApp às onze da noite."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, corte seco"
+   ],
+   [
+    "c",
+    "lt",
+    "LEGENDA · IGOR MIGUEL · +50 projetos de IA entregues · IA de atendimento com +30 mil leads respondidos"
+   ],
+   [
+    "s",
+    "Eu já entreguei mais de cinquenta projetos de IA nos últimos dois anos. E se você tá perto de fechar o primeiro, eu vou te falar o que ninguém fala: do jeito que a maioria fecha, <em>o primeiro cliente dá prejuízo</em>."
+   ],
+   [
+    "s",
+    "Não porque a IA é ruim. Porque o dinheiro vaza por <em>sete buracos</em>, e quase todos estão num contrato que você nem fez."
+   ],
+   [
+    "c",
+    "tela",
+    "LINHA DO TEMPO ANIMADA · “APERTO DE MÃO → IMPLANTAÇÃO → IA NO AR → MÊS 2” com 7 furos aparecendo ao longo da linha"
+   ],
+   [
+    "s",
+    "Vou seguir um contrato do aperto de mão até o mês dois, com a conta na tela e a trava de cada buraco. No fim, você leva uma conta de cinco minutos e um contrato de uma página pra copiar."
+   ],
+   [
+    "s",
+    "Presta atenção no <em>sétimo</em>. Ele acontece no mês dois, transforma tudo em prejuízo de vez, e foi decidido <em>no dia em que você fechou</em>."
+   ]
+  ]
+ },
+ {
+  "cap": "O cliente do exemplo",
+  "goal": "Apresentar o contrato ilustrativo que vira o fio do vídeo (mesmo cliente do começo ao fim). Espaço opcional para a verdade vivida do Igor.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "FICHA DO CLIENTE · selo “EXEMPLO” · CLÍNICA · agente de atendimento no WhatsApp · implantação R$ 1.500 (metade na entrada, metade na entrega) · R$ 400/mês · estimativa: 20 horas · a NOTA DO PREJUÍZO aparece vazia no canto e vai enchendo a cada capítulo"
+   ],
+   [
+    "s",
+    "O exemplo é esse: uma clínica quer um agente que atende no WhatsApp. Você cobra mil e quinhentos de implantação, metade agora e metade na entrega, e quatrocentos por mês. Acha que é trabalho de vinte horas. Parece um bom negócio."
+   ],
+   [
+    "s",
+    "<span class=\"fill\">[OPCIONAL · verdade vivida, só se quiser contar: qual foi o seu primeiro projeto de IA que deu prejuízo, ou quase? Quanto você cobrou, quantas horas gastou de verdade e o que mudou depois? Se não quiser, pule esta fala]</span>"
+   ],
+   [
+    "s",
+    "Vamos ver onde esse dinheiro vaza."
+   ]
+  ]
+ },
+ {
+  "cap": "Buraco 1 · O preço do medo",
+  "goal": "Antes de fechar: preço baixo por insegurança. Trava 1 = preço pela dor (conta feita pelo cliente, SPIN), piso de R$ 1.200 e garantia em vez de desconto.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · BURACO 1 · O PREÇO DO MEDO"
+   ],
+   [
+    "s",
+    "O primeiro buraco abre antes de você fechar. É o <em>preço do medo</em>. Você tá inseguro, quer o primeiro case, e pensa: cobro barato que ele fecha."
+   ],
+   [
+    "s",
+    "Só que o cliente barato é o que mais dá trabalho. Ele chama por qualquer coisa e é o primeiro a cancelar. <em>Quem vem pelo preço, vai embora pelo preço.</em>"
+   ],
+   [
+    "c",
+    "tela",
+    "NOTA DO PREJUÍZO (canto da tela, selo EXEMPLO) ganha a linha: “MENSALIDADE: R$ 400 (a que ‘fecha fácil’)”"
+   ],
+   [
+    "c",
+    "lt",
+    "TRAVA 1 · PREÇO PELA DOR + PISO DE R$ 1.200"
+   ],
+   [
+    "s",
+    "A trava: o preço <em>não sai da sua insegurança</em>. Sai da dor do cliente. Na reunião eu pergunto quanto aquilo custa pra ele por mês. Tipo: quantos pacientes perguntam o preço à noite e nunca mais respondem?"
+   ],
+   [
+    "c",
+    "tela",
+    "A CONTA DO CLIENTE, linha por linha · selo “EXEMPLO” · 20 PACIENTES/MÊS SOMEM → SE 2 FECHASSEM → TRATAMENTO DE R$ 3.500 → <b>R$ 7.000/MÊS NA MESA</b> · ao lado, pequeno: R$ 1.200 = 17% disso"
+   ],
+   [
+    "s",
+    "Digamos que ele fala vinte por mês. Se dois fechassem um tratamento de três mil e quinhentos, são <em>sete mil reais por mês</em> indo embora. Do lado de sete mil, mil e duzentos não é caro. E quem fez a conta foi ele, não eu."
+   ],
+   [
+    "s",
+    "Por isso o meu mínimo é <em>mil e duzentos por mês</em>. Em empresa maior, cobro bem mais. Abaixo disso, a conta não fecha pra quem entrega bem."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD DUPLO · “DESCONTO = EU VALHO MENOS” (cinza, riscado) × “GARANTIA = EU CONFIO NO QUE ENTREGO” (verde)"
+   ],
+   [
+    "s",
+    "E se ele tiver medo? Você dá <em>garantia</em>, não desconto. Por exemplo: se em trinta dias a IA não responder o percentual combinado das mensagens fora do horário, ele não paga a mensalidade seguinte. <em>Desconto diz que você vale menos. Garantia diz que você confia no que entrega.</em> <span class=\"fill\">[CONFIRMAR: a garantia que você oferece hoje]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "Buraco 2 · Sem contrato, a entrega nunca termina",
+  "goal": "Ao fechar: sem contrato e sem critério de aceite, a 2ª parcela nunca vence. Trava 2 = contrato de 1 página com aceite, prazo escrito e implantação cobrada.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · BURACO 2 · SEM CONTRATO E SEM ACEITE"
+   ],
+   [
+    "s",
+    "Segundo buraco: você fechou pelo WhatsApp. Sem contrato. “Fechado, pode começar.” E aqui mora uma pergunta que custa caro: <em>quem decide quando a entrega terminou?</em>"
+   ],
+   [
+    "s",
+    "Sem isso escrito, a resposta é: ninguém. Sempre falta um ajuste. E a segunda metade da implantação fica “pra quando estiver cem por cento”."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · barra de progresso travada em 97%, piscando · NOTA DO PREJUÍZO (canto da tela, selo EXEMPLO) ganha a linha: “2ª METADE DA IMPLANTAÇÃO: −R$ 750 (nunca veio)”"
+   ],
+   [
+    "s",
+    "No nosso exemplo, ela nunca veio. <em>Setecentos e cinquenta reais</em> que você já trabalhou e não recebeu."
+   ],
+   [
+    "c",
+    "lt",
+    "TRAVA 2 · CONTRATO DE 1 PÁGINA COM ACEITE"
+   ],
+   [
+    "s",
+    "A trava é um contrato de <em>uma página</em>, com um <em>critério de aceite</em>: um teste que diz o que é pronto. Exemplo: o agente responde certo as vinte perguntas mais comuns da clínica, passa pra uma pessoa quando deve e marca na agenda."
+   ],
+   [
+    "c",
+    "tela",
+    "CHECKLIST DE ACEITE ticando · ✓ RESPONDE AS 20 PERGUNTAS DA LISTA · ✓ PASSA PRA PESSOA NA HORA CERTA · ✓ MARCA NA AGENDA → carimbo “ENTREGUE” → “2ª PARCELA VENCE”"
+   ],
+   [
+    "s",
+    "Passou no teste, tá entregue, e a segunda parcela vence. Ajuste depois disso entra na mensalidade. Coisa nova vira orçamento novo."
+   ],
+   [
+    "s",
+    "E tem prazo. Na proposta de atendimento no WhatsApp que eu montei pra uma construtora, o prazo escrito era <em>catorze dias</em>. <span class=\"fill\">[CONFIRMAR: você usa entrada + parcela no aceite? Qual é o seu critério de aceite real?]</span>"
+   ],
+   [
+    "s",
+    "E implantação se cobra. Nos meus projetos ela fica entre <em>cinco e dez mil reais</em>. Quem dá a implantação de graça pra ganhar na mensalidade paga as horas mais caras do projeto do próprio bolso."
+   ]
+  ]
+ },
+ {
+  "cap": "Buraco 3 · “Só mais uma coisinha”",
+  "goal": "Durante a implantação: escopo que cresce (dado PMI). Trava 3 = lista do que está dentro e do que está fora, “isso é fase dois” e orçamento com folga.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · BURACO 3 · O ESCOPO QUE CRESCE"
+   ],
+   [
+    "s",
+    "Terceiro buraco, durante a implantação. É a frase mais cara desse mercado: “<em>só mais uma coisinha</em>”."
+   ],
+   [
+    "c",
+    "tela",
+    "BALÕES DE WHATSAPP DO CLIENTE caindo um a um · selo “EXEMPLO” · “Dá pra ele marcar na agenda também?” (+8 h) · “E responder áudio?” (+6 h) · “Consegue me mandar um relatório?” (+6 h) · “Liga com o Instagram?” (+8 h) · contador de horas sobe de 20 para 48"
+   ],
+   [
+    "s",
+    "Dá pra marcar na agenda? E responder áudio? Me manda um relatório? Liga com o Instagram? Cada pedido parece pequeno. Somados, suas vinte horas viraram <em>quarenta e oito</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "NOTA DO PREJUÍZO (canto da tela, selo EXEMPLO) ganha a linha: “+28 HORAS DE GRAÇA”"
+   ],
+   [
+    "d",
+    "D1"
+   ],
+   [
+    "s",
+    "E isso não é coisa de iniciante. Uma pesquisa global do PMI, o instituto de gerenciamento de projetos, mostrou que <em>cinquenta e dois por cento</em> dos projetos sofrem com escopo que cresce sem controle. Em empresa grande, com gerente de projeto."
+   ],
+   [
+    "s",
+    "<span class=\"fill\">[OPCIONAL: um pedido de “só mais uma coisinha” que um cliente seu já fez, sem dizer o nome do cliente]</span>"
+   ],
+   [
+    "c",
+    "lt",
+    "TRAVA 3 · DENTRO, FORA E “ISSO É FASE DOIS”"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD EM 2 COLUNAS · DENTRO ✓ (atendimento, perguntas frequentes, passar pra pessoa) · FORA ✗ (áudio, Instagram, relatório personalizado) · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "A trava: o contrato de uma página tem duas listas. <em>O que está dentro</em> e <em>o que está fora</em>, por escrito. Pedido novo? Você não diz não. Você diz: “<em>ótima ideia, isso é fase dois, te mando o valor</em>”."
+   ],
+   [
+    "s",
+    "E orça com folga. Se você acha que são vinte horas, orça trinta. Sempre aparece coisa que ninguém previu."
+   ]
+  ]
+ },
+ {
+  "cap": "Virada · o que vaza depois que a IA liga",
+  "goal": "Reinício de atenção na metade (~45%): virada para os buracos que custam mais, like com motivo e isca “comenta PISO”.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · plano mais próximo, zoom lento"
+   ],
+   [
+    "s",
+    "Até aqui foi o dinheiro que vaza antes da IA ligar. Agora vem o que vaza depois que ela começa a responder cliente de verdade. E aí o prejuízo pode ficar <em>maior que o contrato inteiro</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · LIKE pulsando + caixa de comentário digitando “PISO” · discreto, 3 s"
+   ],
+   [
+    "s",
+    "Rapidinho: se essa conta tá te poupando dinheiro, deixa o like e se inscreve. E comenta <em>PISO</em> aqui embaixo que eu te mando a calculadora do preço mínimo e o modelo do contrato de uma página que eu te mostro no final. <span class=\"fill\">[CONFIRMAR: material pronto e entrega do “PISO” funcionando antes de publicar]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "Buraco 4 · “A IA faz tudo”",
+  "goal": "Na reunião de início: a promessa de que a IA substitui o atendente (dados Gartner e Air Canada). Trava 4 = as 4 perguntas e o que a IA nunca promete, vendendo construção.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · BURACO 4 · A PROMESSA DE QUE A IA FAZ TUDO"
+   ],
+   [
+    "s",
+    "Quarto buraco. Na empolgação da reunião sai a frase: “<em>a IA faz tudo, você nem vai precisar de atendente</em>”."
+   ],
+   [
+    "s",
+    "Aí chega o primeiro cliente bravo. A IA responde do jeito dela, ninguém do time é chamado, e o dono lê aquela conversa às onze da noite. Você prometeu perfeito e entregou uma construção. Pro cliente, isso parece mentira."
+   ],
+   [
+    "d",
+    "D2"
+   ],
+   [
+    "s",
+    "E as empresas grandes já estão voltando atrás. O Gartner prevê que <em>metade</em> das empresas que planejavam cortar o atendimento por causa da IA vai <em>desistir desse plano</em> até 2027."
+   ],
+   [
+    "d",
+    "D3"
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · balão de chat “Pode pedir o reembolso depois, sem problema!” → martelo de juiz → carimbo “A EMPRESA RESPONDE PELO QUE O CHATBOT DIZ”"
+   ],
+   [
+    "s",
+    "E quando a IA promete o que não devia, a conta chega. No Canadá, o chatbot da Air Canada inventou uma regra de reembolso pra um passageiro. A empresa disse que o robô era responsável pelo que falou. O tribunal disse que não: <em>a empresa responde pelo que o chatbot diz</em>. E mandou pagar."
+   ],
+   [
+    "s",
+    "<span class=\"fill\">[OPCIONAL · CONFIRMAR se pode contar: num projeto de clínica, nos testes, a IA afirmou que a clínica emitia atestado e que não tinha estacionamento, e nada disso estava no material do cliente. A regra virou: o que não está na base, ela diz que confirma com a equipe]</span>"
+   ],
+   [
+    "c",
+    "lt",
+    "TRAVA 4 · 4 PERGUNTAS ANTES DE LIGAR"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · 4 PERGUNTAS acendendo uma a uma: 1 O QUE ELA RESPONDE SOZINHA? · 2 O QUE ELA NUNCA PROMETE? · 3 QUANDO PASSA PRA UMA PESSOA? · 4 QUEM ATENDE QUANDO PASSA?"
+   ],
+   [
+    "s",
+    "A trava são quatro perguntas na reunião de início. O que a IA responde sozinha. O que ela <em>nunca promete</em>: desconto, prazo fora do padrão, qualquer coisa que só o dono decide. Quando ela passa pra uma pessoa. E quem atende quando ela passa."
+   ],
+   [
+    "s",
+    "As respostas vão pro contrato. E você vende a verdade: dá pra ter resultado rápido, sim, mas é uma <em>construção</em>. E se o processo do cliente é ruim, botar IA nele só faz o ruim acontecer mais rápido."
+   ]
+  ]
+ },
+ {
+  "cap": "Buraco 5 · Os dados do cliente",
+  "goal": "O único buraco que pode custar mais que o contrato: dados e LGPD (lei com artigo). Trava 5 = contas no nome do cliente, acesso mínimo e cláusula de dados. Ponte para ferramentas no buraco 6.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · BURACO 5 · DADOS E LGPD"
+   ],
+   [
+    "s",
+    "Quinto buraco, e o único que pode custar mais que o contrato inteiro: os <em>dados</em>. O seu agente lê nome, telefone, às vezes informação de saúde, às vezes CPF. E muito iniciante monta tudo na conta pessoal, com a senha no bloco de notas."
+   ],
+   [
+    "d",
+    "D4"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · trecho da lei grifado em amarelo: “multa simples, de até 2% (dois por cento) do faturamento… limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração” · embaixo: “o operador responde solidariamente…” (art. 42)"
+   ],
+   [
+    "s",
+    "A LGPD prevê multa de até <em>dois por cento do faturamento</em> da empresa, limitada a <em>cinquenta milhões de reais</em> por infração. E tem um detalhe: quem trata o dado em nome do cliente, que é você, pode <em>responder junto</em> pelo dano se descumprir a lei ou as instruções dele."
+   ],
+   [
+    "s",
+    "Não é pra ter medo. É pra fazer direito."
+   ],
+   [
+    "c",
+    "lt",
+    "TRAVA 5 · TUDO NO NOME DO CLIENTE"
+   ],
+   [
+    "s",
+    "A trava: as ferramentas ficam numa <em>conta da empresa do cliente</em>, com login e senha seguros. O agente só acessa o que precisa pra trabalhar. E o contrato diz o que acontece com os dados quando o projeto acabar. <span class=\"fill\">[CONFIRMAR com seu advogado o texto da cláusula de dados]</span>"
+   ],
+   [
+    "s",
+    "De bônus: ferramenta no nome dele, quem paga é ele."
+   ]
+  ]
+ },
+ {
+  "cap": "Buraco 6 · O suporte que come as horas",
+  "goal": "Depois da IA no ar: suporte sem limite e ferramenta no cartão do freelancer. Trava 6 = canal, horário e prazo por escrito, o que a mensalidade cobre e ferramenta com dono.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · BURACO 6 · SUPORTE SEM LIMITE"
+   ],
+   [
+    "c",
+    "tela",
+    "TELA DE CELULAR · notificações empilhando, com horário: SÁB 21:47 “ela respondeu estranho” · DOM 10:12 “muda o horário de sábado” · SEG 23:05 “sobe essa promoção” · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Agente no ar. Agora começa o WhatsApp. “Ela respondeu estranho.” “Muda o horário de sábado.” “Sobe essa promoção.” No sábado. À noite."
+   ],
+   [
+    "s",
+    "Sem combinado, isso vira <em>dez horas por mês</em> só desse cliente. E a IA, o servidor, o número, tá tudo no <em>seu</em> cartão. E a mensalidade continua parada em quatrocentos."
+   ],
+   [
+    "c",
+    "tela",
+    "NOTA DO PREJUÍZO (canto da tela, selo EXEMPLO) ganha a linha: “+20 H DE SUPORTE (2 MESES)” e “FERRAMENTAS NO SEU CARTÃO: −R$ 360”"
+   ],
+   [
+    "c",
+    "lt",
+    "TRAVA 6 · CANAL, HORÁRIO E PRAZO POR ESCRITO"
+   ],
+   [
+    "s",
+    "A trava: <em>um canal</em>, <em>um horário</em> e <em>um prazo de resposta</em>, por escrito. E deixa claro o que a mensalidade cobre: acompanhar as conversas, ajustar as respostas, o relatório do mês e alguém pra recorrer quando dá problema. Projeto novo é orçamento novo."
+   ],
+   [
+    "s",
+    "Com isso organizado, eu acompanho os agentes em blocos curtos todo dia, e não no susto. <span class=\"fill\">[CONFIRMAR: quantas horas por mês você gasta hoje, em média, com cada cliente]</span>"
+   ],
+   [
+    "s",
+    "E ferramenta tem dono: ou fica na conta do cliente, ou entra no seu preço com um teto de uso escrito no contrato."
+   ]
+  ]
+ },
+ {
+  "cap": "Buraco 7 · O cancelamento do mês dois",
+  "goal": "Fecha o open loop: o cancelamento foi decidido no fechamento porque ninguém combinou como medir o resultado (dado Gartner 40%). Nota do prejuízo completa. Trava 7 = métrica combinada, relatório mensal e primeira vitória.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · BURACO 7 · O CANCELAMENTO DO MÊS 2"
+   ],
+   [
+    "c",
+    "tela",
+    "BALÃO DE WHATSAPP sozinho na tela, em silêncio: “Oi! Vamos dar uma pausa no projeto por enquanto, tá?”"
+   ],
+   [
+    "s",
+    "E chegamos no sétimo. Fim do mês dois, chega a mensagem: “<em>vamos dar uma pausa</em>”."
+   ],
+   [
+    "s",
+    "O cliente não viu valor. Não porque não teve: porque <em>ninguém mostrou</em>. Ele não sabe quantas conversas a IA atendeu, quantas foram de madrugada, quantas viraram agendamento. Só lembra da conversa que deu errado."
+   ],
+   [
+    "d",
+    "D5"
+   ],
+   [
+    "s",
+    "Isso acontece até nas gigantes. O Gartner prevê que <em>mais de quarenta por cento</em> dos projetos de agentes de IA vão ser <em>cancelados</em> até o fim de 2027. Os motivos: custo que cresce, <em>valor que não fica claro</em> e risco mal controlado. São três buracos desse vídeo."
+   ],
+   [
+    "s",
+    "E lembra que eu falei que esse buraco foi decidido no dia em que você fechou? É isso: ninguém combinou <em>como o resultado ia ser medido</em>. Sem número combinado, sobra a opinião do cliente no pior dia dele."
+   ],
+   [
+    "c",
+    "tela",
+    "NOTA DO PREJUÍZO COMPLETA, linha por linha · selo “EXEMPLO” · RECEBEU: R$ 1.550 (entrada R$ 750 + 2 × R$ 400) · FERRAMENTAS: −R$ 360 · SOBROU: R$ 1.190 · HORAS: 68 (48 implantação + 20 suporte) · <b>= R$ 17,50/h</b> · SUA HORA A R$ 50 = R$ 3.400 · <b>RESULTADO: −R$ 2.210</b> · rodapé: + 10 mensalidades que nunca vieram (R$ 4.000)"
+   ],
+   [
+    "s",
+    "Fecha a nota. Entrou mil quinhentos e cinquenta. Saiu trezentos e sessenta de ferramenta. Foram sessenta e oito horas. <em>Dezessete e cinquenta a hora.</em> Se a sua hora vale cinquenta reais, que é pouco, você <em>pagou dois mil duzentos e dez reais</em> pra trabalhar pra ele. Fora as dez mensalidades que viriam no resto do ano."
+   ],
+   [
+    "c",
+    "lt",
+    "TRAVA 7 · MÉTRICA COMBINADA + RELATÓRIO MENSAL"
+   ],
+   [
+    "c",
+    "tela",
+    "MOCKUP DE RELATÓRIO NO WHATSAPP · selo “EXEMPLO” · “Resumo de novembro: 412 conversas · 138 fora do horário · 41 passadas pro time · 26 agendamentos”"
+   ],
+   [
+    "s",
+    "A trava: no contrato, <em>a métrica</em> que conta como resultado e <em>o dia do relatório</em>. Todo mês, um resumo curto: quantas conversas, quantas fora do horário, quantas passaram pro time, quantas viraram agendamento. E na primeira semana você caça uma vitória pequena e mostra."
+   ]
+  ]
+ },
+ {
+  "cap": "A ferramenta · conta PISO + contrato de 1 página",
+  "goal": "Ferramenta reaproveitável (vira material de isca): sigla PISO para o preço mínimo seguro, com exemplo que explica o piso de R$ 1.200; contrato de 1 página com 7 linhas (uma por buraco); o mesmo cliente refeito com as travas.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · A CONTA PISO · PREÇO MÍNIMO SEGURO"
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · 4 LETRAS GIGANTES entrando uma a uma: <b>P</b> PAGUE SUAS HORAS (horas/mês × valor da sua hora) · <b>I</b> INCLUA AS FERRAMENTAS · <b>S</b> SOME A FOLGA (× 2 pra imposto e imprevisto) · <b>O</b> OLHE A DOR (o preço final sai do que o cliente perde)"
+   ],
+   [
+    "s",
+    "Agora a ferramenta. Antes de mandar qualquer preço, faz a conta <em>PISO</em>."
+   ],
+   [
+    "s",
+    "<em>P</em>: pague suas horas. Horas de acompanhamento por mês, vezes o valor da sua hora. <em>I</em>: inclua as ferramentas. <em>S</em>: some a folga, multiplica por dois, pra imposto e imprevisto. <em>O</em>: olhe a dor. O piso te protege. O preço sai do que o cliente perde."
+   ],
+   [
+    "c",
+    "tela",
+    "A CONTA NA TELA · selo “EXEMPLO” · 6 h × R$ 50 = R$ 300 · + R$ 180 de ferramentas = R$ 480 · × 2 = R$ 960 · → menor que R$ 1.200 → <b>COBRA R$ 1.200</b>"
+   ],
+   [
+    "s",
+    "Exemplo: seis horas por mês, a cinquenta reais, dá trezentos. Mais cento e oitenta de ferramenta, quatrocentos e oitenta. Vezes dois, novecentos e sessenta. Deu menos que mil e duzentos? Vale o piso. <em>É daí que vem o meu mínimo de mil e duzentos.</em>"
+   ],
+   [
+    "s",
+    "Na implantação, a mesma lógica: horas estimadas, vezes um e meio, vezes a sua hora. Olha que curioso: o nosso exemplo cobrou mil e quinhentos, que é vinte horas, vezes um e meio, vezes cinquenta. <em>Ele cobrou o piso achando que era o preço.</em>"
+   ],
+   [
+    "c",
+    "tela",
+    "CONTRATO DE 1 PÁGINA · 7 LINHAS, cada uma tapando um furo da linha do tempo: 1 A DOR EM REAIS · 2 DENTRO E FORA · 3 ACEITE E PRAZO · 4 PAGAMENTO E FERRAMENTAS · 5 LIMITES DA IA (as 4 perguntas) · 6 SUPORTE E RELATÓRIO · 7 DADOS E GARANTIA"
+   ],
+   [
+    "s",
+    "E o contrato de uma página tem sete linhas, uma pra cada buraco: a dor em reais, o que está dentro e fora, aceite e prazo, pagamento e ferramentas, os limites da IA, suporte e relatório, dados e garantia. Eu não sou advogado: mostra pra um antes de usar."
+   ],
+   [
+    "c",
+    "tela",
+    "MESMO CLIENTE, COM AS TRAVAS · selo “EXEMPLO” · implantação R$ 5.000 (entrada + parcela no aceite) · R$ 1.200/mês · escopo de 25 h + 5 h/mês de suporte · ferramentas dentro do preço · 2 MESES: R$ 7.400 − R$ 360 = R$ 7.040 ÷ 35 h = <b>R$ 201/h</b> · ao lado, pequeno e cinza: “antes: R$ 17,50/h”"
+   ],
+   [
+    "s",
+    "Agora o mesmo cliente, com as travas. Implantação de cinco mil, mil e duzentos por mês, escopo fechado em vinte e cinco horas, suporte com horário. Nos mesmos dois meses: <em>duzentos e um reais por hora</em>. E, com relatório, ele tem motivo pra ficar."
+   ],
+   [
+    "s",
+    "Vai ouvir mais “não”? Vai. Ótimo. <em>Um sim desses vale por seis daqueles.</em>"
+   ]
+  ]
+ },
+ {
+  "cap": "Demanda Start e ponte",
+  "goal": "Últimos ~60 s: pitch curto da Demanda Start (R$ 97/mês, conta com o piso de R$ 1.200), pergunta de 3 opções nos comentários e ponte para o vídeo da recorrência. Sem recapitular.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom pessoal, sem música por 2 s"
+   ],
+   [
+    "s",
+    "Agora o que costuma travar é o resto: <em>a reunião</em>, a proposta, e não ter pra quem perguntar quando a entrega dá problema."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · logo Demanda Start (azul) + itens entrando: COMUNIDADE · AULAS · DIRECIONAMENTO DO IGOR · AGENTES · SKILLS · MODELOS DE PROPOSTA <span class=\"fill\">[logo e cores da Start]</span>"
+   ],
+   [
+    "s",
+    "Foi pra isso que eu criei a <em>Demanda Start</em>. Uma comunidade de gente que tá vendendo agente de IA, aulas de como criar, vender e entregar, o meu direcionamento, e os meus agentes, skills e modelos de proposta pra você usar. <span class=\"fill\">[CONFIRMAR os itens; se a conta PISO e o contrato de 1 página estiverem lá, citar aqui]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "CONTA NA TELA · R$ 97/MÊS · 1 CLIENTE NO PISO (R$ 1.200) ÷ R$ 97 ≈ <b>12 MESES DE START</b> · demandainfinita.com/start"
+   ],
+   [
+    "s",
+    "São <em>noventa e sete reais por mês</em>. Um cliente só, no piso de mil e duzentos, paga mais de doze meses de Start. O link tá na descrição. <span class=\"fill\">[CONFIRMAR valor, link e se pode cancelar quando quiser]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "ENQUETE NA TELA · QUAL BURACO JÁ TE PEGOU? 1 PREÇO · 2 ESCOPO · 3 O CLIENTE QUE SOME NO MÊS 2"
+   ],
+   [
+    "s",
+    "E me conta aqui embaixo: qual desses buracos já te pegou? <em>Preço, escopo ou o cliente que some no mês dois?</em>"
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · ritmo mais rápido"
+   ],
+   [
+    "s",
+    "Agora que o seu primeiro cliente não te dá prejuízo, o próximo passo é ter <em>quatro deles</em> pagando todo mês. Neste vídeo aqui eu mostro como isso cabe numa rotina de uma hora por dia. Clica nele."
+   ],
+   [
+    "c",
+    "tela",
+    "END CARD · vídeo na tela por 15 s · <span class=\"fill\">[link: “Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp”]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "Fontes e referências",
+  "goal": "Não é fala. Dados com fonte para os cards e para a descrição. Conferir antes de publicar.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "FONTE D1 · PMI, Pulse of the Profession 2018: 52% dos projetos tiveram scope creep (43% cinco anos antes). Conferido no comunicado de imprensa do PMI de 15/02/2018 (“around half (52 percent) of projects experience scope creep”); a página do pmi.org bloqueia leitura automática."
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE D2 · Gartner, 10/06/2025: até 2027, 50% das organizações que esperavam reduzir significativamente o time de atendimento vão abandonar esses planos; poll com 163 líderes (mar/2025). Gartner.com bloqueia leitura automática; conferido no resumo da busca e na reprodução do CMSWire."
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE D3 · Moffatt v. Air Canada, 2024 BCCRT 149 (14/02/2024): CA$ 812,02 (CA$ 650,88 de dano + CA$ 36,14 de juros + CA$ 125 de taxas). Site do tribunal bloqueia leitura automática; conferido em CBC, ABA Business Law Today, Kiplinger e outros."
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE D4 · Lei 13.709/2018 (LGPD), art. 52, II e art. 42, §1º, I. Lido direto no Planalto."
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE D5 · Gartner, 25/06/2025: mais de 40% dos projetos de agentic AI serão cancelados até o fim de 2027 (custos crescentes, valor de negócio pouco claro, controle de risco inadequado). Gartner.com bloqueia leitura automática; conferido no resumo da busca e em SD Times, RCR Wireless e outros."
+   ]
+  ]
+ }
+];
+
+const WPM = 155;
+const strip = h => h.replace(/<[^>]+>/g,"");
+const words = h => strip(h.replace(/<span class="fill">.*?<\/span>/g,"")).trim().split(/\s+/).filter(Boolean).length;
+const fmt = s => { s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+let acc = 0; const starts = [];
+R.forEach(b => { b.w = b.it.filter(i=>i[0]==="s").reduce((a,i)=>a+words(i[1]),0); b.sec = b.w/WPM*60; starts.push(acc); acc += b.sec; });
+const total = acc;
+
+// texto
+const txt = document.getElementById("txt");
+txt.innerHTML = R.map((b,i)=>{
+  const body = b.it.map(it=>{
+    if(it[0]==="s") return `<p class="say">${it[1]}</p>`;
+    if(it[0]==="d"){ const d=D[it[1]]; return `<div class="cue dado"><b>DADO ${it[1]}</b><div><span class="big">${d.big}</span>${d.sub}<span class="src">Fonte: ${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.fonte}</a>`:d.fonte}</span></div></div>`; }
+    const lab = {tela:"TELA",broll:"GRAVAÇÃO",lt:"LEGENDA",corte:"EDIÇÃO",cap:"CAPÍTULO"}[it[1]];
+    return `<div class="cue ${it[1]}"><b>${lab}</b><div>${it[2]}</div></div>`;
+  }).join("");
+  return `<section class="blk" id="b${i}"><div class="bh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${b.cap}</h2><span class="tm">${fmt(starts[i])} · ~${Math.round(b.sec)}s</span></div><p class="goal">${b.goal}</p>${body}</section>`;
+}).join("");
+
+// trilho
+const rail = document.getElementById("rail");
+rail.innerHTML = R.map((b,i)=>`<a href="#b${i}" data-i="${i}"><span>${String(i+1).padStart(2,"0")} · ${fmt(starts[i])}</span>${b.cap}</a>`).join("")
+  + `<div class="tot">Fala total ≈ ${fmt(total)} a ${WPM} palavras/min<br>${R.reduce((a,b)=>a+b.w,0)} palavras</div>`;
+rail.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a)return; e.preventDefault(); goBlock(+a.dataset.i);});
+document.getElementById("dur").textContent = `${R.length} capítulos · fala ≈ ${fmt(total)} · edição final ≈ ${fmt(total*1.08)}`;
+
+// pacote: descrição, fixado, fontes
+const SKILL="https://demandainfinita.com/skill/", CAL="https://cal.com/igor-miguel/demanda-infinita";
+const chapters = R.map((b,i)=>b.w>0?`${i===0?"00:00":fmt(starts[i]).padStart(5,"0")} ${b.cap}`:null).filter(Boolean).join("\n");
+const fontes = Object.entries(D).filter(([,d])=>d.url).map(([,d])=>`• ${d.big} — ${d.fonte}: ${d.url}`).join("\n");
+document.getElementById("desc").textContent =
+`Seu primeiro cliente de IA pode te dar prejuízo, e neste vídeo eu mostro a conta: os 7 buracos por onde o dinheiro vaza (preço do medo, contrato sem aceite, escopo que cresce, “a IA faz tudo”, dados e LGPD, suporte sem limite e o cancelamento do mês 2) e a trava que eu uso em cada um. No fim, a conta PISO do preço mínimo seguro e o contrato de 1 página para copiar.
+
+▶ PRÓXIMO PASSO: Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp → [link do vídeo]
+
+🚀 DEMANDA START · comunidade, aulas, direcionamento, agentes, skills e modelos para criar, vender e entregar agentes de IA · R$ 97/mês → https://demandainfinita.com/start
+📅 Quer isso rodando no seu negócio? https://cal.com/igor-miguel/demanda-infinita
+💬 Comenta PISO que eu te mando a calculadora do preço mínimo e o contrato de 1 página.
+
+Os valores do cliente do exemplo são ilustrativos. Não é aconselhamento jurídico: revise o contrato com um advogado.
+
+#AgentesDeIA #GanharDinheiroComIA #InteligenciaArtificial #Precificacao
+
+📚 FONTES
+${fontes}
+
+CAPÍTULOS
+${chapters}`;
+document.getElementById("pin").textContent = `Comenta PISO que eu te mando a calculadora do preço mínimo seguro + o contrato de 1 página (as 7 travas do vídeo).
+
+E me conta: qual buraco já te pegou?
+1) preço do medo  2) “só mais uma coisinha”  3) o cliente que some no mês 2
+
+Demanda Start (R$ 97/mês): https://demandainfinita.com/start`;
+const ft = document.getElementById("fontes");
+Object.entries(D).forEach(([k,d])=>{ const tr=document.createElement("tr"); tr.innerHTML=`<td>${k}</td><td><b>${esc(d.big)}</b><br><span class="muted">${esc(d.sub)}</span></td><td>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.fonte)}</a>`:esc(d.fonte)}</td>`; ft.appendChild(tr); });
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500);}).catch(()=>{
+    const r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+}));
+
+// estado
+const store = { get(k,d){ try{const v=localStorage.getItem("tp_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem("tp_"+k,JSON.stringify(v));}catch(e){} } };
+let speed = store.get("speed",60), fs = store.get("fs",innerWidth<900?30:46);
+let playing=false, last=0, carry=0;
+const $ = id=>document.getElementById(id);
+function applyFs(){ document.documentElement.style.setProperty("--fs",fs+"px"); $("fsz").textContent=fs+"px"; store.set("fs",fs); }
+function applySpd(){ $("spd").textContent=speed+" px/s"; store.set("speed",speed); }
+function toggle(cls,btn,key,force){ const on = force!==undefined?force:!document.body.classList.contains(cls); document.body.classList.toggle(cls,on); store.set(key,on); return on; }
+applyFs(); applySpd();
+if(store.get("nocues",false)) { document.body.classList.add("nocues"); }
+if(store.get("mirror",false)) document.body.classList.add("mirror");
+if(store.get("norail",false)) document.body.classList.add("norail");
+const sync=()=>{ $("tcues").classList.toggle("on",!document.body.classList.contains("nocues")); $("tmir").classList.toggle("on",document.body.classList.contains("mirror")); $("trail").classList.toggle("on",!document.body.classList.contains("norail")); };
+sync();
+
+function loop(t){
+  if(!playing) return;
+  const dt = last? (t-last)/1000 : 0; last=t;
+  carry += speed*dt; const px = Math.floor(carry);
+  if(px){ scrollBy(0,px); carry-=px; }
+  if(innerHeight+scrollY >= document.body.scrollHeight-2){ setPlay(false); return; }
+  requestAnimationFrame(loop);
+}
+let counting=false;
+function setPlay(p){
+  if(p && !playing && !counting && store.get("countdown",true)){
+    counting=true; const c=$("count"); let n=3; c.style.display="flex"; c.textContent=n;
+    const iv=setInterval(()=>{ n--; if(n>0){c.textContent=n;} else { clearInterval(iv); c.style.display="none"; counting=false; store.set("countdown",false); setPlay(true); } },700);
+    return;
+  }
+  playing=p; document.body.classList.toggle("playing",p); $("play").textContent=p?"❚❚ Pausar":"▶ Rolar";
+  if(p){ last=0; carry=0; requestAnimationFrame(loop); } else { store.set("countdown",true); }
+}
+function goBlock(i){ i=Math.max(0,Math.min(R.length-1,i)); const el=$("b"+i); const y=el.getBoundingClientRect().top+scrollY-innerHeight*.30; scrollTo({top:y}); }
+function curBlock(){ const line=innerHeight*.40; let c=0; R.forEach((b,i)=>{ if($("b"+i).getBoundingClientRect().top<=line) c=i; }); return c; }
+addEventListener("scroll",()=>{
+  const h=document.body.scrollHeight-innerHeight; $("prog").style.width=(h>0?scrollY/h*100:0)+"%";
+  const c=curBlock(); rail.querySelectorAll("a").forEach((a,i)=>a.classList.toggle("cur",i===c));
+},{passive:true});
+
+$("play").onclick=()=>setPlay(!playing);
+$("fast").onclick=()=>{speed=Math.min(400,speed+10);applySpd();};
+$("slow").onclick=()=>{speed=Math.max(10,speed-10);applySpd();};
+$("fmax").onclick=()=>{fs=Math.min(110,fs+4);applyFs();};
+$("fmin").onclick=()=>{fs=Math.max(20,fs-4);applyFs();};
+$("tcues").onclick=()=>{toggle("nocues",null,"nocues");sync();};
+$("tmir").onclick=()=>{toggle("mirror",null,"mirror");sync();};
+$("trail").onclick=()=>{toggle("norail",null,"norail");sync();};
+$("tpack").onclick=()=>{setPlay(false);$("pack").classList.add("open");};
+$("cpack").onclick=()=>$("pack").classList.remove("open");
+$("pack").addEventListener("click",e=>{ if(e.target.id==="pack") $("pack").classList.remove("open"); });
+
+addEventListener("keydown",e=>{
+  if($("pack").classList.contains("open")){ if(e.key==="Escape"||e.key==="p"||e.key==="P") $("pack").classList.remove("open"); return; }
+  const k=e.key;
+  if(k===" "){ e.preventDefault(); setPlay(!playing); }
+  else if(k==="ArrowUp"){ e.preventDefault(); $("fast").onclick(); }
+  else if(k==="ArrowDown"){ e.preventDefault(); $("slow").onclick(); }
+  else if(k==="="||k==="+"){ $("fmax").onclick(); }
+  else if(k==="-"||k==="_"){ $("fmin").onclick(); }
+  else if(k==="ArrowRight"){ e.preventDefault(); goBlock(curBlock()+1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); goBlock(curBlock()-1); }
+  else if(/^[1-9]$/.test(k)){ goBlock(+k-1); }
+  else if(k==="0"){ goBlock(9); }
+  else if(k==="c"||k==="C"){ $("tcues").onclick(); }
+  else if(k==="m"||k==="M"){ $("tmir").onclick(); }
+  else if(k==="l"||k==="L"){ $("trail").onclick(); }
+  else if(k==="g"||k==="G"){ document.body.classList.toggle("noguide"); }
+  else if(k==="p"||k==="P"){ $("tpack").onclick(); }
+  else if(k==="Home"){ e.preventDefault(); setPlay(false); scrollTo({top:0}); }
+});
+</script>
+</body>
+</html>

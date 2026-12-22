@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter · Montei um Jarvis pro Meu Negócio com Claude (É Real)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#121A15; --line:#24332A; --ink:#F4F2EC; --dim:#8FA397;
+  --green:#12B85E; --green2:#0B7A3F; --amber:#F2B544; --blue:#6FB7FF; --pink:#FF7EB6; --violet:#B79CFF;
+  --fs:46px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* barra */
+#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(11,15,13,.94);border-bottom:1px solid var(--line);transition:opacity .3s}
+body.playing #bar{opacity:.08}
+body.playing #bar:hover{opacity:1}
+#bar .ttl{font-weight:800;font-size:15px;margin-right:auto}
+#bar .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;background:var(--bg2);white-space:nowrap}
+.btn:hover{border-color:var(--green)}
+.btn.on{background:var(--green2);border-color:var(--green)}
+#play{background:var(--green);color:#06120B;font-weight:800;border-color:var(--green);min-width:96px}
+.val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);min-width:58px;text-align:center}
+
+/* trilho de capítulos */
+#rail{position:fixed;left:0;top:64px;bottom:0;width:250px;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);
+  background:var(--bg);z-index:10;transition:transform .3s}
+body.playing #rail,body.norail #rail{transform:translateX(-100%)}
+#rail a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#rail a:hover{background:var(--bg2)}
+#rail a.cur{background:var(--bg2);box-shadow:inset 3px 0 0 var(--green)}
+#rail a span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+#rail .tot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+
+/* texto */
+#stage{padding:42vh 24px 70vh 274px;transition:padding .3s}
+body.playing #stage,body.norail #stage{padding-left:24px}
+#txt{max-width:1120px;margin:0 auto}
+body.mirror #txt{transform:scaleX(-1)}
+.blk{margin-bottom:12vh}
+.bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:2px solid var(--green);padding-top:18px;margin-bottom:28px}
+.bh .n{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:20px;font-weight:700}
+.bh h2{font-size:calc(var(--fs)*.62);font-weight:800;letter-spacing:-.5px}
+.bh .tm{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--dim);margin-left:auto}
+.goal{font-size:16px;color:var(--dim);margin:-14px 0 26px;font-style:italic}
+.say{font-size:var(--fs);line-height:1.42;font-weight:600;margin-bottom:.75em;letter-spacing:-.2px}
+.say em{font-style:normal;color:var(--green)}
+.say .p{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.4em;color:var(--amber);vertical-align:middle;
+  border:1px solid var(--amber);border-radius:6px;padding:0 6px;margin:0 4px}
+
+/* marcações */
+.cue{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;margin:0 0 22px;padding:12px 16px;border-radius:12px;
+  background:var(--bg2);border-left:4px solid var(--c,#666)}
+.cue b{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;padding-top:3px;color:var(--c);min-width:84px}
+.cue .src{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.cue .src a{color:var(--dim)}
+.cue .big{display:block;font-size:24px;font-weight:800;color:var(--ink)}
+.cue.tela{--c:var(--green)} .cue.dado{--c:var(--amber)} .cue.broll{--c:var(--blue)}
+.cue.lt{--c:var(--pink)} .cue.corte{--c:var(--violet)} .cue.cap{--c:#fff}
+body.nocues .cue{display:none}
+
+/* linha de leitura */
+#guide{position:fixed;left:0;right:0;top:38vh;height:calc(var(--fs)*1.5);pointer-events:none;z-index:5;
+  border-top:1px solid rgba(18,184,94,.35);border-bottom:1px solid rgba(18,184,94,.35);background:rgba(18,184,94,.05)}
+#guide:before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left-color:var(--green)}
+body.noguide #guide{display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--green);z-index:30;width:0}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:30vh;font-weight:800;color:var(--green);
+  background:rgba(11,15,13,.7);z-index:40}
+
+/* pacote */
+#pack{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.86);display:none;overflow:auto;padding:40px 16px}
+#pack.open{display:block}
+#pack .box{max-width:980px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
+#pack h3{font-size:22px;margin:30px 0 12px;color:var(--green)}
+#pack h3:first-of-type{margin-top:6px}
+#pack p,#pack li{font-size:16px;line-height:1.55;color:var(--ink)}
+#pack ol,#pack ul{padding-left:22px}
+#pack li{margin-bottom:6px}
+#pack .muted{color:var(--dim);font-size:14px}
+#pack pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+#pack table{width:100%;border-collapse:collapse;font-size:14px}
+#pack td,#pack th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+#pack th{color:var(--dim);font-weight:600}
+#pack a{color:var(--blue)}
+.hdr{display:flex;align-items:center;gap:12px}
+.hdr h2{font-size:26px;margin-right:auto}
+.copy{font-size:13px}
+.warn{border:1px solid var(--amber);background:rgba(242,181,68,.08);border-radius:12px;padding:14px 16px;margin-top:10px}
+
+@media (max-width:900px){
+  #rail{display:none} #stage{padding-left:16px;padding-right:16px}
+  :root{--fs:30px}
+  .cue{flex-direction:column;gap:4px}
+}
+.fill{background:#F2B544;color:#141005;border-radius:6px;padding:0 6px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}.say .fill{font-size:.62em;line-height:1.5}#pack .fill{font-size:14px}#pack table td:first-child{white-space:nowrap;font-family:'JetBrains Mono',monospace}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="ttl">Montei um Jarvis pro Meu Negócio com Claude (É Real)<small id="dur"></small></div>
+  <button class="btn" id="play">▶ Rolar</button>
+  <button class="btn" id="slow" title="Mais devagar (↓)">−</button><span class="val" id="spd"></span><button class="btn" id="fast" title="Mais rápido (↑)">+</button>
+  <button class="btn" id="fmin" title="Fonte menor (-)">A−</button><span class="val" id="fsz"></span><button class="btn" id="fmax" title="Fonte maior (=)">A+</button>
+  <button class="btn on" id="tcues" title="Marcações de tela (C)">Marcações</button>
+  <button class="btn" id="tmir" title="Espelhar (M)">Espelho</button>
+  <button class="btn" id="trail" title="Capítulos (L)">Capítulos</button>
+  <button class="btn" id="tpack" title="Pacote de publicação (P)">Pacote</button>
+</div>
+
+<nav id="rail"></nav>
+<div id="guide"></div>
+<main id="stage"><div id="txt"></div></main>
+<div id="prog"></div>
+<div id="count"></div>
+
+<div id="pack"><div class="box">
+  <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
+
+  <h3>Títulos (escolha 1)</h3><ol><li><b>Montei um Jarvis pro Meu Negócio com Claude (É Real)</b> <span class="muted">(52 caracteres)</span><br><span class="muted">RECOMENDADO · resultado + prova. Mantém a estrutura do título de trabalho; “Claude” nos 45 primeiros caracteres puxa (histórico do canal) e “É Real” bate com a prova da abertura. Troca “Faz Tudo” porque o próprio Igor ensina “nunca prometa que a IA faz tudo” (vídeo 4) e o capítulo 09 mostra o que ele não faz.</span></li><li><b>Meu Negócio Tem um Jarvis Feito com Claude (Eu Só Aprovo)</b> <span class="muted">(57 caracteres)</span><br><span class="muted">Curiosidade/quebra de padrão: o parêntese antecipa o capítulo de limites. Usar para o teste A/B do Studio. Não combinar com a thumb B (texto parecido).</span></li><li><b>Como Montar um Jarvis com Claude pro Seu Negócio (Real)</b> <span class="muted">(55 caracteres)</span><br><span class="muted">Busca: “como montar jarvis com claude” em linguagem natural (Pesquisa tem 8,18% de CTR no canal). Bom para o tráfego perene.</span></li></ol><p class="muted">Título de trabalho “Montei um Jarvis pro Meu Negócio com Claude (Faz Tudo)” (54) foi trocado: “Faz Tudo” contradiz o capítulo 09 e a sua regra de nunca prometer que a IA faz tudo.</p><h3>Thumbnails (3 conceitos · texto ≠ título)</h3><ol><li><b>A · NOTIFICAÇÃO (recomendada) · texto “NÃO FUI EU”</b><br><span class="muted">Fundo branco de estúdio. Igor em plano médio, expressão confiante de boca fechada, celular na mão virado pra câmera. Sobre o celular, pilha de 3 notificações nítidas desenhadas por código: “✅ Reunião confirmada · 9h03” · “💬 Lead respondeu · IA” · “📊 Placar do dia · 19h05”. Logo do Claude grande, sem moldura, com sombra. Texto em branco sobre caixa verde-esmeralda. Por que: fundo branco + notificações reais é o padrão aprovado em 03/12 e mostra o resultado em 0,5 s; o texto cria conflito sem repetir o título.</span></li><li><b>B · ANTES/DEPOIS · texto “SÓ APROVO”</b><br><span class="muted">Fundo dividido: esquerda cinza (Igor cercado de post-its, agenda e celular com 9 notificações vermelhas); direita azul-marinho (o mesmo Igor de braços cruzados, um único painel brilhando com o logo do Claude). Texto no lado direito. Por que: antes/depois é fórmula comprovada; reforça o tema honesto “a IA faz o repetitivo, eu aprovo”.</span></li><li><b>C · PAINEL · texto “1 PAINEL”</b><br><span class="muted">Fundo preto com brilho âmbar (identidade Claude). Igor de pé; à frente, um painel estilo holograma com 5 ícones (WhatsApp, agenda, relatório, cofre, sirene) girando em volta do logo do Claude. Texto gigante no canto superior. Por que: 1 número/ícone central no lugar de print; o “1” é legível em 160 px.</span></li></ol><h3>Ganchos de abertura (0–15 s)</h3><ol><li>A (recomendado) · 9h03/19h05 em staccato: celular com a confirmação no grupo → Discord com o placar → “Esse é o meu Jarvis. Montei conversando com o Claude.” (é o que está no roteiro)</li><li>B · Contador 184 → 54 → 12 em tela cheia: “Cento e oitenta e quatro pessoas no meu WhatsApp esse mês. Quem conversou com elas foi a IA. Esse é o meu Jarvis.”</li><li>C · Close do painel ao vivo: “Esse painel é o meu negócio inteiro: lead, reunião, venda, e tudo que a IA fez hoje. Quem alimenta é um Jarvis que eu montei com o Claude.”</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><h3>Fontes dos cards</h3><table id="fontes"><tr><th>Card</th><th>Dado</th><th>Fonte</th></tr></table><h3>Campos amarelos pendentes (só você preenche)</h3><ol><li>Abertura e card D1: conferir no banco o nº de reuniões marcadas pela IA de 11/11 a 11/12 (você liberou 12; o banco de 15/12 mostrava 5 leads). Falar o número do dia.</li><li>Cap. 03: confirmar que o teste de saúde das 8h e a confirmação das 9h03 nos grupos seguem rodando; gravar as telas reais com borrão.</li><li>Cap. 04: tempo médio da 1ª resposta da IA (aba IA SDR) para trocar “em poucos minutos” por número real.</li><li>Cap. 04 (opcional): contar ou cortar o “antes da IA” (49% dos leads com toque humano, mediana de 23 h até o 1º contato, banco de 11/11).</li><li>Cap. 05: confirmar o fluxo atual do pós-encontro (gravação → texto → e-mail com lista → “aprovo 1 e 4” → pasta do mentorado).</li><li>Cap. 06: conferir no GitHub a data do último backup antes de citar.</li><li>Cap. 07: confirmar “montei e testei a IA do WhatsApp no mesmo dia” (memória: 11/11/2026) e os ~5 meses de ajuste do sistema.</li><li>Cap. 07: quanto você paga por mês somando Claude, API da IA e WhatsApp oficial (R$ X) e, se quiser, uma comparação real.</li><li>Cap. 08 (opcional): decidir se conta a queda do número em 12/11 e o caso das mensagens repetidas de 13/11. Se não contar, apagar os dois colchetes; a fala das travas continua de pé sozinha.</li><li>Cap. 12: confirmar o que existe hoje dentro da Start (comunidade, aulas, direcionamento, agentes, skills, materiais) e o link demandainfinita.com/start.</li><li>End card: link do vídeo “Criei um CRM com Claude Que Dá pra Vender por R$ 5.000” (se ainda não estiver no ar, dizer “que vai sair aqui no canal”).</li><li>Isca JARVIS: criar o material (5 passos + pedidos no formato HORA para cada peça) e configurar a palavra JARVIS antes de publicar.</li><li>Aprovar a sigla HORA (Hora · O quê · Resultado · Aprovação) ou trocar por outra sua.</li></ol><h3>Notas de edição</h3><ul><li>~80% animação / 20% rosto, como os vídeos anteriores da série: rosto nos cortes marcados (EDIÇÃO), animação ou tela gravada em todo o resto. Nenhum trecho estático passa de 40 s.</li><li>Selos de horário (08:00 · 09:03 · O DIA TODO · DIA 01 · SEGUNDA 06:00) dão o fio do tour “um dia do Jarvis”; reaproveitar o mesmo selo animado.</li><li>Cadeado “O QUE ELE NUNCA FAZ SOZINHO” fica piscando no canto do cap. 01 ao 09 (open loop visível) e abre no cap. 09.</li><li>Cards de dado (CARD D1–D8) entram no instante da fala, com a linha de fonte legível; dado próprio leva “Dado próprio”.</li><li>Privacidade: borrar nome, foto, @, telefone, valor de cliente, chave e ID em toda tela gravada (WhatsApp, Discord, CRM, e-mails). Nada de dado de lead real visível.</li><li>Colchete amarelo não lido = frase removida inteira no corte, sem buraco.</li><li>Metas de 24 h: CTR > 6,5% · retenção aos 0:30 > 60% · média > 42%.</li></ul><div class="warn"><b>Regra:</b> nenhum número, caso ou resultado foi inventado. Tudo que só você viveu está em <span class="fill">[amarelo]</span>; dado próprio veio das memórias do sistema e precisa bater com o banco no dia da gravação. As vendas de novembro foram suas, nunca da IA.</div><h3>Atalhos do teleprompter</h3>
+  <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
+</div></div>
+
+<script>
+const D = {
+ "D1": {
+  "big": "184 → 54 → 12",
+  "sub": "pessoas abordadas pela IA no WhatsApp → responderam → reuniões marcadas · 11/11 a 11/12/2026",
+  "fonte": "Dado próprio · CRM/Supabase da Demanda Infinita (memória project_youtube_5_videos_dez26, correção de 20/12). CONFERIR o 12 no banco: em 15/12 o banco mostrava 5 leads com reunião marcada pela própria IA",
+  "url": ""
+ },
+ "D2": {
+  "big": "Só 15% das pequenas empresas usaram IA em 2025",
+  "sub": "e só 29% usam CRM · empresas com 10 a 49 pessoas ocupadas · 4.174 empresas ouvidas, fev/2025 a jan/2026",
+  "fonte": "Cetic.br/NIC.br · Pesquisa TIC Empresas 2025 (apresentação de lançamento, gráficos H9 e G2-3), 2026",
+  "url": "https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf"
+ },
+ "D3": {
+  "big": "82% dos pequenos negócios vendem principalmente pelo WhatsApp",
+  "sub": "principal canal de comunicação e vendas de MEIs e micro e pequenas empresas · 8,2 mil empreendedores, fev–mar/2026",
+  "fonte": "Sebrae · Pulso dos Pequenos Negócios, 12ª edição (Agência Sebrae, 16/04/2026)",
+  "url": "https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/"
+ },
+ "D4": {
+  "big": "23% das empresas nunca responderam o lead",
+  "sub": "auditoria com 2.241 empresas dos EUA que receberam um pedido de contato pelo site; só 37% responderam em até 1 hora",
+  "fonte": "Harvard Business Review · “The Short Life of Online Sales Leads” (Oldroyd, McElheran e Elkington), mar/2011. Artigo com paywall: números conferidos em fontes secundárias concordantes",
+  "url": "https://hbr.org/2011/03/the-short-life-of-online-sales-leads"
+ },
+ "D5": {
+  "big": "R$ 49.500 · 9 vendas · 31 reuniões realizadas",
+  "sub": "novembro/2026 · vendas fechadas por gente (Igor), não pela IA",
+  "fonte": "Dado próprio · Relatório comercial de novembro/2026 (memórias project_relatorio_mensal_comercial e project_youtube_5_videos_dez26)",
+  "url": ""
+ },
+ "D6": {
+  "big": "70% do tempo do vendedor vai pra tarefa que não é vender",
+  "sub": "era 72% no State of Sales 2022",
+  "fonte": "Salesforce Brasil · “15 estatísticas de vendas” (o texto não informa amostra da cifra de 70%)",
+  "url": "https://www.salesforce.com/br/blog/15-sales-statistics/"
+ },
+ "D7": {
+  "big": "+40% dos projetos de agentes de IA serão cancelados até o fim de 2027",
+  "sub": "motivos: custo crescente, valor de negócio pouco claro ou controle de risco insuficiente · é uma previsão",
+  "fonte": "Gartner · comunicado de 25/06/2025 (site da Gartner bloqueou a leitura; conferido pelo título oficial e por cobertura de imprensa concordante)",
+  "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+ },
+ "D8": {
+  "big": "LGPD: multa de até 2% do faturamento, limitada a R$ 50 milhões por infração",
+  "sub": "art. 52, II · o art. 46 obriga medidas de segurança para proteger dados pessoais",
+  "fonte": "Lei nº 13.709/2018 (LGPD), Planalto",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+ }
+};
+
+const R = [
+ {
+  "cap": "Prova: o Jarvis trabalhando",
+  "goal": "0–5 s: resultado real na tela (mensagem das 9h03 e placar das 19h05), sem saudação. Promessa em 1 frase. 1ª ação prática começa antes de 0:15 (anotar 3 tarefas). Open loop: o que ele nunca faz sozinho (fechado no capítulo 09).",
+  "it": [
+   [
+    "c",
+    "broll",
+    "0:00 · CELULAR EM TELA CHEIA · grupo de WhatsApp de mentorado recebendo às 9h03: “oi, é o Igor aqui, bom dia, Deus abençoe seu dia. Passando para confirmar nossa reunião de hoje, às [hora]”. BORRAR nome, foto e número. Corte seco em 1,5 s para o Discord às 19h05 com o resumo do dia (borrar nomes de leads)."
+   ],
+   [
+    "s",
+    "Nove e três da manhã: ele confirmou minhas reuniões do dia. Sete e cinco da noite: ele me manda o <em>placar</em> do comercial."
+   ],
+   [
+    "s",
+    "Esse é o meu <em>Jarvis</em>. Montei conversando com o Claude."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, corte seco"
+   ],
+   [
+    "s",
+    "E já faz uma coisa agora: abre o bloco de notas do celular e anota <em>três tarefas</em> que você repete toda semana, do mesmo jeito. No fim do vídeo, essa lista vira o seu primeiro Jarvis."
+   ],
+   [
+    "d",
+    "D1"
+   ],
+   [
+    "s",
+    "Só no último mês, a IA dele conversou com <em>cento e oitenta e quatro</em> pessoas no meu WhatsApp. <em>Cinquenta e quatro</em> responderam. <em>Doze</em> marcaram reunião. <span class=\"fill\">[CONFERIR no banco antes de gravar: em 15/12 eram 5 leads com reunião marcada pela própria IA. Fale o número do dia]</span>"
+   ],
+   [
+    "s",
+    "Hoje eu te mostro o sistema real, como eu montei, o que deu errado, e como você monta o seu numa tarde. Pro seu negócio ou pra vender pra um cliente."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · cadeado com a frase “O QUE ELE NUNCA FAZ SOZINHO” fica piscando no canto da tela até o capítulo 09"
+   ],
+   [
+    "s",
+    "E presta atenção numa coisa: tem uma lista de tarefas que o meu Jarvis <em>nunca</em> faz sozinho. É ela que deixa você vender isso sem dor de cabeça. Eu te mostro no final."
+   ]
+  ]
+ },
+ {
+  "cap": "O que é um Jarvis de verdade",
+  "goal": "Desfazer a ideia de “uma IA gigante”: é um conjunto de tarefas pequenas + um painel. Analogia do arquiteto (palavras do próprio Igor no vídeo do CRM). Dado do Cetic mostra o tamanho da oportunidade. Termina puxando o tour.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · O QUE É UM JARVIS (DE VERDADE)"
+   ],
+   [
+    "s",
+    "Quando eu falo Jarvis, muita gente imagina uma IA só, gigante, que sabe tudo. Na vida real não é assim."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · obra de uma casa: o Igor de capacete segurando a planta; bonequinhos laranja com o logo do Claude levantando paredes. Cada parede ganha uma placa: CONFIRMAÇÃO · IA NO WHATSAPP · RELATÓRIO · BACKUP · VIGIA. Todas as paredes se ligam a uma tela central escrita PAINEL."
+   ],
+   [
+    "s",
+    "Pensa numa obra. Eu sou o <em>arquiteto</em>: eu entendo como o meu negócio funciona e desenho. Quem levanta a parede é o <em>Claude</em>."
+   ],
+   [
+    "s",
+    "E cada parede é uma tarefa pequena. Confirmar reunião. Responder lead. Fazer relatório. Guardar uma cópia de tudo."
+   ],
+   [
+    "s",
+    "Todas caem no mesmo lugar: o <em>painel</em>, onde eu vejo lead, reunião, venda e o que a IA fez. Sem esse painel, você não tem um Jarvis. Tem um monte de mensagem solta."
+   ],
+   [
+    "d",
+    "D2"
+   ],
+   [
+    "s",
+    "E pouca empresa tem isso. A pesquisa TIC Empresas, do Cetic, ouviu mais de quatro mil empresas: em 2025, só <em>quinze por cento</em> das pequenas usaram algum tipo de IA. E só vinte e nove por cento usam um sistema pra organizar cliente."
+   ],
+   [
+    "s",
+    "Ou seja: quem sabe montar isso tem <em>muita</em> empresa pra atender. Bora ver o meu, do começo do dia até o fim do mês."
+   ]
+  ]
+ },
+ {
+  "cap": "8h e 9h: o vigia e a confirmação",
+  "goal": "Duas peças da manhã, cada uma com tela real + analogia. Texto da confirmação é o do Igor, literal. Mostra o “modo teste” antes de ligar (regra real dele).",
+  "it": [
+   [
+    "c",
+    "tela",
+    "SELO DE HORÁRIO · relógio animado “08:00 · O VIGIA”"
+   ],
+   [
+    "s",
+    "Oito da manhã. A primeira coisa que roda é o <em>vigia</em>. Ele testa se as peças estão de pé: se o formulário ainda está mandando lead, se a agenda ainda está ligada no sistema. <span class=\"fill\">[CONFERIR se o teste das 8h segue rodando]</span>"
+   ],
+   [
+    "c",
+    "broll",
+    "TELA GRAVADA · sino do painel e canal do Discord com a checagem de saúde (tudo verde). Borrar chaves e IDs."
+   ],
+   [
+    "s",
+    "Tudo certo? Silêncio. Quebrou? Chega aviso no Discord e acende o sino do painel."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · alarme de fumaça no teto apitando com fumaça ainda pequena"
+   ],
+   [
+    "s",
+    "É o <em>alarme de fumaça</em>. Ele não apaga o fogo, mas te acorda antes da casa queimar."
+   ],
+   [
+    "c",
+    "tela",
+    "SELO DE HORÁRIO · “09:03 · CONFIRMAÇÃO”"
+   ],
+   [
+    "s",
+    "Nove e três. Uma rotina do Claude olha a minha agenda, acha as reuniões do dia com mentorado e manda no grupo de cada um. Com o meu texto:"
+   ],
+   [
+    "c",
+    "lt",
+    "LEGENDA GRANDE, em aspas · “oi, é o Igor aqui, bom dia, Deus abençoe seu dia. Passando para confirmar nossa reunião de hoje, às [hora]”"
+   ],
+   [
+    "s",
+    "“Oi, é o Igor aqui, bom dia, Deus abençoe seu dia. Passando pra confirmar nossa reunião de hoje, às dez.”"
+   ],
+   [
+    "s",
+    "Antes de ligar de verdade, ela rodou em <em>modo teste</em>: só me mostrava a lista do que ia mandar. Eu conferi o texto e os grupos, e só aí liguei."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia para a frase de fechamento"
+   ],
+   [
+    "s",
+    "Parece pequeno. Mas <em>reunião confirmada é reunião que acontece</em>."
+   ]
+  ]
+ },
+ {
+  "cap": "Durante o dia: a IA no WhatsApp",
+  "goal": "A peça que mais trabalha: lê o contexto, oferece 2 horários reais, agenda, move o card, avisa, lembra e se cala quando um humano entra. Dados Sebrae + HBR + número próprio. Analogia do revezamento.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "SELO · “O DIA TODO · IA NO WHATSAPP”"
+   ],
+   [
+    "s",
+    "Agora a peça que mais trabalha. O lead preencheu o formulário. Em poucos minutos, no horário comercial, a IA chama ele no WhatsApp. <span class=\"fill\">[CONFERIR o tempo médio da 1ª resposta na aba IA SDR do painel; se for menos de 2 min, fale “em menos de dois minutos”]</span>"
+   ],
+   [
+    "d",
+    "D3"
+   ],
+   [
+    "s",
+    "E por que WhatsApp? Porque, segundo o Sebrae, pra <em>oitenta e dois por cento</em> dos pequenos negócios, ele é o principal canal de venda. O cliente está lá."
+   ],
+   [
+    "s",
+    "Antes de responder, ela lê tudo que o sistema sabe daquela pessoa: que material baixou, o que respondeu no formulário, se já teve reunião. Aí conversa, entende o momento, e quando faz sentido oferece <em>dois horários reais</em> da agenda."
+   ],
+   [
+    "c",
+    "broll",
+    "TELA GRAVADA · conversa real da IA (borrar nome e número) → cartão do lead andando sozinho no CRM para o funil do vendedor → aviso de reunião no Discord"
+   ],
+   [
+    "s",
+    "A pessoa escolhe, a reunião entra na agenda, o cartão dela <em>anda sozinho</em> no CRM até o vendedor, e chega aviso no Discord. Na véspera, ela lembra. Uma hora antes, manda o link."
+   ],
+   [
+    "d",
+    "D4"
+   ],
+   [
+    "s",
+    "Parece detalhe, mas não é. Uma pesquisa publicada na Harvard Business Review testou mais de duas mil empresas: <em>vinte e três por cento</em> nunca responderam quem pediu contato."
+   ],
+   [
+    "s",
+    "<span class=\"fill\">[OPCIONAL, só se você topar contar: “E eu não era diferente. Antes da IA, metade dos meus leads novos nunca recebia contato, e o primeiro contato levava quase um dia.” · base: banco em 11/11/2026, 49% dos cards com algum toque humano, mediana de 23 h até o 1º toque]</span>"
+   ],
+   [
+    "s",
+    "No primeiro mês ligada foram aquelas <em>doze reuniões</em> que você viu no começo."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · corrida de revezamento: um robô corre o primeiro trecho e passa o bastão para uma pessoa"
+   ],
+   [
+    "s",
+    "E repara: quando eu ou o Bruno, do meu time, entramos na conversa, ela <em>se cala</em>. É um revezamento. Ela corre a primeira parte e sabe a hora de passar o bastão."
+   ]
+  ]
+ },
+ {
+  "cap": "Depois da reunião e no fim do mês",
+  "goal": "Pós-encontro com aprovação por e-mail e fechamento automático do mês. Deixa claro que a venda é humana. Dado Salesforce mostra onde está o ganho.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "SELO · “DEPOIS DA REUNIÃO”"
+   ],
+   [
+    "s",
+    "Terminou a reunião com mentorado. Antes vinha a parte chata: lembrar tudo que eu prometi."
+   ],
+   [
+    "c",
+    "broll",
+    "TELA GRAVADA · e-mail do pós-encontro com o resumo e a lista numerada de ações; resposta “aprovo 1 e 4”. Borrar nome do mentorado e conteúdo sensível."
+   ],
+   [
+    "s",
+    "Hoje o sistema pega a gravação, transforma o áudio em texto, e o Claude me manda por e-mail o resumo e a <em>lista do que eu prometi</em>. Eu respondo: “aprovo o um e o quatro”. Ele faz e sobe na pasta do mentorado. <span class=\"fill\">[CONFIRMAR que o fluxo segue assim hoje]</span>"
+   ],
+   [
+    "s",
+    "Nada vai pro cliente sem eu aprovar."
+   ],
+   [
+    "c",
+    "tela",
+    "SELO · “DIA 01 · 07:00 · FECHAMENTO DO MÊS”"
+   ],
+   [
+    "s",
+    "Dia primeiro, sete da manhã, o sistema fecha o mês sozinho: leads, reuniões, vendas, faturamento. A foto do mês cai no Discord e no painel. Em cima disso, o Claude monta o relatório completo."
+   ],
+   [
+    "d",
+    "D5"
+   ],
+   [
+    "s",
+    "O de novembro deu dezoito páginas: <em>quarenta e nove mil e quinhentos reais</em>, nove vendas, trinta e uma reuniões realizadas."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom firme"
+   ],
+   [
+    "s",
+    "E deixa eu ser bem claro: quem fechou essas vendas fui <em>eu</em>. A IA não vende. Ela tira de mim o trabalho repetitivo pra eu vender."
+   ],
+   [
+    "d",
+    "D6"
+   ],
+   [
+    "s",
+    "E é aí que está o dinheiro. A Salesforce aponta que o vendedor passa <em>setenta por cento</em> do tempo em tarefa que não é vender. O Jarvis come esse pedaço."
+   ]
+  ]
+ },
+ {
+  "cap": "A peça que ninguém vê + JARVIS",
+  "goal": "Backup semanal com travas (analogia do seguro). Virada para o “como” e isca JARVIS por volta de 45% do vídeo.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "SELO · “SEGUNDA · 06:00 · BACKUP”"
+   ],
+   [
+    "s",
+    "E tem a peça que ninguém vê. Toda segunda, seis da manhã, sai uma <em>cópia do banco inteiro</em> pra um lugar privado. Banco é onde ficam guardados os leads, as conversas, as vendas."
+   ],
+   [
+    "s",
+    "Com travas: se faltar uma tabela, ele para e avisa. Se uma tabela vier com menos da metade do que tinha na semana anterior, ele <em>não grava</em> por cima da cópia boa. <span class=\"fill\">[CONFERIR no GitHub a data do último backup]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · cofre fechando com um cadeado; apólice de seguro carimbada"
+   ],
+   [
+    "s",
+    "É o <em>seguro da casa</em>. Você torce pra nunca usar. Mas no dia que precisar, ele vale o sistema inteiro."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · corte seco, enquadramento mais fechado · tom de virada"
+   ],
+   [
+    "s",
+    "Até aqui foi o <em>quê</em>. Agora vem o <em>como</em>: como eu montei, quanto custa, o que deu errado, e o passo a passo do seu."
+   ],
+   [
+    "c",
+    "lt",
+    "LEGENDA · Comenta JARVIS · receba o passo a passo + os pedidos prontos"
+   ],
+   [
+    "s",
+    "E se você quiser isso por escrito, com os pedidos que eu uso pra montar cada peça, comenta <em>JARVIS</em> aqui embaixo que eu te mando."
+   ]
+  ]
+ },
+ {
+  "cap": "Como eu montei: tempo, pedido e custo",
+  "goal": "Uma peça por vez (linha do tempo real), a maioria nasceu em um dia; o ajuste leva meses. Sigla HORA para o pedido, com o pedido real do Igor como exemplo. Custo em colchete.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · COMO EU MONTEI"
+   ],
+   [
+    "s",
+    "Eu não sentei um dia e montei um Jarvis. Foi <em>uma peça por vez</em>, sempre começando por uma dor que me incomodava naquela semana."
+   ],
+   [
+    "c",
+    "tela",
+    "LINHA DO TEMPO ANIMADA · AGO/26 backup e vigia · AGO/26 reunião marcada cai sozinha no CRM · OUT/26 confirmação das 9h e pós-encontro · NOV/26 IA no WhatsApp · DEZ/26 contrato por link"
+   ],
+   [
+    "s",
+    "A maior parte nasceu em <em>um dia</em> de conversa com o Claude. A IA do WhatsApp, por exemplo: a primeira versão eu montei e testei de ponta a ponta no mesmo dia. <span class=\"fill\">[CONFIRMAR · memória: construída, testada e ligada em 11/11/2026]</span>"
+   ],
+   [
+    "s",
+    "Agora, deixar redondo leva tempo. O sistema inteiro tem uns <span class=\"fill\">[5]</span> meses de ajuste. Cada coisinha que incomodava no dia a dia, eu voltava e pedia pro Claude mudar."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD GRANDE · H · O · R · A — HORA (quando roda) · O QUÊ (a tarefa) · RESULTADO (onde entrega) · APROVAÇÃO (o que passa por você)"
+   ],
+   [
+    "s",
+    "E como é o pedido? Eu falo como se fosse pra um funcionário novo, e uso uma regra de quatro letras: <em>HORA</em>."
+   ],
+   [
+    "s",
+    "<em>H</em>, a hora em que roda. <em>O</em>, o que ele faz. <em>R</em>, o resultado e onde entrega. <em>A</em>, o que precisa da sua aprovação."
+   ],
+   [
+    "c",
+    "lt",
+    "LEGENDA · O PEDIDO · “Todo dia às 9h, olha minha agenda, acha as reuniões com mentorado e manda no grupo de cada um a confirmação com o meu texto. Antes de enviar de verdade, me mostra a lista.”"
+   ],
+   [
+    "s",
+    "Foi assim que eu pedi a confirmação: “todo dia às nove, olha minha agenda, acha as reuniões com mentorado e manda no grupo de cada um. E antes de mandar de verdade, me mostra a lista.”"
+   ],
+   [
+    "s",
+    "E o custo? O banco roda no <em>plano gratuito</em>. Somando Claude, a IA e o WhatsApp oficial, eu pago <span class=\"fill\">[R$ X por mês, valor real]</span>. <span class=\"fill\">[OPCIONAL · comparação real, ex.: “menos que um estagiário”]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "O que deu errado",
+  "goal": "Honestidade calculada: erros reais (opcionais, só se o Igor topar contar) e as travas que nasceram deles. Dado Gartner reforça que controle é o que separa sucesso de cancelamento.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, sem overlay nos primeiros segundos, tom mais baixo"
+   ],
+   [
+    "s",
+    "Agora a parte que pouca gente mostra. <em>Deu errado</em>. Mais de uma vez."
+   ],
+   [
+    "s",
+    "<span class=\"fill\">[OPCIONAL, só se topar contar: “No dia seguinte em que eu liguei a IA, ela chamou gente que nunca tinha falado com ela rápido demais. O WhatsApp derrubou o número.” · base: queda de 12/11/2026 após 48 aberturas frias em ~18 h]</span>"
+   ],
+   [
+    "s",
+    "<span class=\"fill\">[OPCIONAL, só se topar contar: “E teve um dia em que um erro fez ela mandar mensagem repetida pra mesma pessoa, uma atrás da outra. A pessoa pediu pra sair, com toda razão.” · base: 13/11/2026, loop do no-show, 74 mensagens para um lead, que virou opt-out]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · três travas fechando uma a uma: “PARA SOZINHA SE NINGUÉM RESPONDE” · “DEVAGAR COM QUEM NUNCA FALOU” · “CAIU A CONEXÃO? PARA TUDO E AVISA”"
+   ],
+   [
+    "s",
+    "Daí nasceram as <em>travas</em>. Se ela manda mensagens seguidas e ninguém responde, ela <em>para sozinha</em> e me avisa. Pra quem nunca falou com ela, a mensagem sai devagar, com limite por dia. E se a conexão cai, ela para tudo e avisa no Discord."
+   ],
+   [
+    "d",
+    "D7"
+   ],
+   [
+    "s",
+    "E isso não é só comigo. A Gartner prevê que <em>mais de quarenta por cento</em> dos projetos de agentes de IA vão ser cancelados até o fim de 2027. Por custo, por não mostrar valor, ou por falta de controle de risco."
+   ],
+   [
+    "s",
+    "Repara no último: <em>controle</em>. É isso que separa um Jarvis de uma dor de cabeça."
+   ]
+  ]
+ },
+ {
+  "cap": "O que ele nunca faz sozinho (segurança e LGPD)",
+  "goal": "Fecha o open loop da abertura com a lista de limites reais do sistema e a parte de LGPD em linguagem simples, com o que fazer no projeto do cliente.",
+  "it": [
+   [
+    "c",
+    "tela",
+    "O CADEADO QUE PISCAVA DESDE A ABERTURA ABRE · lista de 5 itens entrando um a um: CONTRATO · ENTREGA AO CLIENTE · FECHAR VENDA · INSISTIR · FALAR COM QUEM NÃO PEDIU"
+   ],
+   [
+    "s",
+    "Lembra da lista do começo, do que ele <em>nunca</em> faz sozinho? É essa."
+   ],
+   [
+    "s",
+    "<em>Um: contrato.</em> O cliente preenche os dados por um link, mas só vai pra assinatura depois que eu aprovo."
+   ],
+   [
+    "s",
+    "<em>Dois: entrega pro cliente.</em> Resumo de encontro, material, qualquer coisa que sai em meu nome passa por mim."
+   ],
+   [
+    "s",
+    "<em>Três: fechar venda.</em> Marcou a reunião, o processo é do vendedor. Gente."
+   ],
+   [
+    "s",
+    "<em>Quatro: insistir.</em> A pessoa escreveu “parar”, sai na hora. Alguém do time entrou na conversa, ela se cala."
+   ],
+   [
+    "s",
+    "<em>Cinco: falar com quem não pediu.</em> A IA só chama quem deixou o contato num formulário. Quem não autorizou fica de fora."
+   ],
+   [
+    "d",
+    "D8"
+   ],
+   [
+    "s",
+    "Isso tem nome: <em>LGPD</em>, a lei de proteção de dados. A multa pode chegar a dois por cento do faturamento, até <em>cinquenta milhões de reais</em> por infração. E você vai mexer com telefone, e-mail e conversa de cliente."
+   ],
+   [
+    "c",
+    "tela",
+    "CHECKLIST ANIMADO · ✔ conta no nome da empresa · ✔ senhas e chaves no cofre do sistema · ✔ backup privado · ✔ política de privacidade publicada"
+   ],
+   [
+    "s",
+    "Então, no projeto do cliente: conta <em>no nome da empresa</em>, não no seu. Senhas e chaves guardadas no cofre do sistema, nunca coladas no meio do texto. Backup em lugar privado. E uma política de privacidade publicada."
+   ]
+  ]
+ },
+ {
+  "cap": "Seu primeiro Jarvis em uma tarde",
+  "goal": "Payoff da 1ª ação (a lista de 3 tarefas): 5 passos, divisão do tempo, ordem do que automatizar primeiro (selo POR ONDE COMEÇAR) e os erros comuns.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, ritmo mais rápido"
+   ],
+   [
+    "s",
+    "Agora pega aquela lista de três tarefas que você anotou no começo."
+   ],
+   [
+    "c",
+    "tela",
+    "5 PASSOS NA TELA, um por frase: 1 ESCOLHA UMA · 2 ESCREVA NO HORA · 3 MONTE MANDANDO SÓ PRA VOCÊ · 4 3 DIAS EM MODO TESTE · 5 LIGUE + VIGIA"
+   ],
+   [
+    "s",
+    "<em>Passo um:</em> escolhe uma só. A que você repete toda semana igualzinho, e que, se errar, <em>não quebra nada</em>. Confirmação de reunião é perfeita."
+   ],
+   [
+    "s",
+    "<em>Passo dois:</em> escreve o pedido no <em>HORA</em>. Hora, o quê, resultado, aprovação."
+   ],
+   [
+    "s",
+    "<em>Passo três:</em> monta com o Claude mandando <em>só pra você</em>. Seu número, seu e-mail. Ninguém de fora."
+   ],
+   [
+    "s",
+    "<em>Passo quatro:</em> deixa uns três dias em modo teste. Ele só te mostra o que mandaria, e você confere."
+   ],
+   [
+    "s",
+    "<em>Passo cinco:</em> liga de verdade, e já liga o vigia junto."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · RELÓGIO DA TARDE · 1 h escolher e escrever · 2 h montar · 1 h testar · selo “ESTIMATIVA”"
+   ],
+   [
+    "s",
+    "Uma hora pra escolher e escrever. Duas pra montar. Uma pra testar. Cabe numa tarde."
+   ],
+   [
+    "c",
+    "tela",
+    "SELO “POR ONDE COMEÇAR” · 1 CONFIRMAÇÃO E LEMBRETE · 2 PLACAR DO DIA · 3 RESPOSTA AO LEAD NOVO · 4 RELATÓRIO DO MÊS · desde o dia 1: BACKUP + VIGIA"
+   ],
+   [
+    "s",
+    "E a ordem que eu seguiria: primeiro, confirmação e lembrete. Depois, o placar do dia. Depois, a resposta pro lead novo. Por último, o relatório do mês. Backup e vigia entram <em>desde o primeiro dia</em>."
+   ],
+   [
+    "c",
+    "lt",
+    "LEGENDA · 3 ERROS · TUDO DE UMA VEZ · PROCESSO BAGUNÇADO · DISPARO PRA LISTA INTEIRA"
+   ],
+   [
+    "s",
+    "E os erros que eu mais vejo: querer o Jarvis inteiro de uma vez. Automatizar processo bagunçado, porque IA em processo ruim <em>vai dar ruim</em>. E começar mandando mensagem pra lista inteira. Nunca comece por aí."
+   ]
+  ]
+ },
+ {
+  "cap": "Como vender pra um cliente e quanto cobrar",
+  "goal": "Ponte para o eixo do canal (vender agentes de IA): o que o dono compra, perguntas da reunião (balde furado), demonstração pelo painel e preço com a analogia do jardim (falas do próprio Igor).",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · COMO VENDER ISSO PRA UMA EMPRESA"
+   ],
+   [
+    "s",
+    "E se você quer fazer isso pra cliente: o dono não compra um Jarvis. Ele compra <em>nenhuma reunião esquecida</em> e <em>nenhum lead sem resposta</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · balde furado: leads (bolinhas) caindo pelos furos; a cada pergunta, um furo é tampado"
+   ],
+   [
+    "s",
+    "Na reunião, não fala de tecnologia. Pergunta: quantos leads entram por mês? Quantos ficam sem resposta? Quanto vale uma venda? Ele mesmo faz a conta do <em>balde furado</em>."
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> na demonstração, começa pelo <em>painel</em>. Quem assina é o dono, e o dono quer ver número."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · IMPLANTAÇÃO R$ 5–10 MIL · MENSALIDADE A PARTIR DE R$ 1.200 · rodapé “faixa dos projetos do Igor; varia com a empresa”"
+   ],
+   [
+    "s",
+    "Nos meus projetos, a implantação fica entre <em>cinco e dez mil reais</em>, e a mensalidade a partir de <em>mil e duzentos</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "ANIMAÇÃO · jardineiro voltando todo mês a um jardim que continua bonito"
+   ],
+   [
+    "s",
+    "Porque o Jarvis é um <em>jardim</em>. Ninguém paga o jardineiro pra plantar uma vez só. Paga pra ele voltar todo mês e o jardim continuar bonito."
+   ]
+  ]
+ },
+ {
+  "cap": "Demanda Start e próximo vídeo",
+  "goal": "Últimos ~60 s: pitch curto da Demanda Start (R$ 97/mês, link) com a conta de valor e ponte para o vídeo do CRM. Sem recapitulação.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom pessoal, sem música por 2 s"
+   ],
+   [
+    "s",
+    "Se você chegou até aqui, você já sabe o caminho. O que trava a maioria é <em>fazer sozinho</em>: quanto cobrar, como fazer a reunião, e o que fazer quando a entrega dá problema e não tem pra quem perguntar."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · logo Demanda Start (azul) + COMUNIDADE · AULAS · DIRECIONAMENTO · AGENTES · SKILLS · MATERIAIS"
+   ],
+   [
+    "s",
+    "Foi pra isso que eu criei a <em>Demanda Start</em>. Uma comunidade de gente fazendo a mesma coisa, aulas de como criar, vender e entregar agentes de IA, eu no direcionamento, e os meus agentes, skills e materiais prontos pra você usar. <span class=\"fill\">[CONFIRMAR o que existe hoje na Start]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "CONTA NA TELA · 1 CLIENTE · R$ 1.200/MÊS ÷ R$ 97 ≈ 12 MESES DE START · link demandainfinita.com/start"
+   ],
+   [
+    "s",
+    "São <em>noventa e sete reais por mês</em>. Um cliente pagando mil e duzentos cobre um ano de Start. O link está na descrição."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · corte seco, ritmo rápido"
+   ],
+   [
+    "s",
+    "E o coração de todo Jarvis é o <em>CRM</em>, o painel onde tudo cai. No próximo vídeo eu te mostro como criar um CRM com o Claude que dá pra vender por <em>cinco mil reais</em>. Clica aqui."
+   ],
+   [
+    "c",
+    "tela",
+    "END CARD · vídeo “Criei um CRM com Claude Que Dá pra Vender por R$ 5.000” por 15 s <span class=\"fill\">[link do vídeo do CRM]</span>"
+   ]
+  ]
+ }
+];
+
+const WPM = 155;
+const strip = h => h.replace(/<[^>]+>/g,"");
+const words = h => strip(h.replace(/<span class="fill">.*?<\/span>/g," ")).trim().split(/\s+/).filter(Boolean).length;
+const fmt = s => { s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+let acc = 0; const starts = [];
+R.forEach(b => { b.w = b.it.filter(i=>i[0]==="s").reduce((a,i)=>a+words(i[1]),0); b.sec = b.w/WPM*60; starts.push(acc); acc += b.sec; });
+const total = acc;
+
+// texto
+const txt = document.getElementById("txt");
+txt.innerHTML = R.map((b,i)=>{
+  const body = b.it.map(it=>{
+    if(it[0]==="s") return `<p class="say">${it[1]}</p>`;
+    if(it[0]==="d"){ const d=D[it[1]]; return `<div class="cue dado"><b>CARD ${it[1]}</b><div><span class="big">${d.big}</span>${d.sub}<span class="src">Fonte: ${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.fonte}</a>`:d.fonte}</span></div></div>`; }
+    const lab = {tela:"TELA",broll:"GRAVAÇÃO",lt:"LEGENDA",corte:"EDIÇÃO",cap:"CAPÍTULO"}[it[1]];
+    return `<div class="cue ${it[1]}"><b>${lab}</b><div>${it[2]}</div></div>`;
+  }).join("");
+  return `<section class="blk" id="b${i}"><div class="bh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${b.cap}</h2><span class="tm">${fmt(starts[i])} · ~${Math.round(b.sec)}s</span></div><p class="goal">${b.goal}</p>${body}</section>`;
+}).join("");
+
+// trilho
+const rail = document.getElementById("rail");
+rail.innerHTML = R.map((b,i)=>`<a href="#b${i}" data-i="${i}"><span>${String(i+1).padStart(2,"0")} · ${fmt(starts[i])}</span>${b.cap}</a>`).join("")
+  + `<div class="tot">Fala total ≈ ${fmt(total)} a ${WPM} palavras/min<br>${R.reduce((a,b)=>a+b.w,0)} palavras</div>`;
+rail.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a)return; e.preventDefault(); goBlock(+a.dataset.i);});
+document.getElementById("dur").textContent = `${R.length} capítulos · fala ≈ ${fmt(total)} · edição final ≈ ${fmt(total*1.08)}`;
+
+// pacote: descrição, fixado, fontes
+const SKILL="https://demandainfinita.com/skill/", CAL="https://cal.com/igor-miguel/demanda-infinita";
+const chapters = R.map((b,i)=>`${i===0?"00:00":fmt(starts[i]).padStart(5,"0")} ${b.cap}`).join("\n");
+const fontes = Object.entries(D).filter(([,d])=>d.url).map(([,d])=>`• ${d.big} — ${d.fonte}: ${d.url}`).join("\n");
+document.getElementById("desc").textContent =
+`Montei um Jarvis com o Claude pro meu negócio: tarefas pequenas rodando sozinhas (confirmação de reunião, IA no WhatsApp que marca reunião, pós-encontro, fechamento do mês, backup e um vigia que avisa quando algo quebra) e um painel onde tudo cai. Neste vídeo você vê o sistema real, como eu montei, quanto tempo levou, o que deu errado, o que a IA nunca faz sozinha (segurança e LGPD), o passo a passo pra montar o seu primeiro Jarvis numa tarde e como vender isso pra uma empresa.
+
+▶ PRÓXIMO VÍDEO: Criei um CRM com Claude Que Dá pra Vender por R$ 5.000 → [link]
+
+🚀 DEMANDA START · comunidade, aulas, direcionamento, agentes, skills e materiais pra criar, vender e entregar agentes de IA · R$ 97/mês → https://demandainfinita.com/start
+📅 Quer um Jarvis rodando no seu negócio? https://cal.com/igor-miguel/demanda-infinita
+💬 Comenta JARVIS que eu te mando o passo a passo com os pedidos prontos.
+
+#Claude #AgentesDeIA #Automação #IAparaNegócios
+
+📚 FONTES
+• 184 → 54 → 12 — Dado próprio · CRM/Supabase da Demanda Infinita (memória project_youtube_5_videos_dez26, correção de 20/12). CONFERIR o 12 no banco: em 15/12 o banco mostrava 5 leads com reunião marcada pela própria IA
+• Só 15% das pequenas empresas usaram IA em 2025 — Cetic.br/NIC.br · Pesquisa TIC Empresas 2025 (apresentação de lançamento, gráficos H9 e G2-3), 2026: https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf
+• 82% dos pequenos negócios vendem principalmente pelo WhatsApp — Sebrae · Pulso dos Pequenos Negócios, 12ª edição (Agência Sebrae, 16/04/2026): https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/
+• 23% das empresas nunca responderam o lead — Harvard Business Review · “The Short Life of Online Sales Leads” (Oldroyd, McElheran e Elkington), mar/2011. Artigo com paywall: números conferidos em fontes secundárias concordantes: https://hbr.org/2011/03/the-short-life-of-online-sales-leads
+• R$ 49.500 · 9 vendas · 31 reuniões realizadas — Dado próprio · Relatório comercial de novembro/2026 (memórias project_relatorio_mensal_comercial e project_youtube_5_videos_dez26)
+• 70% do tempo do vendedor vai pra tarefa que não é vender — Salesforce Brasil · “15 estatísticas de vendas” (o texto não informa amostra da cifra de 70%): https://www.salesforce.com/br/blog/15-sales-statistics/
+• +40% dos projetos de agentes de IA serão cancelados até o fim de 2027 — Gartner · comunicado de 25/06/2025 (site da Gartner bloqueou a leitura; conferido pelo título oficial e por cobertura de imprensa concordante): https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
+• LGPD: multa de até 2% do faturamento, limitada a R$ 50 milhões por infração — Lei nº 13.709/2018 (LGPD), Planalto: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+
+CAPÍTULOS
+${chapters}`;
+document.getElementById("pin").textContent = `Comenta JARVIS que eu te mando o passo a passo + os pedidos no formato HORA (Hora · O quê · Resultado · Aprovação).
+
+E me conta: qual peça você monta primeiro?
+(a) confirmação de reunião
+(b) IA respondendo lead no WhatsApp
+(c) relatório do mês
+
+Quer começar com direcionamento? Demanda Start: https://demandainfinita.com/start`;
+const ft = document.getElementById("fontes");
+Object.entries(D).forEach(([k,d])=>{ const tr=document.createElement("tr"); tr.innerHTML=`<td>${k}</td><td><b>${esc(d.big)}</b><br><span class="muted">${esc(d.sub)}</span></td><td>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.fonte)}</a>`:esc(d.fonte)}</td>`; ft.appendChild(tr); });
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500);}).catch(()=>{
+    const r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+}));
+
+// estado
+const store = { get(k,d){ try{const v=localStorage.getItem("tp_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem("tp_"+k,JSON.stringify(v));}catch(e){} } };
+let speed = store.get("speed",60), fs = store.get("fs",innerWidth<900?30:46);
+let playing=false, last=0, carry=0;
+const $ = id=>document.getElementById(id);
+function applyFs(){ document.documentElement.style.setProperty("--fs",fs+"px"); $("fsz").textContent=fs+"px"; store.set("fs",fs); }
+function applySpd(){ $("spd").textContent=speed+" px/s"; store.set("speed",speed); }
+function toggle(cls,btn,key,force){ const on = force!==undefined?force:!document.body.classList.contains(cls); document.body.classList.toggle(cls,on); store.set(key,on); return on; }
+applyFs(); applySpd();
+if(store.get("nocues",false)) { document.body.classList.add("nocues"); }
+if(store.get("mirror",false)) document.body.classList.add("mirror");
+if(store.get("norail",false)) document.body.classList.add("norail");
+const sync=()=>{ $("tcues").classList.toggle("on",!document.body.classList.contains("nocues")); $("tmir").classList.toggle("on",document.body.classList.contains("mirror")); $("trail").classList.toggle("on",!document.body.classList.contains("norail")); };
+sync();
+
+function loop(t){
+  if(!playing) return;
+  const dt = last? (t-last)/1000 : 0; last=t;
+  carry += speed*dt; const px = Math.floor(carry);
+  if(px){ scrollBy(0,px); carry-=px; }
+  if(innerHeight+scrollY >= document.body.scrollHeight-2){ setPlay(false); return; }
+  requestAnimationFrame(loop);
+}
+let counting=false;
+function setPlay(p){
+  if(p && !playing && !counting && store.get("countdown",true)){
+    counting=true; const c=$("count"); let n=3; c.style.display="flex"; c.textContent=n;
+    const iv=setInterval(()=>{ n--; if(n>0){c.textContent=n;} else { clearInterval(iv); c.style.display="none"; counting=false; store.set("countdown",false); setPlay(true); } },700);
+    return;
+  }
+  playing=p; document.body.classList.toggle("playing",p); $("play").textContent=p?"❚❚ Pausar":"▶ Rolar";
+  if(p){ last=0; carry=0; requestAnimationFrame(loop); } else { store.set("countdown",true); }
+}
+function goBlock(i){ i=Math.max(0,Math.min(R.length-1,i)); const el=$("b"+i); const y=el.getBoundingClientRect().top+scrollY-innerHeight*.30; scrollTo({top:y}); }
+function curBlock(){ const line=innerHeight*.40; let c=0; R.forEach((b,i)=>{ if($("b"+i).getBoundingClientRect().top<=line) c=i; }); return c; }
+addEventListener("scroll",()=>{
+  const h=document.body.scrollHeight-innerHeight; $("prog").style.width=(h>0?scrollY/h*100:0)+"%";
+  const c=curBlock(); rail.querySelectorAll("a").forEach((a,i)=>a.classList.toggle("cur",i===c));
+},{passive:true});
+
+$("play").onclick=()=>setPlay(!playing);
+$("fast").onclick=()=>{speed=Math.min(400,speed+10);applySpd();};
+$("slow").onclick=()=>{speed=Math.max(10,speed-10);applySpd();};
+$("fmax").onclick=()=>{fs=Math.min(110,fs+4);applyFs();};
+$("fmin").onclick=()=>{fs=Math.max(20,fs-4);applyFs();};
+$("tcues").onclick=()=>{toggle("nocues",null,"nocues");sync();};
+$("tmir").onclick=()=>{toggle("mirror",null,"mirror");sync();};
+$("trail").onclick=()=>{toggle("norail",null,"norail");sync();};
+$("tpack").onclick=()=>{setPlay(false);$("pack").classList.add("open");};
+$("cpack").onclick=()=>$("pack").classList.remove("open");
+$("pack").addEventListener("click",e=>{ if(e.target.id==="pack") $("pack").classList.remove("open"); });
+
+addEventListener("keydown",e=>{
+  if($("pack").classList.contains("open")){ if(e.key==="Escape"||e.key==="p"||e.key==="P") $("pack").classList.remove("open"); return; }
+  const k=e.key;
+  if(k===" "){ e.preventDefault(); setPlay(!playing); }
+  else if(k==="ArrowUp"){ e.preventDefault(); $("fast").onclick(); }
+  else if(k==="ArrowDown"){ e.preventDefault(); $("slow").onclick(); }
+  else if(k==="="||k==="+"){ $("fmax").onclick(); }
+  else if(k==="-"||k==="_"){ $("fmin").onclick(); }
+  else if(k==="ArrowRight"){ e.preventDefault(); goBlock(curBlock()+1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); goBlock(curBlock()-1); }
+  else if(/^[1-9]$/.test(k)){ goBlock(+k-1); }
+  else if(k==="0"){ goBlock(9); }
+  else if(k==="c"||k==="C"){ $("tcues").onclick(); }
+  else if(k==="m"||k==="M"){ $("tmir").onclick(); }
+  else if(k==="l"||k==="L"){ $("trail").onclick(); }
+  else if(k==="g"||k==="G"){ document.body.classList.toggle("noguide"); }
+  else if(k==="p"||k==="P"){ $("tpack").onclick(); }
+  else if(k==="Home"){ e.preventDefault(); setPlay(false); scrollTo({top:0}); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter · Do Zero ao Primeiro Cliente de IA em 30 Dias (Plano Real)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#121A15; --line:#24332A; --ink:#F4F2EC; --dim:#8FA397;
+  --green:#12B85E; --green2:#0B7A3F; --amber:#F2B544; --blue:#6FB7FF; --pink:#FF7EB6; --violet:#B79CFF;
+  --fs:46px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* barra */
+#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(11,15,13,.94);border-bottom:1px solid var(--line);transition:opacity .3s}
+body.playing #bar{opacity:.08}
+body.playing #bar:hover{opacity:1}
+#bar .ttl{font-weight:800;font-size:15px;margin-right:auto}
+#bar .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;background:var(--bg2);white-space:nowrap}
+.btn:hover{border-color:var(--green)}
+.btn.on{background:var(--green2);border-color:var(--green)}
+#play{background:var(--green);color:#06120B;font-weight:800;border-color:var(--green);min-width:96px}
+.val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);min-width:58px;text-align:center}
+
+/* trilho de capítulos */
+#rail{position:fixed;left:0;top:64px;bottom:0;width:250px;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);
+  background:var(--bg);z-index:10;transition:transform .3s}
+body.playing #rail,body.norail #rail{transform:translateX(-100%)}
+#rail a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#rail a:hover{background:var(--bg2)}
+#rail a.cur{background:var(--bg2);box-shadow:inset 3px 0 0 var(--green)}
+#rail a span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+#rail .tot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+
+/* texto */
+#stage{padding:42vh 24px 70vh 274px;transition:padding .3s}
+body.playing #stage,body.norail #stage{padding-left:24px}
+#txt{max-width:1120px;margin:0 auto}
+body.mirror #txt{transform:scaleX(-1)}
+.blk{margin-bottom:12vh}
+.bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:2px solid var(--green);padding-top:18px;margin-bottom:28px}
+.bh .n{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:20px;font-weight:700}
+.bh h2{font-size:calc(var(--fs)*.62);font-weight:800;letter-spacing:-.5px}
+.bh .tm{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--dim);margin-left:auto}
+.goal{font-size:16px;color:var(--dim);margin:-14px 0 26px;font-style:italic}
+.say{font-size:var(--fs);line-height:1.42;font-weight:600;margin-bottom:.75em;letter-spacing:-.2px}
+.say em{font-style:normal;color:var(--green)}
+.say .p{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.4em;color:var(--amber);vertical-align:middle;
+  border:1px solid var(--amber);border-radius:6px;padding:0 6px;margin:0 4px}
+
+/* marcações */
+.cue{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;margin:0 0 22px;padding:12px 16px;border-radius:12px;
+  background:var(--bg2);border-left:4px solid var(--c,#666)}
+.cue b{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;padding-top:3px;color:var(--c);min-width:84px}
+.cue .src{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.cue .src a{color:var(--dim)}
+.cue .big{display:block;font-size:24px;font-weight:800;color:var(--ink)}
+.cue.tela{--c:var(--green)} .cue.dado{--c:var(--amber)} .cue.broll{--c:var(--blue)}
+.cue.lt{--c:var(--pink)} .cue.corte{--c:var(--violet)} .cue.cap{--c:#fff}
+body.nocues .cue{display:none}
+.fill{background:#4a3800;color:#FFD84D;border:1px solid #FFD84D;border-radius:6px;padding:0 6px;font-weight:700}
+.cue.anim{--c:#FF9F43} .cue.card{--c:#4FD1C5}
+#pack ol li b{color:var(--ink)}
+
+
+/* linha de leitura */
+#guide{position:fixed;left:0;right:0;top:38vh;height:calc(var(--fs)*1.5);pointer-events:none;z-index:5;
+  border-top:1px solid rgba(18,184,94,.35);border-bottom:1px solid rgba(18,184,94,.35);background:rgba(18,184,94,.05)}
+#guide:before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left-color:var(--green)}
+body.noguide #guide{display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--green);z-index:30;width:0}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:30vh;font-weight:800;color:var(--green);
+  background:rgba(11,15,13,.7);z-index:40}
+
+/* pacote */
+#pack{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.86);display:none;overflow:auto;padding:40px 16px}
+#pack.open{display:block}
+#pack .box{max-width:980px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
+#pack h3{font-size:22px;margin:30px 0 12px;color:var(--green)}
+#pack h3:first-of-type{margin-top:6px}
+#pack p,#pack li{font-size:16px;line-height:1.55;color:var(--ink)}
+#pack ol,#pack ul{padding-left:22px}
+#pack li{margin-bottom:6px}
+#pack .muted{color:var(--dim);font-size:14px}
+#pack pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+#pack table{width:100%;border-collapse:collapse;font-size:14px}
+#pack td,#pack th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+#pack th{color:var(--dim);font-weight:600}
+#pack a{color:var(--blue)}
+.hdr{display:flex;align-items:center;gap:12px}
+.hdr h2{font-size:26px;margin-right:auto}
+.copy{font-size:13px}
+.warn{border:1px solid var(--amber);background:rgba(242,181,68,.08);border-radius:12px;padding:14px 16px;margin-top:10px}
+
+@media (max-width:900px){
+  #rail{display:none} #stage{padding-left:16px;padding-right:16px}
+  :root{--fs:30px}
+  .cue{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="ttl">Do Zero ao Primeiro Cliente de IA em 30 Dias (Plano Real)<small id="dur"></small></div>
+  <button class="btn" id="play">▶ Rolar</button>
+  <button class="btn" id="slow" title="Mais devagar (↓)">−</button><span class="val" id="spd"></span><button class="btn" id="fast" title="Mais rápido (↑)">+</button>
+  <button class="btn" id="fmin" title="Fonte menor (-)">A−</button><span class="val" id="fsz"></span><button class="btn" id="fmax" title="Fonte maior (=)">A+</button>
+  <button class="btn on" id="tcues" title="Marcações de tela (C)">Marcações</button>
+  <button class="btn" id="tmir" title="Espelhar (M)">Espelho</button>
+  <button class="btn" id="trail" title="Capítulos (L)">Capítulos</button>
+  <button class="btn" id="tpack" title="Pacote de publicação (P)">Pacote</button>
+</div>
+
+<nav id="rail"></nav>
+<div id="guide"></div>
+<main id="stage"><div id="txt"></div></main>
+<div id="prog"></div>
+<div id="count"></div>
+
+<div id="pack"><div class="box">
+  <div class="hdr"><h2>Pacote de publicação</h2><button class="btn" id="cpack">Fechar (Esc)</button></div>
+
+  <h3>Títulos (escolha 1)</h3><ol><li><b>Do Zero ao Primeiro Cliente de IA em 30 Dias (Plano Real)</b> <span class="muted">(57 car. · resultado · RECOMENDADO)</span><br><span class="muted">título de trabalho aprovado; promessa concreta com prazo, “do zero” fala com o iniciante; o par com a thumb “SEM PROSPECTAR” não repete nenhuma palavra. Dado: “3 Formas de Ganhar Dinheiro com Claude Code (p/ iniciante)” teve 15,7 inscritos/mil views, dos melhores do canal (briefing 17/12).</span></li><li><b>Nunca Fiz Prospecção: Meu Plano pro 1º Cliente de IA</b> <span class="muted">(52 car. · curiosidade / quebra de padrão)</span><br><span class="muted">verdade vivida do Igor (transcrições v3 e v5) contra o conselho que todo mundo dá; usar com a thumb B ou C (a A repetiria “prospecção”).</span></li><li><b>Como Fechar Seu Primeiro Cliente de IA (Plano de 30 Dias)</b> <span class="muted">(57 car. · busca)</span><br><span class="muted">começa com a frase que o iniciante digita; Pesquisa é a origem com maior CTR do canal (8,18%, youtube-100k).</span></li></ol><h3>Thumbnails (antes/depois · texto ≠ título)</h3><ol><li><b>A · SEM PROSPECTAR (recomendada)</b><br>Antes/depois em tela dividida. Esquerda (antes), fundo cinza-chumbo: celular com 5 chamadas “Recusada” empilhadas e riscadas. Direita (depois), fundo branco de estúdio: notificação do LinkedIn “João comentou REATIVAR” + banner “Contrato assinado · Cliente novo”. Igor no centro, plano médio, sorriso fechado de confiança. Texto: “SEM PROSPECTAR” (2 palavras, caixa alta, preto com a 1ª palavra em vermelho). Conflito que nenhuma thumb do nicho mostra e que o título não diz.</li><li><b>B · R$ 0 → R$ 1.200</b><br>Fundo azul-marinho. Dois cartões de saldo lado a lado: “R$ 0” cinza apagado (antes) e “R$ 1.200/mês” verde-esmeralda brilhando (depois), seta entre eles. Igor apontando pro cartão verde, expressão de surpresa contida. Texto: “R$ 0 → 1.200”. R$ 1.200 = mensalidade mínima que o Igor recomenda (transcrição v3), não é resultado prometido.</li><li><b>C · 1º CONTRATO</b><br>Fundo bokeh quente (laranja/âmbar). Igor segurando uma folha “CONTRATO” com assinatura e um carimbo verde ✓. No canto esquerdo, pequeno e cinza: calendário com 30 quadrados, todos marcados. Texto: “1º CONTRATO”. Atenção: variar fundo e pose em relação às thumbs aprovadas (lição de 20/12) e não reutilizar o banner “Contrato assinado R$ 3.000” da 2C.</li></ol><p class="muted">Regras: rosto do Igor em destaque, ≤3 elementos, texto de 1–3 palavras, testar a 160 px. Subir as 3 no Studio › Testar e comparar.</p><h3>Ganchos de abertura (escolha 1)</h3><ol><li><b>A · recomendado</b> · Tela: calendário de 30 dias enchendo de verde até virar contrato. Fala: “Mais de cinquenta projetos de IA entregues em dois anos. E eu nunca fiz prospecção ativa.” + a sua frase do 1º cliente. Promessa: o plano de 30 dias, semana a semana.</li><li><b>B</b> · Tela: contador 184 → 54 → 12. Fala: “Esse é o agente que eu venderia pro meu primeiro cliente. E o caminho pra chegar nele em 30 dias é este.” (Atenção: repete o gancho do vídeo 3.)</li><li><b>C</b> · Tela: celular com 5 chamadas recusadas × notificação “João comentou REATIVAR”. Fala: “O seu primeiro cliente de IA não vem de ligação fria. Vem de um vídeo de dois minutos que você grava na primeira semana.”</li></ol><h3>Descrição <button class="btn copy" data-copy="desc">Copiar</button></h3><pre id="desc"></pre><p class="muted">Capítulos estimados pela fala (155 palavras/min). Ajuste pelos tempos reais depois da edição.</p><h3>Comentário fixado <button class="btn copy" data-copy="pin">Copiar</button></h3><pre id="pin"></pre><h3>Campos amarelos pendentes (só você preenche)</h3><ol><li>Gancho (cap. 1): o seu primeiro cliente de IA — de onde veio e quanto tempo levou (só se for exatamente assim; se não quiser contar, cortar a frase).</li><li>Cap. 3: nichos em que você já entregou (trocar clínica/imobiliária/escola/concessionária).</li><li>Cap. 3: ferramenta que você recomenda pro iniciante montar a demonstração.</li><li>Cap. 3: conferir no banco o 184 → 54 → 12 no dia da gravação (em 15/12 o banco mostrava 5 leads com reunião marcada pela IA; você liberou 12 em 20/12).</li><li>Cap. 4: quanto tempo, na sua experiência, do primeiro post de isca até a primeira reunião.</li><li>Cap. 5: criar o material PLANO (checklist dos 30 dias) no formato 22-agentes com os 2 banners e a entrada no f/iscas.json — ou cortar a isca do meio e do comentário fixado.</li><li>Cap. 6: valor do piloto pago de 7 dias e se ele é abatido da implantação.</li><li>Cap. 6: a garantia que você oferece de verdade (1 frase).</li><li>Cap. 7: como você divide o pagamento da implantação.</li><li>Cap. 8: lista atual do que existe na Demanda Start, link final e se pode cancelar quando quiser.</li><li>Cap. 8: link do vídeo-ponte (vídeo 4, “Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp”).</li><li>Opcional: no vídeo 3 você disse que o funil do LinkedIn “tem colocado mais de 800 mil reais no ano de 2006” (provável 2026, Whisper). Se confirmar o número e o ano, dá pra pôr 1 frase no cap. 4 depois do card D7. Hoje NÃO está no roteiro.</li></ol><h3>Fontes dos dados na tela</h3><table id="fontes"><tr><th>Card</th><th>Dado</th><th>Fonte</th></tr></table><h3>De onde vem cada número/frase do Igor</h3><ul><li>+50 projetos de IA em 2 anos — transcrição do vídeo 1 (work/transcricao.json) e vídeos 3 e 5 (q/v3, q/v5).</li><li>“Nunca fiz prospecção ativa”, clientes vêm de conteúdo no LinkedIn + material de dor — q/v3/tr.txt (493 s) e q/v5/tr.txt (497 s); memória feedback_metodo_venda_consultiva_nunca_prospeccao_ativa.</li><li>184 → 54 → 12 reuniões — q/v2/tr.txt (0–12 s) e transcricao.json (vídeo 1); liberado pelo Igor (memória project_youtube_5_videos_dez26, correção 20/12).</li><li>Implantação R$ 5–10 mil + mensalidade a partir de R$ 1.200 (mínimo recomendado) — q/v2/tr.txt (614 s), q/v3/tr.txt (163 s e 314 s); memória project_posicionamento_ganhar_dinheiro_ia.</li><li>“Quem vai pelo preço vai embora pelo preço” — q/v3/tr.txt (419 s).</li><li>Médico (SPIN) — q/v3/tr.txt (543 s); arquiteto/planta e prova — q/v5/tr.txt (338 s e 687 s); “é uma construção” e “IA em processo ruim dá ruim” — q/v4b/tr.txt (93–126 s).</li><li>4 perguntas antes de entregar; começar com 50 por dia — q/v2/tr.txt (671 s e 760 s). Contas no nome da empresa/LGPD — q/v5/tr.txt (661 s).</li><li>Texto da DM (“Fala [Nome], bom demais? Segue o material”, “posso te dar uma clareza”, “bate papo rápido”) — memória project_playbook_social_selling (transcrição literal do Igor).</li><li>Calendário Seg/Qua/Sex isca + Ter/Qui leve, ~20 convites/dia sem oferta, follow-up em cadência — skill plano-mentorado (§3 e §9) e memória project_plano30_aba_painel.</li><li>Piloto pago de 7 dias + proposta de 1 página — memória feedback_metodo_venda_consultiva_nunca_prospeccao_ativa (construção que o Igor quer em todo roteiro de venda).</li><li>Demanda Start R$ 97/mês; 1 cliente de R$ 1.200 ≈ 12 meses — memória project_demanda_start_preco_97 e q/v4b/tr.txt (310–321 s).</li></ul><div class="warn"><b>Antes de gravar:</b> todo trecho <span class="fill">[amarelo]</span> é fato que só você viveu; sem ele, corte a frase. Números marcados “EXEMPLO” (clínica 60/40/R$ 1.500, relatório 350/41/9) são ilustrativos e levam selo na tela. Não citar “Nexus Mind”. D8 (SPIN): o “35 mil” vem da editora e do Huthwaite; nº de países/anos varia entre fontes, por isso o card só diz “+35 mil conversas observadas”. D2 e D1 medem públicos diferentes (rodapé na animação). <b>Duração:</b> 2080 palavras ≈ 13:25 de fala (~14:30 editado), acima dos 6–9 min do tutorial: justificado pelo molde “guia completo” (youtube-100k §11: 4 blocos independentes, capítulos, open loop fechado no cap. 6). Se a retenção cair, o corte natural é o cap. 2. <b>Metas 24 h:</b> CTR &gt;6,5% · retenção 0:30 &gt;60% (últimos vídeos: 34–57%) · média &gt;42%. Se o CTR ficar abaixo, testar as thumbs B e C antes de trocar o título.</div><h3>Atalhos do teleprompter</h3>
+  <p class="muted">Espaço: rolar/pausar · ↑ ↓ velocidade · = − fonte · ← → capítulo anterior/próximo · 1–9 pula pro capítulo · C marcações · M espelho · L capítulos · G linha de leitura · P pacote · Home volta ao início</p>
+</div></div>
+
+<script>
+const D = {
+ "D1": {
+  "big": "52% dos pequenos empresários usaram IA",
+  "sub": "nas 2 semanas antes da entrevista · 7.182 entrevistados (MEI, ME e EPP), coleta 24/03 a 08/05/2026",
+  "fonte": "Sebrae + Meta Instituto de Pesquisa · Transformação Digital nos Pequenos Negócios · ago/2026",
+  "url": "https://agenciasebrae.com.br/dados/pequenos-negocios-do-brasil-usam-mais-ia-que-os-norte-americanos-aponta-sebrae/"
+ },
+ "D2": {
+  "big": "17% das empresas usaram IA em 2025",
+  "sub": "empresas com 10 ou mais pessoas ocupadas (eram 13% em 2024) · público diferente do card anterior",
+  "fonte": "Cetic.br/NIC.br · TIC Empresas 2025 (divulgada em jun/2026)",
+  "url": "https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf"
+ },
+ "D3": {
+  "big": "~82% vendem principalmente pelo WhatsApp",
+  "sub": "MEIs, micro e pequenas empresas: principal ferramenta de comunicação e vendas",
+  "fonte": "Sebrae · 12º Pulso dos Pequenos Negócios (abr/2026, +8.200 empreendedores)",
+  "url": "https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/"
+ },
+ "D4": {
+  "big": "370 ligações frias pra marcar 1 reunião",
+  "sub": "9,9% atendem; 4,6% das conversas viram reunião",
+  "fonte": "Belkins · 175 mil+ ligações em 2025 (publicado 26/06/2026)",
+  "url": "https://belkins.io/blog/cold-calling-benchmarks"
+ },
+ "D5": {
+  "big": "100 milhões de brasileiros no LinkedIn",
+  "sub": "Brasil é o 3º maior mercado do mundo",
+  "fonte": "LinkedIn, via Meio & Mensagem (10/06/2026)",
+  "url": "https://www.meioemensagem.com.br/midia/como-o-linkedin-se-consolidou-no-mercado-brasileiro"
+ },
+ "D6": {
+  "big": "84 → 91.573 impressões",
+  "sub": "mesmo tipo de post: pedido de comentário no texto × na imagem",
+  "fonte": "Dado próprio · teste no perfil do Igor (ago/2026) · skill youtube-roteiro, banco de dados verificados"
+ },
+ "D7": {
+  "big": "1.612 contatos em 43 dias · 60% no perfil ideal",
+  "sub": "conteúdo + isca no LinkedIn, sem tráfego pago",
+  "fonte": "Dado próprio · CRM (mar–abr/2026) · skill youtube-roteiro, banco de dados verificados"
+ },
+ "D8": {
+  "big": "+35 mil conversas de venda observadas",
+  "sub": "a pesquisa que deu origem ao SPIN Selling",
+  "fonte": "Neil Rackham / Huthwaite · SPIN Selling (1988) · o número é o da editora e do Huthwaite; nº de países e anos varia entre fontes",
+  "url": "https://en.wikipedia.org/wiki/Neil_Rackham"
+ },
+ "D9": {
+  "big": "Valor = (resultado × chance percebida) ÷ (tempo × esforço)",
+  "sub": "equação de valor · modelo mental, não fórmula exata",
+  "fonte": "Alex Hormozi · $100M Offers (2021)",
+  "url": "https://www.supersummary.com/100m-offers/key-takeaways/"
+ },
+ "D10": {
+  "big": "LGPD · Lei nº 13.709/2018",
+  "sub": "nome, telefone e conversas são dados pessoais · não é orientação jurídica",
+  "fonte": "Planalto · texto da lei",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+ }
+};
+
+const R = [
+ {
+  "cap": "Prova e promessa",
+  "goal": "0–5 s: verdade vivida (+50 projetos, nunca fez prospecção ativa — transcrições v3/v5 e vídeo 1). 1ª ação prática antes de 0:15 (bloquear 1h/dia na agenda). Promessa em 1 frase. Open loop da semana 3 (o erro dos dois meses de graça), fechado no capítulo 6.",
+  "it": [
+   [
+    "c",
+    "anim",
+    "calendário de 30 quadradinhos enchendo de verde, um por batida; o último vira um contrato assinado com a notificação “Cliente novo” · sem texto além de “DIA 1 … DIA 30”"
+   ],
+   [
+    "s",
+    "Mais de <em>cinquenta projetos de IA</em> entregues em dois anos. E eu <em>nunca</em> fiz prospecção ativa. Nunca liguei pra empresa desconhecida oferecendo nada."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, corte seco"
+   ],
+   [
+    "s",
+    "<span class=\"fill\">[1 FRASE SUA, só se for exatamente assim · o seu primeiro cliente de IA: de onde ele veio e quanto tempo levou. Ex.: “O primeiro chegou por um post no LinkedIn, X dias depois que eu comecei a postar.”]</span>"
+   ],
+   [
+    "s",
+    "Neste vídeo eu te dou o plano de <em>trinta dias</em>, semana a semana, que eu seguiria se começasse hoje, do zero, sem nunca ter vendido IA. O que fazer em cada dia, o que entregar, que material criar e como fechar."
+   ],
+   [
+    "c",
+    "tela",
+    "CELULAR NA TELA · agenda abrindo e um bloco verde “1h · PLANO 30 DIAS” se repetindo pelos próximos 30 dias"
+   ],
+   [
+    "s",
+    "E começa agora: <em>abre a agenda do celular e bloqueia uma hora por dia</em>, pelos próximos trinta dias. Pronto. Esse é o seu dia um."
+   ],
+   [
+    "s",
+    "Presta atenção na semana três. Tem uma decisão ali que faz muito iniciante <em>trabalhar dois meses de graça</em> achando que está ganhando cliente. Eu te mostro o que eu faço no lugar."
+   ],
+   [
+    "s",
+    "Não é promessa de dinheiro fácil. É um caminho. Bora."
+   ]
+  ]
+ },
+ {
+  "cap": "A regra e por que agora",
+  "goal": "Uma regra só (1 nicho, 1 agente, 1 demonstração) + dois dados com fonte que mostram o espaço no mercado: o dono já usa IA, quase ninguém montou IA dentro da empresa dele.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "LEGENDA · A REGRA DOS 30 DIAS: 1 TIPO DE EMPRESA · 1 AGENTE · 1 DEMONSTRAÇÃO"
+   ],
+   [
+    "s",
+    "Antes do dia um, uma regra: <em>um tipo de empresa, um agente, uma demonstração</em>. Só um de cada. Quem vende IA pra todo mundo não é lembrado por ninguém."
+   ],
+   [
+    "s",
+    "E por que dá pra fazer isso agora? Porque o dono de empresa já está convencido de que IA funciona. Você não precisa catequizar ninguém."
+   ],
+   [
+    "d",
+    "D1"
+   ],
+   [
+    "s",
+    "Uma pesquisa do Sebrae, de 2026, com mais de sete mil pequenos empresários, mostrou que <em>cinquenta e dois por cento</em> usaram IA nas duas semanas antes da entrevista."
+   ],
+   [
+    "d",
+    "D2"
+   ],
+   [
+    "s",
+    "Só que usar o ChatGPT no celular é uma coisa. IA <em>trabalhando dentro da empresa</em> é outra. No levantamento do Cetic com empresas de dez funcionários ou mais, só <em>dezessete por cento</em> disseram usar alguma IA em 2025."
+   ],
+   [
+    "c",
+    "anim",
+    "duas barras: “JÁ USOU IA · 52%” (pequenos empresários) e “IA NA EMPRESA · 17%” (empresas com 10+ pessoas) · rodapé pequeno: “pesquisas e públicos diferentes”"
+   ],
+   [
+    "s",
+    "Ou seja: o dono já acredita. Quase ninguém montou pra ele. <em>Esse espaço no meio é o seu trabalho.</em>"
+   ]
+  ]
+ },
+ {
+  "cap": "Semana 1 · escolher e montar (dias 1–7)",
+  "goal": "Dias 1–2 nicho (3 perguntas) · dia 3 agente (reativação, com o 184→54→12 do comercial do Igor) · dias 4–6 demonstração (test drive) · dia 7 vitrine no LinkedIn. Fecha com o mínimo viável.",
+  "it": [
+   [
+    "c",
+    "cap",
+    "SEMANA 1 · DIAS 1 A 7 · ESCOLHER E MONTAR"
+   ],
+   [
+    "c",
+    "tela",
+    "TRILHO DAS 4 SEMANAS fixo no topo da tela durante o capítulo, SEMANA 1 acesa (repete em cada semana: é o fio do vídeo)"
+   ],
+   [
+    "s",
+    "Semana um. Você sai dela com uma coisa na mão: <em>uma demonstração funcionando</em>, pra um tipo de empresa."
+   ],
+   [
+    "s",
+    "<em>Dias um e dois: o nicho.</em> Pra cada tipo de empresa que vier na cabeça, faz três perguntas."
+   ],
+   [
+    "c",
+    "card",
+    "3 PERGUNTAS DO NICHO, uma por vez: 1 · VENDE PELO WHATSAPP? · 2 · TEM LISTA DE QUEM SUMIU? · 3 · UMA VENDA PAGA O MÊS DO AGENTE?"
+   ],
+   [
+    "s",
+    "Um: ela vende pelo WhatsApp e recebe muita mensagem? Dois: tem uma lista de gente que pediu orçamento e sumiu? Três: <em>uma venda dela paga o mês inteiro do agente?</em> Se uma venda recuperada já cobre a sua mensalidade, a conta fecha sozinha na reunião."
+   ],
+   [
+    "d",
+    "D3"
+   ],
+   [
+    "s",
+    "A primeira quase sempre é sim. Segundo o Sebrae, cerca de <em>oitenta e dois por cento</em> dos pequenos negócios têm o WhatsApp como principal ferramenta de venda."
+   ],
+   [
+    "s",
+    "Clínica, imobiliária, escola, concessionária: quase todas passam. <span class=\"fill\">[TROCAR pelos nichos em que você já entregou]</span> E se você já trabalhou num desses mercados, melhor ainda: você já fala a língua do dono."
+   ],
+   [
+    "s",
+    "<em>Dia três: o agente.</em> Nos vídeos anteriores eu mostrei os cinco que eu mais vendo: reativação, follow-up, atendimento, cobrança e sistema sob medida. Pro primeiro cliente, eu iria de <em>reativação</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "CONTADOR subindo: 184 PARADOS → 54 RESPONDERAM → 12 REUNIÕES · rodapé: “dado próprio · comercial do Igor” <span class=\"fill\">[CONFERIR no banco no dia da gravação: em 15/12 o banco mostrava 5 leads com reunião marcada pela IA]</span>"
+   ],
+   [
+    "s",
+    "Porque a dor é óbvia, a lista já existe e o resultado aparece rápido, com número. No meu próprio comercial, um agente chamou <em>cento e oitenta e quatro</em> pessoas paradas. <em>Cinquenta e quatro</em> responderam. <em>Doze</em> marcaram reunião."
+   ],
+   [
+    "s",
+    "<em>Dias quatro a seis: a demonstração.</em> Não é o produto final. É um <em>test drive</em>."
+   ],
+   [
+    "c",
+    "anim",
+    "concessionária: cliente folheando catálogo (cinza, entediado) × cliente ao volante sorrindo (colorido) · texto: “NINGUÉM COMPRA CARRO PELO CATÁLOGO”"
+   ],
+   [
+    "s",
+    "Ninguém compra carro pelo catálogo. Compra depois de dirigir. Então você monta o agente com dados de mentira do nicho: uma clínica fictícia, vinte contatos inventados. <span class=\"fill\">[FERRAMENTA que você recomenda pro iniciante montar a demonstração]</span>"
+   ],
+   [
+    "s",
+    "E grava a tela, dois minutos: a mensagem saindo, alguém respondendo, e a IA passando pra uma pessoa com o resumo da conversa. <em>Esse vídeo vai trabalhar pra você o mês inteiro.</em>"
+   ],
+   [
+    "s",
+    "<em>Dia sete: a vitrine.</em> Arruma o LinkedIn. A frase embaixo do seu nome diz <em>quem você ajuda e o que muda</em>. Tipo: “ajudo clínicas a trazer de volta pacientes que sumiram, com IA no WhatsApp”. No “Em destaque”, o vídeo da demonstração. E um link de agenda pra conversa."
+   ],
+   [
+    "c",
+    "tela",
+    "PERFIL DO LINKEDIN mockado, sem dado real: título com a frase do exemplo · “Em destaque” com a miniatura do vídeo de 2 min · botão “Agendar conversa” · selo “EXEMPLO”"
+   ],
+   [
+    "c",
+    "card",
+    "MÍNIMO VIÁVEL · SEMANA 1 · checkboxes marcando: ☐ NICHO NUMA FRASE · ☐ 1 AGENTE · ☐ VÍDEO DE 2 MIN · ☐ PERFIL + LINK DE AGENDA"
+   ],
+   [
+    "s",
+    "Mínimo viável da semana um: o nicho numa frase, um agente, um vídeo de dois minutos e o perfil arrumado com link de agenda. Sem isso, não passa pra semana dois."
+   ]
+  ]
+ },
+ {
+  "cap": "Semana 2 · aparecer e conversar (dias 8–14)",
+  "goal": "O caminho do Igor (conteúdo + isca de dor + conversa), nunca prospecção fria: Belkins só como contraste do que ele não faz. Calendário Seg/Qua/Sex isca + Ter/Qui leve, protocolo copy=conteúdo/criativo=pedido com o dado próprio 84→91.573, DM no texto literal do playbook do Igor, convites sem oferta (padrão do plano-mentorado), dado de 1.612 contatos e honestidade sobre o tempo.",
+  "it": [
+   [
+    "c",
+    "cap",
+    "SEMANA 2 · DIAS 8 A 14 · APARECER E CONVERSAR"
+   ],
+   [
+    "s",
+    "Semana dois. Agora as pessoas precisam ver isso. E aqui eu faço diferente da maioria."
+   ],
+   [
+    "d",
+    "D4"
+   ],
+   [
+    "s",
+    "Muita gente vai te mandar sair ligando pra empresa que nunca ouviu falar de você. Um levantamento com mais de cento e setenta e cinco mil ligações frias mostrou: <em>trezentas e setenta ligações</em> pra marcar <em>uma</em> reunião."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia"
+   ],
+   [
+    "s",
+    "Eu nunca fiz isso. Os meus clientes chegam pelo <em>conteúdo no LinkedIn</em>, por um <em>material que fala da dor deles</em>. Quando a reunião começa, a pessoa já quer resolver."
+   ],
+   [
+    "d",
+    "D5"
+   ],
+   [
+    "s",
+    "E o seu cliente está lá. O LinkedIn tem <em>cem milhões</em> de brasileiros. O Brasil é o terceiro maior mercado do mundo."
+   ],
+   [
+    "c",
+    "anim",
+    "à esquerda, um homem batendo de porta em porta na chuva, portas fechando; à direita, um pescador com a isca na água e o peixe vindo · texto: “QUEM VEM ATÉ VOCÊ JÁ CHEGA COM A DOR NA MÃO”"
+   ],
+   [
+    "s",
+    "A semana fica assim: <em>segunda, quarta e sexta, post com isca.</em> Terça e quinta, post leve: um bastidor da demonstração, uma opinião."
+   ],
+   [
+    "c",
+    "card",
+    "CALENDÁRIO DA SEMANA 2: SEG · ISCA · TER · BASTIDOR · QUA · ISCA · QUI · OPINIÃO · SEX · ISCA"
+   ],
+   [
+    "s",
+    "Isca é um material que resolve <em>um pedaço</em> do problema, de graça. No nosso exemplo: o modelo de mensagem que traz de volta o paciente que sumiu. Ou uma conta simples: quanto dinheiro está parado na sua lista. O seu vídeo da demonstração também serve."
+   ],
+   [
+    "s",
+    "E tem um detalhe que mudou o jogo pra mim: <em>o texto do post é conteúdo, o pedido mora na imagem.</em> No texto você ensina. Na imagem está escrito: “Comente REATIVAR”."
+   ],
+   [
+    "d",
+    "D6"
+   ],
+   [
+    "s",
+    "Num teste no meu perfil, o mesmo tipo de post saiu de <em>oitenta e quatro</em> impressões, com o pedido no texto, pra mais de <em>noventa e uma mil</em>, com o pedido na imagem."
+   ],
+   [
+    "c",
+    "tela",
+    "POST ESTILO LINKEDIN: gancho com cena, texto sem a palavra “comente”, linha “Estou liberando o modelo de graça 👇” · criativo branco: título da promessa + “Comente REATIVAR” grande + “ou me chama por mensagem” pequeno"
+   ],
+   [
+    "s",
+    "Quem comenta, recebe o material no privado. Curto, do meu jeito: “Fala, João, bom demais? Segue o material.” Uns dias depois, você puxa conversa sobre o que ele está vivendo. E se fizer sentido: “se quiser, posso te dar uma clareza de como resolver isso. A gente marca um bate-papo rápido?”"
+   ],
+   [
+    "c",
+    "tela",
+    "CONVERSA NO PRIVADO, balões curtos e separados, selo “EXEMPLO”: “Fala, João, bom demais?” · “Segue o material: [link]” … (dias depois) … “se quiser, posso te dar uma clareza de como resolver isso, o que acha?”"
+   ],
+   [
+    "s",
+    "Repara: você não ofereceu nada. A pessoa levantou a mão. Você só abriu a porta."
+   ],
+   [
+    "s",
+    "Mais uma coisa: conecta com uns <em>vinte donos do seu nicho por dia</em>, sem mandar oferta. Conexão não é abordagem. É só pra eles começarem a ver o seu conteúdo."
+   ],
+   [
+    "d",
+    "D7"
+   ],
+   [
+    "s",
+    "Pra você ter uma ideia do que esse funil faz quando amadurece: em quarenta e três dias, ele trouxe <em>mil seiscentos e doze</em> contatos pro meu comercial, sessenta por cento no perfil certo, sem um real de anúncio."
+   ],
+   [
+    "s",
+    "Sendo honesto: no começo é menos. <span class=\"fill\">[SUA EXPERIÊNCIA em 1 frase · quanto tempo, do primeiro post de isca até a primeira reunião]</span> Por isso a semana dois começa no dia oito, e não no dia vinte."
+   ],
+   [
+    "c",
+    "card",
+    "MÍNIMO VIÁVEL · SEMANA 2: ☐ 3 POSTS DE ISCA · ☐ 1 MATERIAL PRONTO · ☐ TODO MUNDO QUE COMENTOU RECEBEU · ☐ 1ª REUNIÃO MARCADA"
+   ],
+   [
+    "s",
+    "Mínimo viável: três posts de isca, um material pronto, todo mundo que comentou recebeu, e a primeira reunião marcada."
+   ]
+  ]
+ },
+ {
+  "cap": "Virada · isca PLANO e like",
+  "goal": "Reinício de atenção na metade do vídeo (~45%): isca “comenta PLANO” com contexto, like/inscrição com motivo e reforço do open loop.",
+  "it": [
+   [
+    "c",
+    "corte",
+    "ROSTO · plano mais próximo, zoom lento"
+   ],
+   [
+    "s",
+    "Até aqui você tem o que vender e gente chegando. Agora vem a parte que coloca dinheiro no bolso: a reunião e a proposta."
+   ],
+   [
+    "c",
+    "tela",
+    "CARD · “COMENTA PLANO” + mockup do checklist dos 30 dias <span class=\"fill\">[CRIAR o material PLANO (checklist dia a dia) no formato 22-agentes com os 2 banners antes de publicar; se não houver, cortar este trecho]</span>"
+   ],
+   [
+    "s",
+    "E se você quiser esse plano dia a dia, num checklist pra imprimir, <em>comenta PLANO</em> aqui embaixo que eu te mando."
+   ],
+   [
+    "c",
+    "anim",
+    "botão de LIKE pulsando e INSCREVER-SE virando “Inscrito” · discreto, 3 s"
+   ],
+   [
+    "s",
+    "Rapidinho: se está valendo, deixa o like e se inscreve. Aqui no canal eu mostro como <em>criar, vender e entregar</em> agente de IA. E fica, porque o erro dos dois meses de graça é logo ali."
+   ]
+  ]
+ },
+ {
+  "cap": "Semana 3 · reunião, preço e proposta (dias 15–21)",
+  "goal": "Reunião consultiva com SPIN (dado Rackham), conta feita pelo cliente em EXEMPLO novo (clínica), demonstração só depois da conta, preço do Igor (R$ 5–10 mil + a partir de R$ 1.200), equação do Hormozi, e fecha o open loop: o erro de fazer de graça → piloto pago de 7 dias (construção do Igor, memória de 20/12) → proposta de 1 página.",
+  "it": [
+   [
+    "c",
+    "cap",
+    "SEMANA 3 · DIAS 15 A 21 · REUNIÃO, PREÇO E PROPOSTA"
+   ],
+   [
+    "s",
+    "Semana três. Na reunião eu não vendo. <em>Eu pergunto.</em> É como um médico: primeiro entende o cenário, depois receita o remédio."
+   ],
+   [
+    "d",
+    "D8"
+   ],
+   [
+    "s",
+    "Eu uso o SPIN Selling, um método que nasceu de uma pesquisa com <em>mais de trinta e cinco mil</em> conversas de venda observadas. São quatro tipos de pergunta."
+   ],
+   [
+    "c",
+    "anim",
+    "estetoscópio + 4 letras acendendo uma por vez: S · P · I · N, cada uma com a pergunta embaixo"
+   ],
+   [
+    "s",
+    "<em>Situação:</em> “como vocês fazem com quem faz avaliação e não fecha?” <em>Problema:</em> “quantos são por mês?” <em>Implicação:</em> “e quanto vale um paciente pra vocês?” <em>Necessidade:</em> “se uma parte deles voltasse, o que mudava aí dentro?”"
+   ],
+   [
+    "c",
+    "tela",
+    "A CONTA NA TELA, linha por linha, como se o dono escrevesse: 60 AVALIAÇÕES/MÊS · 40 NÃO FECHAM · SE 3 VOLTAM E FECHAM · × R$ 1.500 = R$ 4.500/MÊS · = R$ 54.000/ANO · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Digamos que a clínica fala: sessenta avaliações por mês, quarenta não fecham, um tratamento vale mil e quinhentos. Aí eu só pergunto: “e se <em>três</em> dessas quarenta voltassem e fechassem?”"
+   ],
+   [
+    "s",
+    "Ele mesmo faz a conta: <em>quatro mil e quinhentos por mês</em>. Cinquenta e quatro mil por ano. <em>A conta é dele.</em> Eu só segurei o espelho."
+   ],
+   [
+    "c",
+    "lt",
+    "DICA PROFISSIONAL · a demonstração entra depois da conta"
+   ],
+   [
+    "s",
+    "<em>Dica profissional:</em> a demonstração entra <em>depois</em> da conta. Antes, ela é tecnologia. Depois, ela é a solução do número que ele acabou de falar."
+   ],
+   [
+    "s",
+    "E o preço? Nos meus projetos, a implantação fica entre <em>cinco e dez mil</em>, e a mensalidade, a partir de <em>mil e duzentos</em>. O preço não sai do seu custo. Sai do tamanho da dor."
+   ],
+   [
+    "d",
+    "D9"
+   ],
+   [
+    "s",
+    "Pra montar a oferta eu uso a equação de valor do Alex Hormozi: o resultado que ele sonha, vezes a chance que ele acha que tem, dividido pelo tempo e pelo esforço. A reativação é forte nisso: ele só te entrega a lista, e as primeiras respostas chegam em poucos dias."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom de alerta"
+   ],
+   [
+    "s",
+    "Agora o erro que eu te prometi. O iniciante fica inseguro e fala: “eu faço de graça, pra ganhar um case”."
+   ],
+   [
+    "s",
+    "Parece generoso. Mas quem não paga não te passa a lista, não responde no grupo, não dá prioridade. Dois meses depois, nem case, nem cliente. <em>Quem vem pelo preço, vai embora pelo preço.</em>"
+   ],
+   [
+    "c",
+    "anim",
+    "balança: de um lado “DE GRAÇA” afundando com ícones de relógio (2 meses); do outro “PILOTO PAGO · 7 DIAS” subindo com um check verde"
+   ],
+   [
+    "s",
+    "No lugar, eu ofereço um <em>piloto pago de sete dias</em>. A gente roda com uma parte da lista, e ele vê resposta de verdade antes de assinar o projeto inteiro. <span class=\"fill\">[VALOR do piloto e se ele é abatido da implantação]</span>"
+   ],
+   [
+    "s",
+    "Depois disso, a proposta cabe em <em>uma página</em>: o problema com o número dele, a solução, a garantia e o preço. <span class=\"fill\">[SUA GARANTIA real, em 1 frase]</span>"
+   ],
+   [
+    "c",
+    "tela",
+    "PROPOSTA DE UMA PÁGINA · 4 blocos acendendo: O PROBLEMA (R$ 4.500/mês) · A SOLUÇÃO · A GARANTIA · O PREÇO · selo “EXEMPLO”"
+   ],
+   [
+    "c",
+    "card",
+    "MÍNIMO VIÁVEL · SEMANA 3: ☐ 2 REUNIÕES FEITAS · ☐ A CONTA SAIU DA BOCA DO CLIENTE · ☐ 1 PILOTO OU PROPOSTA NA MÃO DELE"
+   ],
+   [
+    "s",
+    "Mínimo viável da semana três: duas reuniões feitas, a conta saindo da boca do cliente e pelo menos um piloto ou uma proposta na mão dele."
+   ]
+  ]
+ },
+ {
+  "cap": "Semana 4 · fechar e começar bem (dias 22–30)",
+  "goal": "Acompanhamento da proposta (D+1, D+3, D+7 — cadência do padrão da casa), contrato e pagamento, reunião de início com as 4 perguntas (transcrição v2), contas no nome da empresa/LGPD e entrega por etapas (transcrição v5), começar com 50 contatos (v2), “é uma construção” (v4b) e o primeiro relatório.",
+  "it": [
+   [
+    "c",
+    "cap",
+    "SEMANA 4 · DIAS 22 A 30 · FECHAR E COMEÇAR BEM"
+   ],
+   [
+    "s",
+    "Semana quatro. Proposta enviada não é cliente. Você acompanha: <em>um, três e sete dias</em> depois. Sempre com uma pergunta, nunca com um “e aí, viu?”."
+   ],
+   [
+    "c",
+    "card",
+    "ACOMPANHAMENTO DA PROPOSTA · D+1 · D+3 · D+7 · cada um com uma pergunta (ex.: “ficou alguma dúvida sobre a conta dos R$ 4.500?”) · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Fechou? Contrato simples e pagamento da implantação antes de começar. <span class=\"fill\">[COMO você divide o pagamento: entrada + parcelas? à vista? 1 frase]</span>"
+   ],
+   [
+    "s",
+    "Aí vem a reunião de início. Antes de ligar qualquer coisa, eu faço <em>quatro perguntas</em> pro cliente."
+   ],
+   [
+    "c",
+    "card",
+    "4 PERGUNTAS DA REUNIÃO DE INÍCIO: 1 · QUEM ENTRA NA LISTA? · 2 · O QUE PODE SER OFERECIDO? · 3 · QUEM ATENDE QUANDO RESPONDE? · 4 · O QUE CONTA COMO INTERESSE?"
+   ],
+   [
+    "s",
+    "Quem entra na lista. O que pode ser oferecido, e o que não pode. Quem atende quando alguém responde. E o que conta como interesse de verdade. Porque se a pessoa responde e ninguém chama, o projeto morreu ali."
+   ],
+   [
+    "d",
+    "D10"
+   ],
+   [
+    "s",
+    "Duas regras de segurança. Uma: as contas e os acessos ficam <em>no nome da empresa</em>, com login e senha seguros. Você está mexendo com dado de cliente, e tem a LGPD. Duas: começa com <em>cinquenta</em> contatos por dia, não com cinco mil. Disparo em massa tem cara de golpe, e o WhatsApp pode bloquear o número do cliente."
+   ],
+   [
+    "c",
+    "anim",
+    "obra em 3 tempos: PLANTA (papel azul) → PROVA (uma parede de pé) → CASA (pronta, luz acesa) · texto: “PLANTA, PROVA, CASA”"
+   ],
+   [
+    "s",
+    "E entrega por etapas, igual arquiteto: primeiro a planta, depois a prova, depois a casa inteira. Com data de entrega final combinada."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom sério"
+   ],
+   [
+    "s",
+    "Agora, a frase que segura o cliente: <em>“isso é uma construção”</em>. Dá pra ter resultado no curto prazo? Dá. Mas nunca prometa que a IA faz tudo. Se o processo dele é ruim, IA em cima de processo ruim <em>dá ruim</em>."
+   ],
+   [
+    "c",
+    "tela",
+    "RELATÓRIO DE 1 PÁGINA no WhatsApp do dono: CONTATOS CHAMADOS 350 · RESPONDERAM 41 · PASSADOS PRO VENDEDOR 9 · selo “EXEMPLO”"
+   ],
+   [
+    "s",
+    "Em sete dias, manda o primeiro relatório: quantas pessoas a IA chamou, quantas responderam, quantas viraram conversa com o vendedor. <em>Número na mão do dono</em> é o que faz ele confiar e continuar."
+   ],
+   [
+    "c",
+    "card",
+    "MÍNIMO VIÁVEL · SEMANA 4: ☐ CONTRATO ASSINADO · ☐ IMPLANTAÇÃO PAGA · ☐ REUNIÃO DE INÍCIO COM AS 4 PERGUNTAS · ☐ 50 PRIMEIROS CONTATOS RODANDO"
+   ],
+   [
+    "s",
+    "Mínimo viável da semana quatro: contrato assinado, implantação paga, reunião de início feita e os primeiros cinquenta contatos rodando. <em>Isso é o seu primeiro cliente de IA.</em>"
+   ]
+  ]
+ },
+ {
+  "cap": "Por onde começar · Demanda Start · ponte",
+  "goal": "Selo POR ONDE COMEÇAR (no lugar de recapitular), pitch curto da Demanda Start (R$ 97/mês, demandainfinita.com/start), pergunta de 3 opções nos comentários e ponte para o vídeo 4 (mensalidade). Últimos ~60 s.",
+  "it": [
+   [
+    "c",
+    "card",
+    "SELO “POR ONDE COMEÇAR” · SEM NICHO AINDA? → DIA 1, HOJE · JÁ TEM DEMONSTRAÇÃO? → SEMANA 2, AMANHÃ"
+   ],
+   [
+    "s",
+    "Por onde começar? Se você ainda não tem nicho, o seu dia um é hoje. Se você já tem uma demonstração, pula direto pra semana dois, amanhã."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · câmera cheia, tom pessoal, sem música por 2 s"
+   ],
+   [
+    "s",
+    "Agora, sendo bem sincero: o plano está aqui, e mesmo assim a maioria trava em três lugares. Na hora de vender, no quanto cobrar, e na entrega, quando dá problema e não tem pra quem perguntar."
+   ],
+   [
+    "c",
+    "card",
+    "logo Demanda Start (azul) + itens entrando: COMUNIDADE · AULAS · DIRECIONAMENTO · AGENTES · SKILLS · MATERIAIS <span class=\"fill\">[logo e cores da Start]</span>"
+   ],
+   [
+    "s",
+    "Foi pra isso que eu criei a <em>Demanda Start</em>. Uma comunidade de gente fazendo a mesma coisa, aulas de como criar, vender e entregar agente de IA, o meu direcionamento, e os meus agentes, skills e materiais pra você usar de base. <span class=\"fill\">[CONFIRMAR a lista do que existe hoje na Start]</span>"
+   ],
+   [
+    "c",
+    "card",
+    "CONTA NA TELA · R$ 97/MÊS · 1 CLIENTE DE R$ 1.200/MÊS ≈ 12 MESES DE START PAGOS · demandainfinita.com/start"
+   ],
+   [
+    "s",
+    "São <em>noventa e sete reais por mês</em>. Um cliente de mil e duzentos paga um ano inteiro de Start. O link está na descrição. <span class=\"fill\">[CONFIRMAR valor, link e se pode cancelar quando quiser]</span>"
+   ],
+   [
+    "s",
+    "E me conta aqui embaixo: em que semana você está hoje? <em>Um</em>, escolhendo o nicho. <em>Dois</em>, com a demonstração pronta. Ou <em>três</em>, já tive a primeira reunião."
+   ],
+   [
+    "c",
+    "corte",
+    "ROSTO · ritmo mais rápido"
+   ],
+   [
+    "s",
+    "E quando o primeiro cliente assinar, vem a próxima pergunta: como transformar <em>um cliente em quatro</em>, pagando todo mês. No próximo vídeo eu te mostro por que eu cobro <em>no mínimo mil e duzentos</em> por um agente no WhatsApp. Clica aqui."
+   ],
+   [
+    "c",
+    "tela",
+    "END CARD · vídeo 4 na tela por 15 s · <span class=\"fill\">[link: “Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp”]</span>"
+   ]
+  ]
+ },
+ {
+  "cap": "Fontes e referências",
+  "goal": "Não é fala. Dados com fonte para os cards e a descrição. Conferir antes de publicar.",
+  "it": [
+   [
+    "c",
+    "lt",
+    "FONTE · 52% dos pequenos empresários usaram IA — Sebrae + Meta Instituto de Pesquisa · Transformação Digital nos Pequenos Negócios · ago/2026 · https://agenciasebrae.com.br/dados/pequenos-negocios-do-brasil-usam-mais-ia-que-os-norte-americanos-aponta-sebrae/"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · 17% das empresas usaram IA em 2025 — Cetic.br/NIC.br · TIC Empresas 2025 (divulgada em jun/2026) · https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · ~82% vendem principalmente pelo WhatsApp — Sebrae · 12º Pulso dos Pequenos Negócios (abr/2026, +8.200 empreendedores) · https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · 370 ligações frias pra marcar 1 reunião — Belkins · 175 mil+ ligações em 2025 (publicado 26/06/2026) · https://belkins.io/blog/cold-calling-benchmarks"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · 100 milhões de brasileiros no LinkedIn — LinkedIn, via Meio & Mensagem (10/06/2026) · https://www.meioemensagem.com.br/midia/como-o-linkedin-se-consolidou-no-mercado-brasileiro"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · 84 → 91.573 impressões — Dado próprio · teste no perfil do Igor (ago/2026) · skill youtube-roteiro, banco de dados verificados"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · 1.612 contatos em 43 dias · 60% no perfil ideal — Dado próprio · CRM (mar–abr/2026) · skill youtube-roteiro, banco de dados verificados"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · +35 mil conversas de venda observadas — Neil Rackham / Huthwaite · SPIN Selling (1988) · o número é o da editora e do Huthwaite; nº de países e anos varia entre fontes · https://en.wikipedia.org/wiki/Neil_Rackham"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · Valor = (resultado × chance percebida) ÷ (tempo × esforço) — Alex Hormozi · $100M Offers (2021) · https://www.supersummary.com/100m-offers/key-takeaways/"
+   ],
+   [
+    "c",
+    "lt",
+    "FONTE · LGPD · Lei nº 13.709/2018 — Planalto · texto da lei · https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+   ]
+  ]
+ }
+];
+
+const WPM = 155;
+const strip = h => h.replace(/<[^>]+>/g,"");
+const words = h => strip(h).trim().split(/\s+/).filter(Boolean).length;
+const fmt = s => { s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+let acc = 0; const starts = [];
+R.forEach(b => { b.w = b.it.filter(i=>i[0]==="s").reduce((a,i)=>a+words(i[1]),0); b.sec = b.w/WPM*60; starts.push(acc); acc += b.sec; });
+const total = acc;
+
+// texto
+const txt = document.getElementById("txt");
+txt.innerHTML = R.map((b,i)=>{
+  const body = b.it.map(it=>{
+    if(it[0]==="s") return `<p class="say">${it[1]}</p>`;
+    if(it[0]==="d"){ const d=D[it[1]]; return `<div class="cue dado"><b>DADO ${it[1]}</b><div><span class="big">${d.big}</span>${d.sub}<span class="src">Fonte: ${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.fonte}</a>`:d.fonte}</span></div></div>`; }
+    const lab = {tela:"TELA",broll:"GRAVAÇÃO",lt:"LEGENDA",corte:"EDIÇÃO",cap:"CAPÍTULO",anim:"ANIMAÇÃO",card:"CARD"}[it[1]];
+    return `<div class="cue ${it[1]}"><b>${lab}</b><div>${it[2]}</div></div>`;
+  }).join("");
+  return `<section class="blk" id="b${i}"><div class="bh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${b.cap}</h2><span class="tm">${fmt(starts[i])} · ~${Math.round(b.sec)}s</span></div><p class="goal">${b.goal}</p>${body}</section>`;
+}).join("");
+
+// trilho
+const rail = document.getElementById("rail");
+rail.innerHTML = R.map((b,i)=>`<a href="#b${i}" data-i="${i}"><span>${String(i+1).padStart(2,"0")} · ${fmt(starts[i])}</span>${b.cap}</a>`).join("")
+  + `<div class="tot">Fala total ≈ ${fmt(total)} a ${WPM} palavras/min<br>${R.reduce((a,b)=>a+b.w,0)} palavras</div>`;
+rail.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a)return; e.preventDefault(); goBlock(+a.dataset.i);});
+document.getElementById("dur").textContent = `${R.length} capítulos · fala ≈ ${fmt(total)} · edição final ≈ ${fmt(total*1.08)}`;
+
+// pacote: descrição, fixado, fontes
+const SKILL="https://demandainfinita.com/skill/", CAL="https://cal.com/igor-miguel/demanda-infinita";
+const chapters = R.filter(b=>b.cap!=="Fontes e referências").map((b,i)=>`${i===0?"00:00":fmt(starts[i]).padStart(5,"0")} ${b.cap}`).join("\n");
+const fontes = Object.entries(D).filter(([,d])=>d.url).map(([,d])=>`• ${d.big} — ${d.fonte}: ${d.url}`).join("\n");
+document.getElementById("desc").textContent =
+`Como fechar o primeiro cliente de IA em 30 dias, do zero: neste vídeo eu mostro o plano semana a semana que eu seguiria se estivesse começando hoje. Semana 1: escolher o nicho, o agente e montar a demonstração. Semana 2: conteúdo com isca no LinkedIn e as primeiras conversas, sem prospecção ativa. Semana 3: reunião consultiva (SPIN), preço e proposta de uma página. Semana 4: fechar e começar a entrega do jeito certo.
+
+▶ PRÓXIMO PASSO: Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp → [link do vídeo 4]
+
+🚀 DEMANDA START · comunidade, aulas, direcionamento, agentes, skills e materiais para criar, vender e entregar agentes de IA · R$ 97/mês → https://demandainfinita.com/start
+📅 Quer conversar sobre IA no seu negócio? https://cal.com/igor-miguel/demanda-infinita
+📋 Checklist dos 30 dias: comenta PLANO no vídeo
+
+⏱ CAPÍTULOS
+${chapters}
+
+📚 FONTES
+• 52% dos pequenos empresários usaram IA — Sebrae + Meta Instituto de Pesquisa · Transformação Digital nos Pequenos Negócios · ago/2026: https://agenciasebrae.com.br/dados/pequenos-negocios-do-brasil-usam-mais-ia-que-os-norte-americanos-aponta-sebrae/
+• 17% das empresas usaram IA em 2025 — Cetic.br/NIC.br · TIC Empresas 2025 (divulgada em jun/2026): https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf
+• ~82% vendem principalmente pelo WhatsApp — Sebrae · 12º Pulso dos Pequenos Negócios (abr/2026, +8.200 empreendedores): https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/
+• 370 ligações frias pra marcar 1 reunião — Belkins · 175 mil+ ligações em 2025 (publicado 26/06/2026): https://belkins.io/blog/cold-calling-benchmarks
+• 100 milhões de brasileiros no LinkedIn — LinkedIn, via Meio & Mensagem (10/06/2026): https://www.meioemensagem.com.br/midia/como-o-linkedin-se-consolidou-no-mercado-brasileiro
+• 84 → 91.573 impressões — Dado próprio · teste no perfil do Igor (ago/2026) · skill youtube-roteiro, banco de dados verificados
+• 1.612 contatos em 43 dias · 60% no perfil ideal — Dado próprio · CRM (mar–abr/2026) · skill youtube-roteiro, banco de dados verificados
+• +35 mil conversas de venda observadas — Neil Rackham / Huthwaite · SPIN Selling (1988) · o número é o da editora e do Huthwaite; nº de países e anos varia entre fontes: https://en.wikipedia.org/wiki/Neil_Rackham
+• Valor = (resultado × chance percebida) ÷ (tempo × esforço) — Alex Hormozi · $100M Offers (2021): https://www.supersummary.com/100m-offers/key-takeaways/
+• LGPD · Lei nº 13.709/2018 — Planalto · texto da lei: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+
+#AgentesDeIA #GanharDinheiroComIA #InteligenciaArtificial #VendaConsultiva`;
+document.getElementById("pin").textContent = `Comenta PLANO que eu te mando o checklist dos 30 dias, dia a dia. 📋
+
+E me conta: em que semana você está hoje?
+1️⃣ escolhendo o nicho
+2️⃣ demonstração pronta
+3️⃣ já tive a primeira reunião
+
+Quer o caminho completo, com comunidade e os meus materiais? Demanda Start (R$ 97/mês): https://demandainfinita.com/start
+Próximo passo, depois do 1º cliente: Cobre R$ 1.200/Mês por um Agente de IA no WhatsApp → [link]`;
+const ft = document.getElementById("fontes");
+Object.entries(D).forEach(([k,d])=>{ const tr=document.createElement("tr"); tr.innerHTML=`<td>${k}</td><td><b>${esc(d.big)}</b><br><span class="muted">${esc(d.sub)}</span></td><td>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.fonte)}</a>`:esc(d.fonte)}</td>`; ft.appendChild(tr); });
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500);}).catch(()=>{
+    const r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+}));
+
+// estado
+const store = { get(k,d){ try{const v=localStorage.getItem("tp_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem("tp_"+k,JSON.stringify(v));}catch(e){} } };
+let speed = store.get("speed",60), fs = store.get("fs",innerWidth<900?30:46);
+let playing=false, last=0, carry=0;
+const $ = id=>document.getElementById(id);
+function applyFs(){ document.documentElement.style.setProperty("--fs",fs+"px"); $("fsz").textContent=fs+"px"; store.set("fs",fs); }
+function applySpd(){ $("spd").textContent=speed+" px/s"; store.set("speed",speed); }
+function toggle(cls,btn,key,force){ const on = force!==undefined?force:!document.body.classList.contains(cls); document.body.classList.toggle(cls,on); store.set(key,on); return on; }
+applyFs(); applySpd();
+if(store.get("nocues",false)) { document.body.classList.add("nocues"); }
+if(store.get("mirror",false)) document.body.classList.add("mirror");
+if(store.get("norail",false)) document.body.classList.add("norail");
+const sync=()=>{ $("tcues").classList.toggle("on",!document.body.classList.contains("nocues")); $("tmir").classList.toggle("on",document.body.classList.contains("mirror")); $("trail").classList.toggle("on",!document.body.classList.contains("norail")); };
+sync();
+
+function loop(t){
+  if(!playing) return;
+  const dt = last? (t-last)/1000 : 0; last=t;
+  carry += speed*dt; const px = Math.floor(carry);
+  if(px){ scrollBy(0,px); carry-=px; }
+  if(innerHeight+scrollY >= document.body.scrollHeight-2){ setPlay(false); return; }
+  requestAnimationFrame(loop);
+}
+let counting=false;
+function setPlay(p){
+  if(p && !playing && !counting && store.get("countdown",true)){
+    counting=true; const c=$("count"); let n=3; c.style.display="flex"; c.textContent=n;
+    const iv=setInterval(()=>{ n--; if(n>0){c.textContent=n;} else { clearInterval(iv); c.style.display="none"; counting=false; store.set("countdown",false); setPlay(true); } },700);
+    return;
+  }
+  playing=p; document.body.classList.toggle("playing",p); $("play").textContent=p?"❚❚ Pausar":"▶ Rolar";
+  if(p){ last=0; carry=0; requestAnimationFrame(loop); } else { store.set("countdown",true); }
+}
+function goBlock(i){ i=Math.max(0,Math.min(R.length-1,i)); const el=$("b"+i); const y=el.getBoundingClientRect().top+scrollY-innerHeight*.30; scrollTo({top:y}); }
+function curBlock(){ const line=innerHeight*.40; let c=0; R.forEach((b,i)=>{ if($("b"+i).getBoundingClientRect().top<=line) c=i; }); return c; }
+addEventListener("scroll",()=>{
+  const h=document.body.scrollHeight-innerHeight; $("prog").style.width=(h>0?scrollY/h*100:0)+"%";
+  const c=curBlock(); rail.querySelectorAll("a").forEach((a,i)=>a.classList.toggle("cur",i===c));
+},{passive:true});
+
+$("play").onclick=()=>setPlay(!playing);
+$("fast").onclick=()=>{speed=Math.min(400,speed+10);applySpd();};
+$("slow").onclick=()=>{speed=Math.max(10,speed-10);applySpd();};
+$("fmax").onclick=()=>{fs=Math.min(110,fs+4);applyFs();};
+$("fmin").onclick=()=>{fs=Math.max(20,fs-4);applyFs();};
+$("tcues").onclick=()=>{toggle("nocues",null,"nocues");sync();};
+$("tmir").onclick=()=>{toggle("mirror",null,"mirror");sync();};
+$("trail").onclick=()=>{toggle("norail",null,"norail");sync();};
+$("tpack").onclick=()=>{setPlay(false);$("pack").classList.add("open");};
+$("cpack").onclick=()=>$("pack").classList.remove("open");
+$("pack").addEventListener("click",e=>{ if(e.target.id==="pack") $("pack").classList.remove("open"); });
+
+addEventListener("keydown",e=>{
+  if($("pack").classList.contains("open")){ if(e.key==="Escape"||e.key==="p"||e.key==="P") $("pack").classList.remove("open"); return; }
+  const k=e.key;
+  if(k===" "){ e.preventDefault(); setPlay(!playing); }
+  else if(k==="ArrowUp"){ e.preventDefault(); $("fast").onclick(); }
+  else if(k==="ArrowDown"){ e.preventDefault(); $("slow").onclick(); }
+  else if(k==="="||k==="+"){ $("fmax").onclick(); }
+  else if(k==="-"||k==="_"){ $("fmin").onclick(); }
+  else if(k==="ArrowRight"){ e.preventDefault(); goBlock(curBlock()+1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); goBlock(curBlock()-1); }
+  else if(/^[1-9]$/.test(k)){ goBlock(+k-1); }
+  else if(k==="0"){ goBlock(9); }
+  else if(k==="c"||k==="C"){ $("tcues").onclick(); }
+  else if(k==="m"||k==="M"){ $("tmir").onclick(); }
+  else if(k==="l"||k==="L"){ $("trail").onclick(); }
+  else if(k==="g"||k==="G"){ document.body.classList.toggle("noguide"); }
+  else if(k==="p"||k==="P"){ $("tpack").onclick(); }
+  else if(k==="Home"){ e.preventDefault(); setPlay(false); scrollTo({top:0}); }
+});
+</script>
+</body>
+</html>
