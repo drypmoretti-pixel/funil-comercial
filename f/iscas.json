@@ -175,5 +175,11 @@
   "subtitulo": "Responda em 1 minuto e libere o material.",
   "isca": "aula-claude-skills-linkedin",
   "material": "https://demandainfinita.com/aula/"
+ },
+ "jarvis": {
+  "titulo": "Como criar o seu assistente pessoal com IA no Claude (Jarvis)",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "jarvis-passo-a-passo",
+  "material": "https://demandainfinita.com/jarvis-passo-a-passo/"
  }
 }
