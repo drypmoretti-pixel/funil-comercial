@@ -1,0 +1,95 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monte o seu Jarvis com o Claude: passo a passo · Demanda Infinita</title>
+<meta name="description" content="Passo a passo gratuito, sem programar, para montar seu assistente pessoal no Claude em 4 níveis, com os pedidos prontos para copiar."><meta property="og:title" content="Monte o seu Jarvis com o Claude: passo a passo"><meta property="og:description" content="Passo a passo gratuito, sem programar, para montar seu assistente pessoal no Claude em 4 níveis, com os pedidos prontos para copiar.">
+<link rel="icon" href="/logo-demanda-infinita.png"><link rel="stylesheet" href="/22-agentes-openbot/fonts.css"><style>
+*{box-sizing:border-box}body{font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;margin:0;color:#16201a;background:#F8F7F4}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+.top{background:#0B0F0D;color:#fff;padding:54px 22px 46px;text-align:center;overflow:hidden}
+.top h1{font:800 46px/1.1 "Plus Jakarta Sans",Inter,sans-serif;margin:22px auto 10px;letter-spacing:-.5px;max-width:860px}.top h1 em{font-style:normal;color:#12B85E}
+.top p{color:#b9c2bd;max-width:640px;margin:0 auto;font-size:17px}
+.herog{display:flex;justify-content:center;align-items:center;gap:26px}.herog>svg{animation:bob 2.6s ease-in-out infinite}.herog>svg+span+svg{animation-delay:-1.3s}@keyframes bob{50%{transform:translateY(-6px)}}
+.mais{color:#5d6862;font-size:40px}
+.tag{display:inline-block;background:#12B85E;color:#0B0F0D;font:800 12px Inter,sans-serif;letter-spacing:2px;border-radius:999px;padding:6px 14px;margin-top:26px}
+h2{margin:40px 0 6px;color:#008E43;font:800 24px "Plus Jakarta Sans",Inter,sans-serif}
+.sub{margin:0 0 14px;color:#5d6862}
+.video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.16);background:#000}.video iframe{width:100%;height:100%;border:0;display:block}
+.box{background:#fff;border:1px solid #e3e0d8;border-radius:16px;padding:18px 22px;margin:22px 0}.warn{border-left:5px solid #C2410C;background:#fff4ee}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.passos .box{margin:0}
+.n{display:flex;width:34px;height:34px;border-radius:50%;background:#008E43;color:#fff;font-weight:800;align-items:center;justify-content:center}
+.box h3{margin:12px 0 4px;font:800 18px "Plus Jakarta Sans",Inter,sans-serif}.box p{margin:0;font-size:15px}.box a{color:#008E43}
+.skill{background:#fff;border:1px solid #e3e0d8;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.cab{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #e3e0d8;background:#f1efe9;font:600 13px ui-monospace,Menlo,monospace}
+button{margin-left:auto;font:700 14px Inter,sans-serif;border:0;color:#fff;background:#008E43;border-radius:10px;padding:10px 18px;cursor:pointer}button:hover{background:#0A6B40}
+pre{margin:0;padding:18px;max-height:360px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;font:13px/1.6 ui-monospace,Menlo,monospace}
+@media(max-width:760px){.passos{grid-template-columns:1fr}.top h1{font-size:32px}}
+
+.niveis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.niveis a{background:#fff;border:1px solid #e3e0d8;border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit}.niveis a:hover{border-color:#008E43}
+.niveis b{display:block;font:800 18px "Plus Jakarta Sans",Inter,sans-serif;margin:10px 0 2px}.niveis span.d{font-size:14px;color:#5d6862}
+.plano{display:inline-block;font:700 12px Inter,sans-serif;border-radius:999px;padding:4px 11px;background:#e3f5ea;color:#0A6B40;vertical-align:middle;margin-left:8px}.plano.pago{background:#fff0e4;color:#9a3a0a}
+section{scroll-margin-top:14px}section>h2{margin-top:52px}
+.skill{margin-top:16px}.cab span{min-width:0}pre{font-size:14px;max-height:none}
+.box ul,.box ol{margin:6px 0 0;padding-left:20px;font-size:15px}.box li{margin:5px 0}
+.orbe{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9ffd7,#12B85E 42%,#0A6B40 72%,#06231a);box-shadow:0 0 38px rgba(18,184,94,.65);animation:bob 2.6s ease-in-out infinite}
+.start{background:#0B0F0D;color:#fff;border-radius:20px;padding:30px;margin:52px 0 0;display:flex;gap:26px;align-items:center;justify-content:space-between}.start h2{color:#fff;margin:0 0 6px}.start p{margin:0;color:#b9c2bd}
+.start a{flex:none;background:#12B85E;color:#04180f;font-weight:800;text-decoration:none;border-radius:999px;padding:15px 26px}.start a:hover{background:#3fd584}
+.fonte{font-size:13px;color:#5d6862;margin-top:28px}.fonte a{color:#0A6B40}
+a:focus-visible,button:focus-visible{outline:3px solid #12B85E;outline-offset:3px}
+@media(max-width:760px){.niveis{grid-template-columns:1fr 1fr}.start{flex-direction:column;align-items:flex-start}.cab{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header class="top"><div class="herog"><svg width="92" height="92" viewBox="0 0 100 100" stroke="#D97757" stroke-width="9" stroke-linecap="round"><line x1="50" y1="50" x2="92.0" y2="50.0"/><line x1="50" y1="50" x2="86.4" y2="71.0"/><line x1="50" y1="50" x2="71.0" y2="86.4"/><line x1="50" y1="50" x2="50.0" y2="92.0"/><line x1="50" y1="50" x2="29.0" y2="86.4"/><line x1="50" y1="50" x2="13.6" y2="71.0"/><line x1="50" y1="50" x2="8.0" y2="50.0"/><line x1="50" y1="50" x2="13.6" y2="29.0"/><line x1="50" y1="50" x2="29.0" y2="13.6"/><line x1="50" y1="50" x2="50.0" y2="8.0"/><line x1="50" y1="50" x2="71.0" y2="13.6"/><line x1="50" y1="50" x2="86.4" y2="29.0"/></svg><span class="mais">+</span><div class="orbe" aria-hidden="true"></div></div>
+<div class="tag">MATERIAL GRATUITO</div>
+<h1>Monte o seu <em>Jarvis</em> com o Claude</h1>
+<p>Um assistente que lê sua agenda, prepara suas reuniões e te mostra o que importa. Sem programar: é copiar, colar e aprovar.</p></header>
+<div class="wrap">
+<h2 style="margin-top:44px">O que você vai montar</h2><p class="sub">Um assistente dentro do próprio Claude, em 4 níveis. Pare no nível que já te ajuda.</p>
+<div class="niveis"><a href="#n1"><span class="n">1</span><b>Enxergar</b><span class="d">Ele lê sua agenda e seu e-mail</span></a><a href="#n2"><span class="n">2</span><b>Preparar</b><span class="d">Ele monta a sua reunião</span></a><a href="#n3"><span class="n">3</span><b>Agir</b><span class="d">Ele usa o navegador, com a sua aprovação</span></a><a href="#n4"><span class="n">4</span><b>Antecipar</b><span class="d">Ele te entrega o resumo do dia sozinho</span></a></div>
+<div class="box"><b>Antes de começar:</b> o painel com a esfera e o mapa que aparece no vídeo é um projeto particular do Igor, feito sob medida. Este passo a passo não entrega aquele painel. Ele te dá os 4 níveis funcionando no Claude, sem programar.</div>
+<section id="n0"><h2>Preparação: conte quem você é<span class="plano">Plano grátis serve</span></h2><p class="sub">Sem isso, ele responde como responderia para qualquer pessoa.</p><div class="passos"><div class="box"><span class="n">1</span><h3>Crie um projeto</h3><p>Entre no <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>, clique em <b>Projetos</b> no menu da esquerda e crie um projeto chamado "Meu Jarvis". O projeto é a pasta onde ele guarda o que sabe sobre você.</p></div><div class="box"><span class="n">2</span><h3>Responda à entrevista</h3><p>Abra uma conversa dentro do projeto e cole o pedido abaixo. Ele pergunta, você responde.</p></div><div class="box"><span class="n">3</span><h3>Guarde o resultado</h3><p>Copie o texto final e cole nas <b>instruções do projeto</b>. Daqui pra frente, converse sempre dentro dele.</p></div></div><div class="skill"><div class="cab"><span>Pedido: entrevista inicial</span><button type="button">Copiar</button></div><pre>Você vai ser meu assistente pessoal de trabalho. Antes de me ajudar, me entreviste.
+
+Faça uma pergunta por vez, no máximo 8, sobre: o que eu faço, para quem eu vendo, o que eu ofereço, quem trabalha comigo, minhas metas dos próximos 3 meses, o que toma meu tempo e como eu gosto de receber respostas.
+
+No fim, escreva um resumo de até uma página para eu colar nas instruções deste projeto. Inclua estas regras:
+- Responder em português simples e curto.
+- Separar o que é fato do que é suposição.
+- Quando não souber, dizer que não sabe.
+- Nunca enviar, publicar, comprar ou apagar nada sem a minha aprovação.</pre></div></section>
+<section id="n1"><h2>Nível 1: ele enxerga<span class="plano">Plano grátis serve</span></h2><p class="sub">Conecte a agenda e o e-mail do Google.</p><div class="passos"><div class="box"><span class="n">1</span><h3>Abra os conectores</h3><p>Na caixa de conversa, clique no <b>+</b>, depois em <b>Conectores</b> e em <b>Gerenciar conectores</b>.</p></div><div class="box"><span class="n">2</span><h3>Conecte a Agenda e o Gmail</h3><p>Escolha o Google Agenda, clique em <b>Conectar</b> e entre com a sua conta Google. Repita com o Gmail. Se preferir ir com calma, comece só pela agenda.</p></div><div class="box"><span class="n">3</span><h3>Confira se estão ligados</h3><p>Volte à conversa, clique no <b>+</b> e em <b>Conectores</b>. Os dois precisam estar ativados.</p></div></div><div class="skill"><div class="cab"><span>Pedido: onde está o meu tempo</span><button type="button">Copiar</button></div><pre>Olhe a minha agenda das últimas duas semanas e da próxima. Olhe também os e-mails que eu enviei e recebi nesse período.
+
+O que eu falo que é prioridade e não está recebendo o meu tempo?
+
+Mostre em qual compromisso ou e-mail você se baseou. Se faltar informação, me pergunte antes de concluir.</pre></div><div class="box"><b>Funcionou se</b> ele citar compromissos que existem mesmo na sua agenda. Se a resposta vier genérica, o conector está desligado nessa conversa.</div></section>
+<section id="n2"><h2>Nível 2: ele prepara<span class="plano">Plano grátis serve</span></h2><p class="sub">Você chega na reunião sabendo o que foi combinado.</p><div class="skill"><div class="cab"><span>Pedido: preparar a reunião</span><button type="button">Copiar</button></div><pre>Tenho uma reunião com [NOME], da empresa [EMPRESA], em [DIA E HORA].
+
+Lê o que eu já conversei com essa pessoa, pesquisa a empresa dela e me entrega uma página com:
+1. O que ela quer.
+2. O que eu prometi.
+3. Três perguntas pra eu fazer.
+
+Separa o que é fato do que é suposição sua. Em cada fato, diga de onde ele veio: e-mail, agenda ou site.</pre></div><div class="skill"><div class="cab"><span>Pedido: treinar antes da reunião</span><button type="button">Copiar</button></div><pre>Agora faça o papel dessa pessoa na reunião. Use só o que você descobriu sobre ela.
+
+Me traga uma objeção por vez, como ela falaria, e espere a minha resposta. Depois de 4 objeções, saia do papel e me diga: onde eu fui bem, onde eu me enrolei e como responder melhor.</pre></div><div class="box"><b>Dica:</b> troque o que está entre colchetes. Se a conversa aconteceu por WhatsApp ou ligação, cole um resumo, porque ele só enxerga o que você conectou ou colou.</div></section>
+<section id="n3"><h2>Nível 3: ele age<span class="plano pago">Precisa de plano pago</span></h2><p class="sub">O Claude usa o seu navegador, um passo de cada vez, com você aprovando. Só no computador, com o Google Chrome.</p><div class="passos"><div class="box"><span class="n">1</span><h3>Instale a extensão</h3><p>Abra a <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener">página do Claude na loja do Chrome</a>, adicione ao Chrome e entre com a sua conta do Claude.</p></div><div class="box"><span class="n">2</span><h3>Deixe à mão</h3><p>Clique no ícone de quebra-cabeça do Chrome e no alfinete ao lado do Claude. Depois clique no ícone do Claude para abrir o painel.</p></div><div class="box"><span class="n">3</span><h3>Troque para aprovação manual</h3><p>O painel pode abrir no modo que aprova sozinho (<b>Automatically approve</b>). Mude para o manual (<b>Manually approve</b>) antes do primeiro pedido. Assim ele pergunta antes de cada ação.</p></div></div><div class="skill"><div class="cab"><span>Pedido: comparar concorrentes</span><button type="button">Copiar</button></div><pre>Entra no site de três concorrentes meus: [SITE 1], [SITE 2] e [SITE 3].
+
+Monta uma tabela com o que cada um oferece e me fala o que nenhum deles está oferecendo.
+
+Só leia as páginas. Não preencha formulário, não clique em comprar e não envie nada. Coloque o link de onde tirou cada informação.</pre></div><div class="box warn"><b>Cuidado aqui.</b><ul><li>Não use em site de banco, saúde ou com dados de clientes.</li><li>Nunca escreva senha na conversa.</li><li>Leia cada aprovação antes de permitir. Um site mal-intencionado pode tentar enganar a IA.</li><li>Comece com tarefas de leitura, como esta.</li></ul></div></section>
+<section id="n4"><h2>Nível 4: ele antecipa<span class="plano pago">Precisa de plano pago</span></h2><p class="sub">Todo dia útil ele prepara o resumo antes de você pedir.</p><div class="passos"><div class="box"><span class="n">1</span><h3>Crie a tarefa</h3><p>No <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>, abra <b>Agendado</b> (Scheduled) no menu da esquerda, clique em <b>Nova tarefa</b> e escolha configurar manualmente.</p></div><div class="box"><span class="n">2</span><h3>Cole o pedido</h3><p>Dê o nome "Resumo da manhã", cole o texto abaixo e escolha dias úteis, às 7h. Salve.</p></div><div class="box"><span class="n">3</span><h3>Teste no mesmo dia</h3><p>Rode uma vez e confira com a sua agenda. O resumo aparece como uma conversa no Claude: é lá que você abre de manhã.</p></div></div><div class="skill"><div class="cab"><span>Pedido: resumo da manhã</span><button type="button">Copiar</button></div><pre>Todo dia útil, sete da manhã, me mostra:
+1. As reuniões de hoje, com horário e com quem.
+2. Quem está esperando resposta minha no e-mail, e desde quando.
+3. A única coisa que eu não posso deixar passar.
+
+Se não tiver nada urgente, me fala que não tem.
+
+Só leia a agenda e o e-mail. Não responda ninguém e não altere nenhum compromisso. Máximo de 15 linhas.</pre></div><div class="box"><b>Se o resumo vier incompleto:</b> veja se a Agenda e o Gmail estão conectados. Uma ferramenta marcada como "sempre perguntar" pode deixar a tarefa parada, esperando você.</div></section>
+<h2 style="margin-top:52px">Três regras para usar sem susto</h2>
+<div class="passos"><div class="box"><h3 style="margin-top:0">Ele rascunha, você envia</h3><p>Mensagem para cliente sempre passa pelo seu olho antes.</p></div><div class="box"><h3 style="margin-top:0">Confira o que importa</h3><p>IA erra. Valor, data e promessa você confere na origem.</p></div><div class="box"><h3 style="margin-top:0">Um nível por semana</h3><p>Use o primeiro até virar hábito. Depois suba.</p></div></div>
+<div class="start"><div><h2>Quer transformar isso em serviço?</h2><p>Na Demanda Start você aprende a criar, vender e entregar agentes de IA para empresas, com aulas, agentes prontos e comunidade.</p></div><a href="/start/">Conhecer a Demanda Start →</a></div>
+<p class="fonte">Passos conferidos em 23/12/2026 na central de ajuda do Claude: <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener">projetos</a>, <a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">conectores do Google</a> e <a href="https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide" target="_blank" rel="noopener">aprovações no Chrome</a>. Os nomes dos botões podem mudar ou aparecer em inglês.</p>
+<div id="di-proximo"></div><script src="/f/proximo-passo.js"></script>
+</div>
+<script>
+document.querySelectorAll('.skill button').forEach(function(b){b.onclick=function(){var p=b.closest('.skill').querySelector('pre');
+function ok(t){b.textContent=t;setTimeout(function(){b.textContent='Copiar'},2500)}
+function sel(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);var c=false;try{c=document.execCommand('copy')}catch(e){}ok(c?'✓ Copiado':'Selecionado')}
+if(navigator.clipboard)navigator.clipboard.writeText(p.textContent).then(function(){ok('✓ Copiado')},sel);else sel();}});
+</script></body></html>
