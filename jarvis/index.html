@@ -35,11 +35,17 @@
     <button class="ic" id="btSair" title="Sair e esquecer a senha">Sair</button>
   </header>
 
+  <div class="avisoVoz" id="avisoVoz" role="status" hidden></div>
+
   <section class="col mapa" data-aba="mapa">
     <div class="ct"><h2>Bases de conhecimento</h2><span id="mapaN"></span></div>
     <input id="busca" class="busca" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas">
     <div class="achados" id="achados" hidden></div>
-    <div class="mapaBox"><canvas id="mapa" aria-label="Mapa das bases ligadas"></canvas></div>
+    <div class="mapaBox"><canvas id="mapa" tabindex="0" aria-label="Mapa 3D das bases ligadas. Setas giram, mais e menos aproximam, Esc mostra tudo."></canvas>
+      <div class="cartao" id="cartao" hidden></div>
+      <div class="zoom"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="tudo">Ver tudo</button></div>
+      <div class="legenda"><div class="fala" id="mFala"></div><div class="status" id="mStatus"></div><div class="dica" id="dica">Arraste para girar. Toque em um ponto ou em uma linha.</div></div>
+    </div>
   </section>
 
   <section class="col centro" data-aba="conversa">
@@ -72,6 +78,7 @@
   </nav>
 </div>
 <script src="demo.js"></script>
+<script src="mapa3d.js"></script>
 <script src="jarvis.js"></script>
 </body>
 </html>
