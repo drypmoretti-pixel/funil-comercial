@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#040a08">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://okolawlvmfyxzvnnpvtv.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Jarvis</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/22-agentes-openbot/fonts.css">
+<link rel="stylesheet" href="jarvis.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form class="card lbox" id="loginForm" autocomplete="off">
+    <div class="lmark">JARVIS</div>
+    <p>Painel particular. Digite a senha para entrar.</p>
+    <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" aria-label="Senha">
+    <label class="lemb"><input type="checkbox" id="lembrar" checked> Lembrar neste aparelho</label>
+    <button class="pri" id="entrar">Entrar</button>
+    <div class="erro" id="loginErro" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="topo">
+    <div class="marca"><i></i>JARVIS</div>
+    <div class="selo" id="selo" hidden>EXEMPLO<span> · dados fictícios</span></div>
+    <div class="aviso" id="aviso" hidden></div>
+    <div class="esp"></div>
+    <div class="relogio" id="relogio"></div>
+    <button class="ic" id="btVoz" title="Ligar ou desligar a voz dele" aria-pressed="true">Voz ligada</button>
+    <button class="ic" id="btSair" title="Sair e esquecer a senha">Sair</button>
+  </header>
+
+  <section class="col mapa" data-aba="mapa">
+    <div class="ct"><h2>Bases de conhecimento</h2><span id="mapaN"></span></div>
+    <input id="busca" class="busca" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas">
+    <div class="achados" id="achados" hidden></div>
+    <div class="mapaBox"><canvas id="mapa" aria-label="Mapa das bases ligadas"></canvas></div>
+  </section>
+
+  <section class="col centro" data-aba="conversa">
+    <div class="orbBox"><canvas id="orb" width="600" height="600"></canvas><button id="orbBt" aria-label="Falar com o Jarvis"></button></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="fala" id="fala"></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="atalhos" id="atalhos"></div>
+    <form class="entrada" id="form">
+      <button type="button" class="mic" id="mic" aria-label="Falar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input id="texto" placeholder="Fale ou escreva um pedido" autocomplete="off" aria-label="Pedido">
+      <button class="pri">Enviar</button>
+    </form>
+  </section>
+
+  <section class="col lado">
+    <div class="painel tarefas" data-aba="tarefas">
+      <div class="ct"><h2>Tarefas</h2><span id="tarN"></span></div>
+      <form class="nova" id="nova"><input id="novaTxt" placeholder="Nova tarefa" autocomplete="off" aria-label="Nova tarefa"><button>Criar</button></form>
+      <div class="lista" id="tarefas"></div>
+    </div>
+    <div class="painel nota" data-aba="nota">
+      <div class="ct"><h2>Nota</h2><span id="notaData"></span></div>
+      <div class="leitor" id="nota"></div>
+    </div>
+  </section>
+
+  <nav class="abas" id="abas">
+    <button data-v="conversa" class="on">Conversa</button><button data-v="mapa">Mapa</button><button data-v="nota">Nota</button><button data-v="tarefas">Tarefas</button>
+  </nav>
+</div>
+<script src="demo.js"></script>
+<script src="jarvis.js"></script>
+</body>
+</html>
