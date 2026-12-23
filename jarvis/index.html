@@ -44,12 +44,13 @@
     <div class="mapaBox"><canvas id="mapa" tabindex="0" aria-label="Mapa 3D das bases ligadas. Setas giram, mais e menos aproximam, Esc mostra tudo."></canvas>
       <div class="cartao" id="cartao" hidden></div>
       <div class="zoom"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="tudo">Ver tudo</button></div>
-      <div class="legenda"><div class="fala" id="mFala"></div><div class="status" id="mStatus"></div><div class="dica" id="dica">Arraste para girar. Toque em um ponto ou em uma linha.</div></div>
+      <div class="legenda"><div class="fala" id="mFala"></div><button class="miniBt" id="miniBt" aria-label="Falar com o Jarvis"><canvas id="mini" width="200" height="200"></canvas><span><b>JARVIS</b><span class="status" id="mStatus"></span></span></button><div class="dica" id="dica">Arraste para girar. Toque em um ponto ou em uma linha.</div></div>
     </div>
   </section>
 
   <section class="col centro" data-aba="conversa">
     <div class="orbBox"><canvas id="orb" width="600" height="600"></canvas><button id="orbBt" aria-label="Falar com o Jarvis"></button></div>
+    <div class="nome">JARVIS</div>
     <div class="status" id="status" aria-live="polite"></div>
     <div class="fala" id="fala"></div>
     <div class="chat" id="chat" aria-live="polite"></div>

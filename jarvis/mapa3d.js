@@ -1,7 +1,7 @@
-// Mapa 3D das bases ligadas, com a bolinha do Jarvis no centro. Sem biblioteca externa e sem nenhum dado: tudo chega por dados().
+// Mapa 3D das bases ligadas, com a bolinha azul da base de conhecimento no centro. Sem biblioteca externa e sem nenhum dado: tudo chega por dados().
 window.JarvisMapa = (cv, op) => {
 'use strict';
-const cx = cv.getContext('2d'), PERSP = 820, R_FOLHA = 268, R_HUB = 158, R_BOLA = 56;
+const cx = cv.getContext('2d'), PERSP = 820, R_FOLHA = 268, R_HUB = 168, R_BOLA = 42, NOME = 'Base de conhecimento', AZUL = [96, 196, 255];
 const lim = (v, a, b) => Math.max(a, Math.min(b, v)), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W = 0, H = 0, escala = 1, nos = [], por = {}, elos = [], centro = null;
 let sel = null, sobre = null, luzes = {}, ultGesto = -1e9, mexeu = false;
@@ -78,7 +78,7 @@ function geral() { sel = null; alvo.x = alvo.y = alvo.z = 0; alvo.zoom = 1; alvo
 function acende(id) { const n = por[id]; if (!n) return; luzes[id] = performance.now(); if (sel) geral(); if (n !== centro && performance.now() - ultGesto > 1500 || !mexeu) { mira(n.casa, .3); } }
 const zoom = (f) => { alvo.zoom = lim(alvo.zoom * f, .6, 4); ultGesto = performance.now(); };
 
-/* ---------- bolinha viva ---------- */
+/* ---------- bolinha da base ---------- */
 const NB = 560, B = []; for (let i = 0; i < NB; i++) { const d = fib(i, NB); B.push({ d, s: Math.random() * 6.28, k: .6 + Math.random() * .8 }); }
 const ANEIS = [[1.42, 1.2, 1.5, 84], [1.62, .45, -1.1, 96], [1.84, -.85, .75, 66]];
 const ponto = (x, y, r) => { if (r < .9) return cx.fillRect(x - r, y - r, r * 2, r * 2); cx.beginPath(); cx.arc(x, y, r * 1.1, 0, 7); cx.fill(); };
@@ -88,8 +88,6 @@ function bola(t, est, frente) {
   if (!frente) {
     cx.globalCompositeOperation = 'source-over'; const s = cx.createRadialGradient(o.x, o.y, 0, o.x, o.y, R * k * 1.35); s.addColorStop(0, 'rgba(4,14,10,.92)'); s.addColorStop(.7, 'rgba(4,14,10,.6)'); s.addColorStop(1, 'rgba(4,14,10,0)'); cx.fillStyle = s; cx.beginPath(); cx.arc(o.x, o.y, R * k * 1.35, 0, 7); cx.fill(); cx.globalCompositeOperation = 'lighter';
     const h = R * k * (2.5 + e), g = cx.createRadialGradient(o.x, o.y, R * k * .2, o.x, o.y, h); g.addColorStop(0, `rgba(${rgb},${.36 + e * .34})`); g.addColorStop(.45, `rgba(${rgb},${.09 + e * .1})`); g.addColorStop(1, `rgba(${rgb},0)`); cx.fillStyle = g; cx.beginPath(); cx.arc(o.x, o.y, h, 0, 7); cx.fill();
-    // ondas que saem da bolinha quando ele ouve ou fala
-    if (fase === 'ouvindo' || fase === 'falando') for (let i = 0; i < 3; i++) { const u = (t * .55 + i / 3) % 1, q = fase === 'falando' ? u : 1 - u; cx.strokeStyle = `rgba(${rgb},${(1 - Math.abs(u - .3) / .7) * (.12 + e * .5)})`; cx.lineWidth = 1.6; cx.beginPath(); cx.arc(o.x, o.y, R * k * (1.2 + q * 1.9), 0, 7); cx.stroke(); }
   }
   const s1 = Math.sin(giro), c1 = Math.cos(giro);
   for (const b of B) {
@@ -107,21 +105,32 @@ function bola(t, est, frente) {
 
 /* ---------- desenho ---------- */
 const halo = document.createElement('canvas'); halo.width = halo.height = 64; { const h = halo.getContext('2d'), g = h.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(70,255,170,.75)'); g.addColorStop(.35, 'rgba(43,224,138,.25)'); g.addColorStop(1, 'rgba(43,224,138,0)'); h.fillStyle = g; h.fillRect(0, 0, 64, 64); }
-const curto = (n) => { const b = n.titulo.split(' · ')[0], m = W < 460 ? 20 : 26; return b.length > m ? b.slice(0, m - 1).trim() + '…' : b; };
+const curto = (n) => { if (n === centro) return NOME; const b = n.titulo.split(' · ')[0], m = W < 460 ? 20 : 26; return b.length > m ? b.slice(0, m - 1).trim() + '…' : b; };
 let caixas = [];
 function curva(e) { // elo que não passa pelo centro faz arco por fora da bolinha
   const a = e.a.p, b = e.b.p; if (e.a === centro || e.b === centro) return null; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], r = Math.hypot(...m), alvoR = (Math.hypot(...a) + Math.hypot(...b)) / 2, folga = e.a.grupo === e.b.grupo ? 1 : 1.04, k = r < 20 ? 0 : (alvoR * folga * 2 - r) / r * .6 + .4;
   return r < 20 ? [m[0], m[1] - alvoR, m[2]] : [m[0] * k, m[1] * k, m[2] * k];
 }
-function desenha(ts, dt, est) {
+// nenhum ponto passa na frente da bolinha: perto dela, ele desliza em volta (só na tela, a posição 3D não muda)
+function contorna(dt) {
+  const c = centro.q, dentro = R_BOLA * c.k * 1.4 + (W < 460 ? 16 : 24), fora = dentro * 2, desce = 9;
+  for (const n of nos) {
+    if (n === centro) continue; const q = n.q, dx = q.x - c.x, dy = q.y + desce - c.y, d = Math.hypot(dx, dy), alvoA = Math.atan2(dy, dx); if (d >= fora) { n.ang = alvoA; continue; }
+    if (n.ang == null) n.ang = alvoA; let lag = perto(0, n.ang - alvoA); const passo = .045 * dt; lag = Math.abs(lag) <= passo ? 0 : lag - Math.sign(lag) * passo; n.ang = alvoA + lag;
+    const a = alvoA + lag * (1 - d / fora), nd = Math.sqrt(dentro * dentro + d * d * (1 - dentro * dentro / (fora * fora))); q.x = c.x + Math.cos(a) * nd; q.y = c.y + Math.sin(a) * nd - desce;
+  }
+}
+let giroB = 0, eB = .06;
+function desenha(ts, dt) {
   if (!W || !nos.length) return; const t = ts / 1000, livre = !arr && !sel && ts - ultGesto > 3500 && !calmo;
   fisica(dt);
   if (!arr) { alvo.yaw += inercia.y * dt; alvo.pit = lim(alvo.pit + inercia.p * dt, -1.35, 1.35); const q = Math.pow(.93, dt); inercia.y *= q; inercia.p *= q; }
   const algumaLuz = Object.values(luzes).some((v) => ts - v < 3000); if (livre && !algumaLuz) alvo.yaw += .0022 * dt; else if (sel && !arr && !calmo) alvo.yaw += Math.cos(t * .5) * .0006 * dt;
   const m = calmo ? 1 : 1 - Math.pow(arr ? .6 : .9, dt); for (const c in cam) cam[c] += (alvo[c] - cam[c]) * m;
   cy = Math.cos(cam.yaw); sy = Math.sin(cam.yaw); cp = Math.cos(cam.pit); sp = Math.sin(cam.pit);
-  cx.clearRect(0, 0, W, H); nos.forEach((n) => n.q = proj(n.p));
+  cx.clearRect(0, 0, W, H); nos.forEach((n) => n.q = proj(n.p)); contorna(dt);
   const f = sobre && !sel ? new Set([sobre, ...sobre.viz]) : sel && sel.viz, luz = (n) => Math.max(0, 1 - (ts - (luzes[n.id] || -1e9)) / 6000), vivas = nos.some((n) => luz(n) > 0);
+  eB += ((vivas ? .34 : .08) - eB) * .05 * dt; giroB += (.0035 + eB * .02) * dt; const est = { e: eB, cor: AZUL, fase: 'parado', giro: giroB }; // brilha mais quando uma nota está sendo consultada
   for (const e of elos) {
     const A = e.a.q, C = e.b.q, c = curva(e), Q = c && proj(c); e.q = Q; const L = Math.min(1, luz(e.a) * (luz(e.b) || (e.b === centro ? .6 : .4)) + luz(e.b) * .35), d = prof((A.z + C.z) / 2);
     const forte = sel ? (sel.ids.length === 2 ? sel.ids.includes(e.a.id) && sel.ids.includes(e.b.id) : sel.ns[0] === e.a || sel.ns[0] === e.b) : sobre && (sobre === e.a || sobre === e.b), h = e === eloSobre;
@@ -146,10 +155,11 @@ function rotulos(ord, f, luz, dt) {
   const pq = W < 460, peso = (n) => (sel && sel.ns.includes(n) || n === sobre ? 900 : 0) + (luz(n) > 0 ? 500 : 0) + (f && f.has(n) ? 300 : 0) + (n === centro ? 400 : n.hub ? 200 : 0) + (n.la > .5 ? 40 : 0) + n.q.z / 5; caixas = [];
   const R = centro.q.k * R_BOLA, cz = centro.q;
   for (const n of [...ord, centro].sort((a, b) => peso(b) - peso(a))) {
-    const q = n.q, forte = n.hub || n === centro, foc = sel && sel.ns.includes(n) || n === sobre, L = luz(n), d = prof(q.z), px = Math.round(lim((forte ? 14 : 12) * (.86 + d * .22) * Math.min(1.25, .75 + cam.zoom * .25), 11, 18)) + (foc ? 1 : 0);
-    cx.font = `${forte || foc ? 700 : 500} ${px}px Inter,sans-serif`; const nome = curto(n), w = cx.measureText(nome).width, y = q.y + (n === centro ? R * 1.28 : n.r + 5), c = [q.x - w / 2 - 4, y - 2, q.x + w / 2 + 4, y + px + 3];
-    const cabe = c[0] > 2 && c[2] < W - 2 && c[1] > 2 && c[3] < H - 2, fora = f && !f.has(n) && !L, tras = !forte && !foc && !(f && f.has(n)) && !L && d < (pq ? .58 : .42), atras = n !== centro && q.z < cz.z && Math.hypot(q.x - cz.x, y + px / 2 - cz.y) < R * 1.1;
-    const ok = cabe && !fora && !tras && !atras && !caixas.some((k) => c[0] < k[2] && c[2] > k[0] && c[1] < k[3] && c[3] > k[1]); if (ok) { c.no = n; caixas.push(c); }
+    let y, c; const q = n.q, forte = n.hub || n === centro, foc = sel && sel.ns.includes(n) || n === sobre, L = luz(n), d = prof(q.z), px = Math.round(lim((forte ? 14 : 12) * (.86 + d * .22) * Math.min(1.25, .75 + cam.zoom * .25), 11, 18)) + (foc ? 1 : 0);
+    cx.font = `${forte || foc ? 700 : 500} ${px}px Inter,sans-serif`; const nome = curto(n), w = cx.measureText(nome).width;
+    const fora = f && !f.has(n) && !L, tras = !forte && !foc && !(f && f.has(n)) && !L && d < (pq ? .58 : .42);
+    const poe = (cima) => { y = n === centro ? q.y + R * 1.28 : cima ? q.y - n.r - px - 6 : q.y + n.r + 5; c = [q.x - w / 2 - 4, y - 2, q.x + w / 2 + 4, y + px + 3]; return c[0] > 2 && c[2] < W - 2 && c[1] > 2 && c[3] < H - 2 && !caixas.some((k) => c[0] < k[2] && c[2] > k[0] && c[1] < k[3] && c[3] > k[1]) && (n === centro || Math.hypot(lim(cz.x, c[0], c[2]) - cz.x, lim(cz.y, c[1], c[3]) - cz.y) > R * 1.02); };
+    let ok = false; if (!fora && !tras) { ok = poe(n.cima); if (!ok && n !== centro) { if (poe(!n.cima)) { ok = true; n.cima = !n.cima; n.la = Math.min(n.la, .2); } } } if (!ok) poe(n.cima); if (ok) { c.no = n; caixas.push(c); }
     n.la += ((ok ? 1 : 0) - n.la) * (1 - Math.pow(ok ? .82 : .7, dt)); if (n.la < .03) continue;
     cx.globalAlpha = n.la * (foc || L || f ? 1 : forte ? .55 + d * .45 : .35 + d * .65); cx.textAlign = 'center'; cx.textBaseline = 'top'; cx.lineJoin = 'round'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(4,14,10,.9)'; cx.strokeText(nome, q.x, y); cx.fillStyle = forte || foc || L ? '#fff' : '#c6e6d8'; cx.fillText(nome, q.x, y); cx.globalAlpha = 1;
   }
@@ -202,7 +212,7 @@ function solta(e, cancela) {
   if (!dedos.delete(e.pointerId)) return; const a = arr; if (dedos.size < 2) pinca = null; if (dedos.size) return; arr = null; cv.style.cursor = 'grab'; if (!a || a.nulo) return;
   if (a.ult && performance.now() - a.ult > 90) inercia.y = inercia.p = 0;
   if (cancela || a.foi) return;
-  if (a.n) { foca(a.n.id); op.aoNota(a.n.id); } else if (a.b) op.aoBola(); else if (a.l) foca(a.l.a.id, a.l.b.id); else if (sel) geral();
+  if (a.n) { foca(a.n.id); op.aoNota(a.n.id); } else if (a.b) { foca(centro.id); op.aoNota(centro.id); } else if (a.l) foca(a.l.a.id, a.l.b.id); else if (sel) geral();
 }
 cv.addEventListener('pointerup', (e) => solta(e)); cv.addEventListener('pointercancel', (e) => solta(e, true));
 cv.addEventListener('pointerleave', () => { if (!arr) sobre = eloSobre = null; });
@@ -211,5 +221,5 @@ cv.addEventListener('wheel', (e) => { e.preventDefault(); gesto(); zoom(Math.exp
 cv.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-.25, 0], ArrowRight: [.25, 0], ArrowUp: [0, .2], ArrowDown: [0, -.2] }[e.key]; if (k) { alvo.yaw += k[0]; alvo.pit = lim(alvo.pit + k[1], -1.35, 1.35); } else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(.8); else if (e.key === 'Escape') geral(); else return; e.preventDefault(); gesto(); });
 return { dados, mede, desenha, foca, geral, acende, zoom, limpa: () => dados([], []),
   // leitura para os testes automáticos: só posições na tela
-  _t: () => ({ cam: { ...cam }, sel: sel && sel.ids, nos: nos.map((n) => ({ id: n.id, x: n.q && n.q.x, y: n.q && n.q.y, z: n.q && n.q.z, r: n.r, la: n.la, des: Math.hypot(n.p[0] - n.casa[0], n.p[1] - n.casa[1], n.p[2] - n.casa[2]) })), elos: elos.map((e) => { const A = e.a.q, C = e.b.q, Q = e.q || { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 }; return { a: e.a.id, b: e.b.id, x: (A.x + C.x + 2 * Q.x) / 4, y: (A.y + C.y + 2 * Q.y) / 4 }; }) }) };
+  _t: () => ({ R: centro.q.k * R_BOLA, cam: { ...cam }, sel: sel && sel.ids, nos: nos.map((n) => ({ id: n.id, x: n.q && n.q.x, y: n.q && n.q.y, z: n.q && n.q.z, r: n.r, la: n.la, des: Math.hypot(n.p[0] - n.casa[0], n.p[1] - n.casa[1], n.p[2] - n.casa[2]) })), elos: elos.map((e) => { const A = e.a.q, C = e.b.q, Q = e.q || { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 }; return { a: e.a.id, b: e.b.id, x: (A.x + C.x + 2 * Q.x) / 4, y: (A.y + C.y + 2 * Q.y) / 4 }; }) }) };
 };

@@ -67,7 +67,7 @@ function setFase(f, txt) { fase = f; if (txt) $('status').textContent = txt; els
 /* ---------- esfera (a mesma da aula de inglês) ---------- */
 const cv = $('orb'), cx = cv.getContext('2d'), N = 900, P = [];
 for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = i * 2.399963; P.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r, s: Math.random() * 6.28, k: .6 + Math.random() * .8 }); }
-const PAL = { parado: [43, 224, 138], ouvindo: [150, 255, 215], pensando: [30, 200, 160], falando: [70, 255, 150] };
+const PAL = { parado: [43, 224, 138], ouvindo: [90, 255, 185], pensando: [30, 200, 160], falando: [70, 255, 150] };
 let cor = [43, 224, 138], giro = 0;
 // energia da bolinha: sobe com a voz de quem fala e com a fala dele
 function energia(ts, dt) {
@@ -82,7 +82,7 @@ function esfera(ts) {
   const W = 600, c = 300, tt = ts / 1000; cx.clearRect(0, 0, W, W);
   const e = Math.max(0, nivel), rgb = cor.map(Math.round);
   cx.globalCompositeOperation = 'lighter';
-  const R0 = 150 + e * 40, g = cx.createRadialGradient(c, c, R0 * .3, c, c, R0 * 2); g.addColorStop(0, `rgba(${rgb},${.28 + e * .3})`); g.addColorStop(.55, `rgba(${rgb},${.06 + e * .07})`); g.addColorStop(1, `rgba(${rgb},0)`); cx.fillStyle = g; cx.fillRect(0, 0, W, W);
+  const R0 = 150 + e * 40, g = cx.createRadialGradient(c, c, R0 * .3, c, c, Math.min(298, R0 * 2)); g.addColorStop(0, `rgba(${rgb},${.28 + e * .3})`); g.addColorStop(.55, `rgba(${rgb},${.06 + e * .07})`); g.addColorStop(1, `rgba(${rgb},0)`); cx.fillStyle = g; cx.fillRect(0, 0, W, W);
   cx.save(); cx.translate(c, c); cx.rotate(giro * .4);
   for (let i = 0; i < 120; i++) { const a = i / 120 * 6.283, G = i % 10 === 0, l = G ? 16 : 7; cx.strokeStyle = `rgba(${rgb},${G ? .7 : .28})`; cx.lineWidth = G ? 2 : 1; cx.beginPath(); cx.moveTo(Math.cos(a) * 288, Math.sin(a) * 288); cx.lineTo(Math.cos(a) * (288 - l), Math.sin(a) * (288 - l)); cx.stroke(); }
   cx.restore(); cx.lineWidth = 3;
@@ -99,20 +99,20 @@ function esfera(ts) {
 }
 
 /* ---------- mapa 3D ---------- */
-const M = window.JarvisMapa($('mapa'), { aoNota: (s) => abrir(s), aoBola: () => toque(), aoFoco: cartao, aoMexer: () => $('dica').classList.add('fim') });
+const M = window.JarvisMapa($('mapa'), { aoNota: (s) => abrir(s), aoFoco: cartao, aoMexer: () => $('dica').classList.add('fim') });
 function cartao(f) {
   const c = $('cartao'); c.innerHTML = ''; c.hidden = !f; if (!f) return; const um = f.ids.length === 1, h = el('div', 'cth'), x = el('button', 'fx', '×'); x.setAttribute('aria-label', 'Fechar e ver tudo'); x.onclick = () => M.geral();
-  h.append(el('b', '', um ? porSlug[f.ids[0]].titulo : 'Uma ligação entre duas bases'), x); c.append(h);
+  h.append(el('b', '', um ? (porSlug[f.ids[0]].grupo === 'centro' ? 'Base de conhecimento' : porSlug[f.ids[0]].titulo) : 'Uma ligação entre duas bases'), x); c.append(h);
   if (um) { const l = el('button', 'pri ler', 'Ler a nota'); l.onclick = () => abrir(f.ids[0], true); h.insertBefore(l, x); }
   if (f.viz.length) { if (um) c.append(el('small', '', 'Ligada a ' + f.viz.length + (f.viz.length === 1 ? ' base' : ' bases'))); const d = el('div', 'liga'); f.viz.forEach((s) => { const b = el('button', '', porSlug[s].titulo); b.onclick = () => { M.foca(s); abrir(s); }; d.append(b); }); c.append(d); }
 }
 $('mais').onclick = () => M.zoom(1.3); $('menos').onclick = () => M.zoom(1 / 1.3); $('tudo').onclick = () => M.geral();
 new ResizeObserver(() => M.mede()).observe($('mapa').parentElement);
 if (Q.get('teste') === '1' && DEMO) window.__mapa = M._t;
-// a legenda do mapa repete o estado e a fala, para dar para conversar olhando o mapa
+// no celular, a aba Mapa tem uma bolinha verde pequena com o estado e a fala, para conversar olhando o mapa
 const legenda = () => { $('mStatus').innerHTML = ''; $('mStatus').append(...[...$('status').childNodes].map((n) => n.cloneNode(true))); $('mFala').textContent = $('fala').textContent; };
 new MutationObserver(legenda).observe($('status'), { childList: true, characterData: true, subtree: true }); new MutationObserver(legenda).observe($('fala'), { childList: true, characterData: true, subtree: true });
-let ult = 0; function quadro(ts) { requestAnimationFrame(quadro); if (document.hidden || $('app').hidden || ts - ult < 12) return; const dt = Math.min(6, (ts - ult) / 16.67); ult = ts; energia(ts, dt); if (cv.offsetParent) esfera(ts); if ($('mapa').offsetParent) M.desenha(ts, dt, { e: Math.max(0, nivel), cor, fase, giro }); } requestAnimationFrame(quadro);
+let ult = 0; function quadro(ts) { requestAnimationFrame(quadro); if (document.hidden || $('app').hidden || ts - ult < 12) return; const dt = Math.min(6, (ts - ult) / 16.67); ult = ts; energia(ts, dt); const mini = $('mini').offsetParent; if (cv.offsetParent || mini) esfera(ts); if (mini) { const c = $('mini').getContext('2d'); c.clearRect(0, 0, 200, 200); c.drawImage(cv, 0, 0, 200, 200); } if ($('mapa').offsetParent) M.desenha(ts, dt); } requestAnimationFrame(quadro);
 
 /* ---------- notas ---------- */
 function indexa(e) { notas = e.notas; porSlug = {}; viz = {}; notas.forEach((n) => { porSlug[n.slug] = n; viz[n.slug] = []; }); ligacoes = e.ligacoes.filter(([a, b]) => porSlug[a] && porSlug[b]); ligacoes.forEach(([a, b]) => { viz[a].push(b); viz[b].push(a); }); $('mapaN').textContent = notas.length + ' notas ligadas'; M.mede(); M.dados(notas, ligacoes); }
@@ -135,6 +135,7 @@ function mostraTarefas(ts) {
 $('nova').onsubmit = async (e) => { e.preventDefault(); const v = $('novaTxt').value.trim(); if (!v) return; try { mostraTarefas(await srv.tarefa({ criar: v })); $('novaTxt').value = ''; } catch (x) { falha(x); } };
 
 /* ---------- conversa ---------- */
+new ResizeObserver(() => { $('chat').scrollTop = 1e9; }).observe($('chat'));
 const poe = (e) => { $('chat').append(e); $('chat').scrollTop = 1e9; return e; };
 function falha(e, onde) { if (e.status === 401) return sair('A senha não confere. Digite de novo.'); const b = el('div', 'b ele', e.message || 'Algo falhou. Tente de novo.'); if (onde) { onde.innerHTML = ''; onde.append(b); } else poe(b); }
 function copiavel(ev) { const b = el('div', 'bloco'), h = el('h3', '', ev.titulo), c = el('button', '', 'Copiar'); c.onclick = async () => { try { await navigator.clipboard.writeText(ev.texto); c.textContent = 'Copiado'; } catch (_) { c.textContent = 'Selecione e copie'; } setTimeout(() => c.textContent = 'Copiar', 2000); }; h.append(c); b.append(h, el('div', 'txt', ev.texto), el('div', 'nota', 'Rascunho. Nada foi enviado.')); return b; }
@@ -214,7 +215,7 @@ function ouvir() {
 }
 function paraOuvir() { quer = false; if (rec) try { rec.stop(); } catch (_) {} }
 function toque() { if (DEMO) return proximo(); if (ocupado) return; if (fase === 'falando') { const v = conversaVoz; calar(); if (!v) setFase('parado'); return; } if (fase === 'ouvindo') { conversaVoz = false; paraOuvir(); $('fala').textContent = ''; return setFase('parado'); } ouvir(); }
-$('orbBt').onclick = $('mic').onclick = toque;
+$('orbBt').onclick = $('mic').onclick = toque; $('miniBt').onclick = () => { $('dica').classList.add('fim'); toque(); };
 const rotVoz = () => { $('btVoz').textContent = !vozOn ? 'Voz desligada' : vozesOk && !voz ? 'Sem voz masculina' : 'Voz ligada'; $('btVoz').title = voz ? 'Voz dele: ' + voz.name : 'Ligar ou desligar a voz dele'; $('btVoz').setAttribute('aria-pressed', vozOn); };
 $('btVoz').onclick = () => { vozOn = !vozOn; if (!DEMO) guarda(localStorage, 'jarvis_voz', vozOn ? '1' : '0'); if (!vozOn && TTS) TTS.cancel(); delete $('avisoVoz').dataset.visto; rotVoz(); vozes(); };
 
