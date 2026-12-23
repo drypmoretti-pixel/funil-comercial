@@ -96,26 +96,28 @@ function esfera(ts) {
 
 /* ---------- mapa ---------- */
 const mc = $('mapa'), mx = mc.getContext('2d'); let mw = 0, mh = 0, pos = {}, sobre = '', aceso = {}, centro = null;
-const COR = ['#2be08a', '#46d7ff', '#f5c451', '#b98cff', '#ff9d6b', '#7ee0c9', '#ff8fb8', '#a9d65c', '#8fb0ff'];
+const COR = ['#2be08a', '#46d7ff', '#f5c451', '#b98cff', '#ff9d6b', '#7ee0c9', '#ff8fb8', '#a9d65c', '#8fb0ff', '#e6c9a8'];
 let corGrupo = {};
 function arruma() {
   const r = mc.parentElement.getBoundingClientRect(); if (!r.width || !notas.length) return;
   const dpr = Math.min(2, devicePixelRatio || 1); mw = r.width; mh = r.height; mc.width = mw * dpr; mc.height = mh * dpr; mx.setTransform(dpr, 0, 0, dpr, 0, 0);
   pos = {}; centro = notas.find((n) => n.grupo === 'centro') || notas[0];
-  const grupos = [...new Set(notas.filter((n) => n !== centro).map((n) => n.grupo))]; corGrupo = {}; grupos.forEach((g, i) => corGrupo[g] = COR[i % COR.length]); corGrupo.centro = '#e8f5ef';
+  const conta = {}; notas.forEach((n) => { if (n !== centro) conta[n.grupo] = (conta[n.grupo] || 0) + 1; });
+  // intercala grupos grandes e pequenos, para os nomes centrais não se encostarem
+  const ord = Object.keys(conta).sort((a, b) => conta[b] - conta[a]), grupos = []; while (ord.length) { grupos.push(ord.shift()); if (ord.length) grupos.push(ord.pop()); } corGrupo = {}; grupos.forEach((g, i) => corGrupo[g] = COR[i % COR.length]); corGrupo.centro = '#e8f5ef';
   const folhas = notas.filter((n) => n !== centro && !n.hub), margem = Math.min(150, mw * .26), rx = mw / 2 - margem, ry = mh / 2 - Math.min(145, mh * .19), X = mw / 2, Y = mh / 2;
   pos[centro.slug] = { x: X, y: Y, r: 13, a: 0 };
   // divide a elipse por comprimento de arco, para os nomes não se amontoarem
   const S = 720, arco = [0]; const pt = (i) => { const a = i / S * 6.2832 - 2.2; return [Math.cos(a) * rx, Math.sin(a) * ry, a]; };
   for (let i = 1; i <= S; i++) { const [a, b] = pt(i - 1), [c, d] = pt(i); arco.push(arco[i - 1] + Math.hypot(c - a, d - b)); }
   const em = (f) => { const v = ((f % 1) + 1) % 1 * arco[S]; let i = 0; while (arco[i] < v) i++; return pt(i); };
-  const vagas = folhas.length + grupos.length * 1.0; let k = 0;
-  grupos.forEach((g) => {
-    const fs = folhas.filter((n) => n.grupo === g), ini = k;
+  const MIN = 3, tam = (g) => Math.max(MIN, folhas.filter((n) => n.grupo === g).length), vagas = grupos.reduce((s, g) => s + tam(g) + 1, 0); let k = 0;
+  grupos.forEach((g, gi) => {
+    const fs = folhas.filter((n) => n.grupo === g), ini = k, folga = (tam(g) - fs.length) / 2, dist = grupos.length > 7 ? (gi % 2 ? .7 : .5) : .56; k += folga;
     fs.forEach((n) => { const [x, y] = em((k + .5) / vagas); pos[n.slug] = { x: X + x, y: Y + y, r: 4.5, a: Math.atan2(y, x) }; k++; });
-    if (!fs.length) k++; const meio = (ini + k) / 2 / vagas; k += 1;
+    k += folga; const meio = (ini + k) / 2 / vagas; k += 1;
     const hubs = notas.filter((n) => n !== centro && n.hub && n.grupo === g);
-    hubs.forEach((n, i) => { const [x, y] = em(meio + (i - (hubs.length - 1) / 2) * .04); pos[n.slug] = { x: X + x * .56, y: Y + y * .56, r: 8, a: Math.atan2(y, x) }; });
+    hubs.forEach((n, i) => { const [x, y] = em(meio + (i - (hubs.length - 1) / 2) * .04); pos[n.slug] = { x: X + x * dist, y: Y + y * dist, r: 8, a: Math.atan2(y, x) }; });
   });
 }
 function mapa(ts) {
@@ -136,7 +138,7 @@ function mapa(ts) {
     mx.globalAlpha = al; if (L > 0 || n.slug === foco) { const g = mx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5); g.addColorStop(0, c + '88'); g.addColorStop(1, c + '00'); mx.fillStyle = g; mx.beginPath(); mx.arc(p.x, p.y, p.r * 5, 0, 7); mx.fill(); }
     mx.fillStyle = c; mx.beginPath(); mx.arc(p.x, p.y, p.r + L * 2.5, 0, 7); mx.fill(); if (n.hub) { mx.strokeStyle = c; mx.globalAlpha = al * .4; mx.lineWidth = 1; mx.beginPath(); mx.arc(p.x, p.y, p.r + 5, 0, 7); mx.stroke(); mx.globalAlpha = al; }
     const forte = n.hub || n === centro; mx.fillStyle = forte ? '#fff' : L > 0 || n.slug === foco ? '#fff' : '#b9d3c9';
-    const max = larg ? 15 : 24, nome = n.titulo.length > max ? n.titulo.slice(0, max - 1).trim() + '…' : n.titulo;
+    const max = larg ? 15 : cheio ? 20 : 24, base = forte ? n.titulo.split(' e ')[0] : cheio ? n.titulo.split(' · ')[0] : n.titulo, nome = base.length > max ? base.slice(0, max - 1).trim() + '…' : base;
     if (forte) { mx.font = `700 ${larg ? 12 : 14}px Inter,sans-serif`; mx.textAlign = 'center'; mx.textBaseline = 'top'; mx.lineWidth = 4; mx.strokeStyle = '#071410'; mx.strokeText(nome, p.x, p.y + p.r + 7); mx.fillText(nome, p.x, p.y + p.r + 7); }
     else { mx.save(); mx.translate(p.x, p.y); mx.font = `${larg || cheio ? 11.5 : 13}px Inter,sans-serif`; mx.textBaseline = 'middle'; const esq = Math.cos(p.a) < 0; mx.rotate(esq ? p.a + Math.PI : p.a); mx.textAlign = esq ? 'right' : 'left'; mx.fillText(nome, esq ? -10 : 10, 0); mx.restore(); }
     mx.globalAlpha = 1;
@@ -187,8 +189,8 @@ function proposta(ev) {
 }
 async function envia(txt) {
   txt = txt.trim(); if (!txt || ocupado) return; calar(); paraOuvir(); poe(el('div', 'b eu', txt)); $('fala').textContent = '';
-  if (pendente && /^(sim|confirm\w*|pode (salvar|guardar|confirmar)|ok|salva|guarda)[.!]?$/i.test(txt)) { await pendente(true); setFase('parado'); return; }
-  if (pendente && /^(não|nao|cancel\w*)[.!]?$/i.test(txt)) { await pendente(false); setFase('parado'); return; }
+  if (pendente && /^(sim|confirm\w*|pode (salvar|guardar|confirmar)|ok|salva|guarda)[.!]?$/i.test(txt)) { ocupado = true; setFase('pensando', 'Guardando'); await pendente(true); ocupado = false; setFase('parado'); return; }
+  if (pendente && /^(não|nao|cancel\w*)[.!]?$/i.test(txt)) { ocupado = true; setFase('pensando', 'Cancelando'); await pendente(false); ocupado = false; setFase('parado'); return; }
   ocupado = true; setFase('pensando'); msgs.push({ role: 'user', content: txt }); let ps = null, resp = '', extra = [];
   try {
     for await (const ev of srv.conversar(txt, msgs.slice(-24))) {
