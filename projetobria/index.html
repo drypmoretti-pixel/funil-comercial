@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fdf4f4">
+<title>Bria · meu estúdio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#fdf4f4;--cartao:#fff;--tinta:#4a2336;--suave:#946a7c;--rosa:#c9537c;--rosa2:#f7dbe3;--linha:#f1d9df;--verde:#4f8a6b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Nunito,-apple-system,sans-serif;color:var(--tinta);background:radial-gradient(1200px 500px at 50% -100px,#fbe0e8,var(--fundo) 70%) fixed;min-height:100vh}
+.topo{max-width:1100px;margin:0 auto;padding:22px 16px 6px}
+.marca{font:700 46px/1 "Dancing Script",cursive;color:var(--rosa);margin:0}
+.ola{margin:4px 0 0;color:var(--suave)}
+.meta{margin-top:14px;background:var(--cartao);border:1px solid var(--linha);border-radius:20px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 24px #c9537c14}
+.meta b{font:600 18px "Playfair Display",serif;display:block}
+.coracoes{font-size:24px;letter-spacing:3px;color:var(--rosa);white-space:nowrap}.coracoes i{font-style:normal;color:var(--rosa2)}
+.pastas{max-width:1100px;margin:0 auto;padding:12px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pasta{position:relative;margin-top:8px;background:#fbe8ed;border:0;border-radius:4px 16px 16px 16px;padding:12px 6px;color:var(--tinta);font:700 13px Nunito,sans-serif;cursor:pointer}
+.pasta:before{content:"";position:absolute;left:0;top:-8px;width:44%;height:9px;border-radius:9px 12px 0 0;background:inherit}
+.pasta b{display:block;font:600 24px "Playfair Display",serif}
+.pasta.on{background:var(--rosa);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:4px 16px 60px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));align-items:start}
+article{background:var(--cartao);border:1px solid var(--linha);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px #c9537c17}
+h2{font:600 19px "Playfair Display",serif;margin:0}
+.data{color:var(--suave);font-size:13px;margin-top:-8px}
+video{width:100%;aspect-ratio:9/16;background:#2b1620;border-radius:18px;object-fit:cover}
+button,.btn{font:700 14px Nunito,sans-serif;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);border-radius:99px;padding:11px 16px;cursor:pointer;text-decoration:none;text-align:center}
+.cheio{background:var(--rosa);border-color:var(--rosa);color:#fff}.ok{background:var(--verde);border-color:var(--verde);color:#fff}.leve{color:var(--suave)}
+.linha{display:flex;gap:8px;flex-wrap:wrap}.linha>*{flex:1}
+.redes button{padding:7px 8px;font-size:13px}.redes .on{background:var(--rosa2);border-color:var(--rosa2)}
+textarea,input{font:400 16px Nunito,sans-serif;color:var(--tinta);width:100%;border:1.5px solid var(--linha);border-radius:16px;padding:12px;background:#fffafb}
+textarea{min-height:150px;font-size:14px}
+.nota{background:#fff3e6;border-radius:16px;padding:10px 12px;font-size:13px}.nota a{color:var(--rosa);font-weight:700}
+.vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:50px 10px}.vazio span{display:block;font-size:42px}
+#entrar{max-width:340px;margin:18vh auto;padding:0 16px;text-align:center;display:flex;flex-direction:column;gap:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="entrar" hidden>
+  <p class="marca">Bria</p>
+  <input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password">
+  <button class="cheio">Entrar</button>
+  <p class="ola" id="erroSenha"></p>
+</form>
+<div id="app" hidden>
+  <div class="topo">
+    <p class="marca">Bria</p>
+    <p class="ola" id="ola"></p>
+    <div class="meta"><div><b id="placar"></b><span class="ola" id="frase"></span></div><div class="coracoes" id="coracoes"></div></div>
+  </div>
+  <nav class="pastas" id="pastas"></nav>
+  <main id="lista"></main>
+</div>
+<script>
+const API='https://okolawlvmfyxzvnnpvtv.supabase.co/functions/v1/bria';
+const PASTAS={pendentes:['Pendentes','Nada esperando você. Encaminhe um produto para o bot.','🌷'],
+  aprovados:['Para postar','Os vídeos que você aprovar aparecem aqui.','💌'],
+  postados:['Postados','Seu primeiro vídeo postado vai morar aqui.','🎀'],
+  reprovados:['Reprovados','Nenhum reprovado.','🤍']};
+const pastaDe=d=>({aprovado:'aprovados',postado:'postados',reprovado:'reprovados'}[d.status]||'pendentes');
+const q=id=>document.getElementById(id);
+let chave='',itens=[],aba='pendentes',rede={},marca='';
+const guardar=v=>{try{v?localStorage.setItem('bria',v):localStorage.removeItem('bria')}catch(e){}};
+const $=(t,p={},...f)=>{const e=Object.assign(document.createElement(t),p);e.append(...f.filter(Boolean));return e};
+const botao=(t,fn,c='')=>$('button',{type:'button',textContent:t,onclick:fn,className:c});
+async function chamar(corpo){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-bria-key':chave},body:JSON.stringify(corpo)});
+  if(r.status===401){sair();throw new Error('senha')}
+  if(!r.ok)throw new Error(r.status);
+  return r.json()}
+function sair(){guardar('');q('app').hidden=true;q('entrar').hidden=false;q('erroSenha').textContent=chave?'Senha incorreta.':'';chave=''}
+async function acao(id,a,texto=''){
+  try{await chamar({acao:a,id,texto});await carregar(true)}catch(e){if(e.message!=='senha')alert('Não salvou. Confira a internet e tente de novo.')}}
+async function carregar(forcar){
+  if(!chave)return;
+  const {itens:novos}=await chamar({acao:'listar'});
+  q('entrar').hidden=true;q('app').hidden=false;guardar(chave);
+  const m=JSON.stringify(novos.map(({video,baixar,capa,...d})=>d));
+  // não redesenha enquanto ela assiste ou digita
+  const ocupada=document.activeElement?.matches('input,textarea')||[...document.querySelectorAll('video')].some(v=>!v.paused);
+  if(!forcar&&(m===marca||ocupada))return;
+  marca=m;itens=novos;desenhar()}
+function copiar(texto,btn){navigator.clipboard.writeText(texto).then(()=>{btn.textContent='Copiado ✓';setTimeout(()=>btn.textContent='Copiar descrição',1800)})}
+// no celular, o menu de compartilhar é o que salva o vídeo direto na galeria
+function botaoSalvar(d){
+  if(!navigator.canShare||!navigator.canShare({files:[new File([''],'a.mp4',{type:'video/mp4'})]}))
+    return $('a',{className:'btn cheio',href:d.baixar,textContent:'Baixar vídeo'});
+  let arquivo;
+  const b=botao('Baixar vídeo',async()=>{
+    if(arquivo){navigator.share({files:[arquivo]}).catch(()=>{});return}
+    b.textContent='Preparando…';b.disabled=true;
+    try{arquivo=new File([await (await fetch(d.video)).blob()],`bria-${d.id}.mp4`,{type:'video/mp4'});b.textContent='Toque para salvar ✨'}
+    catch(e){location.href=d.baixar}
+    b.disabled=false},'cheio');
+  return b}
+function cartao(d){
+  const c=$('article'),t=d.textos;
+  c.append($('h2',{textContent:t?`${t.titulo} ${t.subtitulo||''}`:'Novo produto'}),
+    $('div',{className:'data',textContent:new Date(d.criado).toLocaleString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}));
+  if(['recebendo','editando','erro'].includes(d.status)){
+    c.append($('div',{className:'nota',textContent:{recebendo:'Chegando do Telegram… 📩',editando:'Estou editando, já fica pronto ✨',erro:d.erro}[d.status]}));
+    if(d.status==='erro')c.append(botao('Tirar da lista',()=>acao(d.id,'reprovado'),'leve'));
+    return c}
+  if(d.video){c.append($('video',{src:d.video,poster:d.capa,controls:true,playsInline:true,preload:'none'}),botaoSalvar(d))}
+  else c.append($('div',{className:'nota',textContent:'O vídeo saiu da nuvem depois de 7 dias.'}));
+  if(t){
+    if(t.aviso)c.append($('div',{className:'nota',textContent:t.aviso}));
+    const r=rede[d.id]||'shopee',nomes={shopee:'Shopee',tiktok:'TikTok',instagram:'Instagram'};
+    const copia=botao('Copiar descrição',()=>copiar(t[r],copia));
+    c.append($('div',{className:'linha redes'},...Object.keys(nomes).map(n=>botao(nomes[n],()=>{rede[d.id]=n;desenhar()},n===r?'on':''))),
+      $('textarea',{value:t[r],readOnly:true}),copia)}
+  const link=$('input',{value:d.meu_link||'',placeholder:'Cole aqui o SEU link de afiliada 🔗',inputMode:'url'});
+  link.onchange=()=>acao(d.id,'link',link.value);c.append(link);
+  if(d.link_origem&&/^https?:\/\//.test(d.link_origem)&&!d.meu_link)
+    c.append($('div',{className:'nota'},'O link do grupo é de outra pessoa. Abra o produto e gere o seu: ',$('a',{href:d.link_origem,target:'_blank',rel:'noopener noreferrer',textContent:'ver produto'})));
+  if(d.status==='para_aprovar')c.append(botao('Aprovar 💗',()=>acao(d.id,'aprovado'),'ok'),
+    $('div',{className:'linha'},botao('Pedir ajuste',()=>{const x=prompt('O que você quer ajustar? (título, velocidade, tempo da capa ou descrição)');if(x)acao(d.id,'ajuste',x)}),
+      botao('Reprovar',()=>acao(d.id,'reprovado'),'leve')));
+  else if(d.status==='aprovado')c.append(botao('Já postei 🎀',()=>acao(d.id,'postado'),'ok'),botao('Voltar para pendentes',()=>acao(d.id,'para_aprovar'),'leve'));
+  else if(d.midia)c.append(botao('Voltar para pendentes',()=>acao(d.id,'para_aprovar'),'leve'));
+  return c}
+function desenhar(){
+  const hoje=new Date().toDateString(),n=itens.filter(d=>d.status==='postado'&&new Date(d.postado_em).toDateString()===hoje).length,h=new Date().getHours();
+  q('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Dry 🌸';
+  q('placar').textContent=`${n} de 5 hoje`;
+  q('frase').textContent=n>=5?'Meta do dia feita!':n?`Faltam ${5-n}`:'Vamos começar?';
+  q('coracoes').replaceChildren('♥'.repeat(Math.min(n,5)),$('i',{textContent:'♥'.repeat(Math.max(5-n,0))}));
+  q('pastas').replaceChildren(...Object.entries(PASTAS).map(([k,[nome]])=>$('button',{className:'pasta'+(k===aba?' on':''),onclick:()=>{aba=k;desenhar()}},
+    $('b',{textContent:itens.filter(d=>pastaDe(d)===k).length}),nome)));
+  const l=itens.filter(d=>pastaDe(d)===aba),[,vazio,flor]=PASTAS[aba];
+  q('lista').replaceChildren(...(l.length?l.map(cartao):[$('div',{className:'vazio'},$('span',{textContent:flor}),vazio)]))}
+const tentar=()=>carregar().catch(()=>{});
+q('entrar').onsubmit=e=>{e.preventDefault();chave=q('senha').value.trim();q('erroSenha').textContent='';tentar()};
+// o link enviado traz a senha depois do #, que não vai para o servidor
+const doLink=new URLSearchParams(location.hash.slice(1)).get('k');
+if(doLink)history.replaceState(null,'',location.pathname);
+chave=doLink||(()=>{try{return localStorage.getItem('bria')}catch(e){return''}})()||'';
+if(chave)tentar();else sair();
+setInterval(()=>{if(!document.hidden)tentar()},15000);
+</script>
+</body>
+</html>
