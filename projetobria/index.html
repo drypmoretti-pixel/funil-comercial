@@ -38,6 +38,12 @@ textarea{min-height:150px;font-size:14px}
 .nota{background:#fff3e6;border-radius:16px;padding:10px 12px;font-size:13px}.nota a{color:var(--terra);font-weight:700}
 .vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:50px 10px}.vazio span{display:block;font-size:42px}
 #entrar{max-width:340px;margin:18vh auto;padding:0 16px;text-align:center;display:flex;flex-direction:column;gap:12px}
+.menu{max-width:1100px;margin:0 auto;padding:12px 16px 0;display:flex;gap:8px}.menu button{flex:1}
+.dias{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;gap:8px;overflow-x:auto}
+.dias button{flex:0 0 62px;padding:8px 0;border-radius:16px;line-height:1.2;font-size:12px}.dias b{display:block;font-size:18px}
+.dias .on{background:var(--terra);border-color:var(--terra);color:#fff}
+article ol{margin:0;padding-left:20px}.gancho{background:var(--claro);border-radius:16px;padding:10px 14px;font:600 17px "Playfair Display",serif}
+.feito{opacity:.55}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -54,7 +60,9 @@ textarea{min-height:150px;font-size:14px}
     <p class="ola" id="ola"></p>
     <div class="meta"><div><b id="placar"></b><span class="ola" id="frase"></span></div><div class="coracoes" id="coracoes"></div></div>
   </div>
+  <nav class="menu" id="menu"></nav>
   <nav class="pastas" id="pastas"></nav>
+  <nav class="dias" id="dias" hidden></nav>
   <main id="lista"></main>
 </div>
 <script>
@@ -65,7 +73,7 @@ const PASTAS={pendentes:['Pendentes','Nada esperando você. Encaminhe um produto
   reprovados:['Reprovados','Nenhum reprovado.','🤍']};
 const pastaDe=d=>({aprovado:'aprovados',postado:'postados',reprovado:'reprovados'}[d.status]||'pendentes');
 const q=id=>document.getElementById(id);
-let chave='',itens=[],aba='pendentes',rede={},marca='';
+let chave='',itens=[],aba='pendentes',rede={},marca='',tela='videos',plano=[],dia=null,feitos=new Set();
 const guardar=v=>{try{v?localStorage.setItem('bria',v):localStorage.removeItem('bria')}catch(e){}};
 const $=(t,p={},...f)=>{const e=Object.assign(document.createElement(t),p);e.append(...f.filter(Boolean));return e};
 const botao=(t,fn,c='')=>$('button',{type:'button',textContent:t,onclick:fn,className:c});
@@ -79,9 +87,11 @@ async function acao(id,a,texto=''){
   try{await chamar({acao:a,id,texto});await carregar(true)}catch(e){if(e.message!=='senha')alert('Não salvou. Confira a internet e tente de novo.')}}
 async function carregar(forcar){
   if(!chave)return;
-  const {itens:novos}=await chamar({acao:'listar'});
+  const {itens:novos,feitos:f=[]}=await chamar({acao:'listar'});
+  feitos=new Set(f);
+  if(!plano.length)plano=await (await fetch('roteiros.json')).json();
   q('entrar').hidden=true;q('app').hidden=false;guardar(chave);
-  const m=JSON.stringify(novos.map(({video,baixar,capa,...d})=>d));
+  const m=JSON.stringify([f,novos.map(({video,baixar,capa,...d})=>d)]);
   // não redesenha enquanto ela assiste ou digita
   const ocupada=document.activeElement?.matches('input,textarea')||[...document.querySelectorAll('video')].some(v=>!v.paused);
   if(!forcar&&(m===marca||ocupada))return;
@@ -125,12 +135,31 @@ function cartao(d){
   else if(d.status==='aprovado')c.append(botao('Já postei 🎀',()=>acao(d.id,'postado'),'ok'),botao('Voltar para pendentes',()=>acao(d.id,'para_aprovar'),'leve'));
   else if(d.midia)c.append(botao('Voltar para pendentes',()=>acao(d.id,'para_aprovar'),'leve'));
   return c}
+function roteiro(v,i){
+  const id=`d${String(dia+1).padStart(2,'0')}-${i+1}`,ok=feitos.has(id);
+  return $('article',{className:ok?'feito':''},$('div',{className:'data',textContent:`Vídeo ${i+1} · ${v.tipo}`}),$('h2',{textContent:v.titulo}),
+    $('div',{className:'gancho',textContent:`“${v.gancho}”`}),$('ol',{},...v.cenas.map(c=>$('li',{textContent:c}))),
+    $('div',{className:'nota',textContent:'No final: '+v.chamada}),
+    botao(ok?'Gravado ✓ (desfazer)':'Gravei 🎬',()=>acao(id,'marcar',ok?'0':'1'),ok?'leve':'ok'))}
+function calendario(){
+  const hoje=new Date().toLocaleDateString('sv');
+  if(dia===null)dia=Math.max(0,plano.findIndex(d=>d.data>=hoje));
+  const tira=q('dias'),rolagem=tira.scrollLeft;
+  tira.replaceChildren(...plano.map((d,n)=>{const [,m,dd]=d.data.split('-');
+    const total=d.videos.filter((_,i)=>feitos.has(`d${String(n+1).padStart(2,'0')}-${i+1}`)).length;
+    return $('button',{type:'button',className:n===dia?'on':'',onclick:()=>{dia=n;desenhar()}},`${dd}/${m}`,$('b',{textContent:total===5?'✓':n+1}),`${total}/5`)}));
+  tira.scrollLeft=rolagem||Math.max(0,(dia-1)*70);
+  q('lista').replaceChildren($('div',{className:'nota',style:'grid-column:1/-1',textContent:'Grave na vertical, até 30 segundos, sem música de fora. Não tem o produto? Troque por um parecido que você tenha. Depois envie ao @Briiabot como vídeo (não como arquivo), com o nome do produto na legenda.'}),
+    ...plano[dia].videos.map(roteiro))}
 function desenhar(){
   const hoje=new Date().toDateString(),n=itens.filter(d=>d.status==='postado'&&new Date(d.postado_em).toDateString()===hoje).length,h=new Date().getHours();
   q('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Dry 🌸';
   q('placar').textContent=`${n} de 5 hoje`;
   q('frase').textContent=n>=5?'Meta do dia feita!':n?`Faltam ${5-n}`:'Vamos começar?';
   q('coracoes').replaceChildren('♥'.repeat(Math.min(n,5)),$('i',{textContent:'♥'.repeat(Math.max(5-n,0))}));
+  q('menu').replaceChildren(...[['videos','Meus vídeos'],['roteiros','Calendário 30 dias']].map(([k,t])=>botao(t,()=>{tela=k;desenhar()},tela===k?'cheio':'')));
+  q('pastas').hidden=tela!=='videos';q('dias').hidden=tela!=='roteiros';
+  if(tela==='roteiros')return calendario();
   q('pastas').replaceChildren(...Object.entries(PASTAS).map(([k,[nome]])=>$('button',{className:'pasta'+(k===aba?' on':''),onclick:()=>{aba=k;desenhar()}},
     $('b',{textContent:itens.filter(d=>pastaDe(d)===k).length}),nome)));
   const l=itens.filter(d=>pastaDe(d)===aba),[,vazio,flor]=PASTAS[aba];
