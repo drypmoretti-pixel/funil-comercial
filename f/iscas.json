@@ -188,5 +188,12 @@
   "isca": "monte-seu-crm",
   "form_id": "1WArrb",
   "material": "https://demandainfinita.com/crm-com-ia/"
+ },
+ "tokens-claude": {
+  "titulo": "Gaste menos tokens no Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "gaste-menos-tokens",
+  "form_id": "aOYGoE",
+  "material": "https://demandainfinita.com/tokens-claude/"
  }
 }
