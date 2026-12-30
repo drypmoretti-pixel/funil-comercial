@@ -2963,6 +2963,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
     <div class="tab-panel active" id="tab-dashboard">
 
       <section class="lanc mt-painel" id="metas"></section>
+      <div id="metas-pessoas"></div>
 
       <div id="ns-bloco" style="display:none;"></div>
 
@@ -4983,6 +4984,23 @@ function metaDoMes(mesRef) {
   const l = METAS_MES[mesRef] || (mesRef > '2027-06' ? METAS_MES['2027-06'] : META_PADRAO);
   return Object.fromEntries(META_CHAVES.map((c, i) => [c, l[i]]));
 }
+// Metas individuais (Planejamento 2027). Ordem: agendadas, realizadas, vendas, valor vendido (R$).
+// Contas do vendedor: valor conta na data da venda. Julho em diante repete junho até recalcular.
+const META_CHAVES_PESSOA = ['agendadas', 'realizadas', 'vendas', 'faturamento'];
+const METAS_PESSOA = {
+  'c6414494-dd69-4fc9-a356-46a470984c80': {   // Bruno
+    '2027-01': [13, 10, 3, 10000],
+    '2027-02': [18, 14, 4, 15000],
+    '2027-03': [22, 17, 5, 20000],
+    '2027-04': [26, 20, 6, 25000],
+    '2027-05': [31, 24, 7, 30000],
+    '2027-06': [39, 30, 9, 40000],
+  },
+};
+function metaDaPessoa(id, mesRef) {
+  const tab = METAS_PESSOA[id] || {}, l = tab[mesRef] || (mesRef > '2027-06' ? tab['2027-06'] : null);
+  return l && Object.fromEntries(META_CHAVES_PESSOA.map((c, i) => [c, l[i]]));
+}
 // Dias sem expediente (feriados nacionais, Carnaval, Sexta-feira Santa e Corpus Christi)
 const FERIADOS = new Set(['2026-12-25', '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-26', '2027-04-21', '2027-05-01',
   '2027-05-27', '2027-09-07', '2027-10-12', '2027-11-02', '2027-11-15', '2027-11-20', '2027-12-25']);
@@ -5450,7 +5468,7 @@ function renderTiles() {
 // Só números: feito / meta. A meta do mês é repartida pelos dias úteis. A da semana sai de uma conta
 // acumulada, então as semanas são inteiras e somam exatamente a meta do mês.
 const META_LINHAS = [['leads', 'Leads'], ['mql', 'MQL'], ['agendadas', 'Agendadas'], ['realizadas', 'Realizadas'], ['vendas', 'Vendas'], ['faturamento', 'R$ mil']];
-function somaMetas(lista) { return Object.fromEntries(META_CHAVES.map(c => [c, lista.reduce((s, m) => s + m[c], 0)])); }
+function somaMetas(lista) { return Object.fromEntries(Object.keys(lista[0]).map(c => [c, lista.reduce((s, m) => s + m[c], 0)])); }
 function metasDoPeriodo(per) { return per.meses ? somaMetas(per.fatias.map(f => metaDoMes(f.mesRef))) : null; }
 
 // Semanas de segunda a domingo cortadas no mês. Pedaço sem dia útil junta com a semana vizinha.
@@ -5477,20 +5495,20 @@ function leadsDaColuna(col) {   // devolve o que já sabe e busca o resto; quand
   }
   return c || { leads: null, mql: null };
 }
-function colunasDeMetas(per) {
+function colunasDeMetas(per, metaDe = metaDoMes) {
   const hoje = hojeStr();
   const dm = iso => iso.slice(8) + '/' + iso.slice(5, 7);
   if (per.meses > 1) {
-    const cols = per.fatias.map(f => ({ ini: f.ini, fim: f.fim, nome: mesCurto(f.mesRef), metas: metaDoMes(f.mesRef) }));
-    return [...cols, { ini: per.ini, fim: per.fim, nome: 'Total', metas: metasDoPeriodo(per), total: true }];
+    const cols = per.fatias.map(f => ({ ini: f.ini, fim: f.fim, nome: mesCurto(f.mesRef), metas: metaDe(f.mesRef) }));
+    return [...cols, { ini: per.ini, fim: per.fim, nome: 'Total', metas: somaMetas(per.fatias.map(f => metaDe(f.mesRef))), total: true }];
   }
-  const mesRef = per.fatias[0].mesRef, meta = metaDoMes(mesRef), uteis = Math.max(1, diasUteisEntre(per.ini, per.fim));
-  const porDia = Object.fromEntries(META_CHAVES.map(c => [c, meta[c] / uteis]));
+  const mesRef = per.fatias[0].mesRef, meta = metaDe(mesRef), chaves = Object.keys(meta), uteis = Math.max(1, diasUteisEntre(per.ini, per.fim));
+  const porDia = Object.fromEntries(chaves.map(c => [c, meta[c] / uteis]));
   let antes = 0;
   const semanas = semanasDoMes(mesRef).map((s, i) => {
     const ate = antes + s.uteis;
     const corte = (c, d) => c === 'faturamento' ? Math.round(meta[c] * d / uteis / 100) * 100 : Math.round(meta[c] * d / uteis);
-    const metas = Object.fromEntries(META_CHAVES.map(c => [c, corte(c, ate) - corte(c, antes)]));
+    const metas = Object.fromEntries(chaves.map(c => [c, corte(c, ate) - corte(c, antes)]));
     antes = ate;
     return { ini: s.ini, fim: s.fim, nome: `S${i + 1}`, sub: `${s.ini.slice(8)}–${s.fim.slice(8)}`, metas };
   });
@@ -5503,12 +5521,24 @@ function colunasDeMetas(per) {
   return cols;
 }
 function renderMetas() {
-  const el = document.getElementById('metas');
-  if (!el) return;
-  const per = periodoAtual();
-  el.style.display = per.meses && noDashboard() ? '' : 'none';
-  if (!per.meses || !noDashboard()) return;
-  const hoje = hojeStr(), cols = colunasDeMetas(per);
+  const per = periodoAtual(), visivel = per.meses && noDashboard();
+  const el = document.getElementById('metas'), boxPessoas = document.getElementById('metas-pessoas');
+  if (!el || !boxPessoas) return;
+  el.style.display = visivel ? '' : 'none';
+  boxPessoas.innerHTML = '';
+  if (!visivel) return;
+  desenharMetas(el, per, { titulo: 'Metas' });
+  // um quadro por pessoa com meta em todos os meses do período
+  perfis.filter(p => per.fatias.every(f => metaDaPessoa(p.id, f.mesRef))).forEach(p => {
+    const sec = document.createElement('section');
+    sec.className = 'lanc mt-painel';
+    boxPessoas.appendChild(sec);
+    desenharMetas(sec, per, { titulo: `Metas · ${p.nome}`, pessoa: p.id });
+  });
+}
+function desenharMetas(el, per, { titulo, pessoa }) {
+  const hoje = hojeStr(), cols = colunasDeMetas(per, pessoa ? ref => metaDaPessoa(pessoa, ref) : metaDoMes);
+  const linhas = pessoa ? META_LINHAS.filter(([c]) => META_CHAVES_PESSOA.includes(c)) : META_LINHAS;
   const num = (c, v, meta) => {
     if (v === null || v === undefined) return '…';
     if (c === 'faturamento') return (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
@@ -5516,16 +5546,17 @@ function renderMetas() {
   };
   cols.forEach(col => {
     if (col.soMeta || col.ritmo) return;
-    const dentro = campo => negocios.filter(n => noPeriodo(n[campo], col));
+    const dentro = campo => negocios.filter(n => (!pessoa || n.vendedor_id === pessoa) && noPeriodo(n[campo], col));
     if (col.ini > hoje) {   // semana/mês que ainda não chegou: só a agenda já marcada tem número
       const marcadas = dentro('data_agendada').length;
       col.feito = marcadas ? { agendadas: marcadas } : {};
       return;
     }
-    const l = leadsDaColuna(col);
+    const l = pessoa ? {} : leadsDaColuna(col);
+    const vendas = dentro('data_venda').filter(n => n.status === 'venda');
     col.feito = { leads: l.leads, mql: l.mql, agendadas: dentro('data_agendada').length, realizadas: dentro('data_realizacao').length,
-      vendas: dentro('data_venda').filter(n => n.status === 'venda').length,
-      faturamento: dentro('data_faturamento').reduce((s, n) => s + Number(n.valor_faturado || 0), 0) };
+      vendas: vendas.length,
+      faturamento: pessoa ? vendas.reduce((s, n) => s + valorDaVenda(n), 0) : dentro('data_faturamento').reduce((s, n) => s + Number(n.valor_faturado || 0), 0) };
   });
   const mes = cols.find(c => c.total);
   const classe = col => [col.dia && 'mt-dia', col.total && 'mt-total', col.ritmo && 'mt-ritmo',
@@ -5543,10 +5574,10 @@ function renderMetas() {
     return `<td class="${classe(col)}${bateu ? ' mt-ok' : passou ? ' mt-falta' : ''}"><b>${bateu ? '✓ ' : ''}${num(c, v)}</b><span>/ ${alvo}</span><i><u style="width:${pct}%"></u></i></td>`;
   };
   el.innerHTML = `
-    <div class="fn-topo"><span class="lanc-selo">Metas</span><span class="fn-mes">${per.label.toLowerCase()}</span></div>
+    <div class="fn-topo"><span class="lanc-selo">${titulo}</span><span class="fn-mes">${per.label.toLowerCase()}</span></div>
     <div class="mt-rola"><table class="mt-tab">
       <thead><tr><th></th>${cols.map(c => `<th class="${classe(c)}">${c.nome}${c.sub ? `<small>${c.sub}</small>` : ''}</th>`).join('')}</tr></thead>
-      <tbody>${META_LINHAS.map(([c, nome]) => `<tr><th>${nome}</th>${cols.map(col => celula(c, col)).join('')}</tr>`).join('')}</tbody>
+      <tbody>${linhas.map(([c, nome]) => `<tr><th>${nome}</th>${cols.map(col => celula(c, col)).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
 }
 
