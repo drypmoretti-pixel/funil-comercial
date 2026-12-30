@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+  // Quem chega pelo Tally antigo ("Monte seu CRM") passa pelo Formulário DI, senão o lead se perde (30/12/2026)
+  if (/^https:\/\/([a-z0-9-]+\.)*tally\.so(\/|$)/.test(document.referrer)) location.replace('/f/crm-com-ia/');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seu CRM com o Claude | Método Demanda Infinita®</title>
 <meta name="description" content="Assista ao vídeo e use esta página como mapa: como o Claude edita, o caderno de regras que ele aprende e os pedidos prontos pra copiar.">
@@ -482,13 +486,7 @@ Me entrega a lista do que corrigir, do mais grave pro menos grave, em português
     <tr><td>Banco sem segurança ou cadastro aberto</td><td>Prompt 11 e o checklist acima, antes de usar</td></tr>
   </table>
 
-  <div class="cta">
-    <img src="igor-miguel.png" alt="">
-    <div class="e">Método Demanda Infinita®</div>
-    <div class="t">Quer o funil inteiro rodando, do post no LinkedIn até a reunião no seu CRM?</div>
-    <div class="s">Em 30 minutos eu olho o seu caso e te mostro por onde começar.</div>
-    <a class="btn" href="https://cal.com/igor-miguel/demanda-infinita?overlayCalendar=true" target="_blank" rel="noopener">Falar comigo →</a>
-  </div>
+  <div id="di-proximo"></div><script src="/f/proximo-passo.js"></script>
 
   <footer>Ferramentas de terceiros (Claude, Supabase, GitHub, Tally, Cal.com) mudam com frequência. Nomes de botões e atalhos refletem o uso em outubro de 2026.<br>Os prints são do meu CRM com dados fictícios. Os prompts foram reescritos a partir das conversas em que ele foi construído, sem os dados da empresa.<br>Demanda Infinita®</footer>
 </section>

@@ -181,5 +181,12 @@
   "subtitulo": "Responda em 1 minuto e libere o material.",
   "isca": "jarvis-passo-a-passo",
   "material": "https://demandainfinita.com/jarvis-passo-a-passo/"
+ },
+ "crm-com-ia": {
+  "titulo": "Monte seu CRM com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "monte-seu-crm",
+  "form_id": "1WArrb",
+  "material": "https://demandainfinita.com/crm-com-ia/"
  }
 }
