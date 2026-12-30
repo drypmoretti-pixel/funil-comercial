@@ -2199,6 +2199,15 @@ form.form-grid.form-collapse:not(.open) { display: none; }
 .fx-acoes button { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); font: inherit; font-size: .76rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
 .fx-acoes button:hover { border-color: var(--accent); }
 @media (max-width: 620px) { .fx-linha { flex-wrap: wrap; } .fx-quem { flex: 1 1 60%; } .fx-acoes { width: 100%; } }
+.rv-badge { position: absolute; top: 3px; right: 5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #d03b3b; color: #fff; font-size: .64rem; font-weight: 800; line-height: 17px; text-align: center; }
+.rv-badge[hidden] { display: none; }
+.rv-tag { display: inline-block; font-size: .68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; background: var(--accent-wash); color: var(--accent-deep); }
+.rv-prox { font-size: .72rem; color: var(--text-secondary); white-space: nowrap; }
+.rv-prox input { display: block; width: 138px; margin-top: 3px; font: inherit; font-size: .78rem; padding: 5px 7px; border-radius: 8px; border: 1px solid var(--border); background: var(--field-bg); color: var(--text-primary); }
+.rv-linha .fx-acoes button.rv-zap { background: #0a7a0a; border-color: #0a7a0a; color: #fff; }
+#rv-kpis .tl-kpi { min-width: 0; }
+@media (max-width: 620px) { #rv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } #rv-kpis .val { font-size: 1.6rem; } #rv-kpis .tl-kpi { min-height: 112px; } }
+@media (max-width: 1100px) { .rv-linha { flex-wrap: wrap; } .rv-linha .fx-quem { flex: 1 1 60%; } .rv-linha .fx-acoes { flex-wrap: wrap; } }
 .and-resumo { margin: 10px 0 0; font-size: .82rem; color: var(--text-secondary); }
 .and-resumo b { color: var(--text-primary); }
 
@@ -2921,6 +2930,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
       <div class="logo-sidebar"><div class="logo logo-topo" style="filter:brightness(0) invert(1);"></div></div>
       <nav>
         <button data-tab="dashboard" class="active" title="Dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="19" y1="20" x2="19" y2="14"/></svg></button>
+        <button data-tab="recuperar" title="Recuperar vendas" style="position:relative;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span class="rv-badge" id="rv-badge" hidden></span></button>
         <button data-tab="crm" title="CRM"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="12" x2="21" y2="12"/></svg></button>
         <button data-tab="calendario" title="Calendário"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
         <button data-tab="formulario" title="Formulário"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></button>
@@ -3023,6 +3033,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
         <div class="section-title">
           <h2>Negócios em andamento</h2>
           <div style="display:flex; gap:8px;">
+            <button class="add-toggle" id="and-recuperar" onclick="irParaAba('recuperar')" hidden></button>
             <button class="add-toggle" onclick="abrirModalImport()">Importar CSV em massa</button>
             <button class="add-toggle" onclick="toggleForm('form-negocio')">+ Novo negócio</button>
           </div>
@@ -3056,6 +3067,21 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
         <div class="estagios-grid" id="lista-fechados" style="margin-top:10px;"></div>
       </section>
 
+    </div>
+
+    <div class="tab-panel" id="tab-recuperar">
+      <div class="tl-cab">
+        <div>
+          <h2>Recuperar vendas</h2>
+          <p class="muted">Reuniões sem desfecho há mais de 15 dias. Sai daqui quando vira venda, perdida ou nova reunião.</p>
+        </div>
+      </div>
+      <div class="lanc tl-painel"><div class="tl-kpis" id="rv-kpis"></div></div>
+      <section class="card">
+        <div class="mes-pills" id="rv-tipos" role="group" aria-label="Situação" style="margin-top:0;"></div>
+        <div class="mes-pills" id="rv-donos" role="group" aria-label="Responsável"></div>
+        <div id="rv-lista" style="margin-top:10px;"></div>
+      </section>
     </div>
 
     <div class="tab-panel" id="tab-crm">
@@ -3137,26 +3163,11 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
       <div class="tl-cab">
         <div>
           <h2>Geração de demanda</h2>
-          <p class="muted">Leads que chegaram pelos formulários do Tally: iscas, eventos e Lead Magnet.</p>
+          <p class="muted">Leads que chegaram pelos formulários: iscas, eventos e Lead Magnet.</p>
         </div>
-        <button class="add-toggle" onclick="toggleForm('tally-config')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Formulários<span class="tl-cfg-n" id="tally-cfg-n"></span></button>
-      </div>
+              </div>
 
-      <section class="card form-collapse tl-config" id="tally-config">
-        <h3>Quais formulários contam como geração de demanda?</h3>
-        <p class="muted">Marcar ou desmarcar já atualiza o painel sozinho. Formulário novo no Tally entra marcado.</p>
-        <div id="tally-forms-wrap">
-          <div class="tl-cfg-barra">
-            <input type="text" id="tally-filtro" placeholder="Filtrar por nome..." oninput="renderListaFormularios()">
-            <button class="add-toggle" onclick="selecionarTodosFormularios(true)">Marcar todos</button>
-            <button class="add-toggle" onclick="selecionarTodosFormularios(false)">Desmarcar todos</button>
-          </div>
-          <div class="form-lista" id="tally-forms-lista"></div>
-        </div>
-      </section>
-
-      <div id="tally-vazio" class="empty">Carregando formulários do Tally...</div>
-      <div id="tally-aviso-parcial" style="display:none; margin-top:12px; padding:10px 14px; border-radius:8px; border:1px solid var(--warning); background: color-mix(in srgb, var(--warning) 9%, var(--surface-1)); color: var(--warning); font-size:.85rem;"></div>
+      <div id="tally-vazio" class="empty">Carregando os leads...</div>
       <div id="tally-dashboard" style="display:none;">
         <div class="lanc tl-painel">
           <div class="fn-topo">
@@ -5339,6 +5350,7 @@ function renderTudo() {
   renderDesempenhoIndividual();
   renderFunil();
   renderAndamento();
+  renderRecuperar();
   renderFechados();
   renderCalendario();
   renderDicas();
@@ -5919,6 +5931,115 @@ function renderAndamento() {
       </div>
     `;
   }).join('');
+}
+
+// ---------- RECUPERAR VENDAS ----------
+// Um lugar só para reunião que aconteceu (ou furou) e ficou sem desfecho. Uma linha por pessoa: quem tem
+// dois negócios abertos aparece pelo de maior proposta e, no empate, pelo mais recente.
+const RV_DIAS = 15, RV_VOLTA_DIAS = 3;
+const RV_TIPOS = [['', 'Todos'], ['proposta', 'Proposta enviada'], ['reuniao', 'Sem proposta'], ['furou', 'Não compareceu']];
+let rvTipo = '', rvDono = '', rvFones = new Map();
+const rvDataBase = n => n.data_realizacao || n.data_agendada || '';
+const rvDias = d => d ? Math.round((new Date(hojeStr() + 'T12:00:00') - new Date(d + 'T12:00:00')) / 864e5) : 0;
+const rvSomaDias = k => { const d = new Date(hojeStr() + 'T12:00:00'); d.setDate(d.getDate() + k); return dataLocalStr(d); };
+const rvTipoDe = n => Number(n.valor_proposta) > 0 || n.status === 'proposta' ? 'proposta' : n.status === 'realizada' ? 'reuniao' : 'furou';
+const rvVencido = n => !n.proximo_contato || n.proximo_contato <= hojeStr();
+function rvNegocios() {
+  const porPessoa = new Map();
+  negocios.filter(n => ORDEM_ANDAMENTO.includes(n.status) && rvDias(rvDataBase(n)) >= RV_DIAS).forEach(n => {
+    const k = n.card_id ? 'c' + n.card_id : 'n' + n.id, a = porPessoa.get(k);
+    const vence = !a || Number(n.valor_proposta || 0) > Number(a.valor_proposta || 0)
+      || (Number(n.valor_proposta || 0) === Number(a.valor_proposta || 0) && rvDataBase(n) > rvDataBase(a));
+    if (vence) porPessoa.set(k, n);
+  });
+  // quem já tem reunião nova marcada não precisa ser recuperado
+  const remarcou = new Set(negocios.filter(n => n.card_id && n.status === 'agendada' && n.data_agendada >= hojeStr()).map(n => n.card_id));
+  return [...porPessoa.values()].filter(n => !remarcou.has(n.card_id)).sort((a, b) => (rvVencido(b) - rvVencido(a))
+    || Number(b.valor_proposta || 0) - Number(a.valor_proposta || 0) || rvDataBase(b).localeCompare(rvDataBase(a)));
+}
+// Texto só puxa para a conversa: nada de oferta nem preço na mensagem.
+function rvMensagem(n) {
+  const p = String(n.cliente_nome || '').trim().split(/[\s\-\[(]+/)[0] || '';
+  const nome = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
+  const eu = currentPerfil ? currentPerfil.nome.split(' ')[0] : '', mes = MESES_RV[Number(rvDataBase(n).slice(5, 7)) - 1];
+  const oi = `Oi, ${nome}, tudo bem? Aqui é ${eu}, da Demanda Infinita.`;
+  const tipo = rvTipoDe(n);
+  if (tipo === 'proposta') return `${oi}\n\nA gente conversou em ${mes} e ficou em aberto. O que faltou pra você decidir?\n\nSe preferir, a gente resolve numa ligação de 10 minutos. Hoje ou amanhã?`;
+  if (tipo === 'furou') return `${oi}\n\nA gente tinha uma conversa marcada em ${mes} e acabou não acontecendo. Ainda faz sentido pra você?\n\nConsigo te atender hoje ou amanhã. Qual fica melhor?`;
+  return n.data_realizacao ? `${oi}\n\nA gente conversou em ${mes} e não deu sequência. Como estão as coisas por aí hoje?` : `${oi}\n\nEstou retomando o nosso contato. Como estão as coisas por aí hoje?`;
+}
+const MESES_RV = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+function rvFiltra(tipo, dono) { if (tipo !== null) rvTipo = tipo; if (dono !== null) rvDono = dono; renderRecuperar(); }
+function rvAvisos(lista) {
+  const n = lista.filter(rvVencido).length, badge = document.getElementById('rv-badge'), atalho = document.getElementById('and-recuperar');
+  badge.hidden = !n; badge.textContent = n;
+  atalho.hidden = !lista.length; atalho.textContent = `Recuperar vendas (${lista.length})`;
+}
+function renderRecuperar() {
+  const todos = rvNegocios();
+  rvAvisos(todos);
+  if (!document.getElementById('tab-recuperar').classList.contains('active')) return;
+  rvCarregarFones(todos);
+  const comValor = todos.filter(n => Number(n.valor_proposta) > 0), semana = rvSomaDias(-7);
+  const kpi = (rot, val, sub, c = '') => `<div class="tl-kpi ${c}"><span class="rot">${rot}</span><b class="val">${val}</b><span class="sub">${sub}</span></div>`;
+  document.getElementById('rv-kpis').innerHTML =
+    kpi('Valor na mesa', fnBRL(comValor.reduce((s, n) => s + Number(n.valor_proposta), 0)), `${comValor.length} com proposta`, 'destaque')
+    + kpi('Para recuperar', todos.length, 'pessoas')
+    + kpi('Chamar hoje', todos.filter(rvVencido).length, 'sem contato registrado ou retorno vencido')
+    + kpi('Já chamados', todos.filter(n => n.ultimo_contato && n.ultimo_contato >= semana).length, 'nos últimos 7 dias');
+  const donoDe = n => n.vendedor_id || 'sem';
+  const donos = [...new Set(todos.map(donoDe))].sort((a, b) => (a === 'sem') - (b === 'sem') || String(nomePerfil(a)).localeCompare(String(nomePerfil(b))));
+  if (rvDono && !donos.includes(rvDono)) rvDono = '';
+  const doDono = todos.filter(n => !rvDono || donoDe(n) === rvDono), doTipo = todos.filter(n => !rvTipo || rvTipoDe(n) === rvTipo);
+  const pill = (on, acao, rot, n) => `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}" onclick="${acao}">${relEsc(rot)}<b>${n}</b></button>`;
+  document.getElementById('rv-tipos').innerHTML = RV_TIPOS.map(([k, rot]) =>
+    pill(k === rvTipo, `rvFiltra('${k}', null)`, rot, doDono.filter(n => !k || rvTipoDe(n) === k).length)).join('');
+  document.getElementById('rv-donos').innerHTML = pill(!rvDono, "rvFiltra(null, '')", 'Todo o time', doTipo.length)
+    + donos.map(d => pill(d === rvDono, `rvFiltra(null, '${d}')`, d === 'sem' ? 'Sem responsável' : nomePerfil(d) || 'Outro', doTipo.filter(n => donoDe(n) === d).length)).join('');
+  const vis = doDono.filter(n => !rvTipo || rvTipoDe(n) === rvTipo), rotTipo = Object.fromEntries(RV_TIPOS);
+  document.getElementById('rv-lista').innerHTML = vis.map(n => {
+    const comprou = n.card_id && negocios.some(x => x.card_id === n.card_id && x.status === 'venda');
+    const semData = n.status === 'realizada' && !n.data_realizacao;
+    const sub = [`parado há ${rvDias(rvDataBase(n))} dias`, `reunião ${fmtDataCurta(rvDataBase(n))}${semData ? ' (sem data de realização)' : ''}`,
+      nomePerfil(n.vendedor_id) || 'sem responsável', n.ultimo_contato ? `último contato ${fmtDataCurta(n.ultimo_contato)}` : 'sem contato registrado'];
+    return `<div class="fx-linha rv-linha">
+      <div class="fx-quem"><b>${relEsc(n.cliente_nome)}<span class="rv-tag">${rotTipo[rvTipoDe(n)]}</span>${comprou ? '<span class="rv-tag">já é cliente</span>' : ''}</b><small>${sub.map(relEsc).join(' · ')}</small></div>
+      ${Number(n.valor_proposta) > 0 ? `<div class="fx-valor">${fnBRL(Number(n.valor_proposta))}</div>` : ''}
+      <label class="rv-prox">Próximo contato<input type="date" value="${n.proximo_contato || ''}" onchange="rvProximo(${n.id}, this.value)"></label>
+      <div class="fx-acoes">
+        ${rvFones.get(n.card_id) ? `<button type="button" class="rv-zap" onclick="rvWhats(${n.id})">WhatsApp</button>` : ''}
+        <button type="button" onclick="rvChamei(${n.id})">Já chamei</button>
+        <button type="button" onclick="abrirEdicao(${n.id})">Abrir negócio</button>
+        ${n.card_id ? `<button type="button" onclick="abrirLeadDoNegocio(${n.card_id})">Ver lead</button>` : ''}
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty">Nenhuma venda parada aqui.</div>';
+}
+async function rvCarregarFones(lista) {
+  const ids = lista.map(n => n.card_id).filter(id => id && !rvFones.has(id));
+  if (!ids.length) return;
+  const { data, error } = await sb.from('com_cards').select('id, pessoa_telefone').in('id', ids);
+  if (error) return;
+  ids.forEach(id => rvFones.set(id, null));
+  (data || []).forEach(c => rvFones.set(c.id, normalizarTelefoneWhats(c.pessoa_telefone)));
+  renderRecuperar();
+}
+function rvWhats(id) {   // abre o WhatsApp de quem clicou, com o texto pronto: nada é enviado sozinho
+  const n = negocios.find(x => x.id === id);
+  window.open(`https://wa.me/${rvFones.get(n.card_id)}?text=${encodeURIComponent(rvMensagem(n))}`, '_blank', 'noopener');
+}
+async function rvSalvar(id, patch) {
+  const { error } = await sb.from('com_negocios').update(patch).eq('id', id);
+  if (error) { alert('Não consegui salvar: ' + error.message); return false; }
+  Object.assign(negocios.find(x => x.id === id) || {}, patch);
+  renderRecuperar();
+  return true;
+}
+function rvProximo(id, data) { return rvSalvar(id, { proximo_contato: data || null }); }
+async function rvChamei(id) {
+  const volta = rvSomaDias(RV_VOLTA_DIAS), n = negocios.find(x => x.id === id);
+  if (await rvSalvar(id, { ultimo_contato: hojeStr(), proximo_contato: volta }) && n.card_id)
+    await crmLogAtividade(n.card_id, 'nota', `Recuperação: contato feito. Próximo contato em ${fmtDataCurta(volta)}.`);
 }
 
 function renderFechados() {
@@ -8269,7 +8390,7 @@ const NOTIF_ORDEM_TIPOS = ['plano30', 'integracao', 'relatorio', 'atividade', 'w
 async function carregarNotificacoes() {
   const notifs = [];
 
-  // Integração quebrada (ex: chave do Tally revogada). Quem escreve essa tabela é o workflow
+  // Integração quebrada. Quem escreve essa tabela é o workflow
   // "Saúde do Sistema + Fechamento Mensal" no n8n, uma vez por dia — o painel só lê.
   // A chave leva o falhou_desde, então uma quebra nova depois de resolvida notifica de novo.
   try {
@@ -8280,9 +8401,7 @@ async function carregarNotificacoes() {
         chave: `integracao-${i.chave}-${(i.falhou_desde || '').slice(0, 10)}`,
         tipo: 'integracao', pessoaId: null, createdAt: i.falhou_desde || i.checado_em,
         titulo: `${i.nome} parou de responder`,
-        descricao: (i.chave === 'tally_api'
-          ? 'O lead do Tally não está entrando no CRM. O aviso no Discord continua chegando, então parece normal. '
-          : '') + (i.detalhe || ''),
+        descricao: i.detalhe || '',
       });
     });
   } catch (e) { /* tabela ausente não pode derrubar o sino */ }
@@ -8604,32 +8723,9 @@ function renderRelatorio(r, ehHoje) {
   if (falta > 0) setTimeout(() => { if (currentPerfil) carregarNotificacoes(); }, falta);
 })();
 
-// ---------- GERAÇÃO DE DEMANDA (TALLY) ----------
-// as chamadas passam pelo proxy no n8n — a chave real do Tally nunca fica no código público
+// ---------- GERAÇÃO DE DEMANDA ----------
+// O Tally saiu de uso em 30/12/2026: os leads entram pelo Formulário DI (/f/) e ficam em com_tally_processados.
 const N8N_PROXY_URL = 'https://okolawlvmfyxzvnnpvtv.supabase.co/functions/v1'; // ex-n8n (StayCloud saiu do ar 2026-09-24) — agora Supabase Edge Functions
-async function chamarTally(path, tentativas = 3) {
-  for (let i = 1; i <= tentativas; i++) {
-    let resp;
-    try {
-      resp = await fetch(`${N8N_PROXY_URL}/tally-proxy`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path }),
-      });
-    } catch (e) {
-      // falha de rede (não chegou a ter resposta) — tenta de novo antes de desistir
-      if (i === tentativas) throw e;
-      await new Promise(r => setTimeout(r, 1500 * i));
-      continue;
-    }
-    // 5xx do proxy costuma ser soluço transitório entre o n8n e a api.tally.so, não erro
-    // real (a chave inválida e o rate limit do Tally voltam como 401/429, não 5xx) — vale
-    // tentar de novo em vez de abortar a carga inteira de leads por causa de 1 chamada
-    if (resp.status >= 500 && i < tentativas) {
-      await new Promise(r => setTimeout(r, 1500 * i));
-      continue;
-    }
-    return resp;
-  }
-}
 async function chamarEvolution(method, path, payload) {
   if (path.endsWith('/oficial-teste')) return chamarOficial(path, payload || {});
   // o proxy exige o login do painel
@@ -8654,143 +8750,26 @@ async function chamarOficial(path, payload) {
   return ok({ error: 'Na API oficial, por enquanto, o painel envia só texto.' });
 }
 
-let tallyFormsAll = [];
-let tallySelecionados = [];
-// Guardamos quem foi DESMARCADO, não quem foi marcado: assim formulário novo no
-// Tally já entra sozinho. Guardar a lista de marcados fazia o contrário — um
-// formulário criado depois ficava fora pra sempre, e o lead dele nunca chegava no CRM.
-let tallyExcluidos = JSON.parse(localStorage.getItem('tally_formularios_excluidos') || 'null');
 let tallySubmissions = [];
-let tallyCarregando = false;
-
 async function initTally() {
-  await carregarListaFormularios();
-}
-
-async function carregarListaFormularios() {
+  const vazio = document.getElementById('tally-vazio');
   try {
-    const resp = await chamarTally('/forms?limit=200');
-    if (!resp.ok) throw new Error(resp.status === 401 ? 'chave inválida' : `erro ${resp.status}`);
-    const data = await resp.json();
-    tallyFormsAll = (data.items || []).map(f => ({ id: f.id, nome: f.name || '(sem nome — rascunho)', submissoes: f.numberOfSubmissions }));
-    document.getElementById('tally-forms-wrap').style.display = 'block';
-    if (tallyExcluidos === null) {
-      // primeira carga com a regra nova: converte a lista antiga de marcados em
-      // lista de desmarcados, preservando o que a pessoa já tinha escolhido
-      const antiga = JSON.parse(localStorage.getItem('tally_formularios_selecionados') || '[]');
-      tallyExcluidos = antiga.length ? tallyFormsAll.filter(f => !antiga.includes(f.id)).map(f => f.id) : [];
-      localStorage.setItem('tally_formularios_excluidos', JSON.stringify(tallyExcluidos));
-    }
-    tallySelecionados = tallyFormsAll.filter(f => !tallyExcluidos.includes(f.id)).map(f => f.id);
-    renderListaFormularios();
-    await carregarSubmissionsSelecionadas();
+    const ignorados = await formsIgnorados();
+    const linhas = await buscarPaginado('com_tally_processados', q => semIgnorados(q.select(LEAD_CAMPOS), ignorados)
+      .order('submitted_at').order('submission_id'));
+    tallySubmissions = linhas.map(leadDoBanco);
+    vazio.style.display = tallySubmissions.length ? 'none' : 'block';
+    vazio.textContent = 'Nenhum lead ainda.';
+    document.getElementById('tally-dashboard').style.display = tallySubmissions.length ? 'block' : 'none';
+    renderFormularioDashboard();
   } catch (e) {
-    if (await usarLeadsDoBanco(e.message).catch(() => false)) return;
-    document.getElementById('tally-vazio').textContent = 'Erro ao conectar no Tally: ' + e.message;
-    document.getElementById('tally-vazio').style.display = 'block';
+    vazio.textContent = 'Não consegui carregar os leads: ' + e.message;
+    vazio.style.display = tallySubmissions.length ? 'none' : 'block';
   }
 }
 
-function renderListaFormularios() {
-  const nCfg = document.getElementById('tally-cfg-n');
-  if (nCfg) nCfg.textContent = tallyFormsAll.length ? `${tallySelecionados.length}/${tallyFormsAll.length}` : '';
-  const filtro = (document.getElementById('tally-filtro').value || '').toLowerCase();
-  const lista = tallyFormsAll.filter(f => f.nome.toLowerCase().includes(filtro));
-  document.getElementById('tally-forms-lista').innerHTML = lista.map(f => `
-    <label>
-      <input type="checkbox" value="${f.id}" ${tallySelecionados.includes(f.id) ? 'checked' : ''} onchange="salvarSelecaoFormularios()">
-      ${f.nome}
-      <span class="sub">${f.submissoes} envio(s)</span>
-    </label>
-  `).join('') || '<div class="empty">Nenhum formulário com esse nome.</div>';
-}
-
-function selecionarTodosFormularios(marcar) {
-  document.querySelectorAll('#tally-forms-lista input[type=checkbox]').forEach(el => { el.checked = marcar; });
-  salvarSelecaoFormularios();
-}
-
-async function salvarSelecaoFormularios() {
-  // só os checkboxes renderizados contam — com busca ativa, a lista mostra um
-  // subconjunto, e quem está fora do filtro tem que manter o estado que já tinha
-  const excluidos = new Set(tallyExcluidos);
-  document.querySelectorAll('#tally-forms-lista input[type=checkbox]').forEach(el => {
-    if (el.checked) excluidos.delete(el.value); else excluidos.add(el.value);
-  });
-  tallyExcluidos = [...excluidos];
-  localStorage.setItem('tally_formularios_excluidos', JSON.stringify(tallyExcluidos));
-  tallySelecionados = tallyFormsAll.filter(f => !excluidos.has(f.id)).map(f => f.id);
-  await carregarSubmissionsSelecionadas();
-}
-
-function extrairContato(submissao, perguntas) {
-  const perguntaNome = perguntas.find(p => p.type === 'INPUT_TEXT');
-  const perguntaEmail = perguntas.find(p => p.type === 'INPUT_EMAIL');
-  const respostaPor = (perguntaId) => {
-    if (!perguntaId) return '';
-    const r = submissao.responses.find(r => r.questionId === perguntaId);
-    return r ? (Array.isArray(r.answer) ? r.answer.join(', ') : r.answer) : '';
-  };
-  return {
-    nome: respostaPor(perguntaNome && perguntaNome.id) || '—',
-    email: respostaPor(perguntaEmail && perguntaEmail.id) || '—',
-  };
-}
-
-// ---------- IMPORTAÇÃO AUTOMÁTICA: TALLY -> CRM ----------
-// O n8n manda o lead pro Pipedrive e pro Discord na hora. Este bloco é o que
-// faz o lead virar card no CRM daqui, sem depender de webhook: a cada carga da
-// aba Formulário, toda submissão nova vira card. Se o webhook cair de novo
-// (foi o que aconteceu de 07 a 16/08/2026), o CRM se recupera sozinho.
-const TALLY_CORTE = '2026-08-07T09:19:53Z';   // último lead que entrou pelo fluxo antigo
 const CRM_FUNIL_LEADS = 5;                     // [SDR] - Lead Magnet - Linkedin
-const CRM_ESTAGIO_MQL = 13, CRM_ESTAGIO_NOVO = 12;
-const CARGOS_MQL = ['ceo', 'fundador', 'diretor', 'gerente', 'head'];
-const MAX_IMPORT_POR_CARGA = 25;               // não estoura o banco numa carga só
-
-// O mapa formulário -> tag que vale é o do banco (com_iscas_map), o mesmo da importação em tempo
-// real. Esta lista fica só de reserva pra quando o banco não responder: antes eram dois mapas que
-// não se falavam, e isca nova que não estava em nenhum entrava "sem-isca", sem tag (10/2026).
-const TALLY_ORIGEM = {
-  '1AKGB1': { isca: 'resgate-ia-imob', tag: 81 },
-  '1Alljb': { isca: 'comunidade', tag: 122 },
-  '1AvayW': { isca: 'prospeccao-ativa', tag: 87 },
-  '2EV6Mg': { isca: 'claude-cowork-design', tag: 108 },
-  '2EeKRe': { isca: 'material-exclusivo', tag: 124 },
-  '689ojo': { isca: 'claudecode', tag: 99 },
-  '7RvWRL': { isca: 'proposta-automatica-claude', tag: 86 },
-  'A76qzB': { isca: 'evento', tag: 105 },
-  'Bz5ko4': { isca: 'framework', tag: 119 },
-  'BzVoO5': { isca: '6-skills-claude', tag: 113 },
-  'GxoJa2': { isca: 'evollure', tag: 120 },
-  'LZbPBv': { isca: 'claude-code-meta-ads', tag: 115 },
-  'LZggkO': { isca: 'claude-follow-up', tag: 114 },
-  'MejPJ0': { isca: 'claude-higgsfield', tag: 125 },
-  '5BPp2N': { isca: 'claude-word', tag: 126 },
-  'yP5dog': { isca: 'claude-preparo-reuniao', tag: 127 },
-  '2E6xKL': { isca: 'claude-asaas', tag: 128 },
-  'Gx0pgz': { isca: 'claude-manychat', tag: 84 },
-  'GxY2lO': { isca: 'claude-vscode', tag: 93 },
-  'GxYyeL': { isca: 'claude-trafego-pago', tag: 79 },
-  'J9xjvJ': { isca: 'exercito-skill', tag: 88 },
-  'KYG48g': { isca: 'claude-mcp', tag: 80 },
-  'LZG5vz': { isca: 'claude-n8n', tag: 121 },
-  'ODrEvp': { isca: 'claude-cowork-sdr', tag: 118 },
-  'QKz7A8': { isca: 'claude-cowork', tag: 99 },
-  'VLazYJ': { isca: 'cerebro-conselheiro', tag: 117 },
-  'WONqNj': { isca: '17-nodes', tag: 123 },
-  'WOpEWk': { isca: 'evollure', tag: 120 },
-  'Xxvroe': { isca: 'guialinkedin', tag: 107 },
-  'ZjdjRa': { isca: 'gemini-claude', tag: 82 },
-  'aQGXBX': { isca: 'claude-n8n-crm', tag: 85 },
-  'dWvL8r': { isca: 'skill-videoaula', tag: 101 },
-  'jaG0L1': { isca: 'agente-de-vendas', tag: 78 },
-  'lb1Px5': { isca: 'secretaria', tag: 106 },
-  'obpX4b': { isca: 'ganhardinheiro', tag: 91 },
-  'pbvyeq': { isca: 'claude-gmail', tag: 100 },
-  'yP6QPd': { isca: 'claude-mcp', tag: 80 },
-  'yPyexp': { isca: 'claude-skills', tag: 83 },
-};
+const CRM_ESTAGIO_NOVO = 12;
 
 // com_iscas_map também diz quais formulários ficam FORA do CRM (ignorar = true, ex.: vaga de
 // emprego): não viram card e não contam como lead. Carregado uma vez por sessão.
@@ -8810,84 +8789,6 @@ async function formsIgnorados() {
   return new Set([...mapa.values()].filter(m => m.ignorar).map(m => m.form_id));
 }
 
-// formulário que ninguém mapeou: o banco cria uma tag com o nome dele e passa a mapear sozinho
-async function origemDoFormulario(s, mapa) {
-  const m = mapa.get(s.formId);
-  if (m) return { isca: m.isca, tag: m.ativo && !m.ignorar ? m.tag_id : null };
-  const { data, error } = await sb.rpc('tag_da_isca', { p_form_id: s.formId, p_form_nome: s.formNome });
-  if (!error && data) {
-    const isca = semAcento(s.formNome || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    mapa.set(s.formId, { form_id: s.formId, isca, tag_id: data, ativo: true, ignorar: false });
-    return { isca, tag: data };
-  }
-  return TALLY_ORIGEM[s.formId] || { isca: 'sem-isca', tag: null };
-}
-
-function extrairLead(submissao, perguntas) {
-  const valor = (pergunta) => {
-    if (!pergunta) return '';
-    const r = submissao.responses.find(r => r.questionId === pergunta.id);
-    if (!r || r.answer === null || r.answer === undefined) return '';
-    return Array.isArray(r.answer) ? r.answer.join(', ') : String(r.answer);
-  };
-  const porTipo = (tipo) => perguntas.find(p => p.type === tipo);
-  const porTitulo = (...chaves) => perguntas.find(p => {
-    const t = (p.title || '').toLowerCase();
-    return chaves.some(k => t.includes(k));
-  });
-  // as duas perguntas de múltipla escolha (canal e dor) nem sempre têm título:
-  // quando a pergunta foi montada com bloco Heading, o Tally manda title vazio
-  const mcs = perguntas.filter(p => p.type === 'MULTIPLE_CHOICE');
-  const perguntaCanal = mcs.find(p => /chega|canal/.test((p.title || '').toLowerCase()));
-  const perguntaDor = mcs.find(p => p !== perguntaCanal);
-  return {
-    nome: valor(porTipo('INPUT_TEXT')),
-    email: valor(porTipo('INPUT_EMAIL')),
-    telefone: valor(porTipo('INPUT_PHONE_NUMBER')),
-    cargo: valor(porTitulo('cargo')) || valor(porTipo('CHECKBOXES')),
-    canal: valor(perguntaCanal),
-    dor: valor(perguntaDor),
-  };
-}
-
-// O "Leads" do comparativo saía só da memória da aba Formulário, que leva ~40s pra carregar —
-// nesse meio tempo o painel mostrava 0 lead com o MQL já preenchido, o que é impossível (todo MQL
-// é lead). Agora toda submissão do mês corrente fica registrada no banco, inclusive a que não vira
-// card (anterior ao corte ou sem e-mail), então a contagem existe mesmo sem a aba ter carregado.
-async function registrarLeadsDoMesParaContagem(brutas, jaVistas) {
-  const inicioMes = `${fmtMesRef(new Date())}-01T00:00:00Z`;
-  const novas = brutas.filter(s =>
-    s.submittedAt >= inicioMes && !jaVistas.has(s.submissionId) &&
-    !(s.submittedAt > TALLY_CORTE && s.emailReal));   // essas viram card e são registradas lá
-  if (!novas.length) return;
-  const linhas = novas.map(s => ({
-    submission_id: s.submissionId, form_id: s.formId, form_nome: s.formNome,
-    motivo: 'contagem', submitted_at: s.submittedAt,
-  }));
-  for (let i = 0; i < linhas.length; i += 200) {
-    const { error } = await sb.from('com_tally_processados')
-      .upsert(linhas.slice(i, i + 200), { onConflict: 'submission_id', ignoreDuplicates: true });
-    if (error) { console.warn('não consegui registrar leads pra contagem', error); return; }
-  }
-}
-
-async function carregarLeadsFormDI() {
-  try {
-    const desde = new Date(Date.now() - 400 * 864e5).toISOString();
-    const linhas = await buscarPaginado('com_form_respostas', q => q
-      .select('submission_id, form_id, isca, created_at, respostas, com_cards(pessoa_nome, pessoa_email, pessoa_telefone)')
-      .gte('created_at', desde).order('created_at').order('submission_id'));
-    return linhas.map(l => {
-      const c = l.com_cards || {}, r = l.respostas || {};
-      return { formId: l.form_id || 'formulario-di', formNome: 'Formulário DI · ' + (l.isca || ''),
-        data: dataLocalStr(new Date(l.created_at)), nome: c.pessoa_nome || '', email: c.pessoa_email || '',
-        submissionId: l.submission_id, submittedAt: l.created_at, telefone: c.pessoa_telefone || '',
-        cargo: r.perfil?.texto || '', canal: r.canal?.texto || '', dor: r.jornada_compra?.texto || '',
-        nomeReal: c.pessoa_nome || '', emailReal: c.pessoa_email || '' };
-    });
-  } catch (e) { console.warn('Formulário DI fora da contagem nesta carga:', e); return []; }
-}
-
 // Lead do Formulário DI entra com form_id vazio, e "não está na lista" descarta vazio no banco:
 // sem o "is.null" ele sumia da contagem (12/2026: 35 na tela, 44 de verdade).
 function semIgnorados(q, ignorados) {
@@ -8905,23 +8806,6 @@ function leadDoBanco(l) {
     nome: c.pessoa_nome || c.pessoa_email || 'Sem nome', email: c.pessoa_email || '', telefone: c.pessoa_telefone || '',
     submissionId: l.submission_id, submittedAt: l.submitted_at, cardId: l.card_id || null, nomeReal: c.pessoa_nome || '', emailReal: c.pessoa_email || '' };
 }
-// Tally fora do ar: a aba e o funil seguem com os leads que já estão registrados no CRM.
-let leadsVieramDoBanco = false;
-async function usarLeadsDoBanco(motivo) {
-  const linhas = await buscarPaginado('com_tally_processados', q => semIgnorados(q.select(LEAD_CAMPOS), new Set())
-    .order('submitted_at').order('submission_id'));
-  if (!linhas.length) return false;
-  tallySubmissions = linhas.map(leadDoBanco);
-  leadsVieramDoBanco = true;
-  document.getElementById('tally-vazio').style.display = 'none';
-  document.getElementById('tally-dashboard').style.display = 'block';
-  const aviso = document.getElementById('tally-aviso-parcial');
-  aviso.textContent = `Tally sem conexão (${motivo}). Mostrando os leads registrados no CRM.`;
-  aviso.style.display = 'block';
-  renderFormularioDashboard();
-  return true;
-}
-
 async function contarLeadsDoMesNoBanco(mesRef) {
   const [ano, mes] = mesRef.split('-').map(Number);
   const fimMes = new Date(Date.UTC(ano, mes, 1)).toISOString();   // 1º dia do mês seguinte
@@ -8929,189 +8813,6 @@ async function contarLeadsDoMesNoBanco(mesRef) {
   const { count } = await q
     .gte('submitted_at', `${mesRef}-01T00:00:00Z`).lt('submitted_at', fimMes);
   return count || 0;
-}
-
-async function sincronizarLeadsTally(brutas) {
-  // paginado de propósito: essa tabela ganha uma linha por submissão e passa de 1000 em poucos
-  // meses — se viesse cortada, submissão já importada apareceria como nova e viraria card repetido
-  const registros = await buscarPaginado('com_tally_processados',
-    q => q.select('submission_id, card_id, motivo').order('submission_id'));
-  const jaVistas = new Map(registros.map(r => [r.submission_id, r]));
-
-  const mapaIscas = await carregarMapaIscas();
-  const ignorados = await formsIgnorados();
-  brutas = brutas.filter(s => !ignorados.has(s.formId));   // ex.: vaga de emprego não entra no CRM
-
-  await registrarLeadsDoMesParaContagem(brutas, jaVistas);
-
-  // nome/email aqui são os crus (extrairContato troca vazio por "—", que não serve pro banco)
-  const candidatas = brutas
-    .map(s => ({ ...s, nome: s.nomeReal, email: s.emailReal }))
-    .filter(s => s.submittedAt > TALLY_CORTE && s.email);
-  if (!candidatas.length) return 0;
-
-  const pendentes = candidatas.filter(s => {
-    const r = jaVistas.get(s.submissionId);
-    if (!r) return true;
-    // tentativa anterior morreu no meio (marcou a submissão mas não criou o card)
-    return r.motivo === 'importado' && !r.card_id;
-  }).slice(0, MAX_IMPORT_POR_CARGA);
-  if (!pendentes.length) return 0;
-
-  let criados = 0;
-  for (const s of pendentes) {
-    try {
-      const origem = await origemDoFormulario(s, mapaIscas);
-
-      if (!jaVistas.has(s.submissionId)) {
-        // marca ANTES de criar o card: submission_id é chave primária, então se
-        // duas pessoas estiverem com o painel aberto só uma passa daqui
-        const { error } = await sb.from('com_tally_processados').insert({
-          submission_id: s.submissionId, form_id: s.formId, form_nome: s.formNome,
-          motivo: 'importado', submitted_at: s.submittedAt,
-        });
-        if (error) continue;   // 23505 = outra aba já pegou esta submissão
-      }
-
-      // mesma pessoa baixando outro material não vira card novo: reaproveita o dela
-      const { data: existentes } = await sb.from('com_cards')
-        .select('id, observacao').eq('funil_id', CRM_FUNIL_LEADS)
-        .ilike('pessoa_email', s.email).limit(1);
-      const cardExistente = existentes && existentes[0] ? existentes[0] : null;
-      let cardId = cardExistente ? cardExistente.id : null;
-
-      // voltou por outra isca: ganha a tag nova (lá embaixo) e a origem passa a listar as duas —
-      // sem isso o card ficava dizendo só de onde veio na primeira vez
-      if (cardExistente) {
-        const obs = cardExistente.observacao || '';
-        if (!obs.includes(s.formNome)) {
-          const nova = /Origem: .*? \(isca:/.test(obs)
-            ? obs.replace(/Origem: (.*?) \(isca:/, (m, lista) => `Origem: ${lista} + ${s.formNome} (isca:`)
-            : `${obs ? obs + '\n' : ''}Também veio de: ${s.formNome}`;
-          await sb.from('com_cards').update({ observacao: nova }).eq('id', cardId);
-        }
-      }
-
-      if (!cardId) {
-        const ehMql = CARGOS_MQL.some(c => (s.cargo || '').toLowerCase().includes(c));
-        const campos = {};
-        if (s.cargo) campos.cargo = s.cargo;
-        if (s.canal) campos.canal_aquisicao_atual = s.canal;
-        if (s.dor) campos.dor = s.dor;
-        const { data: novo, error } = await sb.from('com_cards').insert({
-          funil_id: CRM_FUNIL_LEADS,
-          estagio_id: ehMql ? CRM_ESTAGIO_MQL : CRM_ESTAGIO_NOVO,
-          titulo: s.nome || s.email,
-          pessoa_nome: s.nome || null,
-          pessoa_email: s.email,
-          pessoa_telefone: s.telefone || null,
-          observacao: `Origem: ${s.formNome} (isca: ${origem.isca})`,
-          campos_valores: campos,
-          created_at: s.submittedAt,
-          // mql_em nunca é apagado depois: é o que faz o lead continuar contando
-          // no comparativo "funil atual x ideal" mesmo depois de avançar de etapa
-          mql_em: ehMql ? s.submittedAt : null,
-        }).select('id').single();
-        if (error) throw error;
-        cardId = novo.id;
-        criados++;
-      }
-
-      if (origem.tag) {
-        await sb.from('com_card_tags').upsert(
-          { card_id: cardId, tag_id: origem.tag }, { ignoreDuplicates: true });
-      }
-      await sb.from('com_tally_processados')
-        .update({ card_id: cardId }).eq('submission_id', s.submissionId);
-    } catch (e) {
-      console.warn('não consegui importar a submissão', s.submissionId, e);
-    }
-  }
-  return criados;
-}
-
-async function carregarSubmissionsSelecionadas() {
-  if (!tallySelecionados.length) {
-    document.getElementById('tally-vazio').textContent = 'Marque ao menos um formulário na configuração acima.';
-    document.getElementById('tally-vazio').style.display = 'block';
-    document.getElementById('tally-dashboard').style.display = 'none';
-    return;
-  }
-  if (tallyCarregando) return;
-  tallyCarregando = true;
-  document.getElementById('tally-vazio').textContent = 'Carregando envios do Tally...';
-  document.getElementById('tally-vazio').style.display = 'block';
-  document.getElementById('tally-dashboard').style.display = 'none';
-
-  try {
-    const todas = [];
-    const formsComErro = [];
-    let feitos = 0;
-    for (const formId of tallySelecionados) {
-      const formInfo = tallyFormsAll.find(f => f.id === formId);
-      feitos++;
-      document.getElementById('tally-vazio').textContent = `Carregando formulários do Tally... (${feitos}/${tallySelecionados.length})`;
-      let page = 1, hasMore = true, perguntas = [];
-      try {
-        while (hasMore) {
-          const resp = await chamarTally(`/forms/${formId}/submissions?limit=100&page=${page}`);
-          if (!resp.ok) {
-            throw new Error(`erro ${resp.status}${resp.status === 401 ? ' (chave inválida)' : ''}${resp.status === 429 ? ' (limite de requisições do Tally, espere um minuto)' : ''}`);
-          }
-          const data = await resp.json();
-          perguntas = data.questions || perguntas;
-          (data.submissions || []).forEach(s => {
-            const contato = extrairContato(s, perguntas);
-            const lead = extrairLead(s, perguntas);
-            todas.push({ formId, formNome: formInfo ? formInfo.nome : formId, data: dataLocalStr(new Date(s.submittedAt)), nome: contato.nome, email: contato.email,
-              submissionId: s.id, submittedAt: s.submittedAt, telefone: lead.telefone, cargo: lead.cargo, canal: lead.canal, dor: lead.dor,
-              nomeReal: lead.nome, emailReal: lead.email });
-          });
-          hasMore = !!data.hasMore;
-          page++;
-        }
-      } catch (e) {
-        // 1 formulário engasgando (mesmo depois do retry em chamarTally) não pode
-        // derrubar a carga dos outros ~50 — pula esse e segue a fila, avisa no final
-        console.warn(`formulário "${formInfo ? formInfo.nome : formId}" falhou:`, e);
-        formsComErro.push(formInfo ? formInfo.nome : formId);
-      }
-    }
-    // leads do Formulário DI (demandainfinita.com/f/) não passam pelo Tally: entram só na
-    // contagem/lista da aba. NÃO vão pro sincronizarLeadsTally (já viram card na hora, pelo form-lead)
-    tallySubmissions = todas.concat(await carregarLeadsFormDI());
-    leadsVieramDoBanco = false;
-
-    if (!todas.length && formsComErro.length) {
-      // nenhum formulário carregou — aí sim é falha de verdade (chave/proxy/Tally fora do ar)
-      throw new Error(`nenhum formulário carregou (ex.: "${formsComErro[0]}")`);
-    }
-
-    document.getElementById('tally-vazio').style.display = 'none';
-    document.getElementById('tally-dashboard').style.display = 'block';
-    renderFormularioDashboard();
-
-    const avisoEl = document.getElementById('tally-aviso-parcial');
-    if (formsComErro.length) {
-      avisoEl.textContent = `${formsComErro.length} formulário(s) não carregaram nesta rodada e ficaram de fora da métrica: ${formsComErro.join(', ')}. Recarregue a aba em alguns minutos pra tentar de novo.`;
-      avisoEl.style.display = 'block';
-    } else {
-      avisoEl.style.display = 'none';
-    }
-
-    // não trava a tela: o dashboard já apareceu, os cards entram logo atrás
-    sincronizarLeadsTally(todas)
-      .then(criados => { if (criados) carregarCardsDoFunil(); })
-      .catch(e => console.warn('sincronização de leads do Tally falhou:', e));
-  } catch (e) {
-    if (await usarLeadsDoBanco(e.message).catch(() => false)) return;
-    document.getElementById('tally-vazio').textContent = 'Erro ao buscar dados do Tally: ' + e.message;
-    document.getElementById('tally-vazio').style.display = 'block';
-    document.getElementById('tally-dashboard').style.display = 'none';
-    document.getElementById('tally-aviso-parcial').style.display = 'none';
-  } finally {
-    tallyCarregando = false;
-  }
 }
 
 let tallyMesAtual = primeiroDiaMes(new Date());
@@ -9126,7 +8827,7 @@ function iniciaisDe(nome) {
 }
 
 function renderFormularioDashboard() {
-  if (!tallySubmissions.length && !tallySelecionados.length) return;
+  if (!tallySubmissions.length) return;
   const mesRef = fmtMesRef(tallyMesAtual);
   const hoje = hojeStr();
   const leadsHoje = tallySubmissions.filter(s => s.data === hoje).length;
@@ -9154,10 +8855,8 @@ function renderFormularioDashboard() {
     <div class="tl-kpi destaque"><span class="rot">Leads no mês</span><b class="val">${leadsMes.length}</b>${delta}</div>
     <div class="tl-kpi"><span class="rot">Leads hoje</span><b class="val">${leadsHoje}</b><span class="sub">chegaram hoje</span></div>
     <div class="tl-kpi"><span class="rot">Média por dia</span><b class="val">${mediaDia.toFixed(1).replace('.', ',')}</b><span class="sub">em ${diasBase} dia(s)</span></div>
-    <div class="tl-kpi"><span class="rot">Total acumulado</span><b class="val">${tallySubmissions.length}</b><span class="sub">${leadsVieramDoBanco ? 'registrados no CRM' : `${tallySelecionados.length} formulário(s) ativo(s)`}</span></div>
+    <div class="tl-kpi"><span class="rot">Total acumulado</span><b class="val">${tallySubmissions.length}</b><span class="sub">registrados no CRM</span></div>
   `;
-  const nCfg = document.getElementById('tally-cfg-n');
-  if (nCfg) nCfg.textContent = tallyFormsAll.length ? `${tallySelecionados.length}/${tallyFormsAll.length}` : '';
 
   desenharLeadsPorDia(leadsMes, mesRef);
   renderRankFormularios(leadsMes);
@@ -12243,14 +11942,14 @@ function verificarReunioesPendentes() {
 // tabela, nada de avisar ninguém. Se quiser soltar sem versão nova (corrigiu um texto, por
 // exemplo), não mexa no número — aí ninguém é incomodado de novo.
 const NOVIDADES = {
-  versao: '2026-11-17',
-  titulo: 'Plano de 30 dias: um link só, e o plano passa pela sua aprovação',
+  versao: '2026-12-30',
+  titulo: 'Recuperar vendas: tudo que ficou parado num lugar só',
   passos: [
     {
-      emoji: '🚩',
-      titulo: 'Link fixo pro lead e aprovação antes de enviar',
-      texto: 'Na aba <b>Plano de 30 dias</b> agora existe <b>um link fixo</b> (o mesmo pra todo lead, com o seu nome no final). Mande pro lead: ele responde sobre o negócio e deixa e-mail ou WhatsApp. O Claude monta o plano (posicionamento, banner e 12 ideias de conteúdo) e ele aparece na lista como <b>“Para aprovar”</b>, com aviso no sino. Leia o PDF, confira os pontos “a confirmar”, clique em <b>Aprovar</b> e depois mande por <b>WhatsApp ou e-mail</b> (a mensagem já vem pronta) e marque como enviado. Nada vai pro lead sem você.',
-      aba: 'plano30', onde: 'Plano de 30 dias · bandeira na barra lateral',
+      emoji: '💰',
+      titulo: 'Vendas paradas agora têm uma lista única',
+      texto: 'A aba <b>Recuperar vendas</b> reúne toda reunião sem desfecho há mais de 15 dias. Clique em <b>WhatsApp</b> para abrir a conversa com o texto pronto, depois em <b>Já chamei</b>: o painel marca o retorno para daqui a 3 dias. Fechou ou perdeu? <b>Abrir negócio</b> e registre.',
+      aba: 'recuperar', onde: 'Recuperar vendas · seta com relógio na barra lateral',
     },
   ],
 };
@@ -15842,6 +15541,8 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
     ajustarIndicadores(btn.dataset.tab);
     if (btn.dataset.tab === 'whatsapp') document.getElementById('whats-badge').style.display = 'none';
     if (btn.dataset.tab === 'arquivos') carregarArquivos();
+    if (btn.dataset.tab === 'formulario') initTally();
+    if (btn.dataset.tab === 'recuperar') renderRecuperar();
     if (btn.dataset.tab === 'plano30') p30Iniciar();
     if (btn.dataset.tab === 'social') ssSupIniciar();
     if (btn.dataset.tab === 'analise') anSub(anSubAtual || anSubPadrao());
@@ -15858,7 +15559,7 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
 // valor, nome e responsável andam juntos nos dois sentidos (triggers em com_negocios/com_cards).
 // Quem editou de um lado só vê o resultado do outro se a tela for recarregada ao chegar nela.
 // A trava de 2,5s evita carga dupla quando o próprio painel troca de aba por código.
-const ABAS_DO_PAINEL_CENTRAL = ['dashboard', 'calendario', 'analise'];
+const ABAS_DO_PAINEL_CENTRAL = ['dashboard', 'recuperar', 'calendario', 'analise'];
 let ultimaCargaEspelhada = 0;
 function recarregarLadoEspelhado(aba) {
   if (Date.now() - ultimaCargaEspelhada < 2500) return;

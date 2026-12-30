@@ -203,6 +203,9 @@ async function concluir() {
 isca = { titulo:document.querySelector('meta[property="og:title"]')?.content || 'Material gratuito', subtitulo:'Preencha e libere o material na hora.' };
 montar();
 const carregandoIsca = fetch('/f/iscas.json', { cache:'no-store' }).then(r => r.json()).then(m => {
+  // DM antiga do Instagram (/ig/) com material que ainda não tem entrada no iscas.json
+  if (!m[slug] && params.get('de') === 'ig' && /^[a-z0-9-]{1,60}$/.test(slug))
+    m[slug] = { titulo:'Falta só um passo', subtitulo:'Preencha e o material abre na hora.', isca:'instagram-' + slug, material:location.origin + '/' + slug + '/' };
   if (!m[slug]) {
     document.getElementById('app').innerHTML = `<h1>Link incompleto</h1>
       <p class="sub">Esse endereço não aponta pra nenhum material. Volte no post e clique no link de novo.</p>`;
