@@ -498,7 +498,7 @@ svg.chart { display: block; }
 .fn-nota { display:inline-block; font-size:.7rem; font-weight:600; color:rgba(232,243,234,.55); padding:2px 0; }
 @media (prefers-reduced-motion: reduce) { .fn-cel:hover { transform:none; } }
 
-/* ---- Card de Faturamento em degraus: vermelho (30k) → azul diamante (50k) → amarelo cristal (80k) ---- */
+/* ---- Card de Faturamento em degraus: vermelho (meta) → azul diamante (supermeta) → amarelo cristal ---- */
 @property --fn-ang { syntax:'<angle>'; inherits:false; initial-value:0deg; }
 .fn-nivel { --c1:#ff3b30; --c2:#ffb3a8; --cg:255,59,48;
   border-color:rgba(var(--cg),.85);
@@ -2044,6 +2044,29 @@ header.topbar { align-items: center; gap: 10px 12px; padding-bottom: 14px; }
 header.topbar .month-nav { margin-left: 22px; }
 header.topbar .tour-abrir { margin-left: auto; }
 
+/* ---- quadro de metas ---- */
+.lanc.mt-painel { margin: 0 0 26px; padding: 18px 20px 14px; border-radius: 20px; }
+.mt-rola { position: relative; overflow-x: auto; }
+.mt-tab { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; color: #fff; }
+.mt-tab th { font-size: .74rem; font-weight: 800; color: #b6c9bb; text-align: center; padding: 6px 8px; white-space: nowrap; border: 0; background: none; text-transform: none; letter-spacing: 0; }
+.mt-tab thead th { color: #e8f3ea; font-size: .86rem; }
+.mt-tab th small { display: block; font-size: .68rem; font-weight: 600; color: #9db3a4; }
+.mt-tab tbody th { text-align: left; font-size: .84rem; padding-left: 4px; }
+.mt-tab td { text-align: center; padding: 9px 8px; border: 0; border-top: 1px solid rgba(255,255,255,.07); white-space: nowrap; min-width: 78px; }
+.mt-tab tbody th { border-top: 1px solid rgba(255,255,255,.07); }
+.mt-tab td b { font-size: 1.16rem; font-weight: 800; letter-spacing: -.02em; }
+.mt-tab td span { margin-left: 4px; font-size: .8rem; font-weight: 600; color: #9db3a4; }
+.mt-tab td i { display: block; height: 3px; margin: 5px auto 0; max-width: 74px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.mt-tab td u { display: block; height: 100%; background: #3fcb4a; }
+.mt-tab .mt-vazio b { color: #b6c9bb; font-weight: 700; }
+.mt-tab .mt-ok b { color: #7be58a; }
+.mt-tab .mt-falta b { color: #ffb3a8; } .mt-tab .mt-falta u { background: #ff8a7a; }
+.mt-tab .mt-agora, .mt-tab .mt-dia { background: rgba(63,203,74,.1); }
+.mt-tab .mt-total { background: rgba(255,255,255,.05); }
+.mt-tab .mt-ritmo b { color: #fde68a; }
+
+@media (max-width: 760px) { .mt-tab tr > th:first-child { position: sticky; left: 0; z-index: 1; background: #11261a; padding-right: 10px; } }
+
 /* ---- filtro de período do Dashboard ---- */
 .per-barra { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 16px; }
 .per-opcoes { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1); }
@@ -2939,6 +2962,8 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
 
     <div class="tab-panel active" id="tab-dashboard">
 
+      <section class="lanc mt-painel" id="metas"></section>
+
       <div id="ns-bloco" style="display:none;"></div>
 
       <section class="lanc fv-painel">
@@ -2946,7 +2971,6 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
           <span class="lanc-selo">Funil de reuniões</span>
           <span class="fn-mes" id="funil-mes"></span>
         </div>
-        <p class="fv-sub">Agendadas → realizadas → vendas, com a taxa de passagem entre cada etapa.</p>
         <div id="funil"></div>
       </section>
 
@@ -2960,7 +2984,6 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
           <h2>Atacar hoje</h2>
           <span class="muted" style="font-size:.74rem;">lead score 45+ · sem toque há 3 dias</span>
         </div>
-        <p class="muted">Os leads com maior nota que ninguém tocou nos últimos dias. Clique pra abrir o card no CRM.</p>
         <div id="fila-ataque" style="margin-top:6px;"><div class="empty">Carregando...</div></div>
       </section>
 
@@ -2972,7 +2995,6 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
             <button class="add-toggle" onclick="toggleForm('form-negocio')">+ Novo negócio</button>
           </div>
         </div>
-        <p class="muted">A SDR agenda e marca realizada. O vendedor lança proposta e fecha a venda. Independe do período selecionado acima.</p>
         <form class="form-grid form-collapse" id="form-negocio" onsubmit="return criarNegocio(event)">
           <div class="full">
             <label>Cliente</label>
@@ -2997,7 +3019,6 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
 
       <section class="card">
         <h2>Fechados · <span id="mes-label-2"></span></h2>
-        <p class="muted">Vendas e negócios perdidos com desfecho no período selecionado.</p>
         <div class="estagios-grid" id="lista-fechados" style="margin-top:10px;"></div>
       </section>
 
@@ -3178,7 +3199,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
       <div class="tl-cab">
         <div>
           <h2>Checklist de análise comercial</h2>
-          <p class="muted">Ações diárias do time que ajudam a bater a meta de R$30k. Lance os números do dia e acompanhe a consistência.</p>
+          <p class="muted">Ações diárias do time que ajudam a bater a meta do mês. Lance os números do dia e acompanhe a consistência.</p>
         </div>
         <select id="checklist-perfil-select" class="sel-pill" onchange="checklistMudaPerfil()"></select>
       </div>
@@ -3244,7 +3265,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
 
       <section class="card">
         <h2>Faturamento por mês</h2>
-        <p class="muted">Barras = faturado no mês. A linha marca a meta de R$30.000. O ✓ verde aparece no mês que passou dela.</p>
+        <p class="muted">Barras = faturado no mês. A linha marca a meta de cada mês. O ✓ verde aparece no mês que passou dela.</p>
         <div class="viz-cabecalho" id="viz-faturamento-cabecalho"></div>
         <div class="historico-bloco">
           <div class="viz-chart-wrap" id="viz-faturamento-wrap" style="flex:1; min-width:280px;">
@@ -3276,7 +3297,7 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
             <option value="closer">Plano do Closer</option>
           </select>
         </div>
-        <p class="muted">O que ainda dá pra fazer para bater os R$30.000 deste mês, com os números reais do seu funil. A conta anda de trás pra frente: quanto falta → quantas vendas → quantas reuniões → quantos agendamentos.</p>
+        <p class="muted">O que ainda dá pra fazer para bater a meta deste mês, com os números reais do seu funil. A conta anda de trás pra frente: quanto falta → quantas vendas → quantas reuniões → quantos agendamentos.</p>
         <div class="plano-resumo" id="plano-resumo"></div>
         <div id="plano-acoes"></div>
       </section>
@@ -4944,7 +4965,36 @@ const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
   if (m) document.getElementById('favicon').href = m[1];
 })();
 
-const META_FATURAMENTO = 30000;
+// ---------- METAS POR MÊS ----------
+// Ordem: leads, MQL, agendadas, realizadas, vendas, faturamento (R$). Fonte: Planejamento 2027 (30/12/2026).
+// O planejamento detalha até junho; julho a dezembro repetem junho até serem recalculados.
+// Mês fora da tabela (2026 e antes) usa META_PADRAO. Mudou a meta? É só trocar a linha do mês.
+const META_CHAVES = ['leads', 'mql', 'agendadas', 'realizadas', 'vendas', 'faturamento'];
+const META_PADRAO = [500, 300, 60, 50, 10, 30000];
+const METAS_MES = {
+  '2027-01': [341, 172, 30, 23, 10, 36000],
+  '2027-02': [410, 207, 36, 28, 11, 44000],
+  '2027-03': [557, 281, 49, 38, 15, 58000],
+  '2027-04': [727, 367, 64, 50, 19, 74000],
+  '2027-05': [840, 424, 74, 58, 22, 86000],
+  '2027-06': [989, 499, 87, 68, 25, 100000],
+};
+function metaDoMes(mesRef) {
+  const l = METAS_MES[mesRef] || (mesRef > '2027-06' ? METAS_MES['2027-06'] : META_PADRAO);
+  return Object.fromEntries(META_CHAVES.map((c, i) => [c, l[i]]));
+}
+// Dias sem expediente (feriados nacionais, Carnaval, Sexta-feira Santa e Corpus Christi)
+const FERIADOS = new Set(['2026-12-25', '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-26', '2027-04-21', '2027-05-01',
+  '2027-05-27', '2027-09-07', '2027-10-12', '2027-11-02', '2027-11-15', '2027-11-20', '2027-12-25']);
+function ehDiaUtil(iso) { const s = new Date(iso + 'T12:00:00Z').getUTCDay(); return s !== 0 && s !== 6 && !FERIADOS.has(iso); }
+function diasUteisEntre(ini, fim) {
+  let n = 0;
+  for (let d = new Date(ini + 'T12:00:00Z'); ; d.setUTCDate(d.getUTCDate() + 1)) {
+    const iso = d.toISOString().slice(0, 10);
+    if (iso > fim) return n;
+    if (ehDiaUtil(iso)) n++;
+  }
+}
 
 const STATUS_META = {
   agendada:  { label: 'Agendada',        icone: '📅', chip: 'var(--chip-1)' },
@@ -5092,7 +5142,7 @@ function periodoAtual() {
       : `${m0 / n + 1}º ${tipo} de ${ano}`;
   }
   const fatias = fatiasMensais(ini, fim);
-  // meta = meta mensal × meses. Em datas quebradas não há meta honesta: fica 0 e a barra some.
+  // meses inteiros no período. Em datas quebradas fica 0: não há meta honesta e a barra some.
   const meses = fatias.every(f => f.inteiro) ? fatias.length : 0;
   return { tipo, ini, fim, label, fatias, meses, chave: `${ini}_${fim}`, no: PER_NO[tipo], do: PER_DO[tipo] };
 }
@@ -5115,6 +5165,7 @@ function atualizarRotulosPeriodo() {
 function renderPeriodo() {
   atualizarRotulosPeriodo();
   renderTiles();
+  renderMetas();
   renderDesempenhoIndividual();
   renderFunil();
   renderFechados();
@@ -5222,6 +5273,7 @@ async function carregarTudo() {
 
 function renderTudo() {
   renderTiles();
+  renderMetas();
   renderDesempenhoIndividual();
   renderFunil();
   renderAndamento();
@@ -5293,14 +5345,13 @@ async function atualizarLeadsDoFunil(per) {
 
 // sem centavos: a faixa tem 7 células estreitas e "R$ 15.000,00" não cabe
 function fnBRL(v) { return 'R$\u00a0' + Math.round(Number(v) || 0).toLocaleString('pt-BR'); }
-// Degraus do faturamento do mês — mudam só a cor (e os efeitos) do card de Faturamento:
-//   abaixo de 30k  card normal, barra rumo à meta
-//   30k            VERMELHO · supermeta, o alvo da barra passa a ser 50k
-//   50k            AZUL DIAMANTE · alvo 80k
-//   80k            AMARELO CRISTAL
-const FAT_SUPERMETA = 50000, FAT_CRISTAL = 80000;
-function nivelFaturamento(v, meses = 1) {
-  const META = META_FATURAMENTO * meses, SUPER = FAT_SUPERMETA * meses, CRISTAL = FAT_CRISTAL * meses;
+// Degraus do faturamento, sempre em cima da meta do período — mudam só a cor (e os efeitos) do card:
+//   abaixo da meta   card normal, barra rumo à meta
+//   meta             VERMELHO · o alvo da barra passa a ser a supermeta (5/3 da meta: 30k → 50k)
+//   supermeta        AZUL DIAMANTE · alvo 8/3 da meta (30k → 80k)
+//   8/3 da meta      AMARELO CRISTAL
+function nivelFaturamento(v, META) {
+  const degrau = k => Math.round(META * k / 1000) * 1000, SUPER = degrau(5 / 3), CRISTAL = degrau(8 / 3);
   const falta = x => fnBRL(Math.max(0, x - v));
   if (v >= CRISTAL) return { chave: 'cristal', alvo: CRISTAL, chipTxt: 'Cristal conquistado',
     sub: `${fnBRL(v - CRISTAL)} acima de ${fnBRLCurto(CRISTAL)}` };
@@ -5322,7 +5373,8 @@ function fnBRLCurto(v) {
 function renderTiles() {
   const per = periodoAtual();
   const m = metricasDoPeriodo(per);
-  const metaDe = chave => (FUNIL_ETAPAS.find(e => e.chave === chave) || {}).meta * per.meses || 0;
+  const metas = metasDoPeriodo(per);
+  const metaDe = chave => metas ? metas[chave] : 0;
 
   // "na mesa" = valor da proposta preenchido na aba "Editar negócio" (com_negocios.valor_proposta),
   // sempre dali — nunca do CRM. Não trava no status exato "Proposta enviada": já conta assim que o
@@ -5337,29 +5389,29 @@ function renderTiles() {
   const mql = cache ? cache.mql : null;
   const numOuReticencias = v => (v === null || v === undefined) ? '…' : v;
 
-  const fat = per.meses ? nivelFaturamento(m.faturamentoTotal, per.meses)
-    : { chave: 'normal', alvo: 0, sub: 'faturado no período' };
+  const fat = metas ? nivelFaturamento(m.faturamentoTotal, metas.faturamento)
+    : { chave: 'normal', alvo: 0, sub: '' };
   const passos = [
-    { rot: 'Leads geral', val: numOuReticencias(leads), sub: `preencheram uma isca ${per.no}`,
+    { rot: 'Leads geral', val: numOuReticencias(leads), sub: '',
       atual: leads, meta: metaDe('leads'), metaTxt: String(metaDe('leads')),
       dica: `Quem preencheu algum formulário de isca ${per.no}, sem contar os formulários desmarcados em "Formulários".` },
-    { rot: 'Leads MQL', val: numOuReticencias(mql), sub: leads ? `${Math.round((mql || 0) / leads * 100)}% dos leads` : 'cargo de decisão',
+    { rot: 'Leads MQL', val: numOuReticencias(mql), sub: leads ? `${Math.round((mql || 0) / leads * 100)}% dos leads` : '',
       atual: mql, meta: metaDe('mql'), metaTxt: String(metaDe('mql')),
       dica: 'Leads que chegaram ao estágio MQL dentro do período (cargo de CEO, Fundador, Diretor, Gerente ou Head) e também quem marcou reunião direto no Cal.com. Conta no mês da primeira vez que virou MQL.' },
     { rot: `Reuniões ${per.do}`, val: `${m.realizadas.length}/${m.agendadas.length}`, sub: 'realizadas / agendadas',
       atual: m.agendadas.length, meta: metaDe('agendadas'), metaTxt: String(metaDe('agendadas')),
       dica: 'Realizadas / agendadas dentro do período. A meta e a barra medem as reuniões agendadas.' },
-    { rot: 'Negociação na mesa', val: negociosNaMesa.length, sub: fnBRL(valorNaMesa), nota: 'em aberto agora, qualquer data',
+    { rot: 'Negociação na mesa', val: negociosNaMesa.length, sub: fnBRL(valorNaMesa), nota: 'em aberto',
       dica: 'Negócios com valor de proposta preenchido que ainda não viraram venda nem perda.' },
     { rot: 'Vendas fechadas', val: m.vendas.length, sub: fnBRL(m.vendaTotal),
       atual: m.vendas.length, meta: metaDe('vendas'), metaTxt: String(metaDe('vendas')),
       dica: 'Vendas com data de venda dentro do período.' },
-    { rot: 'Ticket médio', val: fnBRL(m.ticketMedio), moeda: true, sub: `${m.vendas.length} venda(s) ${per.no}`, nota: 'valor médio por venda',
+    { rot: 'Ticket médio', val: fnBRL(m.ticketMedio), moeda: true, sub: '',
       dica: 'Total vendido no período dividido pelo número de vendas.' },
     { rot: 'Faturamento', val: fnBRL(m.faturamentoTotal), moeda: true, sub: fat.sub,
       atual: m.faturamentoTotal, meta: fat.alvo, chipTxt: fat.chipTxt, larga: true,
       nivel: fat.chave === 'normal' ? null : fat.chave,
-      dica: 'Valor faturado com data de faturamento dentro do período. Por mês, bateu R$ 30 mil: o card fica vermelho (supermeta de R$ 50 mil). R$ 50 mil: azul diamante. R$ 80 mil: amarelo cristal. Em períodos maiores, os valores são multiplicados pelos meses.' },
+      dica: 'Valor faturado com data de faturamento dentro do período. Bateu a meta: o card fica vermelho. 1,7 vez a meta: azul diamante. 2,7 vezes: amarelo cristal.' },
   ];
 
   const celulas = passos.map((p, i) => {
@@ -5392,6 +5444,110 @@ function renderTiles() {
       </div>
       <div class="fn-grade">${celulas}</div>
     </div>`;
+}
+
+// ---------- QUADRO DE METAS (dia, semanas e mês; ou mês a mês nos períodos maiores) ----------
+// Só números: feito / meta. A meta do mês é repartida pelos dias úteis. A da semana sai de uma conta
+// acumulada, então as semanas são inteiras e somam exatamente a meta do mês.
+const META_LINHAS = [['leads', 'Leads'], ['mql', 'MQL'], ['agendadas', 'Agendadas'], ['realizadas', 'Realizadas'], ['vendas', 'Vendas'], ['faturamento', 'R$ mil']];
+function somaMetas(lista) { return Object.fromEntries(META_CHAVES.map(c => [c, lista.reduce((s, m) => s + m[c], 0)])); }
+function metasDoPeriodo(per) { return per.meses ? somaMetas(per.fatias.map(f => metaDoMes(f.mesRef))) : null; }
+
+// Semanas de segunda a domingo cortadas no mês. Pedaço sem dia útil junta com a semana vizinha.
+function semanasDoMes(mesRef) {
+  const [a, m] = mesRef.split('-').map(Number), ult = new Date(Date.UTC(a, m, 0)).getUTCDate(), out = [];
+  for (let d = 1; d <= ult;) {
+    const ini = dataISO(a, m - 1, d), sem = new Date(ini + 'T12:00:00Z').getUTCDay();
+    const ate = Math.min(ult, d + (sem === 0 ? 0 : 7 - sem)), fim = dataISO(a, m - 1, ate);
+    const ant = out[out.length - 1], uteis = diasUteisEntre(ini, fim);
+    if (ant && (!ant.uteis || !uteis)) { ant.fim = fim; ant.uteis += uteis; } else out.push({ mesRef, ini, fim, uteis });
+    d = ate + 1;
+  }
+  return out;
+}
+const metaLeadsCache = {}, metaLeadsBuscando = {};
+function leadsDaColuna(col) {   // devolve o que já sabe e busca o resto; quando chega, redesenha
+  const k = `${col.ini}_${col.fim}`, c = metaLeadsCache[k];
+  if ((!c || Date.now() - c.t > FUNIL_CACHE_MS) && !metaLeadsBuscando[k]) {
+    metaLeadsBuscando[k] = true;
+    leadsEMqlDoPeriodo({ fatias: fatiasMensais(col.ini, col.fim) })
+      .then(v => { metaLeadsCache[k] = { ...v, t: Date.now() }; })
+      .catch(() => { metaLeadsCache[k] = { ...(c || { leads: null, mql: null }), t: Date.now() }; })
+      .finally(() => { delete metaLeadsBuscando[k]; if (!Object.keys(metaLeadsBuscando).length) renderMetas(); });
+  }
+  return c || { leads: null, mql: null };
+}
+function colunasDeMetas(per) {
+  const hoje = hojeStr();
+  const dm = iso => iso.slice(8) + '/' + iso.slice(5, 7);
+  if (per.meses > 1) {
+    const cols = per.fatias.map(f => ({ ini: f.ini, fim: f.fim, nome: mesCurto(f.mesRef), metas: metaDoMes(f.mesRef) }));
+    return [...cols, { ini: per.ini, fim: per.fim, nome: 'Total', metas: metasDoPeriodo(per), total: true }];
+  }
+  const mesRef = per.fatias[0].mesRef, meta = metaDoMes(mesRef), uteis = Math.max(1, diasUteisEntre(per.ini, per.fim));
+  const porDia = Object.fromEntries(META_CHAVES.map(c => [c, meta[c] / uteis]));
+  let antes = 0;
+  const semanas = semanasDoMes(mesRef).map((s, i) => {
+    const ate = antes + s.uteis;
+    const corte = (c, d) => c === 'faturamento' ? Math.round(meta[c] * d / uteis / 100) * 100 : Math.round(meta[c] * d / uteis);
+    const metas = Object.fromEntries(META_CHAVES.map(c => [c, corte(c, ate) - corte(c, antes)]));
+    antes = ate;
+    return { ini: s.ini, fim: s.fim, nome: `S${i + 1}`, sub: `${s.ini.slice(8)}–${s.fim.slice(8)}`, metas };
+  });
+  const total = { ini: per.ini, fim: per.fim, nome: 'Mês', sub: `${uteis} dias úteis`, metas: meta, total: true };
+  const corrente = hoje >= per.ini && hoje <= per.fim;
+  const dia = corrente ? { ini: hoje, fim: hoje, nome: 'Hoje', sub: dm(hoje), metas: ehDiaUtil(hoje) ? porDia : null, dia: true }
+    : { nome: 'Dia', sub: 'meta', metas: porDia, dia: true, soMeta: true };
+  const cols = [dia, ...semanas, total];
+  if (corrente) cols.push({ nome: 'Ritmo', sub: 'por dia', ritmo: true, resto: Math.max(1, diasUteisEntre(hoje, per.fim)) });
+  return cols;
+}
+function renderMetas() {
+  const el = document.getElementById('metas');
+  if (!el) return;
+  const per = periodoAtual();
+  el.style.display = per.meses && noDashboard() ? '' : 'none';
+  if (!per.meses || !noDashboard()) return;
+  const hoje = hojeStr(), cols = colunasDeMetas(per);
+  const num = (c, v, meta) => {
+    if (v === null || v === undefined) return '…';
+    if (c === 'faturamento') return (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    return v.toLocaleString('pt-BR', { maximumFractionDigits: meta && v < 10 ? 1 : 0 });
+  };
+  cols.forEach(col => {
+    if (col.soMeta || col.ritmo) return;
+    const dentro = campo => negocios.filter(n => noPeriodo(n[campo], col));
+    if (col.ini > hoje) {   // semana/mês que ainda não chegou: só a agenda já marcada tem número
+      const marcadas = dentro('data_agendada').length;
+      col.feito = marcadas ? { agendadas: marcadas } : {};
+      return;
+    }
+    const l = leadsDaColuna(col);
+    col.feito = { leads: l.leads, mql: l.mql, agendadas: dentro('data_agendada').length, realizadas: dentro('data_realizacao').length,
+      vendas: dentro('data_venda').filter(n => n.status === 'venda').length,
+      faturamento: dentro('data_faturamento').reduce((s, n) => s + Number(n.valor_faturado || 0), 0) };
+  });
+  const mes = cols.find(c => c.total);
+  const classe = col => [col.dia && 'mt-dia', col.total && 'mt-total', col.ritmo && 'mt-ritmo',
+    !col.dia && !col.total && !col.ritmo && hoje >= col.ini && hoje <= col.fim && 'mt-agora'].filter(Boolean).join(' ');
+  const celula = (c, col) => {
+    if (col.ritmo) {
+      const falta = mes.feito && mes.feito[c] !== null ? Math.max(0, mes.metas[c] - mes.feito[c]) : null;
+      return `<td class="mt-ritmo"><b>${falta === 0 ? '✓' : num(c, falta === null ? null : falta / col.resto, true)}</b></td>`;
+    }
+    if (!col.metas) return `<td class="${classe(col)}"><b>${num(c, col.feito[c])}</b><span>/ –</span></td>`;
+    const meta = col.metas[c], alvo = num(c, meta, true);
+    if (!col.feito || (col.ini > hoje && col.feito[c] === undefined)) return `<td class="${classe(col)} mt-vazio"><b>${alvo}</b></td>`;
+    const v = col.feito[c], bateu = v !== null && meta > 0 && v >= meta, passou = col.fim < hoje;
+    const pct = meta ? Math.min(100, (v || 0) / meta * 100) : 0;
+    return `<td class="${classe(col)}${bateu ? ' mt-ok' : passou ? ' mt-falta' : ''}"><b>${bateu ? '✓ ' : ''}${num(c, v)}</b><span>/ ${alvo}</span><i><u style="width:${pct}%"></u></i></td>`;
+  };
+  el.innerHTML = `
+    <div class="fn-topo"><span class="lanc-selo">Metas</span><span class="fn-mes">${per.label.toLowerCase()}</span></div>
+    <div class="mt-rola"><table class="mt-tab">
+      <thead><tr><th></th>${cols.map(c => `<th class="${classe(c)}">${c.nome}${c.sub ? `<small>${c.sub}</small>` : ''}</th>`).join('')}</tr></thead>
+      <tbody>${META_LINHAS.map(([c, nome]) => `<tr><th>${nome}</th>${cols.map(col => celula(c, col)).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
 }
 
 // ---------- DESEMPENHO INDIVIDUAL ----------
@@ -6785,25 +6941,13 @@ async function carregarDadosPlano() {
 }
 
 function diasUteisDoMes() {
-  const hoje = new Date();
-  const fim = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
-  let dias = 0;
-  for (const d = new Date(hoje.getFullYear(), hoje.getMonth(), 1); d <= fim; d.setDate(d.getDate() + 1)) {
-    const s = d.getDay();
-    if (s !== 0 && s !== 6) dias++;
-  }
-  return Math.max(1, dias);
+  const [a, m] = hojeStr().split('-').map(Number);
+  return Math.max(1, diasUteisEntre(dataISO(a, m - 1, 1), dataISO(a, m, 0)));
 }
 
 function diasUteisRestantes() {
-  const hoje = new Date();
-  const fim = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
-  let dias = 0;
-  for (const d = new Date(hoje); d <= fim; d.setDate(d.getDate() + 1)) {
-    const s = d.getDay();
-    if (s !== 0 && s !== 6) dias++;
-  }
-  return Math.max(1, dias);
+  const [a, m] = hojeStr().split('-').map(Number);
+  return Math.max(1, diasUteisEntre(hojeStr(), dataISO(a, m, 0)));
 }
 
 // sempre o mês corrente, nunca o mês navegado no topo: plano é sobre o que ainda dá pra fazer
@@ -6818,7 +6962,8 @@ function planoMetricas() {
     : PLANO_TICKET_PADRAO;
   return {
     mesRef, agendadas, realizadas, propostas, vendas, faturamento, ticket,
-    falta: Math.max(0, META_FATURAMENTO - faturamento),
+    meta: metaDoMes(mesRef).faturamento,
+    falta: Math.max(0, metaDoMes(mesRef).faturamento - faturamento),
     dias: diasUteisRestantes(),
     noShow: negocios.filter(n => n.status === 'no_show' && noMes(n.data_agendada, mesRef)),
     // pipeline aberto não depende do mês: é o que existe pra trabalhar agora
@@ -6887,7 +7032,7 @@ function planoDeAcao(papel) {
         base: `${m.noShow.length} de ${m.agendadas.length} agendadas`,
       });
     }
-    const metaMql = (FUNIL_ETAPAS.find(e => e.chave === 'mql') || {}).meta || 0;
+    const metaMql = metaDoMes(m.mesRef).mql;
     if (metaMql) {
       const hoje = new Date();
       const totalDiasUteis = diasUteisDoMes();
@@ -6909,14 +7054,14 @@ function planoDeAcao(papel) {
       acoes.push({
         alta: true,
         titulo: `Fechar ${vendasFaltando} venda(s) até o fim do mês`,
-        detalhe: `Faltam ${fmtBRL(m.falta)} para a meta de ${fmtBRL(META_FATURAMENTO)} e o seu ticket médio do mês é ${fmtBRL(m.ticket)}. São ${m.dias} dias úteis.`,
+        detalhe: `Faltam ${fmtBRL(m.falta)} para a meta de ${fmtBRL(m.meta)} e o seu ticket médio do mês é ${fmtBRL(m.ticket)}. São ${m.dias} dias úteis.`,
         base: m.vendas.length ? `ticket médio de ${m.vendas.length} venda(s) fechada(s) no mês` : `ainda sem venda no mês — usando o preço-base de ${fmtBRL(PLANO_TICKET_PADRAO)}`,
       });
     } else {
       acoes.push({
         alta: false,
         titulo: 'Meta do mês batida — o jogo agora é o mês que vem',
-        detalhe: `${fmtBRL(m.faturamento)} faturados contra a meta de ${fmtBRL(META_FATURAMENTO)}. Use os dias que sobraram pra empurrar proposta que cairia em ${mesTitulo(m.mesRef)}.`,
+        detalhe: `${fmtBRL(m.faturamento)} faturados contra a meta de ${fmtBRL(m.meta)}. Use os dias que sobraram pra empurrar proposta que cairia em ${mesTitulo(m.mesRef)}.`,
         base: `${m.vendas.length} venda(s) no mês`,
       });
     }
@@ -6975,12 +7120,12 @@ function renderPlano() {
   if (!wrap) return;
   const papel = (document.getElementById('plano-papel') || {}).value || 'sdr';
   const { m, acoes } = planoDeAcao(papel);
-  const pct = Math.min(100, Math.round((m.faturamento / META_FATURAMENTO) * 100));
+  const pct = Math.min(100, Math.round((m.faturamento / m.meta) * 100));
   resumoEl.innerHTML = `
     <div class="plano-kpi">
       <div class="rot">Falta para a meta</div>
       <div class="val ${m.falta ? '' : 'ok'}">${m.falta ? fmtBRL(m.falta) : 'meta batida'}</div>
-      <div class="sub">${pct}% de ${fmtBRL(META_FATURAMENTO)}</div>
+      <div class="sub">${pct}% de ${fmtBRL(m.meta)}</div>
     </div>
     <div class="plano-kpi">
       <div class="rot">Dias úteis restantes</div>
@@ -8203,6 +8348,7 @@ function renderRelatorio(r, ehHoje) {
   const reunioes = r.reunioes || [];
   const realizadas = reunioes.filter(x => ['realizada', 'proposta', 'venda'].includes(x.status)).length;
   const vendasDia = (r.vendas || []).reduce((s, v) => s + Number(v.valor || 0), 0);
+  if (relDia >= '2027-01-01') t.meta_mes = metaDoMes(relDia.slice(0, 7)).faturamento;   // o banco ainda manda a meta antiga
   const pctMes = t.meta_mes ? Math.round((t.faturamento_mes / t.meta_mes) * 100) : 0;
   document.getElementById('rel-time').innerHTML = `
     <div class="tl-kpi"><span class="rot">Leads novos</span><b class="val">${t.leads_tally}</b><span class="sub">${t.mql} viraram MQL</span></div>
@@ -9919,18 +10065,19 @@ const DICA_ICONES = {
 function renderDicas() {
   const dicas = [];
   const m = metricasDoMes();
+  const metaFat = metaDoMes(m.mesRef).faturamento;
   const ehMesAtual = fmtMesRef(mesAtual) === fmtMesRef(new Date());
 
   // 1. ritmo de faturamento
   if (ehMesAtual) {
-    const falta = META_FATURAMENTO - m.faturamentoTotal;
+    const falta = metaFat - m.faturamentoTotal;
     if (falta <= 0) {
-      dicas.push({ icone: DICA_ICONES.metaBatida, html: `Meta de ${fmtBRL(META_FATURAMENTO)} batida este mês! Faturamento atual: <b>${fmtBRL(m.faturamentoTotal)}</b>.` });
+      dicas.push({ icone: DICA_ICONES.metaBatida, html: `Meta de ${fmtBRL(metaFat)} batida este mês! Faturamento atual: <b>${fmtBRL(m.faturamentoTotal)}</b>.` });
     } else {
       const hoje = new Date();
       const diasNoMes = new Date(hoje.getFullYear(), hoje.getMonth()+1, 0).getDate();
       const diasRestantes = Math.max(1, diasNoMes - hoje.getDate());
-      dicas.push({ icone: DICA_ICONES.alvo, html: `Faltam <b>${fmtBRL(falta)}</b> pra bater a meta de ${fmtBRL(META_FATURAMENTO)} este mês. Com ${diasRestantes} dia(s) restante(s), são ${fmtBRL(falta/diasRestantes)}/dia.` });
+      dicas.push({ icone: DICA_ICONES.alvo, html: `Faltam <b>${fmtBRL(falta)}</b> pra bater a meta de ${fmtBRL(metaFat)} este mês. Com ${diasRestantes} dia(s) restante(s), são ${fmtBRL(falta/diasRestantes)}/dia.` });
     }
   }
 
@@ -9971,8 +10118,8 @@ function renderDicas() {
   }
 
   // 6. vendas necessárias pra bater a meta
-  if (ehMesAtual && m.faturamentoTotal < META_FATURAMENTO && m.ticketMedio > 0) {
-    const faltam = Math.ceil((META_FATURAMENTO - m.faturamentoTotal) / m.ticketMedio);
+  if (ehMesAtual && m.faturamentoTotal < metaFat && m.ticketMedio > 0) {
+    const faltam = Math.ceil((metaFat - m.faturamentoTotal) / m.ticketMedio);
     dicas.push({ icone: DICA_ICONES.bussola, html: `No ritmo atual (ticket médio de ${fmtBRL(m.ticketMedio)}), faltam ~<b>${faltam} venda(s)</b> pra bater a meta do mês.` });
   }
 
@@ -10058,7 +10205,7 @@ function renderFechamento() {
   }
 
   const d = fechamentoDados.dados || {};
-  const g = d.geral || {}, a = d.anterior || {}, mt = d.metas || {};
+  const g = d.geral || {}, a = d.anterior || {}, mt = d.mes >= '2027-01' ? metaDoMes(d.mes) : (d.metas || {});
   tit.textContent = `Fechamento de ${d.mes_nome || d.mes || ''}`;
   sub.textContent = `Foto do mês fechado, gerada em ${d.gerado_em || '-'}. Comparações são contra ${d.mes_anterior || 'o mês anterior'}.`;
 
@@ -10127,13 +10274,12 @@ function renderFechamento() {
 // comparativo usa mql_em, não o estágio atual, pra não zerar quando o lead avança no funil.
 const ESTAGIO_MQL_ID = 13;
 const FUNIL_ETAPAS = [
-  { chave: 'leads', nome: 'Leads', meta: 500 },
-  { chave: 'mql', nome: 'Leads alto potencial (MQL)', meta: 300 },
-  { chave: 'agendadas', nome: 'Reuniões agendadas', meta: 60 },
-  { chave: 'realizadas', nome: 'Reuniões realizadas', meta: 50 },
-  { chave: 'vendas', nome: 'Vendas', meta: 10 },
+  { chave: 'leads', nome: 'Leads' },
+  { chave: 'mql', nome: 'Leads alto potencial (MQL)' },
+  { chave: 'agendadas', nome: 'Reuniões agendadas' },
+  { chave: 'realizadas', nome: 'Reuniões realizadas' },
+  { chave: 'vendas', nome: 'Vendas' },
 ];
-const FUNIL_META_FATURAMENTO = 30000;
 
 function funilTrapezio(topPct, bottomPct) {
   const tl = (50 - topPct / 2).toFixed(2), tr = (50 + topPct / 2).toFixed(2);
@@ -10197,6 +10343,7 @@ async function renderFunilComparativo() {
   const fatEl = document.getElementById('funil-comp-faturamento');
   if (!colEl || !labelsEl || !fatEl) return;
   const mesRef = fmtMesRef(mesAtual);   // o mês navegado no topo (setas ‹ ›), pra dar pra rever meses passados
+  const metas = metaDoMes(mesRef);
   const seq = ++funilCompSeq;           // cliques rápidos nas setas: só a última resposta pode desenhar
   const tit = document.getElementById('funil-comp-mes');
   if (tit) tit.textContent = fmtMesLabel(mesAtual).toLowerCase();
@@ -10210,7 +10357,7 @@ async function renderFunilComparativo() {
   const faturamentoAtual = negocios.filter(n => noMes(n.data_faturamento, mesRef)).reduce((s, n) => s + Number(n.valor_faturado || 0), 0);
 
   const valores = { leads: leadsAtual, mql: mqlAtual, agendadas: agendadasAtual, realizadas: realizadasAtual, vendas: vendasAtual };
-  const idealVals = FUNIL_ETAPAS.map(e => e.meta);
+  const idealVals = FUNIL_ETAPAS.map(e => metas[e.chave]);
   const maxEscala = Math.max(...idealVals, ...FUNIL_ETAPAS.map(e => valores[e.chave]));
 
   const larguras = FUNIL_ETAPAS.map((e, i) => {
@@ -10221,7 +10368,7 @@ async function renderFunilComparativo() {
 
   colEl.innerHTML = FUNIL_ETAPAS.map((e, i) => {
     const atual = valores[e.chave];
-    const pct = e.meta ? Math.min(1, atual / e.meta) : 0;
+    const pct = metas[e.chave] ? Math.min(1, atual / metas[e.chave]) : 0;
     const { top, bottom } = larguras[i];
     return `
       <div class="funil-shape-seg" style="clip-path:${funilTrapezio(top, bottom)}">
@@ -10232,23 +10379,23 @@ async function renderFunilComparativo() {
 
   labelsEl.innerHTML = FUNIL_ETAPAS.map(e => {
     const atual = valores[e.chave];
-    const pctMeta = e.meta ? Math.min(100, Math.round((atual / e.meta) * 100)) : 0;
+    const pctMeta = metas[e.chave] ? Math.min(100, Math.round((atual / metas[e.chave]) * 100)) : 0;
     return `
       <div class="funil-shape-label-row">
         <div class="fc-l-topo">
           <div class="funil-shape-label-nome">${e.nome}</div>
-          <div class="funil-shape-label-valores"><b>${atual}</b> / ${e.meta}</div>
+          <div class="funil-shape-label-valores"><b>${atual}</b> / ${metas[e.chave]}</div>
         </div>
         <div class="fc-l-barra"><span class="fc-trilho"><i style="width:${pctMeta}%"></i></span><b>${pctMeta}%</b></div>
       </div>
     `;
   }).join('');
 
-  const pctFat = Math.min(100, Math.round((faturamentoAtual / FUNIL_META_FATURAMENTO) * 100));
+  const pctFat = Math.min(100, Math.round((faturamentoAtual / metas.faturamento) * 100));
   fatEl.innerHTML = `
     <div class="funil-fat-topo">
       <span class="funil-fat-nome">Faturamento de ${fmtMesLabel(mesAtual).toLowerCase()}</span>
-      <span class="funil-fat-valores"><b>${fmtBRL(faturamentoAtual)}</b> <span class="muted">/ ${fmtBRL(FUNIL_META_FATURAMENTO)}</span></span>
+      <span class="funil-fat-valores"><b>${fmtBRL(faturamentoAtual)}</b> <span class="muted">/ ${fmtBRL(metas.faturamento)}</span></span>
     </div>
     <div class="funil-fat-trilho"><div class="funil-fat-barra" style="width:${pctFat}%"></div></div>
   `;
@@ -10445,7 +10592,8 @@ function desenharFaturamento(serie) {
   const w = Math.max(vizLarguraDisponivel('viz-faturamento-wrap', 320), serie.length * 76 + padEsq + padDir);
   const grupo = (w - padEsq - padDir) / serie.length;
 
-  const { topo, ticks } = vizEscala(Math.max(META_FATURAMENTO, ...serie.map(s => s.faturamento)), 4);
+  const metaDe = s => metaDoMes(s.mes).faturamento;
+  const { topo, ticks } = vizEscala(Math.max(...serie.map(metaDe), ...serie.map(s => s.faturamento)), 4);
   const escalaY = v => padTopo + alturaPlot - (alturaPlot * (v / topo));
   const barraW = Math.min(24, grupo - 26);
   const ultimo = serie.length - 1;
@@ -10457,7 +10605,7 @@ function desenharFaturamento(serie) {
   serie.forEach((s, i) => {
     const centro = padEsq + grupo * i + grupo / 2;
     const y = escalaY(s.faturamento);
-    const bateu = s.faturamento >= META_FATURAMENTO;
+    const bateu = s.faturamento >= metaDe(s);
     marcas += `<path d="${vizBarra(centro - barraW / 2, y, barraW, padTopo + alturaPlot - y, 4)}" fill="${VIZ_SERIE}"/>`;
     if (s.faturamento > 0) {
       // a meta é status (bateu/não bateu), então vem com sinal + palavra, nunca só cor
@@ -10469,11 +10617,13 @@ function desenharFaturamento(serie) {
       data-i="${i}" data-cx="${centro}" data-topo="${padTopo}"/>`;
     textos.push(`<div class="tip-mes">${mesTitulo(s.mes)}</div>`
       + `<div class="tip-linha"><i style="background:${VIZ_SERIE}"></i>Faturamento<b>${fmtBRL(s.faturamento)}</b></div>`
-      + `<div class="tip-linha" style="opacity:.75;">${bateu ? 'acima' : 'abaixo'} da meta<b>${fmtBRL(META_FATURAMENTO)}</b></div>`);
+      + `<div class="tip-linha" style="opacity:.75;">${bateu ? 'acima' : 'abaixo'} da meta<b>${fmtBRL(metaDe(s))}</b></div>`);
   });
 
-  const yMeta = escalaY(META_FATURAMENTO);
-  const rotuloMeta = `META ${fmtBRLCurto(META_FATURAMENTO)}`;
+  const metaUlt = metaDe(serie[ultimo]);
+  const yMeta = escalaY(metaUlt);
+  const linhaMeta = serie.map((s, i) => `${i ? 'L' : 'M'}${padEsq + grupo * i} ${escalaY(metaDe(s))} H${padEsq + grupo * (i + 1)}`).join(' ');
+  const rotuloMeta = `META ${fmtBRLCurto(metaUlt)}`;
   const larguraChip = rotuloMeta.length * 5.7 + 12;
   const corSuperficie = corTema('--surface-1') || '#ffffff';
   svg.setAttribute('width', w);
@@ -10485,7 +10635,7 @@ function desenharFaturamento(serie) {
     // dela): quando o faturamento do mês encosta na meta, o rótulo do topo da barra e o da meta
     // caem na mesma altura — a pastilha na cor da superfície resolve a sobreposição em vez de
     // deixar texto por cima de texto.
-    + `<line x1="${padEsq}" y1="${yMeta}" x2="${w - padDir}" y2="${yMeta}" stroke="${corTexto}" stroke-width="1"/>`
+    + `<path d="${linhaMeta}" fill="none" stroke="${corTexto}" stroke-width="1"/>`
     + `<rect x="${w - padDir - larguraChip}" y="${yMeta - 8}" width="${larguraChip}" height="16" rx="4" fill="${corSuperficie}"/>`
     + `<text x="${w - padDir - 6}" y="${yMeta + 3.5}" font-size="9.5" font-weight="700" fill="${corTexto}" text-anchor="end">${rotuloMeta}</text>`
     + bandas;
@@ -10493,8 +10643,8 @@ function desenharFaturamento(serie) {
 
   // cabeçalho: número herói do mês + medidor contra a meta (a forma certa pra "quanto do limite")
   const atual = serie[ultimo] || { faturamento: 0, mes: fmtMesRef(new Date()) };
-  const pct = Math.min(100, Math.round((atual.faturamento / META_FATURAMENTO) * 100));
-  const falta = META_FATURAMENTO - atual.faturamento;
+  const pct = Math.min(100, Math.round((atual.faturamento / metaUlt) * 100));
+  const falta = metaUlt - atual.faturamento;
   document.getElementById('viz-faturamento-cabecalho').innerHTML = `
     <div>
       <div class="viz-rotulo">Faturado em ${mesTitulo(atual.mes).toLowerCase()}</div>
@@ -10502,7 +10652,7 @@ function desenharFaturamento(serie) {
       <div class="viz-hero-sub">${falta > 0 ? `faltam <b>${fmtBRL(falta)}</b> para a meta` : 'meta do mês batida'}</div>
     </div>
     <div class="viz-meter">
-      <div class="viz-meter-topo"><span>${pct}% da meta</span><b>${fmtBRL(META_FATURAMENTO)}</b></div>
+      <div class="viz-meter-topo"><span>${pct}% da meta</span><b>${fmtBRL(metaUlt)}</b></div>
       <div class="viz-meter-trilho ${falta <= 0 ? 'batida' : ''}"><b style="width:${pct}%"></b></div>
     </div>`;
 
@@ -15445,8 +15595,8 @@ function iaNovoModelo(btn) {
 function ajustarIndicadores(aba) {
   const el = document.getElementById('tiles');
   if (el) el.style.display = TABS_COM_INDICADORES.includes(aba) ? '' : 'none';
-  atualizarRotulosPeriodo();
-  if (perTipo !== 'mes') renderTiles();   // fora do Dashboard a faixa volta a ser mensal
+  if (aba === 'dashboard') renderPeriodo();   // o mês pode ter mudado enquanto estava em outra aba
+  else { atualizarRotulosPeriodo(); if (perTipo !== 'mes') renderTiles(); }   // fora do Dashboard a faixa volta a ser mensal
 }
 
 // ---------- ANÁLISE: 4 telas antigas (Dicas, Histórico, Checklist, Relatório do dia) numa aba só, com sub-abas ----------
