@@ -195,5 +195,619 @@
   "isca": "gaste-menos-tokens",
   "form_id": "aOYGoE",
   "material": "https://demandainfinita.com/tokens-claude/"
+ },
+ "claude-editor": {
+  "titulo": "Edite vídeo com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "edite-video-com-claude",
+  "form_id": "rjNEy2",
+  "material": "https://demandainfinita.com/claude-editor/"
+ },
+ "portal-com-ia": {
+  "titulo": "Claude + Netflix: sua área de membros feita com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-netflix",
+  "form_id": "PRD0Nd",
+  "material": "https://demandainfinita.com/portal-com-ia/"
+ },
+ "financas-com-ia": {
+  "titulo": "Monte seu sistema financeiro com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "monte-seu-sistema-financeiro",
+  "form_id": "dbbLBV",
+  "material": "https://demandainfinita.com/financas-com-ia/"
+ },
+ "kit-comercial": {
+  "titulo": "Kit Comercial pro Claude Opus 5.5",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "kit-claude",
+  "form_id": "2EqXre",
+  "material": "https://demandainfinita.com/kit-comercial/"
+ },
+ "n8n": {
+  "titulo": "Claude + n8n: o agente que constrói os seus workflows",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-n8n",
+  "form_id": "D4LJaj",
+  "material": "https://demandainfinita.com/n8n/"
+ },
+ "claude-clickup": {
+  "titulo": "Claude + ClickUp: destrave o funil parado",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-clickup",
+  "form_id": "LZeA9z",
+  "material": "https://demandainfinita.com/claude-clickup/"
+ },
+ "agente-clinica": {
+  "titulo": "Agente de IA para clínicas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "agente-ia-clinicas",
+  "form_id": "Ek4Kqr",
+  "material": "https://demandainfinita.com/agente-clinica/"
+ },
+ "claude-word": {
+  "titulo": "Guia prático: Claude dentro do Word",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-word",
+  "form_id": "5BPp2N",
+  "material": "https://igor-miguel.github.io/claude-word/"
+ },
+ "claude-asaas": {
+  "titulo": "Claude + Asaas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-asaas",
+  "form_id": "2E6xKL",
+  "material": "https://igor-miguel.github.io/claude-asaas/"
+ },
+ "preparo-de-reuniao": {
+  "titulo": "Preparo de reuniões com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-preparo-reuniao",
+  "form_id": "yP5dog",
+  "material": "https://igor-miguel.github.io/preparo-de-reuniao/"
+ },
+ "claude-pipedrive": {
+  "titulo": "Claude + Pipedrive",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-pipedrive",
+  "form_id": "RG92WK",
+  "material": "https://igor-miguel.github.io/claude-pipedrive/"
+ },
+ "claude-higgsfield": {
+  "titulo": "Guia prático: Claude + Higgsfield",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-higgsfield",
+  "form_id": "MejPJ0",
+  "material": "https://igor-miguel.github.io/claude-higgsfield/"
+ },
+ "cerebro-conselheiro": {
+  "titulo": "Cérebro Conselheiro",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "cerebro-conselheiro",
+  "form_id": "VLazYJ",
+  "material": "https://igor-miguel.github.io/conselho-3-mentores/"
+ },
+ "guia-cowork": {
+  "titulo": "Guia prático do Claude Cowork",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claudecode",
+  "form_id": "689ojo",
+  "material": "https://igor-miguel.github.io/cowork-demanda-infinita/"
+ },
+ "skill-videoaula": {
+  "titulo": "Skill + videoaula: Demanda Infinita",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "skill-videoaula",
+  "form_id": "dWvL8r",
+  "material": "https://gruponexusmind-alt.github.io/aula-demanda-infinita/"
+ },
+ "prospeccao-ativa": {
+  "titulo": "Agente de prospecção ativa com IA",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "prospeccao-ativa",
+  "form_id": "1AvayW",
+  "material": "https://www.notion.so/Agente-de-Prospec-o-Ativa-com-IA-3350b3d271e280089380d9bcc46a1b7d?source=copy_link"
+ },
+ "claude-cowork-pmes": {
+  "titulo": "Claude Cowork para pequenas e médias empresas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-cowork",
+  "form_id": "QKz7A8",
+  "material": "https://gruponexusmind.com.br/claude-cowork-pmes"
+ },
+ "claude-manychat": {
+  "titulo": "Como colocar o Claude no ManyChat",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-manychat",
+  "form_id": "Gx0pgz",
+  "material": "https://www.notion.so/Como-Colocar-o-Claude-no-Manychat-7ca4ea4ffdf083f1b6f0810190ddbe05?source=copy_link"
+ },
+ "ganhar-dinheiro-claude": {
+  "titulo": "Como ganhar dinheiro com o Claude Code",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "ganhardinheiro",
+  "form_id": "obpX4b",
+  "material": "https://app.notion.com/p/Como-ganhar-dinheiro-com-Claude-Code-38b0b3d271e280308119cd38ae826507"
+ },
+ "claude-mcp": {
+  "titulo": "Guia MCP para empresários",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-mcp",
+  "form_id": "KYG48g",
+  "material": "https://app.notion.com/p/Guia-MCP-para-Empres-rios-3560b3d271e2800c919cd08f0e565a42?source=copy_link"
+ },
+ "claude-n8n-mcp": {
+  "titulo": "Como conectar o Claude ao n8n via MCP",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-mcp",
+  "form_id": "yP6QPd",
+  "material": "https://www.notion.so/Guia-Completo-Conectar-Claude-ao-n8n-via-MCP-30a4ea4ffdf080f19990d937556e1796?source=copy_link"
+ },
+ "claude-cowork-design": {
+  "titulo": "Claude Cowork + Design",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-cowork-design",
+  "form_id": "2EV6Mg",
+  "material": "https://gruponexusmind-alt.github.io/nexusmind-guias/guia_material_claude_design.html"
+ },
+ "claude-cowork-sdr": {
+  "titulo": "Claude Cowork + SDR",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-cowork-sdr",
+  "form_id": "ODrEvp",
+  "material": "https://gruponexusmind-alt.github.io/nexusmind-guias/guia_material_claude_cowork.html"
+ },
+ "claude-follow-up": {
+  "titulo": "Claude para follow-up",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-follow-up",
+  "form_id": "LZggkO",
+  "material": "https://gruponexusmind-alt.github.io/nexusmind-guias/guia_material_followup.html"
+ },
+ "skills-linkedin": {
+  "titulo": "Meu exército de skills para o LinkedIn",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "exercito-skill",
+  "form_id": "J9xjvJ",
+  "material": "https://app.notion.com/p/Meus-Agentes-para-o-Linkedin-3a00b3d271e280929b43db31ac7cade7?source=copy_link"
+ },
+ "secretaria-ia": {
+  "titulo": "Secretária de IA com o Claude Code",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "secretaria",
+  "form_id": "lb1Px5",
+  "material": "https://app.notion.com/p/Secret-ria-de-IA-com-Claude-Code-Material-do-v-deo-39f0b3d271e2809fba28c804c37c4667?source=copy_link"
+ },
+ "trafego-pago": {
+  "titulo": "Claude Skills para tráfego pago",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-trafego-pago",
+  "form_id": "GxYyeL",
+  "material": "https://gruponexusmind.com.br/guia-skills-v2"
+ },
+ "framework-linkedin": {
+  "titulo": "Framework do LinkedIn",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "framework",
+  "form_id": "Bz5ko4",
+  "material": "https://app.notion.com/p/O-M-todo-de-Demanda-Infinita-que-Gera-Resultado-395501d1256681f0aea5f2784726912d?source=copy_link"
+ },
+ "claude-meta-ads": {
+  "titulo": "Claude Code + Meta Ads",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-code-meta-ads",
+  "form_id": "LZbPBv",
+  "material": "https://horse-azimuth-f13.notion.site/CloudCode-Meta-Ads-API-do-zero-ao-dashboard-30a4ea4ffdf080e3bc60c7cb2df6fb60?pvs=73"
+ },
+ "skills-do-claude": {
+  "titulo": "Claude Skills",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "claude-skills",
+  "form_id": "yPyexp",
+  "material": "https://www.notion.so/Claude-Skills-3124ea4ffdf0808484bce1d27f8fb780?source=copy_link"
+ },
+ "resgate-de-leads": {
+  "titulo": "Agente de IA para resgatar leads parados",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "resgate-ia-imob",
+  "form_id": "1AKGB1",
+  "material": "https://www.notion.so/Como-Reativar-Leads-Parados-no-CRM-com-um-Agente-de-IA-31f4ea4ffdf080b1b786e882e591d65a?source=copy_link"
+ },
+ "17-nodes": {
+  "titulo": "17 nodes essenciais do n8n",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "17-nodes",
+  "form_id": "WONqNj",
+  "material": "https://drive.google.com/file/d/1RDAgsJo-rRQL1Mm6EAgchw_XJoY4YMT_/view?usp=sharing"
+ },
+ "claude-meetings": {
+  "titulo": "Claude Meetings: o Claude agora entra na sua reunião",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-claude-meetings",
+  "material": "https://demandainfinita.com/claude-meetings/"
+ },
+ "tarefas-ia": {
+  "titulo": "10 tarefas da sua semana pra passar pra IA",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-tarefas-ia",
+  "material": "https://demandainfinita.com/tarefas-ia/"
+ },
+ "foto-chatgpt": {
+  "titulo": "5 fotos que viram trabalho pronto",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-foto-chatgpt",
+  "material": "https://demandainfinita.com/foto-chatgpt/"
+ },
+ "reuniao-claude": {
+  "titulo": "6 pedidos pro Claude antes da reunião com cliente",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-reuniao-claude",
+  "material": "https://demandainfinita.com/reuniao-claude/"
+ },
+ "empresa-no-chatgpt": {
+  "titulo": "Como a sua empresa aparece no ChatGPT",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-empresa-no-chatgpt",
+  "material": "https://demandainfinita.com/empresa-no-chatgpt/"
+ },
+ "texto-humano": {
+  "titulo": "Texto de IA com cara de gente (e não de propaganda)",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-texto-humano",
+  "material": "https://demandainfinita.com/texto-humano/"
+ },
+ "semana-claude": {
+  "titulo": "6 pedidos pro Claude no domingo à noite",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-semana-claude",
+  "material": "https://demandainfinita.com/semana-claude/"
+ },
+ "mensagens-dificeis": {
+  "titulo": "6 mensagens difíceis que o Claude escreve por você",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-mensagens-dificeis",
+  "material": "https://demandainfinita.com/mensagens-dificeis/"
+ },
+ "tarefas-gemini": {
+  "titulo": "O Gemini agora faz o trabalho por você",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-tarefas-gemini",
+  "material": "https://demandainfinita.com/tarefas-gemini/"
+ },
+ "ajustes-chatgpt": {
+  "titulo": "4 ajustes de 1 minuto pro ChatGPT parar de responder genérico",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-ajustes-chatgpt",
+  "material": "https://demandainfinita.com/ajustes-chatgpt/"
+ },
+ "notion-claude": {
+  "titulo": "Notion dentro do Claude: passo a passo e 10 pedidos",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-notion-claude",
+  "material": "https://demandainfinita.com/notion-claude/"
+ },
+ "combinado-chatgpt": {
+  "titulo": "Follow-up com data: o pedido pro ChatGPT",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-combinado-chatgpt",
+  "material": "https://demandainfinita.com/combinado-chatgpt/"
+ },
+ "claude-no-excel": {
+  "titulo": "Claude no Excel, Word, PowerPoint e Outlook: instalação + 12 pedidos",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-claude-no-excel",
+  "material": "https://demandainfinita.com/claude-no-excel/"
+ },
+ "gemini-gmail": {
+  "titulo": "Gemini no Gmail da empresa: como achar, usar e desligar + 10 pedidos",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-gemini-gmail",
+  "material": "https://demandainfinita.com/gemini-gmail/"
+ },
+ "esforco-claude": {
+  "titulo": "O botão de esforço do Claude: quando usar cada nível",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-esforco-claude",
+  "material": "https://demandainfinita.com/esforco-claude/"
+ },
+ "placar-ia": {
+  "titulo": "Placar de IA: 1 semana pra saber onde a IA ajuda de verdade",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-placar-ia",
+  "material": "https://demandainfinita.com/placar-ia/"
+ },
+ "dezembro-claude": {
+  "titulo": "6 pedidos pro Claude antes do ano acabar",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-dezembro-claude",
+  "material": "https://demandainfinita.com/dezembro-claude/"
+ },
+ "agendar-whatsapp": {
+  "titulo": "Cadência no WhatsApp: 4 mensagens pra agendar depois da reunião",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-agendar-whatsapp",
+  "material": "https://demandainfinita.com/agendar-whatsapp/"
+ },
+ "chrome-claude": {
+  "titulo": "Claude no Chrome: o passo a passo e 6 pedidos prontos",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-chrome-claude",
+  "material": "https://demandainfinita.com/chrome-claude/"
+ },
+ "entrevista-claude": {
+  "titulo": "Peça pro Claude te entrevistar antes de responder",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-entrevista-claude",
+  "material": "https://demandainfinita.com/entrevista-claude/"
+ },
+ "ditado-chatgpt": {
+  "titulo": "Pós-reunião falado: o cliente recebe o resumo antes de esfriar",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-ditado-chatgpt",
+  "material": "https://demandainfinita.com/ditado-chatgpt/"
+ },
+ "7-tarefas": {
+  "titulo": "7 tarefas chatas que o Claude faz por você",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-7-tarefas",
+  "material": "https://demandainfinita.com/7-tarefas/"
+ },
+ "pesquisa-claude": {
+  "titulo": "Pesquisa do Claude: um relatório com fontes no lugar de 20 abas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-pesquisa-claude",
+  "material": "https://demandainfinita.com/pesquisa-claude/"
+ },
+ "fechamento-ia": {
+  "titulo": "Feche o mês com IA: 4 pedidos prontos",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-fechamento-ia",
+  "material": "https://demandainfinita.com/fechamento-ia/"
+ },
+ "memoria-claude": {
+  "titulo": "A memória do Claude: ler, corrigir, ensinar e trazer a do ChatGPT",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-memoria-claude",
+  "material": "https://demandainfinita.com/memoria-claude/"
+ },
+ "skills-claude": {
+  "titulo": "Skills do Claude: ensine uma vez, ele repete sempre",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-skills-claude",
+  "material": "https://demandainfinita.com/skills-claude/"
+ },
+ "app-com-claude": {
+  "titulo": "Peça um app pro Claude e instale no seu computador",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-app-com-claude",
+  "material": "https://demandainfinita.com/app-com-claude/"
+ },
+ "conectores-claude": {
+  "titulo": "Conectores do Claude: Gmail, Agenda e Drive",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-conectores-claude",
+  "material": "https://demandainfinita.com/conectores-claude/"
+ },
+ "conta-ia": {
+  "titulo": "Conferência da conta de IA da sua empresa",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-conta-ia",
+  "material": "https://demandainfinita.com/conta-ia/"
+ },
+ "projetos-claude": {
+  "titulo": "Projetos do Claude: instruções prontas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-projetos-claude",
+  "material": "https://demandainfinita.com/projetos-claude/"
+ },
+ "black-friday-ia": {
+  "titulo": "Black Friday: a sua oferta aguenta ser conferida pela IA?",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-black-friday-ia",
+  "material": "https://demandainfinita.com/black-friday-ia/"
+ },
+ "prompts-psicologo": {
+  "titulo": "4 pedidos prontos para o psicólogo usar no Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-prompts-psicologo",
+  "material": "https://demandainfinita.com/prompts-psicologo/"
+ },
+ "prompts-nutricionista": {
+  "titulo": "4 pedidos prontos para o nutricionista usar no Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-prompts-nutricionista",
+  "material": "https://demandainfinita.com/prompts-nutricionista/"
+ },
+ "prompts-advogado": {
+  "titulo": "4 pedidos prontos para o advogado usar no Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-prompts-advogado",
+  "material": "https://demandainfinita.com/prompts-advogado/"
+ },
+ "arquivos-gemini": {
+  "titulo": "O Gemini cria o PDF, a planilha e a apresentação dentro da conversa",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-arquivos-gemini",
+  "material": "https://demandainfinita.com/arquivos-gemini/"
+ },
+ "copilot-autopilot": {
+  "titulo": "Agora cada pessoa do time tem um assistente de IA no Copilot",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-copilot-autopilot",
+  "material": "https://demandainfinita.com/copilot-autopilot/"
+ },
+ "perguntas-viram-posts": {
+  "titulo": "As perguntas dos seus clientes viram posts",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-perguntas-viram-posts",
+  "material": "https://demandainfinita.com/perguntas-viram-posts/"
+ },
+ "chatgpt-vendas": {
+  "titulo": "O ChatGPT agora tem um modo pra vendas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-chatgpt-vendas",
+  "material": "https://demandainfinita.com/chatgpt-vendas/"
+ },
+ "site-notebook": {
+  "titulo": "Seus arquivos viram um site com uma frase",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-site-notebook",
+  "material": "https://demandainfinita.com/site-notebook/"
+ },
+ "teste-ia": {
+  "titulo": "10 pedidos prontos pra testar qualquer IA nova",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-teste-ia",
+  "material": "https://demandainfinita.com/teste-ia/"
+ },
+ "planilha-claude": {
+  "titulo": "Planilha, quadro e painel de vendas dentro do Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-planilha-claude",
+  "material": "https://demandainfinita.com/planilha-claude/"
+ },
+ "cadencia-spin": {
+  "titulo": "Cadência de microcompromissos (SPIN)",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-cadencia-spin",
+  "material": "https://demandainfinita.com/cadencia-spin/"
+ },
+ "time-de-ia": {
+  "titulo": "Seu primeiro colega de IA: 3 tarefas pra delegar",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-time-de-ia",
+  "material": "https://demandainfinita.com/time-de-ia/"
+ },
+ "ia-na-rotina": {
+  "titulo": "IA dentro da rotina: o modelo de 1 página",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-ia-na-rotina",
+  "material": "https://demandainfinita.com/ia-na-rotina/"
+ },
+ "venda-whatsapp": {
+  "titulo": "O atendente de IA que vende e recebe no WhatsApp",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-venda-whatsapp",
+  "material": "https://demandainfinita.com/venda-whatsapp/"
+ },
+ "reels-com-claude-code": {
+  "titulo": "Reels feitos com o Claude Code, do roteiro ao vídeo pronto",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-reels-com-claude-code",
+  "material": "https://demandainfinita.com/reels-com-claude-code/"
+ },
+ "video-produto": {
+  "titulo": "A foto do seu produto vira vídeo no Google Vids",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-video-produto",
+  "material": "https://demandainfinita.com/video-produto/"
+ },
+ "resposta-curta": {
+  "titulo": "10 frases pra a IA parar de te mandar textão",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-resposta-curta",
+  "material": "https://demandainfinita.com/resposta-curta/"
+ },
+ "regras-ia": {
+  "titulo": "A regra de IA de 1 página pra sua empresa",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-regras-ia",
+  "material": "https://demandainfinita.com/regras-ia/"
+ },
+ "postiz-redes": {
+  "titulo": "Poste em todas as redes de uma vez, com o Postiz",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-postiz-redes",
+  "material": "https://demandainfinita.com/postiz-redes/"
+ },
+ "traducao-meet": {
+  "titulo": "O Google Meet agora traduz a sua voz ao vivo",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-traducao-meet",
+  "material": "https://demandainfinita.com/traducao-meet/"
+ },
+ "sistema-cursor": {
+  "titulo": "Seu sistema no ar só descrevendo: o passo a passo do Cursor",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-sistema-cursor",
+  "material": "https://demandainfinita.com/sistema-cursor/"
+ },
+ "atendimento-ia": {
+  "titulo": "Checklist: o seu atendimento com IA agrada o cliente?",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-atendimento-ia",
+  "material": "https://demandainfinita.com/atendimento-ia/"
+ },
+ "gif-produto": {
+  "titulo": "5 pedidos prontos pra transformar a foto do seu produto em GIF",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-gif-produto",
+  "material": "https://demandainfinita.com/gif-produto/"
+ },
+ "limite-chatgpt": {
+  "titulo": "O novo limite do ChatGPT: o que gasta e o que não gasta",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-limite-chatgpt",
+  "material": "https://demandainfinita.com/limite-chatgpt/"
+ },
+ "pedido-certo": {
+  "titulo": "O pedido certo pra IA, em 4 coisas",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-pedido-certo",
+  "material": "https://demandainfinita.com/pedido-certo/"
+ },
+ "ia-sem-inventar": {
+  "titulo": "2 frases pra IA parar de inventar",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-ia-sem-inventar",
+  "material": "https://demandainfinita.com/ia-sem-inventar/"
+ },
+ "claude-pme": {
+  "titulo": "Claude para pequenas e médias empresas: o que mudou",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-claude-pme",
+  "material": "https://demandainfinita.com/claude-pme/"
+ },
+ "claude-fable": {
+  "titulo": "Claude Fable 5.2: quando vale usar (e quando não)",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-claude-fable",
+  "material": "https://demandainfinita.com/claude-fable/"
+ },
+ "skill": {
+  "titulo": "Skill de Conteúdo LinkedIn",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-skill",
+  "material": "https://demandainfinita.com/skill/"
+ },
+ "landing-page-ia": {
+  "titulo": "Landing page completa com Claude + ChatGPT",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-landing-page-ia",
+  "material": "https://demandainfinita.com/landing-page-ia/"
+ },
+ "duet-claude": {
+  "titulo": "O seu braço direito da manhã com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-duet-claude",
+  "material": "https://demandainfinita.com/duet-claude/"
+ },
+ "cadencia-claude": {
+  "titulo": "Cadência pós-reunião com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-cadencia-claude",
+  "material": "https://demandainfinita.com/cadencia-claude/"
+ },
+ "proposta-claude": {
+  "titulo": "Proposta comercial com o Claude Code",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-proposta-claude",
+  "material": "https://demandainfinita.com/proposta-claude/"
+ },
+ "followup-claude": {
+  "titulo": "Follow-up que fecha com o Claude",
+  "subtitulo": "Responda em 1 minuto e libere o material.",
+  "isca": "instagram-followup-claude",
+  "material": "https://demandainfinita.com/followup-claude/"
  }
 }
