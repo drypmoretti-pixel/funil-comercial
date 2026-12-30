@@ -2171,6 +2171,37 @@ form.form-grid.form-collapse:not(.open) { display: none; }
 .di-stats b { color: var(--text-primary); font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .di-card:hover { transform: none; } }
 
+/* ---- Números clicáveis do funil e lista que eles abrem ---- */
+.fn-clica { cursor: pointer; }
+.fn-clica:focus-visible, .fn-lk:focus-visible { outline: 2px solid #7be58a; outline-offset: 2px; }
+.fn-clica .fn-rot::after { content: '›'; margin-left: 6px; font-size: 1.05em; color: #7be58a; }
+.fn-lk { cursor: pointer; border-radius: 6px; }
+.fn-lk:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.modal-card.fx-card { max-width: 780px; padding: 0; display: flex; flex-direction: column; overflow: hidden; height: min(82vh, 760px); text-align: left; }
+.fx-topo { padding: 18px 20px 12px; border-bottom: 1px solid var(--grid); }
+.fx-tit { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fx-tit h3 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+.fx-x { border: 0; background: var(--field-bg); color: var(--text-primary); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 1rem; flex: none; }
+.mes-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.mes-pills button { border: 1px solid var(--border); background: var(--field-bg); color: var(--text-secondary); font: inherit; font-size: .78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.mes-pills button:hover { border-color: var(--accent); }
+.mes-pills button.on { background: #0a7a0a; border-color: #0a7a0a; color: #fff; }
+.mes-pills b { margin-left: 5px; font-variant-numeric: tabular-nums; }
+.fx-busca { width: 100%; box-sizing: border-box; margin-top: 12px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--field-bg); color: var(--text-primary); font: inherit; font-size: .86rem; }
+.fx-lista { overflow-y: auto; padding: 4px 20px 18px; flex: 1; }
+.fx-linha { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--grid); }
+.fx-linha:last-child { border-bottom: 0; }
+.fx-quem { flex: 1; min-width: 0; }
+.fx-quem b { display: block; font-size: .92rem; overflow-wrap: anywhere; }
+.fx-quem small { font-size: .76rem; color: var(--text-secondary); }
+.fx-valor { font-weight: 800; font-size: .9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fx-acoes { display: flex; gap: 6px; flex: none; }
+.fx-acoes button { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); font: inherit; font-size: .76rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+.fx-acoes button:hover { border-color: var(--accent); }
+@media (max-width: 620px) { .fx-linha { flex-wrap: wrap; } .fx-quem { flex: 1 1 60%; } .fx-acoes { width: 100%; } }
+.and-resumo { margin: 10px 0 0; font-size: .82rem; color: var(--text-secondary); }
+.and-resumo b { color: var(--text-primary); }
+
 /* ---- Negócios em andamento / Fechados ---- */
 .estagio-card { padding: 16px; }
 .estagio-header { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--grid); }
@@ -3015,6 +3046,8 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#7ee08a; } html[data-tema="
           </div>
           <button class="btn" type="submit">Agendar reunião</button>
         </form>
+        <div class="mes-pills" id="and-meses" role="group" aria-label="Mês da reunião"></div>
+        <p class="and-resumo" id="and-resumo"></p>
         <div class="estagios-grid" id="lista-andamento" style="margin-top:14px;"></div>
       </section>
 
@@ -4616,6 +4649,17 @@ Mas hoje é só pra dizer oi mesmo. Eu vi que você <span class="ss-var">[observ
 </div>
 
 <!-- modal rápido de avanço de estágio -->
+<div id="modal-funil" class="modal-overlay" onclick="fecharModalSeFora(event, 'modal-funil')">
+  <div class="modal-card fx-card" role="dialog" aria-modal="true" aria-labelledby="fx-titulo">
+    <div class="fx-topo">
+      <div class="fx-tit"><h3 id="fx-titulo"></h3><button type="button" class="fx-x" onclick="fecharModal('modal-funil')" aria-label="Fechar">✕</button></div>
+      <div class="mes-pills" id="fx-abas"></div>
+      <input type="search" class="fx-busca" id="fx-busca" placeholder="Buscar pelo nome" oninput="renderListaFunil()">
+    </div>
+    <div class="fx-lista" id="fx-lista"></div>
+  </div>
+</div>
+
 <div id="modal-estagio" class="modal-overlay" onclick="fecharModalSeFora(event, 'modal-estagio')">
   <div class="modal-card">
     <h2 id="estagio-titulo">Avançar estágio</h2>
@@ -5398,7 +5442,7 @@ function renderTiles() {
   // sempre dali — nunca do CRM. Não trava no status exato "Proposta enviada": já conta assim que o
   // valor é digitado (ex: fez a call, sabe o valor, cliente ainda vai responder), até fechar como
   // venda ou perdida. Independe do período selecionado no topo — é o estado atual do pipeline.
-  const negociosNaMesa = negocios.filter(n => Number(n.valor_proposta) > 0 && n.status !== 'venda' && n.status !== 'perdida');
+  const negociosNaMesa = listaNaMesa();
   const valorNaMesa = negociosNaMesa.reduce((s, n) => s + Number(n.valor_proposta || 0), 0);
 
   const cache = funilLeadsCache[per.chave];
@@ -5410,23 +5454,24 @@ function renderTiles() {
   const fat = metas ? nivelFaturamento(m.faturamentoTotal, metas.faturamento)
     : { chave: 'normal', alvo: 0, sub: '' };
   const passos = [
-    { rot: 'Leads geral', val: numOuReticencias(leads), sub: '',
+    { abre: 'leads', rot: 'Leads geral', val: numOuReticencias(leads), sub: '',
       atual: leads, meta: metaDe('leads'), metaTxt: String(metaDe('leads')),
       dica: `Quem preencheu algum formulário de isca ${per.no}, sem contar os formulários desmarcados em "Formulários".` },
-    { rot: 'Leads MQL', val: numOuReticencias(mql), sub: leads ? `${Math.round((mql || 0) / leads * 100)}% dos leads` : '',
+    { abre: 'mql', rot: 'Leads MQL', val: numOuReticencias(mql), sub: leads ? `${Math.round((mql || 0) / leads * 100)}% dos leads` : '',
       atual: mql, meta: metaDe('mql'), metaTxt: String(metaDe('mql')),
       dica: 'Leads que chegaram ao estágio MQL dentro do período (cargo de CEO, Fundador, Diretor, Gerente ou Head) e também quem marcou reunião direto no Cal.com. Conta no mês da primeira vez que virou MQL.' },
-    { rot: `Reuniões ${per.do}`, val: `${m.realizadas.length}/${m.agendadas.length}`, sub: 'realizadas / agendadas',
+    { abre: 'agendadas', rot: `Reuniões ${per.do}`,
+      val: `<span class="fn-lk" ${clicaFunil('realizadas')}>${m.realizadas.length}</span>/<span class="fn-lk" ${clicaFunil('agendadas')}>${m.agendadas.length}</span>`, sub: 'realizadas / agendadas',
       atual: m.agendadas.length, meta: metaDe('agendadas'), metaTxt: String(metaDe('agendadas')),
       dica: 'Realizadas / agendadas dentro do período. A meta e a barra medem as reuniões agendadas.' },
-    { rot: 'Negociação na mesa', val: negociosNaMesa.length, sub: fnBRL(valorNaMesa), nota: 'em aberto',
+    { abre: 'mesa', rot: 'Negociação na mesa', val: negociosNaMesa.length, sub: fnBRL(valorNaMesa), nota: 'em aberto',
       dica: 'Negócios com valor de proposta preenchido que ainda não viraram venda nem perda.' },
-    { rot: 'Vendas fechadas', val: m.vendas.length, sub: fnBRL(m.vendaTotal),
+    { abre: 'vendas', rot: 'Vendas fechadas', val: m.vendas.length, sub: fnBRL(m.vendaTotal),
       atual: m.vendas.length, meta: metaDe('vendas'), metaTxt: String(metaDe('vendas')),
       dica: 'Vendas com data de venda dentro do período.' },
-    { rot: 'Ticket médio', val: fnBRL(m.ticketMedio), moeda: true, sub: '',
+    { abre: 'vendas', rot: 'Ticket médio', val: fnBRL(m.ticketMedio), moeda: true, sub: '',
       dica: 'Total vendido no período dividido pelo número de vendas.' },
-    { rot: 'Faturamento', val: fnBRL(m.faturamentoTotal), moeda: true, sub: fat.sub,
+    { abre: 'faturamento', rot: 'Faturamento', val: fnBRL(m.faturamentoTotal), moeda: true, sub: fat.sub,
       atual: m.faturamentoTotal, meta: fat.alvo, chipTxt: fat.chipTxt, larga: true,
       nivel: fat.chave === 'normal' ? null : fat.chave,
       dica: 'Valor faturado com data de faturamento dentro do período. Bateu a meta: o card fica vermelho. 1,7 vez a meta: azul diamante. 2,7 vezes: amarelo cristal.' },
@@ -5444,7 +5489,7 @@ function renderTiles() {
       ? FN_FAISCAS.map(([x, y, d, t]) => `<i class="fn-fx" style="--x:${x};--y:${y};--d:${d};--s:${t}px">${p.nivel === 'super' ? '' : '✦'}</i>`).join('')
       : '';
     return `
-      <div class="lanc-campo fn-cel${p.nivel ? ' fn-nivel fn-nivel-' + p.nivel : (bateu ? ' bateu' : '')}${p.larga ? ' fn-larga' : ''}" title="${p.dica.replace(/"/g, '&quot;')}">
+      <div ${clicaFunil(p.abre)} class="lanc-campo fn-cel fn-clica${p.nivel ? ' fn-nivel fn-nivel-' + p.nivel : (bateu ? ' bateu' : '')}${p.larga ? ' fn-larga' : ''}" title="${p.dica.replace(/"/g, '&quot;')}">
         ${efeitos}
         <div class="lanc-check">✓</div>
         <div class="fn-rot"><span class="fn-idx">${String(i + 1).padStart(2, '0')}</span>${p.rot}</div>
@@ -5660,8 +5705,8 @@ function renderFunil() {
   const alt = n => Math.max(MIN, Math.round(H * (n / ag)));
   const hs = [H, alt(re), alt(ve)];
   const poligono = (a, b) => `polygon(0 ${(H - a) / 2}px, 100% ${(H - b) / 2}px, 100% ${(H + b) / 2}px, 0 ${(H + a) / 2}px)`;
-  const bloco = (cls, rot, n, sub, h, tip) => `
-    <div class="fv-bloco ${cls}" style="height:${h}px; --p:${Math.round(h / H * 100)}" title="${tip}">
+  const bloco = (cls, rot, n, sub, h, tip, abre) => `
+    <div ${clicaFunil(abre)} class="fv-bloco fn-clica ${cls}" style="height:${h}px; --p:${Math.round(h / H * 100)}" title="${tip}">
       <span class="fv-rot">${rot}</span><b class="fv-num">${n}</b><span class="fv-sub2">${sub}</span>
     </div>`;
   const liga = (a, b, taxa, rot, tip) => `
@@ -5671,17 +5716,107 @@ function renderFunil() {
   const iconeNoShow = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg>';
   funilEl.innerHTML = `
     <div class="fv-funil">
-      ${bloco('', 'Agendadas', ag, 'reuniões marcadas', hs[0], `${ag} reuniões agendadas ${per.no}`)}
+      ${bloco('', 'Agendadas', ag, 'reuniões marcadas', hs[0], `${ag} reuniões agendadas ${per.no}`, 'agendadas')}
       ${liga(hs[0], hs[1], pct(re, ag), 'compareceram', 'Realizadas ÷ agendadas')}
-      ${bloco('', 'Realizadas', re, 'aconteceram', hs[1], `${re} reuniões realizadas ${per.no}`)}
+      ${bloco('', 'Realizadas', re, 'aconteceram', hs[1], `${re} reuniões realizadas ${per.no}`, 'realizadas')}
       ${liga(hs[1], hs[2], pct(ve, re), 'conversão', 'Vendas ÷ realizadas (taxa de conversão)')}
-      ${bloco('fim', 'Vendas', ve, `fechadas ${per.no}`, hs[2], `${ve} vendas ${per.no}`)}
+      ${bloco('fim', 'Vendas', ve, `fechadas ${per.no}`, hs[2], `${ve} vendas ${per.no}`, 'vendas')}
     </div>
     <div class="fv-chips">
-      <span class="fv-chip ruim" title="Reuniões marcadas em que o lead não apareceu">${iconeNoShow}No-show <b>${ns}</b> · ${fmtTaxa(pct(ns, ag))} das agendadas</span>
+      <span ${clicaFunil('noshow')} class="fv-chip ruim fn-lk" title="Reuniões marcadas em que o lead não apareceu">${iconeNoShow}No-show <b>${ns}</b> · ${fmtTaxa(pct(ns, ag))} das agendadas</span>
       <span class="fv-chip" title="Vendas ÷ reuniões agendadas">Vendas sobre agendadas <b>${fmtTaxa(pct(ve, ag))}</b></span>
     </div>`;
 }
+
+// ---------- LISTA POR TRÁS DE CADA NÚMERO DO FUNIL ----------
+// Clicou no número, abre quem está nele. Usa os mesmos filtros da contagem, então a lista sempre
+// tem a mesma quantidade que o card.
+function clicaFunil(chave) {
+  return `role="button" tabindex="0" onclick="event.stopPropagation(); abrirListaFunil('${chave}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();event.stopPropagation();abrirListaFunil('${chave}')}"`;
+}
+function listaNaMesa() {
+  return negocios.filter(n => Number(n.valor_proposta) > 0 && n.status !== 'venda' && n.status !== 'perdida');
+}
+const FX_ABAS = [['leads', 'Leads'], ['mql', 'MQL'], ['agendadas', 'Agendadas'], ['realizadas', 'Realizadas'], ['noshow', 'No-show'], ['mesa', 'Na mesa'], ['vendas', 'Vendas'], ['faturamento', 'Faturamento']];
+let fxAba = 'leads', fxItens = null, fxSeq = 0;
+function fxNegocios(chave, per) {
+  const m = metricasDoPeriodo(per);
+  const [lista, campo, valor] = {
+    agendadas: [m.agendadas, 'data_agendada', n => n.status === 'venda' ? valorDaVenda(n) : Number(n.valor_proposta)],
+    realizadas: [m.realizadas, 'data_realizacao', n => n.status === 'venda' ? valorDaVenda(n) : Number(n.valor_proposta)],
+    noshow: [m.noShow, 'data_agendada', () => 0],
+    mesa: [listaNaMesa(), 'data_agendada', n => Number(n.valor_proposta)],
+    vendas: [m.vendas, 'data_venda', valorDaVenda],
+    faturamento: [negocios.filter(n => noPeriodo(n.data_faturamento, per)), 'data_faturamento', n => Number(n.valor_faturado)],
+  }[chave];
+  return lista.map(n => ({ nome: n.cliente_nome, data: (n[campo] || '').slice(0, 10), valor: valor(n) || 0, cardId: n.card_id, negocioId: n.id,
+    sub: [(STATUS_META[n.status] || {}).label, [nomePerfil(n.sdr_id), nomePerfil(n.vendedor_id)].filter(Boolean).join(' → ')] }));
+}
+// mesma origem da contagem: memória da aba Formulário se ela tem o mês, senão o registro no banco
+async function fxLeads(per) {
+  const ignorados = await formsIgnorados(), hoje = hojeStr();
+  const partes = await Promise.all(per.fatias.filter(f => f.ini <= hoje).map(async f => {
+    const doMes = tallySubmissions.filter(s => s.data.startsWith(f.mesRef) && !ignorados.has(s.formId));
+    if (doMes.length) return doMes.filter(s => s.data >= f.ini && s.data <= f.fim);
+    const [de, ate] = limitesLeads(f);
+    return (await buscarPaginado('com_tally_processados', q => semIgnorados(q.select(LEAD_CAMPOS), ignorados)
+      .gte('submitted_at', de).lt('submitted_at', ate).order('submitted_at').order('submission_id'))).map(leadDoBanco);
+  }));
+  const leads = partes.flat(), semCard = leads.some(s => s.cardId === undefined);
+  let cards = new Map();
+  if (semCard) {   // lead que veio direto do Tally: o vínculo com o card está no registro do banco
+    const linhas = await buscarPaginado('com_tally_processados', q => q.select('submission_id, card_id').not('card_id', 'is', null).order('submission_id'));
+    cards = new Map(linhas.map(l => [l.submission_id, l.card_id]));
+  }
+  return leads.map(s => ({ nome: s.nome || s.email || 'Sem nome', data: s.data, valor: 0, cardId: s.cardId || cards.get(s.submissionId) || null, sub: [s.formNome] }));
+}
+async function fxMql(per) {
+  const hoje = hojeStr();
+  const partes = await Promise.all(per.fatias.filter(f => f.ini <= hoje).map(f => {
+    const [a, m, d] = f.fim.split('-').map(Number);
+    return buscarPaginado('com_cards', q => q.select('id, titulo, pessoa_nome, mql_em, lead_score').not('mql_em', 'is', null)
+      .gte('mql_em', `${f.ini}T00:00:00`).lt('mql_em', `${dataISO(a, m - 1, d + 1)}T00:00:00`).order('mql_em').order('id'));
+  }));
+  return partes.flat().map(c => ({ nome: c.pessoa_nome || c.titulo || 'Sem nome', data: String(c.mql_em).slice(0, 10), valor: 0, cardId: c.id,
+    sub: [c.lead_score ? `score ${c.lead_score}` : ''] }));
+}
+async function abrirListaFunil(chave) {
+  const seq = ++fxSeq, per = periodoAtual();
+  if (chave !== fxAba) document.getElementById('fx-busca').value = '';
+  fxAba = chave; fxItens = null;
+  document.getElementById('modal-funil').classList.add('open');
+  renderListaFunil();
+  let itens;
+  try { itens = chave === 'leads' ? await fxLeads(per) : chave === 'mql' ? await fxMql(per) : fxNegocios(chave, per); }
+  catch (e) { itens = 'erro'; }
+  if (seq !== fxSeq) return;   // já clicou em outra aba
+  if (Array.isArray(itens)) itens.sort((a, b) => chave === 'mesa' ? b.valor - a.valor : b.data.localeCompare(a.data));
+  fxItens = itens;
+  renderListaFunil();
+}
+function renderListaFunil() {
+  const per = periodoAtual(), rot = Object.fromEntries(FX_ABAS);
+  const lista = Array.isArray(fxItens) ? fxItens : [];
+  const total = ['mesa', 'vendas', 'faturamento'].includes(fxAba) ? lista.reduce((s, x) => s + x.valor, 0) : 0;
+  document.getElementById('fx-titulo').textContent = `${rot[fxAba]} · ${fxAba === 'mesa' ? 'em aberto hoje' : per.label.toLowerCase()}`
+    + (fxItens ? ` · ${lista.length}` : '') + (total ? ` · ${fnBRL(total)}` : '');
+  document.getElementById('fx-abas').innerHTML = FX_ABAS.map(([k, r]) =>
+    `<button type="button" class="${k === fxAba ? 'on' : ''}" onclick="abrirListaFunil('${k}')">${r}</button>`).join('');
+  const busca = semAcento(document.getElementById('fx-busca').value).toLowerCase().trim();
+  const vis = busca ? lista.filter(x => semAcento(x.nome || '').toLowerCase().includes(busca)) : lista;
+  document.getElementById('fx-lista').innerHTML = fxItens === null ? '<div class="empty">Carregando...</div>'
+    : fxItens === 'erro' ? '<div class="empty">Não consegui carregar a lista. Tente de novo.</div>'
+    : vis.map(x => `
+      <div class="fx-linha">
+        <div class="fx-quem"><b>${relEsc(x.nome)}</b><small>${[x.data ? x.data.split('-').reverse().join('/') : '', ...x.sub].filter(Boolean).map(relEsc).join(' · ')}</small></div>
+        ${x.valor ? `<div class="fx-valor">${fnBRL(x.valor)}</div>` : ''}
+        <div class="fx-acoes">
+          ${x.negocioId ? `<button type="button" onclick="fecharModal('modal-funil'); abrirEdicao(${x.negocioId})">Abrir negócio</button>` : ''}
+          ${x.cardId ? `<button type="button" onclick="fecharModal('modal-funil'); abrirLeadDoNegocio(${x.cardId})">Ver lead</button>` : ''}
+        </div>
+      </div>`).join('') || `<div class="empty">${busca ? 'Ninguém com esse nome.' : 'Nada aqui neste período.'}</div>`;
+}
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fecharModal('modal-funil'); });
 
 // ---------- LISTAS ----------
 function infoData(n) {
@@ -5739,7 +5874,7 @@ function valorPrincipal(n) {
 function linhaNegocio(n) {
   return `
     <div class="negocio-row">
-      <div class="negocio-nome">${n.cliente_nome}${n.card_id ? `<button class="lead-link" onclick="abrirLeadDoNegocio(${n.card_id})" title="Abrir o lead no CRM">ver lead</button>` : ''}${infoData(n)}${infoPessoas(n)}</div>
+      <div class="negocio-nome">${relEsc(n.cliente_nome)}${n.card_id ? `<button class="lead-link" onclick="abrirLeadDoNegocio(${n.card_id})" title="Abrir o lead no CRM">ver lead</button>` : ''}${infoData(n)}${infoPessoas(n)}</div>
       <div class="negocio-actions">
         <div class="negocio-valor">${valorPrincipal(n)}</div>
         ${botaoPrincipal(n)}
@@ -5750,8 +5885,21 @@ function linhaNegocio(n) {
   `;
 }
 
+// Filtro por mês da reunião. Vazio = todos. Só aparecem os meses que têm negócio aberto.
+let andMes = '';
+function mudaMesAndamento(mes) { andMes = mes; renderAndamento(); }
 function renderAndamento() {
-  const abertos = negocios.filter(n => ORDEM_ANDAMENTO.includes(n.status));
+  const todos = negocios.filter(n => ORDEM_ANDAMENTO.includes(n.status));
+  const mesDe = n => (n.data_agendada || '').slice(0, 7);
+  const meses = [...new Set(todos.map(mesDe))].filter(Boolean).sort().reverse();
+  if (andMes && !meses.includes(andMes)) andMes = '';
+  const abertos = andMes ? todos.filter(n => mesDe(n) === andMes) : todos;
+  const pill = (v, r, n) => `<button type="button" class="${v === andMes ? 'on' : ''}" aria-pressed="${v === andMes}" onclick="mudaMesAndamento('${v}')">${r}<b>${n}</b></button>`;
+  document.getElementById('and-meses').innerHTML = todos.length ? pill('', 'Todos', todos.length)
+    + meses.map(m => pill(m, `${mesCurto(m)}/${m.slice(2, 4)}`, todos.filter(n => mesDe(n) === m).length)).join('') : '';
+  const comValor = abertos.filter(n => Number(n.valor_proposta) > 0);
+  document.getElementById('and-resumo').innerHTML = abertos.length
+    ? `<b>${abertos.length}</b> ${abertos.length === 1 ? 'negócio' : 'negócios'} · <b>${comValor.length}</b> com proposta · <b>${fnBRL(comValor.reduce((s, n) => s + Number(n.valor_proposta), 0))}</b> na mesa` : '';
   if (!abertos.length) {
     document.getElementById('lista-andamento').innerHTML = '<div class="empty">Nenhum negócio em andamento.</div>';
     return;
@@ -8537,6 +8685,7 @@ async function carregarListaFormularios() {
     renderListaFormularios();
     await carregarSubmissionsSelecionadas();
   } catch (e) {
+    if (await usarLeadsDoBanco(e.message).catch(() => false)) return;
     document.getElementById('tally-vazio').textContent = 'Erro ao conectar no Tally: ' + e.message;
     document.getElementById('tally-vazio').style.display = 'block';
   }
@@ -8739,14 +8888,44 @@ async function carregarLeadsFormDI() {
   } catch (e) { console.warn('Formulário DI fora da contagem nesta carga:', e); return []; }
 }
 
+// Lead do Formulário DI entra com form_id vazio, e "não está na lista" descarta vazio no banco:
+// sem o "is.null" ele sumia da contagem (12/2026: 35 na tela, 44 de verdade).
+function semIgnorados(q, ignorados) {
+  q = q.not('motivo', 'in', '(ignorado-teste,ignorado-form)');
+  return ignorados.size ? q.or(`form_id.is.null,form_id.not.in.(${[...ignorados].join(',')})`) : q;
+}
+function limitesLeads(f) {   // mesmos limites da contagem: mês inteiro em UTC, mês quebrado no horário do Brasil
+  const [a, m, d] = f.fim.split('-').map(Number), depois = dataISO(a, m - 1, d + 1), z = f.inteiro ? 'Z' : '-03:00';
+  return [`${f.ini}T00:00:00${z}`, `${depois}T00:00:00${z}`];
+}
+const LEAD_CAMPOS = 'submission_id, form_id, form_nome, card_id, submitted_at, com_cards(pessoa_nome, pessoa_email, pessoa_telefone)';
+function leadDoBanco(l) {
+  const c = l.com_cards || {};
+  return { formId: l.form_id || 'formulario-di', formNome: l.form_nome || '', data: dataLocalStr(new Date(l.submitted_at)),
+    nome: c.pessoa_nome || c.pessoa_email || 'Sem nome', email: c.pessoa_email || '', telefone: c.pessoa_telefone || '',
+    submissionId: l.submission_id, submittedAt: l.submitted_at, cardId: l.card_id || null, nomeReal: c.pessoa_nome || '', emailReal: c.pessoa_email || '' };
+}
+// Tally fora do ar: a aba e o funil seguem com os leads que já estão registrados no CRM.
+let leadsVieramDoBanco = false;
+async function usarLeadsDoBanco(motivo) {
+  const linhas = await buscarPaginado('com_tally_processados', q => semIgnorados(q.select(LEAD_CAMPOS), new Set())
+    .order('submitted_at').order('submission_id'));
+  if (!linhas.length) return false;
+  tallySubmissions = linhas.map(leadDoBanco);
+  leadsVieramDoBanco = true;
+  document.getElementById('tally-vazio').style.display = 'none';
+  document.getElementById('tally-dashboard').style.display = 'block';
+  const aviso = document.getElementById('tally-aviso-parcial');
+  aviso.textContent = `Tally sem conexão (${motivo}). Mostrando os leads registrados no CRM.`;
+  aviso.style.display = 'block';
+  renderFormularioDashboard();
+  return true;
+}
+
 async function contarLeadsDoMesNoBanco(mesRef) {
   const [ano, mes] = mesRef.split('-').map(Number);
   const fimMes = new Date(Date.UTC(ano, mes, 1)).toISOString();   // 1º dia do mês seguinte
-  const ignorados = [...await formsIgnorados()];
-  let q = sb.from('com_tally_processados')
-    .select('submission_id', { count: 'exact', head: true })
-    .not('motivo', 'in', '(ignorado-teste,ignorado-form)');
-  if (ignorados.length) q = q.not('form_id', 'in', `(${ignorados.join(',')})`);
+  const q = semIgnorados(sb.from('com_tally_processados').select('submission_id', { count: 'exact', head: true }), await formsIgnorados());
   const { count } = await q
     .gte('submitted_at', `${mesRef}-01T00:00:00Z`).lt('submitted_at', fimMes);
   return count || 0;
@@ -8901,6 +9080,7 @@ async function carregarSubmissionsSelecionadas() {
     // leads do Formulário DI (demandainfinita.com/f/) não passam pelo Tally: entram só na
     // contagem/lista da aba. NÃO vão pro sincronizarLeadsTally (já viram card na hora, pelo form-lead)
     tallySubmissions = todas.concat(await carregarLeadsFormDI());
+    leadsVieramDoBanco = false;
 
     if (!todas.length && formsComErro.length) {
       // nenhum formulário carregou — aí sim é falha de verdade (chave/proxy/Tally fora do ar)
@@ -8924,6 +9104,7 @@ async function carregarSubmissionsSelecionadas() {
       .then(criados => { if (criados) carregarCardsDoFunil(); })
       .catch(e => console.warn('sincronização de leads do Tally falhou:', e));
   } catch (e) {
+    if (await usarLeadsDoBanco(e.message).catch(() => false)) return;
     document.getElementById('tally-vazio').textContent = 'Erro ao buscar dados do Tally: ' + e.message;
     document.getElementById('tally-vazio').style.display = 'block';
     document.getElementById('tally-dashboard').style.display = 'none';
@@ -8973,7 +9154,7 @@ function renderFormularioDashboard() {
     <div class="tl-kpi destaque"><span class="rot">Leads no mês</span><b class="val">${leadsMes.length}</b>${delta}</div>
     <div class="tl-kpi"><span class="rot">Leads hoje</span><b class="val">${leadsHoje}</b><span class="sub">chegaram hoje</span></div>
     <div class="tl-kpi"><span class="rot">Média por dia</span><b class="val">${mediaDia.toFixed(1).replace('.', ',')}</b><span class="sub">em ${diasBase} dia(s)</span></div>
-    <div class="tl-kpi"><span class="rot">Total acumulado</span><b class="val">${tallySubmissions.length}</b><span class="sub">${tallySelecionados.length} formulário(s) ativo(s)</span></div>
+    <div class="tl-kpi"><span class="rot">Total acumulado</span><b class="val">${tallySubmissions.length}</b><span class="sub">${leadsVieramDoBanco ? 'registrados no CRM' : `${tallySelecionados.length} formulário(s) ativo(s)`}</span></div>
   `;
   const nCfg = document.getElementById('tally-cfg-n');
   if (nCfg) nCfg.textContent = tallyFormsAll.length ? `${tallySelecionados.length}/${tallyFormsAll.length}` : '';
@@ -10356,9 +10537,7 @@ async function leadsEMqlDaFatia({ mesRef, ini, fim }) {
   const doMes = tallySubmissions.filter(s => s.data.startsWith(mesRef) && !ignorados.has(s.formId));
   let leads = doMes.filter(s => s.data >= ini && s.data <= fim).length;
   if (!doMes.length) {
-    let q = sb.from('com_tally_processados').select('submission_id', { count: 'exact', head: true })
-      .not('motivo', 'in', '(ignorado-teste,ignorado-form)');
-    if (ignorados.size) q = q.not('form_id', 'in', `(${[...ignorados].join(',')})`);
+    const q = semIgnorados(sb.from('com_tally_processados').select('submission_id', { count: 'exact', head: true }), ignorados);
     const { count } = await q.gte('submitted_at', `${ini}T00:00:00-03:00`).lt('submitted_at', `${depois}T00:00:00-03:00`);
     leads = count || 0;
   }
